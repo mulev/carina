@@ -4,7 +4,6 @@ description: >-
   bootstrap, design system, observability, monetization and onboarding for
   shipping new apps fast. Early placeholder release; API not yet stable.
 version: 0.0.1
-publish_to: https://pub.dev
 homepage: https://madbunnies.dev
 
 environment:
