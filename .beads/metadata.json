@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "carina",
+  "project_id": "5b4c2ddb-b0e1-4417-afd4-53d9ac39602e"
+}
