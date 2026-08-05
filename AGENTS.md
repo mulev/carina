@@ -56,6 +56,34 @@ bd close <id>         # Complete work
 - Run `bd prime` for detailed command reference and session close protocol
 - Use `bd remember` for persistent knowledge — do NOT use MEMORY.md files
 
+### Triage Markers
+
+An open bead is not automatically workable. The title prefix names the skill that owns it next; the status enforces that — both custom statuses are in the `wip` category, so a marked bead never appears in `bd ready`.
+
+| Bead in `bd list` | Status | Invoke | On completion the skill hands it off with |
+|---|---|---|---|
+| `◇ [?] <title>` | `investigating` | `/investigate` — cause unknown, never debug it ad hoc | `bd update <id> --status needs-plan --title "[!] <title>"` |
+| `◇ [!] <title>` | `needs-plan` | `/plan` — cause proven, no plan yet | `bd update <id> --status open --title "<title>"` |
+| `○ <title>` | `open` | `/execute` — ready to build | `bd update <id> --claim`, then `bd close <id> --reason "…"` |
+
+Filing a new bead: pick the marker from what you know, not from the issue type.
+
+- Symptom observed, cause not proven → `[?] ` + `investigating`.
+- Cause proven, no plan yet → `[!] ` + `needs-plan`.
+- Work already shaped — a `/plan` phase, a specified feature, a mechanical refactor → no prefix, `open`.
+- The test: could someone open this bead and start writing code from it alone? Yes → `open`. No → it carries a marker.
+
+```bash
+bd create "[?] Sync drops edits made while offline" -t bug -p 2 --deps discovered-from:<current-id> --json
+bd update <id> --status investigating
+bd list -s investigating,needs-plan   # the triage queue
+bd list --title "[?]" -s open         # drift check: prefix without its status
+```
+
+Beads that `/plan` produces are shaped by definition: no prefix, status `open`, chained with `bd dep add`. When the plan is written, flip the `[!]` parent to `open` in the same pass — never leave a bead marked once its phases exist.
+
+Prefix and status always move together — set both in the same `bd update`. A bead carrying one without the other is broken; fix it the moment you see it.
+
 ## Session Completion
 
 **When ending a work session**, you MUST complete ALL steps below. Work is NOT complete until `git push` succeeds.
@@ -82,3 +110,4 @@ bd close <id>         # Complete work
 - NEVER say "ready to push when you are" - YOU must push
 - If push fails, resolve and retry until it succeeds
 <!-- END BEADS INTEGRATION -->
+
