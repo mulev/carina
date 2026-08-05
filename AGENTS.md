@@ -58,31 +58,26 @@ bd close <id>         # Complete work
 
 ### Triage Markers
 
-An open bead is not automatically workable. The title prefix names the skill that owns it next; the status enforces that — both custom statuses are in the `wip` category, so a marked bead never appears in `bd ready`.
+An open bead is not automatically workable. Status is the whole marker — titles NEVER carry a prefix. `needs-plan` is in the `wip` category, so a marked bead never appears in `bd ready`.
 
-| Bead in `bd list` | Status | Invoke | On completion the skill hands it off with |
+| Bead in `bd list` | Status | Means | Next |
 |---|---|---|---|
-| `◇ [?] <title>` | `investigating` | `/investigate` — cause unknown, never debug it ad hoc | `bd update <id> --status needs-plan --title "[!] <title>"` |
-| `◇ [!] <title>` | `needs-plan` | `/plan` — cause proven, no plan yet | `bd update <id> --status open --title "<title>"` |
-| `○ <title>` | `open` | `/execute` — ready to build | `bd update <id> --claim`, then `bd close <id> --reason "…"` |
+| `◇ <title>` | `needs-plan` | `--notes` has no plan path | read it, then `/investigate` (cause unproven) or `/plan` (cause proven) |
+| `○ <title>` | `open` | `--notes` has a `Plan:`, `Slice:` or `Master:` path | `/execute` — claim it, build it, close it |
 
-Filing a new bead: pick the marker from what you know, not from the issue type.
+A `◇` bead does not name its own next skill; you pick by reading it. `/investigate` writes an `Investigation:` path into `--notes` and leaves the bead `needs-plan` — a proven cause is not a plan, and an `Investigation:` line is not a plan reference. `/plan` writes a `Plan:` path and flips the bead to `open`. Never debug, plan or claim a `◇` bead by hand.
 
-- Symptom observed, cause not proven → `[?] ` + `investigating`.
-- Cause proven, no plan yet → `[!] ` + `needs-plan`.
-- Work already shaped — a `/plan` phase, a specified feature, a mechanical refactor → no prefix, `open`.
-- The test: could someone open this bead and start writing code from it alone? Yes → `open`. No → it carries a marker.
+New beads default to `needs-plan`. One exception: a mechanical refactor whose title is the whole spec may be `open` with no path. Everything else that is `open` must carry a `Plan:`/`Slice:`/`Master:` path, or the marker is lying.
 
 ```bash
-bd create "[?] Sync drops edits made while offline" -t bug -p 2 --deps discovered-from:<current-id> --json
-bd update <id> --status investigating
-bd list -s investigating,needs-plan   # the triage queue
-bd list --title "[?]" -s open         # drift check: prefix without its status
+bd create "Sync drops edits made while offline" -t bug -p 2 --deps discovered-from:<current-id> --json
+bd update <id> --status needs-plan   # bd create takes no --status
+bd list -s needs-plan                # the triage queue
+# drift: open beads with no plan path — an Investigation: line does not count
+bd list -s open --json | jq -r '.[]|select((.notes//"")|test("(Plan|Slice|Master):\\s*/")|not)|.id'
 ```
 
-Beads that `/plan` produces are shaped by definition: no prefix, status `open`, chained with `bd dep add`. When the plan is written, flip the `[!]` parent to `open` in the same pass — never leave a bead marked once its phases exist.
-
-Prefix and status always move together — set both in the same `bd update`. A bead carrying one without the other is broken; fix it the moment you see it.
+Status and the plan path move together. A bead whose plan exists must never stay `needs-plan`; an `open` bead with no plan path is broken unless it is the refactor case above.
 
 ## Session Completion
 
