@@ -44,7 +44,7 @@ import paths for the same subsystem.
 | `lib/design_system.dart` | Tokens, theme, and the components built on them | Phases 3, 8, 9 |
 | `lib/layout.dart` | Breakpoints and adaptive scaffolding | Phase 10 |
 | `lib/utils.dart` | [Standalone utility functions](utils.md), one per file | Phase 4 |
-| `lib/images.dart` | Image loading, caching and colour extraction | Phase 5 |
+| `lib/images.dart` | [Image loading, caching and colour extraction](image-pipeline.md) | Phase 5 |
 | `lib/observability.dart` | Logging, crash reporting, analytics seams | Phase 6 |
 | `lib/services.dart` | Named cross-cutting service contracts | Phase 7 |
 | `lib/l10n.dart` | Localization delegate and supported locales | Phase 11 |
