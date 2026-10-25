@@ -13,6 +13,7 @@ carina/
 │   └── src/<facet>/         # implementation, one concern per file
 ├── test/
 │   ├── package/             # package-level invariants
+│   ├── helpers/             # shared test harness, one helper per file
 │   └── <facet>/             # mirrors lib/src/<facet>/
 └── docs/                    # numbered sections, one page per subsystem
 ```
@@ -73,10 +74,16 @@ Two notes a later phase needs:
 `test/` mirrors `lib/src/`: `lib/src/items/item_store.dart` is tested by
 `test/items/item_store_test.dart`.
 
-`test/package/` is the exception, and deliberately so. It holds rules about the
-package as a whole rather than about one facet —
+`test/package/` is the first exception, and deliberately so. It holds rules
+about the package as a whole rather than about one facet —
 `no_flureadium_import_test.dart` scans every file under `lib/` and the pubspec,
 so it belongs to no facet and would be arbitrary beside any of them.
+
+`test/helpers/` is the second. It holds the shared test harness — one helper
+per file, each with its own test beside it, none of them importing a carina
+facet. It is not a horizontal layer under invariant 3 below, because nothing it
+contains ships. [`docs/05-testing/test-harness.md`](../05-testing/test-harness.md)
+is the page that governs it, including carina's mock-generation rule.
 
 ## Placement invariants
 

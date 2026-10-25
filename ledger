@@ -1,3 +1,3 @@
-# stage=phase-exit conf=4025828404-510 commit=7d64925 dirty=yes started=2026-10-25T17:20:05Z finished=2026-10-25T17:20:10Z finished_epoch=1792948810 rows=static,tests
-static	PASS	2026-10-25T17:20:07Z	No issues found!
-tests	PASS	2026-10-25T17:20:10Z	00:00 +0: loading /Users/mulev/Documents/projects/carina/test/package/no_flureadium_import_test.dart                    
+# stage=phase-exit conf=4025828404-510 commit=5d8089b dirty=yes started=2026-10-25T17:41:58Z finished=2026-10-25T17:42:07Z finished_epoch=1792950127 rows=static,tests
+static	PASS	2026-10-25T17:42:01Z	No issues found!
+tests	PASS	2026-10-25T17:42:07Z	00:00 +0: loading /Users/mulev/Documents/projects/carina/test/helpers/fake_path_provider_test.dart                      
