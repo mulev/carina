@@ -1,5 +1,8 @@
-/// Carina's adaptive layout: breakpoints, responsive scaffolding and the
-/// window-size reactions built on them.
-///
-/// Filled by Phase 10. Exports nothing yet.
+/// Adaptive master/detail layout, tile grid metrics, and the window
+/// orientation policy.
 library;
+
+export 'src/layout/adaptive_layout.dart';
+export 'src/layout/carina_breakpoints.dart';
+export 'src/layout/tile_grid_delegate.dart';
+export 'src/layout/window_orientation_lock.dart';
