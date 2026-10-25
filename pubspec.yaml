@@ -39,6 +39,14 @@ dependencies:
   # Path joins in the image store and the remote cache.
   # BSD-3-Clause, Dart project authors.
   path: ^1.8.3
+  # The five backends `observability_firebase.dart` adapts. Opt-in at the
+  # import level: nothing reachable from `observability.dart` names one.
+  # All five BSD-3-Clause (Google LLC / The Chromium Authors) — no copyleft.
+  firebase_core: ^3.12.1
+  firebase_crashlytics: ^4.3.2
+  firebase_performance: ^0.10.0+12
+  firebase_analytics: ^11.4.2
+  firebase_remote_config: ^5.3.2
 
 dev_dependencies:
   flutter_test:
@@ -48,3 +56,14 @@ dev_dependencies:
   # Declared directly because the fake imports it directly; path_provider itself
   # is a runtime dependency of the images facet above.
   path_provider_platform_interface: ^2.1.0
+  # Test-only: interaction mocks for the Firebase SDK types the observability
+  # adapters wrap. mockito is Apache-2.0, build_runner BSD-3-Clause — both
+  # permissive. Each spec lives in the test file that needs it — see
+  # docs/05-testing/test-harness.md.
+  mockito: ^5.6.1
+  # Pinned below 2.11: from 2.11 the build script is AOT-compiled, and
+  # `dart compile` refuses any package graph carrying a build hook —
+  # path_provider_foundation ships one through objective_c. 2.10's JIT path
+  # has no such restriction. Lift the ceiling once `dart compile` handles
+  # hooks, or once path_provider_foundation drops objective_c.
+  build_runner: ">=2.10.4 <2.11.0"
