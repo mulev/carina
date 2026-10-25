@@ -25,12 +25,26 @@ dependencies:
     sdk: flutter
   # Console logging behind CarinaLogger. MIT — permissive, no copyleft.
   logger: ^2.6.2
+  # JPEG re-encode and downscale in the images facet. Pure Dart, so the three
+  # `compute`-isolate callers reach it. MIT.
+  image: ^4.5.4
+  # sha1 file names in RemoteImageCache. BSD-3-Clause, Dart project authors.
+  crypto: ^3.0.3
+  # The fetch seam RemoteImageCache takes as an injected client, and
+  # package:http/testing.dart in the suites. BSD-3-Clause, Dart project authors.
+  http: ^1.6.0
+  # The OS cache directory RemoteImageCache defaults to.
+  # BSD-3-Clause, The Flutter Authors.
+  path_provider: ^2.1.1
+  # Path joins in the image store and the remote cache.
+  # BSD-3-Clause, Dart project authors.
+  path: ^1.8.3
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
   # Test-only: the fake documents directory in test/helpers/fake_path_provider.dart.
-  # The platform interface alone, never path_provider itself — carina has no
-  # runtime file-system dependency, and a test fake only needs the seam.
+  # Declared directly because the fake imports it directly; path_provider itself
+  # is a runtime dependency of the images facet above.
   path_provider_platform_interface: ^2.1.0
