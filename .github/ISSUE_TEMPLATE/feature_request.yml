@@ -1,0 +1,50 @@
+name: Feature request
+description: Carina should be able to do something it cannot do today.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Carina is a framework, so most requests are really override requests:
+        the capability exists but your app cannot reach into it. The tier
+        question below tells us which one this is.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What you are trying to build, and where carina stops you.
+    validations:
+      required: true
+
+  - type: textarea
+    id: consumers
+    attributes:
+      label: Which applications need this
+      description: >-
+        Name at least two apps or use cases. One consumer means the code
+        belongs in that app, not in carina — this is the rule that keeps the
+        framework domain-agnostic.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: tier
+    attributes:
+      label: Override tier
+      description: Which level this would plug into.
+      options:
+        - "CarinaConfig — a value passed at bootstrap"
+        - "Theme tokens — colours, type, spacing, radii, shadows"
+        - "Service registry — swap an implementation carina calls"
+        - "UI slot builders — supply a widget where carina renders one"
+        - "Opt out — switch the subsystem off entirely"
+        - "None of these — it needs new API"
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What you do instead today
+      description: The workaround you have, and why it is not enough.

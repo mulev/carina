@@ -1,0 +1,104 @@
+name: Bug report
+description: Something in carina behaves differently than it documents.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to file this. A report with a reproduction
+        gets fixed; one without usually waits for a second reporter.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happens
+      description: What carina does, and what you expected instead.
+      placeholder: Calling X with Y throws Z. I expected it to return an empty result.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: >-
+        The smallest code that shows it, and the steps to run it. A link to a
+        repository is fine; a description of the general area is not.
+      render: dart
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-actual
+    attributes:
+      label: Expected versus actual
+      description: Paste any error message and stack trace in full.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: facet
+    attributes:
+      label: Affected facet
+      description: Which import path the problem lives behind.
+      options:
+        - "I don't know"
+        - carina (root — bootstrap and overrides)
+        - design_system
+        - layout
+        - utils
+        - images
+        - observability
+        - services
+        - l10n
+        - debug
+        - items
+        - collection
+        - acquisition
+        - catalog
+        - opds
+        - viewer
+        - monetization
+        - guidance
+        - help
+    validations:
+      required: true
+
+  - type: input
+    id: carina-version
+    attributes:
+      label: Carina version
+      placeholder: "0.0.1"
+    validations:
+      required: true
+
+  - type: textarea
+    id: flutter-version
+    attributes:
+      label: Flutter version
+      description: The full output of `flutter --version`.
+      render: shell
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: platforms
+    attributes:
+      label: Platforms you saw it on
+      options:
+        - label: Android
+        - label: iOS
+        - label: macOS
+        - label: Windows
+        - label: Linux
+        - label: Web
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation
+      options:
+        - label: >-
+            This is a bug in carina itself, not in my application's own item
+            kinds, entitlement predicate or service implementations.
+          required: true

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or idea
+    url: https://github.com/mulev/carina/discussions
+    about: Ask in Discussions — the issue tracker is for bugs and feature requests.
+  - name: Security vulnerability
+    url: https://github.com/mulev/carina/security/advisories/new
+    about: Report privately through a security advisory, never as a public issue.
