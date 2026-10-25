@@ -1,6 +1,12 @@
-/// Carina's item layer: the generic item contract, its kind registry, its
-/// store and the progress recorded against it.
+/// Carina's item layer: the generic item contract, the kinds an app declares
+/// and the outcome of adding one item to a collection.
 ///
-/// Filled by Phase 14 (contract and registry), Phase 15 (store and migrations)
-/// and Phase 20 (progress). Exports nothing yet.
+/// Phase 15 adds the store and its migrations, Phase 20 the progress recorded
+/// against an item.
 library;
+
+export 'src/items/carina_item.dart';
+export 'src/items/cover_source.dart';
+export 'src/items/item_import_result.dart';
+export 'src/items/item_kind.dart';
+export 'src/items/item_kind_registry.dart';
