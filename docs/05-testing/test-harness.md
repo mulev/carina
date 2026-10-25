@@ -1,15 +1,16 @@
 # Test harness
 
-Seven files under [`test/helpers/`](../../test/helpers), the rule carina follows
+Nine files under [`test/helpers/`](../../test/helpers), the rule carina follows
 instead of a shared mocks file, and the list of helpers a later phase still
 owes. Read this before you write a test here.
 
 ## The helpers
 
 Each helper is one file with one job. Most carry their own test file beside
-them; the two that only mount or read a tree are proved by the suites that use
-them. There is no `helpers.dart` barrel and there will not be one — a suite
-imports the one file it needs, by relative path.
+them; the ones that only mount a widget, read a tree or supply a fixture are
+proved by the suites that use them. There is no `helpers.dart` barrel and
+there will not be one — a suite imports the one file it needs, by relative
+path.
 
 | File | Public API | What it gives you |
 |---|---|---|
@@ -20,6 +21,8 @@ imports the one file it needs, by relative path.
 | [`mock_convention.dart`](../../test/helpers/mock_convention.dart) | `TestTreeFile`, `readTestTree`, `mockConventionViolations` | The structural check behind the rule below. |
 | [`carina_test_app.dart`](../../test/helpers/carina_test_app.dart) | `pumpCarinaApp` | A carina-themed `MaterialApp` around your widget, and a key to a context below the theme. |
 | [`harness_isolation_test.dart`](../../test/helpers/harness_isolation_test.dart) | — | Proves the helpers compose and that none of them leaks into the next test. |
+| [`test_item.dart`](../../test/helpers/test_item.dart) | `TestItem`, `testItem`, `testItemKind` | A `CarinaItem` with no domain of its own, every field defaulted. |
+| [`donor_item_kinds.dart`](../../test/helpers/donor_item_kinds.dart) | `fablumKinds`, `komiroKinds`, `gardenKinds` and the kinds behind them | The two donor apps' real kind lists, and a non-file app's, in one place. |
 
 Three things worth knowing before you reach for one:
 
@@ -141,7 +144,6 @@ the type it needs; do not write an early version somewhere else.
 | Helper | Lands in | At |
 |---|---|---|
 | `http.Response` / `http.StreamedResponse` builders | Phase 7, with the `http` dependency and the mockito tooling | `test/helpers/http_responses.dart` |
-| `CarinaItem` fixture and builder | Phase 14 | `test/helpers/test_item.dart` |
 | `sqflite_common_ffi` init and in-memory database open | Phase 15 | `test/helpers/in_memory_database.dart` |
 | Grid tile geometry (`visibleTiles`, `columns`, grid chrome) | Phase 17 | `test/helpers/collection_grid_tiles.dart` |
 | Recorded-feed replay, if the dialect suite needs it | Phase 22 | decided in Phase 22 |
