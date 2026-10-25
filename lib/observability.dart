@@ -11,5 +11,6 @@
 /// a separate import so an app that never uses them never compiles them in.
 library;
 
+export 'src/observability/crash_reporter_log_sink.dart';
 export 'src/observability/observability.dart';
 export 'src/observability/observability_bootstrap.dart';
