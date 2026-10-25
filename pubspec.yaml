@@ -30,8 +30,9 @@ dependencies:
   image: ^4.5.4
   # sha1 file names in RemoteImageCache. BSD-3-Clause, Dart project authors.
   crypto: ^3.0.3
-  # The fetch seam RemoteImageCache takes as an injected client, and
-  # package:http/testing.dart in the suites. BSD-3-Clause, Dart project authors.
+  # The fetch seam RemoteImageCache takes as an injected client, the transport
+  # behind HttpService, and package:http/testing.dart in the suites.
+  # BSD-3-Clause, Dart project authors.
   http: ^1.6.0
   # The OS cache directory RemoteImageCache defaults to.
   # BSD-3-Clause, The Flutter Authors.
@@ -47,6 +48,18 @@ dependencies:
   firebase_performance: ^0.10.0+12
   firebase_analytics: ^11.4.2
   firebase_remote_config: ^5.3.2
+  # Which interfaces the device has, for ConnectivityService.
+  # BSD-3-Clause, The Chromium Authors.
+  connectivity_plus: ^6.0.0
+  # The reachability probe ConnectivityService corroborates an interface with.
+  # BSD-3-Clause, OutdatedGuy.
+  internet_connection_checker_plus: ^2.0.0
+  # The platform browser launchExternalWebUrl hands an http(s) URL to.
+  # BSD-3-Clause, The Flutter Authors.
+  url_launcher: ^6.3.0
+  # Where ThemePreferenceService keeps the chosen theme mode.
+  # BSD-3-Clause, The Flutter Authors.
+  shared_preferences: ^2.2.2
 
 dev_dependencies:
   flutter_test:
@@ -67,3 +80,6 @@ dev_dependencies:
   # has no such restriction. Lift the ceiling once `dart compile` handles
   # hooks, or once path_provider_foundation drops objective_c.
   build_runner: ">=2.10.4 <2.11.0"
+  # Test-only: virtual clock for the HttpService deadline suite, which spends
+  # minutes of request timeouts in milliseconds. Apache-2.0 — permissive.
+  fake_async: ^1.3.1
