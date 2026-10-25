@@ -26,3 +26,7 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  # Test-only: the fake documents directory in test/helpers/fake_path_provider.dart.
+  # The platform interface alone, never path_provider itself — carina has no
+  # runtime file-system dependency, and a test fake only needs the seam.
+  path_provider_platform_interface: ^2.1.0
