@@ -11,7 +11,7 @@ that describes code which does not exist yet is worse than no page.
 |---|---|---|
 | `01-product/` | What carina is for, and what it refuses to do | Not written yet |
 | `02-architecture/` | Package layout, facets, data flow, subsystem design | [package-layout.md](02-architecture/package-layout.md), [utils.md](02-architecture/utils.md), [item-contract.md](02-architecture/item-contract.md), [image-pipeline.md](02-architecture/image-pipeline.md), [observability.md](02-architecture/observability.md), [services.md](02-architecture/services.md) |
-| `03-design-system/` | Tokens, theme, components | [overview.md](03-design-system/overview.md), [theme-tokens.md](03-design-system/theme-tokens.md), [components.md](03-design-system/components.md) |
+| `03-design-system/` | Tokens, theme, components | [overview.md](03-design-system/overview.md), [theme-tokens.md](03-design-system/theme-tokens.md), [components.md](03-design-system/components.md), [bottom-edge-contract.md](03-design-system/bottom-edge-contract.md) |
 | `04-development/` | Setup, constraints, dependencies, localization, debug tools | [dependencies.md](04-development/dependencies.md); setup lives in [`CONTRIBUTING.md`](../CONTRIBUTING.md) |
 | `05-testing/` | Test harness, fixtures, the package-level invariants | [test-harness.md](05-testing/test-harness.md) |
 | `06-deployment/` | Publishing, versioning, release checklist | Arrives with the first real release |

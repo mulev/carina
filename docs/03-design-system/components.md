@@ -1,8 +1,9 @@
-# Components — input & surfaces
+# Components
 
-Nine widgets, all drawn from [the theme tokens](theme-tokens.md) and none of
-them knowing anything about your domain. They are exported from the facet
-barrel, so one import reaches all of them:
+Two groups — input and surfaces first, then feedback and overlays — all drawn
+from [the theme tokens](theme-tokens.md) and none of them knowing anything
+about your domain. They are exported from the facet barrel, so one import
+reaches all of them:
 
 ```dart
 import 'package:carina/design_system.dart';
@@ -11,6 +12,10 @@ import 'package:carina/design_system.dart';
 Mount them under `CarinaTheme.light()` or `CarinaTheme.dark()`. Every one of
 them reads `context.colors`, which throws rather than falling back to Material
 defaults when the theme was built without carina's extension.
+
+The bottom edge is shared ground between toasts, docked app content and a
+floating action button; [bottom-edge-contract.md](bottom-edge-contract.md)
+is the page that owns that rule.
 
 ## Naming
 
@@ -203,5 +208,205 @@ CarinaSettingSwitchRow(
   subtitle: 'Checks the shelf each time',
   value: _sync,
   onChanged: (value) => setState(() => _sync = value),
+);
+```
+
+## Feedback & overlays
+
+Nothing in this group renders a word carina wrote. A component that needs a
+label — a retry affordance, a cancel button, a FAB's accessibility name —
+takes it as a parameter, because the design system sits upstream of
+`CarinaLocalizations` and carina owns the affordance while the app owns its
+wording.
+
+## `CarinaToast`
+
+A transient message anchored above the window's bottom edge, built on
+`Overlay` rather than on `SnackBar` — `SnackBarBehavior.floating` lands under
+an expandable FAB, because such a FAB pre-allocates its full expanded height
+in the scaffold's layout.
+
+Three entry points: `show` for an informational message, `showError` for the
+same in the destructive colour and with no action, and `showIn` for the case
+where the surface that started the work may be gone by the time the toast is
+due — capture the `OverlayState` while that surface is alive, report into it
+afterwards.
+
+`onTap` makes the whole message a tappable underlined link; `action` renders a
+separate trailing label. They are mutually exclusive, and both dismiss the
+card before running their callback. `CarinaToastCard.actionKey` finds that
+label in a test.
+
+Simultaneous toasts stack upward, the first at the bottom, each later one
+`CarinaSpacing.sm` above the one before.
+
+```dart
+CarinaToast.show(context, message: 'Saved', onTap: () => open(item));
+CarinaToast.showError(context, message: 'Could not reach the server');
+```
+
+## `CarinaToastBody`, `CarinaToastController` and `CarinaBottomDock`
+
+The three halves of the bottom-edge contract, spelled out in full on
+[bottom-edge-contract.md](bottom-edge-contract.md). In short: wrap
+`Scaffold.body` in `CarinaToastBody` and the FAB in the matching
+`AnimatedPadding`, and publish the height of any docked app content to
+`CarinaBottomDock.instance`.
+
+`CarinaToastStack` and `CarinaFrameSafeNotifier` are exported because carina's
+own suites drive them directly; an app has no reason to register a toast entry
+by hand or to mix the notifier onto anything.
+
+## `CarinaLoadingIndicator`
+
+The framework's spinner at the size its caller asks for — `size`,
+`strokeWidth` and an optional `color`, defaulting to 20pt, 2pt and the theme's
+primary. Every indeterminate wait draws this rather than a bare
+`CircularProgressIndicator`.
+
+## `CarinaSkeletonCard`
+
+Stands in for one grid cell while its item loads. Three cover states, resolved
+in this order:
+
+1. `failed` — a destructive frozen ring with a retry target and a corner
+   dismiss.
+2. a non-null `progress` with `onCancelDownload` — the spinner plus a corner
+   cancel.
+3. otherwise the plain spinner, determinate with a percentage once `progress`
+   rises above zero.
+
+`coverAspectRatio` is the caller's: the grid hands the placeholder the same
+constant it gives the real cards beside it, which is what keeps the two from
+drifting. Under the cover the card reserves
+`CarinaSpacing.sm + CarinaChip.heightFor(textScaler)`, so its title and author
+bars sit level with a real card's.
+
+```dart
+CarinaSkeletonCard(
+  coverAspectRatio: 0.67,
+  loadingLabel: l10n.loading,
+  progress: job.progress,
+  cancelLabel: l10n.cancel,
+  onCancelDownload: job.cancel,
+);
+```
+
+## `CarinaSkeletonRow`
+
+The list-row counterpart: a grey cover box with a spinner beside three grey
+bars. No parameters, no strings.
+
+## `CarinaEmptyState`
+
+Fills a screen that has nothing to show with a titled block of offered
+actions: an optional icon, the title, an optional description, a list of
+`CarinaEmptyStateAction` rows and an optional trailing text button.
+
+Two constants carry the layout, and both are pinned by tests. The block sits
+at `Alignment(0, -0.12)` rather than dead centre, leaving 44% of the safe free
+space above it — the grey action card carries the visual mass and a FAB hangs
+in the bottom corner, so a geometric centre reads low. The block stops growing
+at 35 ems of body text, measured against the active `TextScaler` rather than
+as a point constant, and centres itself in anything wider; without that cap a
+tablet-sized window stretches a 44pt row across its whole width.
+
+A row whose `onTap` is null renders dimmed and announces as a disabled button
+— for an action that needs a connection while the device is offline.
+`announceTitle: true` makes the title a live region, for a state that replaces
+content without a tap.
+
+```dart
+CarinaEmptyState(
+  icon: Icons.menu_book,
+  title: l10n.emptyLibraryTitle,
+  description: l10n.emptyLibraryBody,
+  actions: [
+    CarinaEmptyStateAction(
+      icon: Icons.folder_open,
+      label: l10n.addFromFiles,
+      subtitle: l10n.addFromFilesSubtitle,
+      onTap: _pickFile,
+    ),
+  ],
+);
+```
+
+## `CarinaFilterMenu` and `CarinaFilterSection`
+
+`CarinaFilterMenu.show` pushes an anchored card as a barrier-dismissible
+route and returns a callback that dismisses it. A route rather than a bare
+`OverlayEntry`: `Overlay.rearrange` puts every manually inserted entry back on
+top after a route is pushed, so a card inserted that way outranks any dialog
+opened from inside it and swallows the taps meant for it.
+
+The card measures its own children, with a 200pt floor. A caller whose content
+scrolls passes `width`, because asking a viewport for its intrinsic dimensions
+is an assertion in the rendering library rather than a layout.
+
+`CarinaFilterSection` is the collapsible row inside it. Its
+`currentValueLabel` is a `String Function(BuildContext)` rather than a string,
+which is what lets the summary re-read its value after the section collapses.
+
+```dart
+final dismiss = CarinaFilterMenu.show(
+  context: context,
+  buttonPosition: buttonRect,
+  children: [
+    CarinaFilterSection(
+      label: 'Sort',
+      currentValueLabel: (_) => sort.name,
+      child: SortOptions(onPicked: (value) => setState(() => sort = value)),
+    ),
+  ],
+);
+```
+
+## `CarinaAnchoredMenuLayout`
+
+The placement rule the card uses, exported on its own so anything else that
+hangs a surface off a button — a coach-mark tip, say — places it the same way.
+A `SingleChildLayoutDelegate` rather than a `Positioned`, because where the
+card's trailing edge lands is only knowable once the child has been measured,
+and a delegate is what receives that measurement.
+
+Both axes clamp. Horizontally, because a toolbar's *trailing* buttons sit at
+the left edge in every right-to-left locale, where a card drawn leftwards runs
+off the screen. Vertically, because a button low on the screen leaves no room
+beneath it in any locale: below the button is the preference, above it the
+fallback, and the clamp catches the screen that fits neither.
+
+`clampToBounds(value, low, high)` is the clamp itself, and it is the reason
+the delegate survives a range that has collapsed: a screen narrower than the
+card leaves nothing to choose between, and the low bound wins.
+
+## `CarinaFab` and `CarinaFabActionRow`
+
+`CarinaFab.simple` is a single-action button; `CarinaFab.expandable` opens
+into a column of `CarinaFabAction` rows. The unnamed constructor takes either
+and asserts if given neither.
+
+While open, the expanded form is a `TapRegion` with `consumeOutsideTaps`, so a
+tap outside closes it without reaching what is underneath. Each row rides the
+200ms `easeOutCubic` expansion; `CarinaFabActionRow` renders it as a label
+pill beside a mini button, in one of three colour states — disabled (half
+opacity, tertiary label), warning (the warning colour over a 15% tint of
+itself, non-interactive), enabled.
+
+The button does not lift itself off a toast. That stays the screen's job: wrap
+it in the same `AnimatedPadding` on `CarinaToastController.instance` that
+`CarinaToastBody` applies to the body.
+
+```dart
+CarinaFab.expandable(
+  semanticLabel: l10n.openActionsMenu,
+  actions: [
+    CarinaFabAction(
+      icon: Icons.folder_open,
+      label: l10n.addFromFiles,
+      onPressed: _pickFile,
+    ),
+    if (offline) CarinaFabAction.warning(label: l10n.offline),
+  ],
 );
 ```
