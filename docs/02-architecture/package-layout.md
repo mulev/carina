@@ -34,9 +34,9 @@ barrel: two import paths for one symbol is how an app ends up with an
 
 ## Facets
 
-Eighteen files in `lib/`: the root library and seventeen facet barrels. Each
-one is reserved up front so that phases landing in parallel cannot invent two
-import paths for the same subsystem.
+Nineteen files in `lib/`: the root library, seventeen facet barrels and one
+sub-facet barrel. Each one is reserved up front so that phases landing in
+parallel cannot invent two import paths for the same subsystem.
 
 | Barrel | Holds | Filled by |
 |---|---|---|
@@ -45,7 +45,8 @@ import paths for the same subsystem.
 | `lib/layout.dart` | Breakpoints and adaptive scaffolding | Phase 10 |
 | `lib/utils.dart` | [Standalone utility functions](utils.md), one per file | Phase 4 |
 | `lib/images.dart` | [Image loading, caching and colour extraction](image-pipeline.md) | Phase 5 |
-| `lib/observability.dart` | Logging, crash reporting, analytics seams | Phase 6 |
+| `lib/observability.dart` | [Service registry, guarded bootstrap, log sink](observability.md) | Phase 6 |
+| `lib/observability_firebase.dart` | [The Firebase adapters for those slots](observability.md) | Phase 6 |
 | `lib/services.dart` | Named cross-cutting service contracts | Phase 7 |
 | `lib/l10n.dart` | Localization delegate and supported locales | Phase 11 |
 | `lib/debug.dart` | In-app debug overlay | Phase 12 |
@@ -59,7 +60,7 @@ import paths for the same subsystem.
 | `lib/guidance.dart` | Guidance engine and its renderers | Phase 25 |
 | `lib/help.dart` | Help and FAQ hub | Phase 26 |
 
-Two notes a later phase needs:
+Three notes a later phase needs:
 
 - `lib/l10n.dart` is a file; Phase 11 also creates the directory `lib/l10n/`
   for ARB sources and generated localizations. A file beside a directory of the
@@ -68,6 +69,13 @@ Two notes a later phase needs:
 - `lib/services.dart` is a facet, not a horizontal layer. `lib/src/services/`
   holds named cross-cutting contracts, each in its own file under its own
   domain name. It must never become a catch-all.
+- `lib/observability_firebase.dart` is the one sub-facet barrel, and the only
+  case where one subsystem publishes two import paths. It exists because the
+  Firebase adapters cost five dependencies: nothing reachable from
+  `lib/observability.dart` names a `firebase_*` package, so an app that never
+  imports the sub-facet tree-shakes every adapter. A second entrypoint needs
+  that kind of reason — it is not a pattern to copy for a facet that only feels
+  large.
 
 ## Test layout
 

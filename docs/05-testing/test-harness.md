@@ -100,12 +100,18 @@ Use `@GenerateMocks`, not `@GenerateNiceMocks`. Rule 2 already limits mockito to
 interaction tests, and in an interaction test an unstubbed call is the defect
 you want loud rather than a silently-defaulted return.
 
-**4. The first phase that needs a generated mock brings the tooling.** That is
-Phase 7, with the `http` dependency: it adds `mockito` and `build_runner` to
-`dev_dependencies` and excludes `**/*.mocks.dart` from the analyzer in
-[`analysis_options.yaml`](../../analysis_options.yaml). This phase adds
-neither. A dev dependency no suite exercises is dead weight, and the rules above
-are enforceable without it.
+**4. The first phase that needs a generated mock brings the tooling.** That was
+Phase 6, whose Firebase adapters wrap five SDK types carina does not own: it
+added `mockito` and `build_runner` to `dev_dependencies`. No analyzer exclusion
+was needed — the generated files analyse clean under carina's lints, so
+`**/*.mocks.dart` is covered like any other file and stays that way unless a
+future generator output proves otherwise.
+
+`build_runner` is pinned below 2.11. From 2.11 it AOT-compiles its build
+script, and `dart compile` refuses any package graph carrying a build hook —
+`path_provider_foundation` ships one through `objective_c`, so every build
+fails with "Failed to compile build script". 2.10's JIT path has no such
+restriction. The pubspec carries the same note and the condition for lifting it.
 
 ### Enforcement
 
@@ -143,7 +149,7 @@ the type it needs; do not write an early version somewhere else.
 
 | Helper | Lands in | At |
 |---|---|---|
-| `http.Response` / `http.StreamedResponse` builders | Phase 7, with the `http` dependency and the mockito tooling | `test/helpers/http_responses.dart` |
+| `http.Response` / `http.StreamedResponse` builders | Phase 7, with the `http` dependency | `test/helpers/http_responses.dart` |
 | `sqflite_common_ffi` init and in-memory database open | Phase 15 | `test/helpers/in_memory_database.dart` |
 | Grid tile geometry (`visibleTiles`, `columns`, grid chrome) | Phase 17 | `test/helpers/collection_grid_tiles.dart` |
 | Recorded-feed replay, if the dialect suite needs it | Phase 22 | decided in Phase 22 |
