@@ -21,6 +21,10 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  # Console logging behind CarinaLogger. MIT — permissive, no copyleft.
+  logger: ^2.6.2
 
 dev_dependencies:
   flutter_test:
