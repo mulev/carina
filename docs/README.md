@@ -1,0 +1,39 @@
+# Carina documentation
+
+Carina's docs are grouped into numbered sections. The number is the reading
+order, not a priority: a new contributor reads `01` first and `06` last. One
+page per subsystem, written by the phase that lands that subsystem — a page
+that describes code which does not exist yet is worse than no page.
+
+## Sections
+
+| Section | Holds | Today |
+|---|---|---|
+| `01-product/` | What carina is for, and what it refuses to do | Not written yet |
+| `02-architecture/` | Package layout, facets, data flow, subsystem design | [package-layout.md](02-architecture/package-layout.md) |
+| `03-design-system/` | Tokens, theme, components | Arrives with the design system |
+| `04-development/` | Setup, constraints, dependencies, localization, debug tools | Setup lives in [`CONTRIBUTING.md`](../CONTRIBUTING.md) until this section exists |
+| `05-testing/` | Test harness, fixtures, the package-level invariants | Arrives with the test harness |
+| `06-deployment/` | Publishing, versioning, release checklist | Arrives with the first real release |
+
+A section directory appears when its first page does. An index entry pointing
+at a file that does not exist is a broken index, so add the row and the page in
+the same change.
+
+## Conventions
+
+- One page per subsystem, named for the subsystem: `observability.md`, not
+  `overview-of-logging-and-crash-reporting.md`.
+- The page that defines a rule is the only place that rule is written. Other
+  pages link to it rather than restating it, so there is never a second copy to
+  drift.
+- Code samples compile against the published API, not against `lib/src/`.
+- Prose is for the reader who has to change the code six months from now.
+
+## Start here
+
+- [Package layout](02-architecture/package-layout.md) — where source, barrels,
+  tests and docs go, and which facet belongs to which phase. Every change to
+  carina reads this one first.
+- [Contributing](../CONTRIBUTING.md) — setup, style, and what a reviewable
+  change looks like.
