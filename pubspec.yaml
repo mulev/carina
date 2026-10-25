@@ -1,10 +1,18 @@
 name: carina
 description: >-
-  Carina is an opinionated, domain-agnostic Flutter application framework:
-  bootstrap, design system, observability, monetization and onboarding for
-  shipping new apps fast. Early placeholder release; API not yet stable.
+  An opinionated, domain-agnostic Flutter application framework: bootstrap,
+  design system, adaptive layout, observability and a generic item/collection
+  layer.
 version: 0.0.1
 homepage: https://madbunnies.dev
+repository: https://github.com/mulev/carina
+issue_tracker: https://github.com/mulev/carina/issues
+topics:
+  - framework
+  - app-framework
+  - design-system
+  - bootstrap
+  - ui
 
 environment:
   sdk: ^3.10.4
@@ -15,4 +23,6 @@ dependencies:
     sdk: flutter
 
 dev_dependencies:
+  flutter_test:
+    sdk: flutter
   flutter_lints: ^6.0.0

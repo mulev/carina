@@ -1,0 +1,19 @@
+# CI, tooling and editor config
+.github/
+.vscode/
+.dart_tool/
+build/
+coverage/
+
+# Validator harness — repo-only
+validate
+validators.conf
+ledger
+
+# Issue tracker and agent instructions — repo-only
+.beads/
+AGENTS.md
+
+# Documentation source: available in the repo, not in the package archive
+docs/
+CONTRIBUTING.md
