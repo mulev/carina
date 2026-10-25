@@ -20,6 +20,9 @@ A section directory appears when its first page does. An index entry pointing
 at a file that does not exist is a broken index, so add the row and the page in
 the same change.
 
+Facet pages sit at the docs root until a numbered section claims them:
+[layout.md](layout.md).
+
 ## Conventions
 
 - One page per subsystem, named for the subsystem: `observability.md`, not
