@@ -1,0 +1,78 @@
+# Dependencies
+
+Carina is a framework, so every package it takes is a package its consumers
+take too. Two rules follow from that.
+
+**No copyleft, ever.** Dart links statically, so one LGPL or GPL node anywhere
+in the graph propagates to every app that ships carina. A contract in carina
+plus an adapter in the app is always the answer instead —
+`observability_firebase.dart` is the worked example, and
+`test/package/no_flureadium_import_test.dart` fails the build if the rule is
+broken.
+
+**Read the licence, don't assume it.** Each row below was checked in the
+resolved package's own `LICENSE` under `~/.pub-cache/hosted/pub.dev/`, not from
+pub.dev's badge:
+
+```sh
+grep -l "Neither the name" ~/.pub-cache/hosted/pub.dev/<pkg>-<version>/LICENSE
+```
+
+A new dependency is added with its licence in the same change — in
+`pubspec.yaml` as a comment, and here as a row.
+
+## Runtime
+
+| Package | Constraint | Resolved | Licence | Used by |
+|---|---|---|---|---|
+| `flutter` | SDK | — | BSD-3-Clause | everything |
+| `flutter_localizations` | SDK | — | BSD-3-Clause | `utils` — locale resolution and the fallback delegates |
+| `logger` | `^2.6.2` | 2.8.0 | MIT | `CarinaLogger`'s console output |
+| `image` | `^4.5.4` | 4.12.0 | MIT | JPEG re-encode and downscale in `images` |
+| `crypto` | `^3.0.3` | 3.0.7 | BSD-3-Clause | sha1 file names in `RemoteImageCache` |
+| `http` | `^1.6.0` | 1.6.0 | BSD-3-Clause | `HttpService`'s transport, `RemoteImageCache`'s injected client |
+| `path_provider` | `^2.1.1` | 2.1.6 | BSD-3-Clause | the OS cache directory `RemoteImageCache` defaults to |
+| `path` | `^1.8.3` | 1.9.1 | BSD-3-Clause | path joins in the image store and remote cache |
+| `firebase_core` | `^3.12.1` | 3.15.2 | BSD-3-Clause | `observability_firebase.dart` only |
+| `firebase_crashlytics` | `^4.3.2` | 4.3.10 | BSD-3-Clause | `observability_firebase.dart` only |
+| `firebase_performance` | `^0.10.0+12` | 0.10.1+10 | BSD-3-Clause | `observability_firebase.dart` only |
+| `firebase_analytics` | `^11.4.2` | 11.6.0 | BSD-3-Clause | `observability_firebase.dart` only |
+| `firebase_remote_config` | `^5.3.2` | 5.5.0 | BSD-3-Clause | `observability_firebase.dart` only |
+| `connectivity_plus` | `^6.0.0` | 6.1.5 | BSD-3-Clause | which interfaces the device has, in `ConnectivityService` |
+| `internet_connection_checker_plus` | `^2.0.0` | 2.7.2 | BSD-3-Clause | the reachability probe `ConnectivityService` corroborates with |
+| `url_launcher` | `^6.3.0` | 6.3.2 | BSD-3-Clause | `launchExternalWebUrl` |
+| `shared_preferences` | `^2.2.2` | 2.5.5 | BSD-3-Clause | `ThemePreferenceService` |
+
+Nothing reachable from `observability.dart` names a Firebase package. The five
+of them are pulled in only by the second entrypoint, which an app imports or
+does not.
+
+## Development
+
+| Package | Constraint | Resolved | Licence | Used by |
+|---|---|---|---|---|
+| `flutter_test` | SDK | — | BSD-3-Clause | every suite |
+| `flutter_lints` | `^6.0.0` | 6.0.0 | BSD-3-Clause | the base of `analysis_options.yaml` |
+| `path_provider_platform_interface` | `^2.1.0` | 2.1.3 | BSD-3-Clause | `test/helpers/fake_path_provider.dart` |
+| `mockito` | `^5.6.1` | 5.6.4 | Apache-2.0 | generated mocks for the Firebase SDK types |
+| `build_runner` | `>=2.10.4 <2.11.0` | 2.10.5 | BSD-3-Clause | generating those mocks |
+| `fake_async` | `^1.3.1` | 1.3.3 | Apache-2.0 | the virtual clock in `http_service_abort_test.dart` |
+
+Apache-2.0 is permissive and carries a patent grant; it is not copyleft, and
+both packages here are test-only anyway.
+
+## Constraints worth knowing
+
+**`http: ^1.6.0` is a floor, not a preference.** `http.AbortableRequest` and
+`http.RequestAbortedException` — what `HttpService`'s deadline is built on —
+do not exist in earlier majors.
+
+**`build_runner` is pinned below 2.11.** From 2.11 its build script is
+AOT-compiled, and `dart compile` refuses any package graph carrying a build
+hook; `path_provider_foundation` ships one through `objective_c`. Lift the
+ceiling once `dart compile` handles hooks, or once that hook goes away.
+
+**Mocks are generated per test file.** Carina keeps no shared `test/mocks/`
+tree: the `@GenerateMocks` spec lives above the `main()` that needs it, and
+`test/helpers/mock_convention_test.dart` enforces that. See
+[test-harness.md](../05-testing/test-harness.md).

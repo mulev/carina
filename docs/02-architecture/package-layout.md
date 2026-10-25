@@ -47,7 +47,7 @@ parallel cannot invent two import paths for the same subsystem.
 | `lib/images.dart` | [Image loading, caching and colour extraction](image-pipeline.md) | Phase 5 |
 | `lib/observability.dart` | [Service registry, guarded bootstrap, log sink](observability.md) | Phase 6 |
 | `lib/observability_firebase.dart` | [The Firebase adapters for those slots](observability.md) | Phase 6 |
-| `lib/services.dart` | Named cross-cutting service contracts | Phase 7 |
+| `lib/services.dart` | [Connectivity, HTTP, theme, locale, external links](services.md) | Phase 7 |
 | `lib/l10n.dart` | Localization delegate and supported locales | Phase 11 |
 | `lib/debug.dart` | In-app debug overlay | Phase 12 |
 | `lib/items.dart` | Item contract, kind registry, store, progress | Phases 14, 15, 20 |
