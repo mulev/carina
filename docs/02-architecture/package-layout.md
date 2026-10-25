@@ -43,7 +43,7 @@ import paths for the same subsystem.
 | `lib/carina.dart` | Bootstrap entry point and the override surface | Phase 13 |
 | `lib/design_system.dart` | Tokens, theme, and the components built on them | Phases 3, 8, 9 |
 | `lib/layout.dart` | Breakpoints and adaptive scaffolding | Phase 10 |
-| `lib/utils.dart` | Standalone utility functions, one per file | Phase 4 |
+| `lib/utils.dart` | [Standalone utility functions](utils.md), one per file | Phase 4 |
 | `lib/images.dart` | Image loading, caching and colour extraction | Phase 5 |
 | `lib/observability.dart` | Logging, crash reporting, analytics seams | Phase 6 |
 | `lib/services.dart` | Named cross-cutting service contracts | Phase 7 |
