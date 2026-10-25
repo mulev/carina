@@ -1,14 +1,15 @@
 # Test harness
 
-Six files under [`test/helpers/`](../../test/helpers), the rule carina follows
+Seven files under [`test/helpers/`](../../test/helpers), the rule carina follows
 instead of a shared mocks file, and the list of helpers a later phase still
 owes. Read this before you write a test here.
 
 ## The helpers
 
-Each helper is one file with one job and its own test file beside it. There is
-no `helpers.dart` barrel and there will not be one — a suite imports the one
-file it needs, by relative path.
+Each helper is one file with one job. Most carry their own test file beside
+them; the two that only mount or read a tree are proved by the suites that use
+them. There is no `helpers.dart` barrel and there will not be one — a suite
+imports the one file it needs, by relative path.
 
 | File | Public API | What it gives you |
 |---|---|---|
@@ -17,6 +18,7 @@ file it needs, by relative path.
 | [`pinned_window.dart`](../../test/helpers/pinned_window.dart) | `pinWindow` | A stated window size for the rest of the test, restored afterwards. |
 | [`fake_path_provider.dart`](../../test/helpers/fake_path_provider.dart) | `installFakePathProvider` | A documents directory that answers instead of hanging. |
 | [`mock_convention.dart`](../../test/helpers/mock_convention.dart) | `TestTreeFile`, `readTestTree`, `mockConventionViolations` | The structural check behind the rule below. |
+| [`carina_test_app.dart`](../../test/helpers/carina_test_app.dart) | `pumpCarinaApp` | A carina-themed `MaterialApp` around your widget, and a key to a context below the theme. |
 | [`harness_isolation_test.dart`](../../test/helpers/harness_isolation_test.dart) | — | Proves the helpers compose and that none of them leaks into the next test. |
 
 Three things worth knowing before you reach for one:
@@ -120,8 +122,10 @@ that keeps compiling against types nothing asserts any more.
 
 ## Mounting a widget test
 
-A **new** widget test mounts through `pumpCarinaApp` once Phase 3 lands it. A
-**ported** donor suite keeps the donor's own inline mount, unchanged.
+A **new** widget test mounts through `pumpCarinaApp`
+([`carina_test_app.dart`](../../test/helpers/carina_test_app.dart), landed in
+Phase 3; Phase 11 adds `CarinaLocalizations.delegate` to it). A **ported**
+donor suite keeps the donor's own inline mount, unchanged.
 
 That second half is not a style exemption. A ported test is a regression oracle
 only while it stays literal: the four mechanical edits (import path, domain
@@ -136,7 +140,6 @@ the type it needs; do not write an early version somewhere else.
 
 | Helper | Lands in | At |
 |---|---|---|
-| Themed mount wrapper (`pumpCarinaApp`) | Phase 3, with `CarinaLocalizations.delegate` added in Phase 11 | `test/helpers/carina_test_app.dart` |
 | `http.Response` / `http.StreamedResponse` builders | Phase 7, with the `http` dependency and the mockito tooling | `test/helpers/http_responses.dart` |
 | `CarinaItem` fixture and builder | Phase 14 | `test/helpers/test_item.dart` |
 | `sqflite_common_ffi` init and in-memory database open | Phase 15 | `test/helpers/in_memory_database.dart` |

@@ -80,9 +80,9 @@ about the package as a whole rather than about one facet —
 so it belongs to no facet and would be arbitrary beside any of them.
 
 `test/helpers/` is the second. It holds the shared test harness — one helper
-per file, each with its own test beside it, none of them importing a carina
-facet. It is not a horizontal layer under invariant 3 below, because nothing it
-contains ships. [`docs/05-testing/test-harness.md`](../05-testing/test-harness.md)
+per file, each proved either by its own test beside it or by the suites that
+use it. It is not a horizontal layer under invariant 3 below, because nothing
+it contains ships. [`docs/05-testing/test-harness.md`](../05-testing/test-harness.md)
 is the page that governs it, including carina's mock-generation rule.
 
 ## Placement invariants

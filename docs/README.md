@@ -11,7 +11,7 @@ that describes code which does not exist yet is worse than no page.
 |---|---|---|
 | `01-product/` | What carina is for, and what it refuses to do | Not written yet |
 | `02-architecture/` | Package layout, facets, data flow, subsystem design | [package-layout.md](02-architecture/package-layout.md) |
-| `03-design-system/` | Tokens, theme, components | Arrives with the design system |
+| `03-design-system/` | Tokens, theme, components | [theme-tokens.md](03-design-system/theme-tokens.md) |
 | `04-development/` | Setup, constraints, dependencies, localization, debug tools | Setup lives in [`CONTRIBUTING.md`](../CONTRIBUTING.md) until this section exists |
 | `05-testing/` | Test harness, fixtures, the package-level invariants | [test-harness.md](05-testing/test-harness.md) |
 | `06-deployment/` | Publishing, versioning, release checklist | Arrives with the first real release |
