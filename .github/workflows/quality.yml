@@ -1,0 +1,52 @@
+name: Code Quality
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  format:
+    name: Check Formatting
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+      # dart format reads a file's language version from the package config and
+      # falls back to the SDK's newest when there is none, so resolve first.
+      - run: flutter pub get
+      - run: dart format --output=none --set-exit-if-changed .
+
+  analyze:
+    name: Static Analysis
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze --fatal-infos --fatal-warnings
+
+  pub-score:
+    name: Pub.dev Score Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+      - run: dart pub global activate pana
+      - run: flutter pub get
+      # Threshold 20 = the 10 points lost for having no example/ plus the 10 for
+      # dartdoc coverage on a package that exports nothing yet. Phase 31 tightens.
+      - run: pana --no-warning --exit-code-threshold 20
