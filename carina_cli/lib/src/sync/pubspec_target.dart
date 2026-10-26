@@ -1,0 +1,62 @@
+import 'dart:io';
+
+import 'package:yaml_edit/yaml_edit.dart';
+
+import '../doctor/target_app.dart';
+import '../schema/carina_yaml.dart';
+import 'file_edit.dart';
+import 'sync_report.dart';
+import 'sync_target.dart';
+
+/// Writes the app identity into `pubspec.yaml`.
+///
+/// Not a platform: every Flutter app has a pubspec, so this writer is never
+/// gated on `platforms:` and never skipped. The `icons:` and `splash:` blocks
+/// are projected whole, because `carina.yaml` owns them — the two donor apps
+/// carried byte-identical copies, which is what moving them there removed.
+class PubspecTarget implements SyncTarget {
+  /// The writer `carina sync` always runs.
+  const PubspecTarget();
+
+  @override
+  String get id => 'pubspec';
+
+  @override
+  bool isPresent(TargetApp app) => File(app.pubspec).existsSync();
+
+  @override
+  List<SyncChange> apply(TargetApp app, CarinaYaml config) {
+    final identity = config.app;
+    final pubspec = FileEdit(app.pubspec)
+      ..set('name', (source) => _update(source, ['name'], identity.name))
+      ..set(
+        'description',
+        (source) => _update(source, ['description'], identity.description),
+      )
+      ..set(
+        'version',
+        (source) => _update(source, ['version'], identity.version),
+      )
+      ..set(
+        'flutter_launcher_icons',
+        (source) => config.icons.isEmpty
+            ? null
+            : _update(source, ['flutter_launcher_icons'], config.icons),
+      )
+      ..set(
+        'flutter_native_splash',
+        (source) => config.splash.isEmpty
+            ? null
+            : _update(source, ['flutter_native_splash'], config.splash),
+      );
+    return [?pubspec.change];
+  }
+}
+
+/// Sets one key through `package:yaml_edit`, so every comment, every unrelated
+/// key and the file's key order survive the write.
+String? _update(String source, List<String> path, Object? value) {
+  final editor = YamlEditor(source)..update(path, value);
+  final result = editor.toString();
+  return result == source ? null : result;
+}
