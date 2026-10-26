@@ -11,6 +11,10 @@ class CarinaLocalizationsRu extends CarinaLocalizations {
   CarinaLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
+  String get bootstrapErrorSurfaceMessage =>
+      'Что-то пошло не так. Повторите попытку.';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Не удалось загрузить. Коснитесь дважды, чтобы повторить.';
 

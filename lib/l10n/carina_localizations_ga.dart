@@ -11,6 +11,10 @@ class CarinaLocalizationsGa extends CarinaLocalizations {
   CarinaLocalizationsGa([String locale = 'ga']) : super(locale);
 
   @override
+  String get bootstrapErrorSurfaceMessage =>
+      'Chuaigh rud éigin mícheart. Bain triail as arís.';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Theip ar an íoslódáil. Tapáil faoi dhó chun triail eile a bhaint as.';
 

@@ -11,6 +11,10 @@ class CarinaLocalizationsLv extends CarinaLocalizations {
   CarinaLocalizationsLv([String locale = 'lv']) : super(locale);
 
   @override
+  String get bootstrapErrorSurfaceMessage =>
+      'Kaut kas nogāja greizi. Lūdzu, mēģiniet vēlreiz.';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Lejupielāde neizdevās. Divreiz pieskarieties, lai mēģinātu vēlreiz.';
 

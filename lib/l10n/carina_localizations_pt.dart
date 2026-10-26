@@ -11,6 +11,10 @@ class CarinaLocalizationsPt extends CarinaLocalizations {
   CarinaLocalizationsPt([String locale = 'pt']) : super(locale);
 
   @override
+  String get bootstrapErrorSurfaceMessage =>
+      'Algo correu mal. Tenta novamente.';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Falha na transferência. Toque duas vezes para tentar novamente.';
 
@@ -33,6 +37,10 @@ class CarinaLocalizationsPt extends CarinaLocalizations {
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
 class CarinaLocalizationsPtBr extends CarinaLocalizationsPt {
   CarinaLocalizationsPtBr() : super('pt_BR');
+
+  @override
+  String get bootstrapErrorSurfaceMessage =>
+      'Algo deu errado. Tente novamente.';
 
   @override
   String get commonDownloadFailedRetry =>

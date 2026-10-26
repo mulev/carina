@@ -5,5 +5,6 @@
   "commonGotIt": "Begrepen",
   "commonLoading": "Laden...",
   "commonRetry": "Opnieuw proberen",
-  "commonUnknown": "Onbekend"
+  "commonUnknown": "Onbekend",
+  "bootstrapErrorSurfaceMessage": "Er is iets misgegaan. Probeer het opnieuw."
 }

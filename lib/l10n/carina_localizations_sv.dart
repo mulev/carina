@@ -11,6 +11,10 @@ class CarinaLocalizationsSv extends CarinaLocalizations {
   CarinaLocalizationsSv([String locale = 'sv']) : super(locale);
 
   @override
+  String get bootstrapErrorSurfaceMessage =>
+      'Något gick fel. Vänligen försök igen.';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Nedladdningen misslyckades. Tryck två gånger för att försöka igen.';
 

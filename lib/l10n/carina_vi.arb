@@ -5,5 +5,6 @@
   "commonGotIt": "Đã hiểu",
   "commonLoading": "Đang tải...",
   "commonRetry": "Thử lại",
-  "commonUnknown": "Không rõ"
+  "commonUnknown": "Không rõ",
+  "bootstrapErrorSurfaceMessage": "Đã xảy ra lỗi. Vui lòng thử lại."
 }

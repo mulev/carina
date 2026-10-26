@@ -1,5 +1,9 @@
 {
   "@@locale": "en",
+  "bootstrapErrorSurfaceMessage": "Something went wrong. Please try again.",
+  "@bootstrapErrorSurfaceMessage": {
+    "description": "The release-build error surface carina's shell renders in place of a widget that failed to build"
+  },
   "commonDownloadFailedRetry": "Download failed. Double tap to retry.",
   "@commonDownloadFailedRetry": {
     "description": "Screen-reader label on a failed download's retry affordance"

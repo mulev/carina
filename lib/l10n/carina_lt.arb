@@ -5,5 +5,6 @@
   "commonGotIt": "Supratau",
   "commonLoading": "Kraunama...",
   "commonRetry": "Bandyti dar kartą",
-  "commonUnknown": "Nežinoma"
+  "commonUnknown": "Nežinoma",
+  "bootstrapErrorSurfaceMessage": "Kažkas nutiko. Prašome bandyti dar kartą."
 }

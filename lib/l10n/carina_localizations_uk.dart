@@ -11,6 +11,10 @@ class CarinaLocalizationsUk extends CarinaLocalizations {
   CarinaLocalizationsUk([String locale = 'uk']) : super(locale);
 
   @override
+  String get bootstrapErrorSurfaceMessage =>
+      'Щось пішло не так. Будь ласка, спробуйте ще раз.';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Не вдалося завантажити. Двічі торкніться, щоб повторити.';
 

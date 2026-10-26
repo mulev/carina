@@ -5,5 +5,6 @@
   "commonGotIt": "Rozumím",
   "commonLoading": "Načítání...",
   "commonRetry": "Zkusit znovu",
-  "commonUnknown": "Neznámý"
+  "commonUnknown": "Neznámý",
+  "bootstrapErrorSurfaceMessage": "Něco se pokazilo. Prosím zkuste to znovu."
 }

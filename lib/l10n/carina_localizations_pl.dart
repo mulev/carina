@@ -11,6 +11,10 @@ class CarinaLocalizationsPl extends CarinaLocalizations {
   CarinaLocalizationsPl([String locale = 'pl']) : super(locale);
 
   @override
+  String get bootstrapErrorSurfaceMessage =>
+      'Coś poszło nie tak. Spróbuj ponownie.';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Pobieranie nie powiodło się. Dotknij dwukrotnie, aby spróbować ponownie.';
 

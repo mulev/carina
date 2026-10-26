@@ -11,6 +11,10 @@ class CarinaLocalizationsId extends CarinaLocalizations {
   CarinaLocalizationsId([String locale = 'id']) : super(locale);
 
   @override
+  String get bootstrapErrorSurfaceMessage =>
+      'Ada yang salah. Silakan coba lagi.';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Pengunduhan gagal. Ketuk dua kali untuk mencoba lagi.';
 

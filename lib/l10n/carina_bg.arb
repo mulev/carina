@@ -5,5 +5,6 @@
   "commonGotIt": "Ясно",
   "commonLoading": "Зареждане...",
   "commonRetry": "Опитай отново",
-  "commonUnknown": "Неизвестно"
+  "commonUnknown": "Неизвестно",
+  "bootstrapErrorSurfaceMessage": "Нещо се обърка. Моля, опитайте отново."
 }

@@ -5,5 +5,6 @@
   "commonGotIt": "Mengerti",
   "commonLoading": "Memuat...",
   "commonRetry": "Coba lagi",
-  "commonUnknown": "Tidak diketahui"
+  "commonUnknown": "Tidak diketahui",
+  "bootstrapErrorSurfaceMessage": "Ada yang salah. Silakan coba lagi."
 }

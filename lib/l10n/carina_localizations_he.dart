@@ -11,6 +11,9 @@ class CarinaLocalizationsHe extends CarinaLocalizations {
   CarinaLocalizationsHe([String locale = 'he']) : super(locale);
 
   @override
+  String get bootstrapErrorSurfaceMessage => 'משהו השתבש. אנא נסה שוב.';
+
+  @override
   String get commonDownloadFailedRetry =>
       'ההורדה נכשלה. הקישו הקשה כפולה כדי לנסות שוב.';
 

@@ -11,6 +11,10 @@ class CarinaLocalizationsLt extends CarinaLocalizations {
   CarinaLocalizationsLt([String locale = 'lt']) : super(locale);
 
   @override
+  String get bootstrapErrorSurfaceMessage =>
+      'Kažkas nutiko. Prašome bandyti dar kartą.';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Nepavyko atsisiųsti. Bakstelėkite dukart, kad bandytumėte dar kartą.';
 

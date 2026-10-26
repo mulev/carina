@@ -5,5 +5,6 @@
   "commonGotIt": "Selge",
   "commonLoading": "Laadimine...",
   "commonRetry": "Proovi uuesti",
-  "commonUnknown": "Tundmatu"
+  "commonUnknown": "Tundmatu",
+  "bootstrapErrorSurfaceMessage": "Midagi läks valesti. Palun proovige uuesti."
 }

@@ -11,6 +11,10 @@ class CarinaLocalizationsNl extends CarinaLocalizations {
   CarinaLocalizationsNl([String locale = 'nl']) : super(locale);
 
   @override
+  String get bootstrapErrorSurfaceMessage =>
+      'Er is iets misgegaan. Probeer het opnieuw.';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Downloaden mislukt. Dubbeltik om het opnieuw te proberen.';
 

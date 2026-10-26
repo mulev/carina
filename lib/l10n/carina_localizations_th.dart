@@ -11,6 +11,10 @@ class CarinaLocalizationsTh extends CarinaLocalizations {
   CarinaLocalizationsTh([String locale = 'th']) : super(locale);
 
   @override
+  String get bootstrapErrorSurfaceMessage =>
+      'เกิดข้อผิดพลาด โปรดลองใหม่อีกครั้ง';
+
+  @override
   String get commonDownloadFailedRetry =>
       'ดาวน์โหลดไม่สำเร็จ แตะสองครั้งเพื่อลองใหม่';
 

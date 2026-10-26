@@ -11,6 +11,10 @@ class CarinaLocalizationsHi extends CarinaLocalizations {
   CarinaLocalizationsHi([String locale = 'hi']) : super(locale);
 
   @override
+  String get bootstrapErrorSurfaceMessage =>
+      'कुछ गलत हो गया। कृपया फिर से प्रयास करें।';
+
+  @override
   String get commonDownloadFailedRetry =>
       'डाउनलोड विफल रहा. पुनः प्रयास के लिए दो बार टैप करें.';
 

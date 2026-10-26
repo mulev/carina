@@ -11,6 +11,10 @@ class CarinaLocalizationsEu extends CarinaLocalizations {
   CarinaLocalizationsEu([String locale = 'eu']) : super(locale);
 
   @override
+  String get bootstrapErrorSurfaceMessage =>
+      'Zerbait oker joan da. Mesedez saiatu berriro.';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Deskargak huts egin du. Sakatu bi aldiz berriro saiatzeko.';
 

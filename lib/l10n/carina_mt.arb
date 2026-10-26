@@ -5,5 +5,6 @@
   "commonGotIt": "Fhimt",
   "commonLoading": "Qed jillodja...",
   "commonRetry": "Erġa' pprova",
-  "commonUnknown": "Mhux magħruf"
+  "commonUnknown": "Mhux magħruf",
+  "bootstrapErrorSurfaceMessage": "Xi ħaġa marret ħażin. Jekk jogħġbok erġa' pprova."
 }

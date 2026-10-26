@@ -11,6 +11,10 @@ class CarinaLocalizationsRo extends CarinaLocalizations {
   CarinaLocalizationsRo([String locale = 'ro']) : super(locale);
 
   @override
+  String get bootstrapErrorSurfaceMessage =>
+      'Ceva a mers prost. Te rog încearcă din nou.';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Descărcarea a eșuat. Atinge de două ori pentru a reîncerca.';
 

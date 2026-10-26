@@ -11,6 +11,10 @@ class CarinaLocalizationsHu extends CarinaLocalizations {
   CarinaLocalizationsHu([String locale = 'hu']) : super(locale);
 
   @override
+  String get bootstrapErrorSurfaceMessage =>
+      'Valami hiba történt. Kérjük, próbáld újra.';
+
+  @override
   String get commonDownloadFailedRetry =>
       'A letöltés nem sikerült. Koppintson duplán az újrapróbálkozáshoz.';
 

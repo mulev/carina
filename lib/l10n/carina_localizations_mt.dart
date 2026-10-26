@@ -11,6 +11,10 @@ class CarinaLocalizationsMt extends CarinaLocalizations {
   CarinaLocalizationsMt([String locale = 'mt']) : super(locale);
 
   @override
+  String get bootstrapErrorSurfaceMessage =>
+      'Xi ħaġa marret ħażin. Jekk jogħġbok erġa\' pprova.';
+
+  @override
   String get commonDownloadFailedRetry =>
       'It-tniżżil falla. Ittaptap darbtejn biex terġa\' tipprova.';
 

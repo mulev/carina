@@ -11,6 +11,10 @@ class CarinaLocalizationsUr extends CarinaLocalizations {
   CarinaLocalizationsUr([String locale = 'ur']) : super(locale);
 
   @override
+  String get bootstrapErrorSurfaceMessage =>
+      'کچھ غلط ہو گیا۔ براہ کرم دوبارہ کوشش کریں۔';
+
+  @override
   String get commonDownloadFailedRetry =>
       'ڈاؤن لوڈ ناکام۔ دوبارہ کوشش کے لیے دو بار تھپتھپائیں۔';
 

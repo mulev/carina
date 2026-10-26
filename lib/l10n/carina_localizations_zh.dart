@@ -11,6 +11,9 @@ class CarinaLocalizationsZh extends CarinaLocalizations {
   CarinaLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
+  String get bootstrapErrorSurfaceMessage => '出现了问题，请重试。';
+
+  @override
   String get commonDownloadFailedRetry => '下载失败。双击以重试。';
 
   @override
@@ -32,6 +35,9 @@ class CarinaLocalizationsZh extends CarinaLocalizations {
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
 class CarinaLocalizationsZhTw extends CarinaLocalizationsZh {
   CarinaLocalizationsZhTw() : super('zh_TW');
+
+  @override
+  String get bootstrapErrorSurfaceMessage => '發生了問題，請重試。';
 
   @override
   String get commonDownloadFailedRetry => '下載失敗。點兩下以重試。';

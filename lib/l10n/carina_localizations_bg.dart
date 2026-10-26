@@ -11,6 +11,10 @@ class CarinaLocalizationsBg extends CarinaLocalizations {
   CarinaLocalizationsBg([String locale = 'bg']) : super(locale);
 
   @override
+  String get bootstrapErrorSurfaceMessage =>
+      'Нещо се обърка. Моля, опитайте отново.';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Изтеглянето е неуспешно. Докоснете двукратно за нов опит.';
 

@@ -196,6 +196,12 @@ abstract class CarinaLocalizations {
     Locale('zh', 'TW'),
   ];
 
+  /// The release-build error surface carina's shell renders in place of a widget that failed to build
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get bootstrapErrorSurfaceMessage;
+
   /// Screen-reader label on a failed download's retry affordance
   ///
   /// In en, this message translates to:

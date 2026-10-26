@@ -5,5 +5,6 @@
   "commonGotIt": "Entendi",
   "commonLoading": "Carregando...",
   "commonRetry": "Tentar novamente",
-  "commonUnknown": "Desconhecido"
+  "commonUnknown": "Desconhecido",
+  "bootstrapErrorSurfaceMessage": "Algo deu errado. Tente novamente."
 }

@@ -12,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// them.
 const _reservedPrefixes = <String>[
   'common',
+  'bootstrap',
   'collection',
   'items',
   'acquisition',

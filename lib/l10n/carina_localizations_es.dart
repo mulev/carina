@@ -11,6 +11,10 @@ class CarinaLocalizationsEs extends CarinaLocalizations {
   CarinaLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
+  String get bootstrapErrorSurfaceMessage =>
+      'Algo salió mal. Por favor, inténtalo de nuevo.';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Error en la descarga. Toca dos veces para reintentar.';
 

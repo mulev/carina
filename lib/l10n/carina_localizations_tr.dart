@@ -11,6 +11,10 @@ class CarinaLocalizationsTr extends CarinaLocalizations {
   CarinaLocalizationsTr([String locale = 'tr']) : super(locale);
 
   @override
+  String get bootstrapErrorSurfaceMessage =>
+      'Bir şeyler ters gitti. Lütfen tekrar deneyin.';
+
+  @override
   String get commonDownloadFailedRetry =>
       'İndirme başarısız oldu. Yeniden denemek için iki kez dokunun.';
 

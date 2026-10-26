@@ -11,6 +11,10 @@ class CarinaLocalizationsFi extends CarinaLocalizations {
   CarinaLocalizationsFi([String locale = 'fi']) : super(locale);
 
   @override
+  String get bootstrapErrorSurfaceMessage =>
+      'Jotain meni pieleen. Yritä uudelleen.';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Lataus epäonnistui. Yritä uudelleen kaksoisnapauttamalla.';
 

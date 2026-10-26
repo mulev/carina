@@ -5,5 +5,6 @@
   "commonGotIt": "知道了",
   "commonLoading": "載入中...",
   "commonRetry": "重試",
-  "commonUnknown": "未知"
+  "commonUnknown": "未知",
+  "bootstrapErrorSurfaceMessage": "發生了問題，請重試。"
 }

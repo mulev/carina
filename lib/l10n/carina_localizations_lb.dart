@@ -11,6 +11,10 @@ class CarinaLocalizationsLb extends CarinaLocalizations {
   CarinaLocalizationsLb([String locale = 'lb']) : super(locale);
 
   @override
+  String get bootstrapErrorSurfaceMessage =>
+      'Eppes ass schief gaangen. Wann ech glift nees probéieren.';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Download feelgeschloen. Zweemol tippen fir et nach eng Kéier ze probéieren.';
 

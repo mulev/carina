@@ -11,6 +11,10 @@ class CarinaLocalizationsIs extends CarinaLocalizations {
   CarinaLocalizationsIs([String locale = 'is']) : super(locale);
 
   @override
+  String get bootstrapErrorSurfaceMessage =>
+      'Eitthvað fór úrskeiðis. Reyndu aftur.';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Niðurhal mistókst. Ýttu tvisvar til að reyna aftur.';
 

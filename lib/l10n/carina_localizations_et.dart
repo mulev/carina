@@ -11,6 +11,10 @@ class CarinaLocalizationsEt extends CarinaLocalizations {
   CarinaLocalizationsEt([String locale = 'et']) : super(locale);
 
   @override
+  String get bootstrapErrorSurfaceMessage =>
+      'Midagi läks valesti. Palun proovige uuesti.';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Allalaadimine ebaõnnestus. Uuesti proovimiseks tehke topeltpuudutus.';
 

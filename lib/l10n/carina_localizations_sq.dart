@@ -11,6 +11,10 @@ class CarinaLocalizationsSq extends CarinaLocalizations {
   CarinaLocalizationsSq([String locale = 'sq']) : super(locale);
 
   @override
+  String get bootstrapErrorSurfaceMessage =>
+      'Diçka shkoi keq. Ju lutem provoni përsëri.';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Shkarkimi dështoi. Trokitni dy herë për të riprovuar.';
 

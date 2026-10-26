@@ -11,6 +11,10 @@ class CarinaLocalizationsSr extends CarinaLocalizations {
   CarinaLocalizationsSr([String locale = 'sr']) : super(locale);
 
   @override
+  String get bootstrapErrorSurfaceMessage =>
+      'Нешто је пошло наопако. Молимо покушајте поново.';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Преузимање није успело. Двапут додирните да покушате поново.';
 

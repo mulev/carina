@@ -11,6 +11,10 @@ class CarinaLocalizationsAr extends CarinaLocalizations {
   CarinaLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
+  String get bootstrapErrorSurfaceMessage =>
+      'حدث خطأ ما. يرجى المحاولة مجددًا.';
+
+  @override
   String get commonDownloadFailedRetry =>
       'فشل التنزيل. انقر نقرًا مزدوجًا لإعادة المحاولة.';
 

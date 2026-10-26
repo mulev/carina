@@ -11,6 +11,10 @@ class CarinaLocalizationsCs extends CarinaLocalizations {
   CarinaLocalizationsCs([String locale = 'cs']) : super(locale);
 
   @override
+  String get bootstrapErrorSurfaceMessage =>
+      'Něco se pokazilo. Prosím zkuste to znovu.';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Stažení se nezdařilo. Dvojitým klepnutím to zkuste znovu.';
 

@@ -11,6 +11,10 @@ class CarinaLocalizationsEl extends CarinaLocalizations {
   CarinaLocalizationsEl([String locale = 'el']) : super(locale);
 
   @override
+  String get bootstrapErrorSurfaceMessage =>
+      'Κάτι πήγε στραβά. Παρακαλώ δοκιμάστε ξανά.';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Η λήψη απέτυχε. Πατήστε δύο φορές για επανάληψη.';
 

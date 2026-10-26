@@ -5,5 +5,6 @@
   "commonGotIt": "Разумем",
   "commonLoading": "Учитавање...",
   "commonRetry": "Покушај поново",
-  "commonUnknown": "Непознато"
+  "commonUnknown": "Непознато",
+  "bootstrapErrorSurfaceMessage": "Нешто је пошло наопако. Молимо покушајте поново."
 }

@@ -11,6 +11,9 @@ class CarinaLocalizationsJa extends CarinaLocalizations {
   CarinaLocalizationsJa([String locale = 'ja']) : super(locale);
 
   @override
+  String get bootstrapErrorSurfaceMessage => '問題が発生しました。もう一度お試しください。';
+
+  @override
   String get commonDownloadFailedRetry => 'ダウンロードに失敗しました。ダブルタップで再試行します。';
 
   @override

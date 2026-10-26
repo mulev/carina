@@ -11,6 +11,10 @@ class CarinaLocalizationsDa extends CarinaLocalizations {
   CarinaLocalizationsDa([String locale = 'da']) : super(locale);
 
   @override
+  String get bootstrapErrorSurfaceMessage =>
+      'Noget gik galt. Prøv venligst igen.';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Download mislykkedes. Tryk to gange for at prøve igen.';
 

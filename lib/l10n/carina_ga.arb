@@ -5,5 +5,6 @@
   "commonGotIt": "Tuigim",
   "commonLoading": "Ag lódáil...",
   "commonRetry": "Athiarracht",
-  "commonUnknown": "Anaithnid"
+  "commonUnknown": "Anaithnid",
+  "bootstrapErrorSurfaceMessage": "Chuaigh rud éigin mícheart. Bain triail as arís."
 }

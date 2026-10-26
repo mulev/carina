@@ -5,5 +5,6 @@
   "commonGotIt": "D'acord",
   "commonLoading": "Carregant...",
   "commonRetry": "Torna-ho a intentar",
-  "commonUnknown": "Desconegut"
+  "commonUnknown": "Desconegut",
+  "bootstrapErrorSurfaceMessage": "Alguna cosa ha anat malament. Torna-ho a intentar."
 }
