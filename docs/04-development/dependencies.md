@@ -44,6 +44,7 @@ A new dependency is added with its licence in the same change — in
 | `internet_connection_checker_plus` | `^2.0.0` | 2.7.2 | BSD-3-Clause | the reachability probe `ConnectivityService` corroborates with |
 | `url_launcher` | `^6.3.0` | 6.3.2 | BSD-3-Clause | `launchExternalWebUrl` |
 | `shared_preferences` | `^2.2.2` | 2.5.5 | BSD-3-Clause | `ThemePreferenceService` |
+| `sqflite_common` | `^2.5.6` | 2.5.6 | BSD-2-Clause | `SqfliteItemStore`'s `Database`, `DatabaseFactory` and `DatabaseExecutor` |
 
 Nothing reachable from `observability.dart` names a Firebase package. The five
 of them are pulled in only by the second entrypoint, which an app imports or
@@ -59,6 +60,7 @@ does not.
 | `mockito` | `^5.6.1` | 5.6.4 | Apache-2.0 | generated mocks for the Firebase SDK types |
 | `build_runner` | `>=2.10.4 <2.11.0` | 2.10.5 | BSD-3-Clause | generating those mocks |
 | `fake_async` | `^1.3.1` | 1.3.3 | Apache-2.0 | the virtual clock in `http_service_abort_test.dart` |
+| `sqflite_common_ffi` | `^2.4.0` | 2.4.0+2 | BSD-2-Clause | the FFI factory every `test/items/` store suite opens through |
 
 Apache-2.0 is permissive and carries a patent grant; it is not copyleft, and
 both packages here are test-only anyway.
