@@ -48,6 +48,10 @@ HTTP client over a feed document, a JSON API, a local fixture in a test. Build
 it on [`HttpService`](services.md) and you inherit carina's timeouts and
 redirect handling for free.
 
+Carina ships one implementation, in a library of its own:
+[opds-dialect.md](opds-dialect.md). Importing it is the whole opt-in; an app
+that browses something else never references it.
+
 Two rules make the seam worth having:
 
 - **Failures are named, never raw.** Throw a `CatalogFetchError` subtype —

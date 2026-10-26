@@ -22,3 +22,11 @@ CONTRIBUTING.md
 # app migrating to carina runs add_ios_lproj.py from a checkout, the same way
 # it reads docs/04-development/localization.md.
 scripts/
+
+# Recorded third-party HTTP bodies, read only by the suites in this repo:
+# 306 files and 15 MB on disk, 6 MB of the published archive, and no consumer
+# can run the tests that read them from a pub cache. The suites read them off
+# disk relative to the package root, so they are deliberately not declared as
+# Flutter assets either — a library package's assets land in every consuming
+# app's bundle, opted in or not.
+test/fixtures/

@@ -47,10 +47,17 @@ A new dependency is added with its licence in the same change — in
 | `sqflite_common` | `^2.5.6` | 2.5.6 | BSD-2-Clause | `SqfliteItemStore`'s `Database`, `DatabaseFactory` and `DatabaseExecutor` |
 | `permission_handler` | `^11.3.1` | 11.4.0 | MIT | the OS prompt `requestStoragePermission` raises in `acquisition` |
 | `device_info_plus` | `^10.1.2` | 10.1.2 | BSD-3-Clause | the Android SDK level that picks which storage permission to ask for |
+| `xml` | `^6.3.0` | 6.6.1 | MIT | the Atom documents `OpdsFeedParser` reads, in `opds.dart` only |
 
 Nothing reachable from `observability.dart` names a Firebase package. The five
 of them are pulled in only by the second entrypoint, which an app imports or
 does not.
+
+`xml` is the `opds` facet's only dependency, and that facet is opt-in the same
+way: nothing reachable from `carina.dart` names it. It still resolves into
+every consumer's graph — carina is one package — but no code in it is
+referenced unless the app imports `package:carina/opds.dart`, so the tree
+shaker drops the parser from an app that browses something else.
 
 ## Development
 
