@@ -133,14 +133,26 @@ class _CarinaAppState extends State<CarinaApp> with WidgetsBindingObserver {
 
   /// Splash-or-home, wrapped by guidance, then by the debug overlay. Innermost
   /// first: guidance decorates the content, the overlay decorates everything.
+  ///
+  /// Guidance is mounted only past the splash. A lesson points at a control on
+  /// the app's own screen, and offering one while the splash is up asks the
+  /// renderer to anchor against a widget tree that does not exist yet — which
+  /// `GuidanceHost` reports as an anchor-wiring defect, because from where it
+  /// stands that is what it looks like.
   Widget _buildHome(BuildContext context) {
     final config = widget.config;
-    var child = _showSplash
-        ? config.slots.splash(context)
-        : config.slots.home(context);
-    child = config.slots.guidanceOverlay?.call(context, child) ?? child;
+    if (_showSplash) {
+      return _withDebugOverlay(context, config.slots.splash(context));
+    }
+    final home = config.slots.home(context);
+    return _withDebugOverlay(
+      context,
+      config.slots.guidanceOverlay?.call(context, home) ?? home,
+    );
+  }
 
-    final actions = config.debugActions;
+  Widget _withDebugOverlay(BuildContext context, Widget child) {
+    final actions = widget.config.debugActions;
     final triggers = _debugTriggers;
     if (actions == null || triggers == null) return child;
     return CarinaDebugOverlay(

@@ -197,6 +197,7 @@ void main() {
         ),
       );
 
+      await _drainSplashFloor(tester);
       expect(find.byType(CarinaDebugOverlay), findsOneWidget);
       expect(find.text('guidance'), findsOneWidget);
       expect(
@@ -206,7 +207,33 @@ void main() {
         ),
         findsOneWidget,
       );
+    });
+
+    testWidgets('guidance waits for the splash to clear', (tester) async {
+      await tester.pumpWidget(
+        CarinaApp(
+          config: _config(
+            guidanceOverlay: (context, child) => Column(
+              children: [
+                const Text('guidance'),
+                Expanded(child: child),
+              ],
+            ),
+          ),
+        ),
+      );
+
+      expect(find.text('splash'), findsOneWidget);
+      expect(
+        find.text('guidance'),
+        findsNothing,
+        reason: 'a lesson cannot point at a screen that is not mounted yet',
+      );
+
       await _drainSplashFloor(tester);
+
+      expect(find.text('home'), findsOneWidget);
+      expect(find.text('guidance'), findsOneWidget);
     });
   });
 
