@@ -1,0 +1,129 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+
+import '../design_system/components/bottom_sheet.dart';
+import '../design_system/components/icon_button.dart';
+import '../design_system/theme/colors.dart';
+import '../design_system/theme/spacing.dart';
+import '../design_system/theme/typography.dart';
+import '../l10n/carina_l10n_context.dart';
+import 'help_content.dart';
+import 'help_faq_view.dart';
+import 'help_hub_view.dart';
+
+enum _HelpView { hub, faq }
+
+/// The help surface as a bottom sheet: the hub, and the FAQ view behind it.
+///
+/// An app that wants help as a page instead embeds [HelpHubView] and
+/// [HelpFaqView] directly; this is the small-screen presentation of the same
+/// two views.
+class HelpSheet {
+  const HelpSheet._();
+
+  /// Identifies the hub view inside the sheet, for tests and for an app
+  /// pointing a guidance lesson at it.
+  static const hubKey = Key('help_view_hub');
+
+  /// Identifies the FAQ view inside the sheet.
+  static const faqKey = Key('help_view_faq');
+
+  /// Opens the sheet over [content] and completes when it closes.
+  static Future<void> show(
+    BuildContext context, {
+    required HelpContent content,
+  }) => CarinaBottomSheet.show(
+    context: context,
+    initialChildSize: 0.85,
+    maxChildSize: 0.85,
+    builder: (scrollController) =>
+        _HelpSheetContent(content: content, scrollController: scrollController),
+  );
+}
+
+class _HelpSheetContent extends StatefulWidget {
+  const _HelpSheetContent({
+    required this.content,
+    required this.scrollController,
+  });
+
+  final HelpContent content;
+  final ScrollController scrollController;
+
+  @override
+  State<_HelpSheetContent> createState() => _HelpSheetContentState();
+}
+
+class _HelpSheetContentState extends State<_HelpSheetContent> {
+  _HelpView _view = _HelpView.hub;
+
+  // Both views share the sheet's one controller, so a view change without a
+  // jump would land the new view at the old view's offset.
+  void _show(_HelpView view) {
+    setState(() => _view = view);
+    if (widget.scrollController.hasClients) {
+      widget.scrollController.jumpTo(0);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // The donor read `Platform.isAndroid` from `dart:io`, which throws on web
+    // and cannot be driven from a widget test.
+    final isAndroid = defaultTargetPlatform == TargetPlatform.android;
+    return PopScope(
+      canPop: !isAndroid || _view == _HelpView.hub,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && isAndroid) _show(_HelpView.hub);
+      },
+      child: CarinaBottomSheet(
+        titleWidget: _buildTitle(context),
+        content: switch (_view) {
+          _HelpView.hub => HelpHubView(
+            key: HelpSheet.hubKey,
+            content: widget.content,
+            onOpenFaq: () => _show(_HelpView.faq),
+            scrollController: widget.scrollController,
+          ),
+          _HelpView.faq => HelpFaqView(
+            key: HelpSheet.faqKey,
+            entries: widget.content.faq,
+            scrollController: widget.scrollController,
+          ),
+        },
+      ),
+    );
+  }
+
+  Widget _buildTitle(BuildContext context) {
+    final colors = context.colors;
+    final style = CarinaTypography.headline.copyWith(color: colors.label);
+
+    if (_view == _HelpView.hub) {
+      return Text(context.carinaL10n.helpTitle, style: style);
+    }
+
+    return Row(
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(right: CarinaSpacing.sm),
+          child: CarinaIconButton(
+            icon: Icons.arrow_back_ios_new,
+            onPressed: () => _show(_HelpView.hub),
+            // Flutter already translates its own back affordance in every
+            // locale carina ships, so this label costs no ARB key.
+            tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+          ),
+        ),
+        Expanded(
+          child: Text(
+            context.carinaL10n.helpFaq,
+            style: style,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+      ],
+    );
+  }
+}
