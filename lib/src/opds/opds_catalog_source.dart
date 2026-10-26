@@ -1,0 +1,251 @@
+import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as http;
+
+import '../catalog/catalog_capabilities.dart';
+import '../catalog/catalog_feed.dart';
+import '../catalog/catalog_fetch_error.dart';
+import '../catalog/catalog_source.dart';
+import '../services/http_service.dart';
+import '../utils/carina_logger.dart';
+import 'gutenberg_entry_dialect.dart';
+import 'opds_entry_dialect.dart';
+import 'opds_parse_isolate.dart';
+import 'opds_search_result_merger.dart';
+import 'opds_search_template.dart';
+
+/// Answers a [CatalogSource] request by fetching and parsing OPDS.
+///
+/// Holds no record of its own: the caller passes the record in and stores what
+/// [probe] returns, which is what keeps persistence out of this facet.
+class OpdsCatalogSource implements CatalogSource {
+  /// Builds a source over [http], reading feeds with [dialects].
+  ///
+  /// [http] defaults to the app-wide service; a test passes one over a mock
+  /// client. [cacheTtl] bounds how long a parsed feed answers without a
+  /// request.
+  OpdsCatalogSource({
+    HttpService? http,
+    Map<String, OpdsEntryDialect> dialects = defaultDialects,
+    Duration cacheTtl = _defaultCacheTtl,
+  }) : _http = http ?? HttpService.instance,
+       _dialects = dialects,
+       _cacheTtl = cacheTtl;
+
+  /// The dialects carina ships, by the key a record stores in
+  /// [CatalogCapabilities.sourceDialect].
+  ///
+  /// An app that browses a catalog with quirks of its own passes this map plus
+  /// its own entry — override tier 3.
+  static const Map<String, OpdsEntryDialect> defaultDialects = {
+    'standard': StandardEntryDialect(),
+    'gutenberg': GutenbergEntryDialect(),
+  };
+
+  static const _defaultCacheTtl = Duration(minutes: 5);
+  static const _maxFeedFetchAttempts = 3;
+
+  /// How long a request made before any record exists may take — the same 12
+  /// seconds `CatalogCapabilities.stranger` names. `probe` and the description
+  /// fetch behind it both run before a caller has a record to name one in.
+  static const _strangerTimeout = Duration(seconds: 12);
+
+  /// Ceiling on parsed feeds kept in memory. A trail plus its loaded pages is
+  /// a handful of addresses; this is a memory bound, not a correctness knob.
+  static const _maxCachedFeeds = 32;
+
+  static const _opdsHeaders = {
+    'Accept': 'application/atom+xml, application/xml, text/xml, */*',
+  };
+
+  final HttpService _http;
+  final Map<String, OpdsEntryDialect> _dialects;
+  final Duration _cacheTtl;
+  final Map<String, ({CatalogFeed feed, DateTime fetchedAt})> _cache = {};
+
+  /// The feed fetches that have gone out and not yet answered, by address.
+  final Map<String, Future<CatalogFeed>> _inFlight = {};
+
+  @override
+  Future<CatalogFeed> fetch(
+    Uri address, {
+    CatalogCapabilities caps = CatalogCapabilities.stranger,
+  }) async {
+    final url = address.toString();
+    final cached = _cache[url];
+    if (cached != null &&
+        DateTime.now().difference(cached.fetchedAt) < _cacheTtl) {
+      return cached.feed;
+    }
+
+    // One request per address at a time. A cover walk may ask a row's page for
+    // its cover while the reader is opening that same row, and the cache only
+    // closes that window once the first answer is back.
+    final running = _inFlight[url];
+    if (running != null) return running;
+    final run = _fetch(address, caps);
+    _inFlight[url] = run;
+    try {
+      return await run;
+    } finally {
+      _inFlight.remove(url);
+    }
+  }
+
+  @override
+  Future<CatalogCapabilities> probe(Uri root) async {
+    final url = root.toString();
+    final (feed, dialect) = await _parse(
+      await _body(root, root, timeout: _strangerTimeout),
+      url,
+      null,
+    );
+    // Kinds are the app's: this source has no registry to resolve one, so it
+    // widens nothing and leaves `kindsAreRecorded` false. The chrome re-derives
+    // them from the rows it draws.
+    final refreshed = CatalogCapabilities.stranger.refreshedFrom(
+      feed,
+      kindsOf: (_) => const <String>{},
+      parsedWith: dialect,
+    );
+    final search = await _searchTemplate(feed, root);
+    return search == null
+        ? refreshed
+        : refreshed.copyWith(
+            searchTemplate: search.template,
+            searchExamples: search.examples,
+          );
+  }
+
+  @override
+  Future<CatalogFeed> search(
+    String terms, {
+    required CatalogCapabilities caps,
+  }) async {
+    final template = ArgumentError.checkNotNull(
+      caps.searchTemplate,
+      'caps.searchTemplate',
+    );
+    final feed = await fetch(
+      OpdsSearchTemplate(template: template, examples: const []).expand(terms),
+      caps: caps,
+    );
+    return CatalogFeed(
+      id: feed.id,
+      title: feed.title,
+      entries: const OpdsSearchResultMerger().merge(feed.entries),
+      links: feed.links,
+      author: feed.author,
+      subtitle: feed.subtitle,
+      icon: feed.icon,
+      updated: feed.updated,
+    );
+  }
+
+  Future<CatalogFeed> _fetch(Uri address, CatalogCapabilities caps) async {
+    final url = address.toString();
+    final (feed, _) = await _parse(
+      await _body(address, address, timeout: caps.requestTimeout),
+      url,
+      caps.sourceDialect,
+    );
+    _cache[url] = (feed: feed, fetchedAt: DateTime.now());
+    // Dart maps keep insertion order, so the first key is the oldest write.
+    if (_cache.length > _maxCachedFeeds) _cache.remove(_cache.keys.first);
+    return feed;
+  }
+
+  /// The body at [address], or the ending its status and transport gave.
+  ///
+  /// [reported] is the address a failure is reported under, which is the one
+  /// the caller asked about rather than the document this request fetched.
+  Future<String> _body(
+    Uri address,
+    Uri reported, {
+    required Duration timeout,
+  }) async {
+    final http.Response response;
+    try {
+      response = await _http.get(
+        address,
+        headers: _opdsHeaders,
+        timeout: timeout,
+        maxAttempts: _maxFeedFetchAttempts,
+      );
+    } on http.ClientException {
+      throw CatalogNetworkError(reported.toString());
+    }
+    if (response.statusCode != 200) {
+      throw CatalogFetchError.fromStatus(
+        response.statusCode,
+        reported.toString(),
+      );
+    }
+    return response.body;
+  }
+
+  /// Parses [body] with the dialect [key] names, and on failure once more with
+  /// every other registered dialect, reporting which one worked.
+  ///
+  /// A record can be wrong — a catalog changes, a record was seeded by hand —
+  /// and re-deriving costs one extra parse on the failure, where sniffing the
+  /// catalog would cost one on every single response.
+  Future<(CatalogFeed, String)> _parse(
+    String body,
+    String url,
+    String? key,
+  ) async {
+    final ordered = [
+      if (key != null && _dialects.containsKey(key)) key,
+      ..._dialects.keys.where((k) => k != key),
+    ];
+    for (final candidate in ordered) {
+      try {
+        final feed = await compute(parseOpdsFeed, (
+          body: body,
+          url: url,
+          dialect: _dialects[candidate]!,
+        ), debugLabel: 'parseOpdsFeed');
+        return (feed, candidate);
+      } on Object catch (error) {
+        CarinaLogger.debug(
+          'Parse as $candidate failed — $error',
+          channel: 'OPDS',
+        );
+      }
+    }
+    throw CatalogUnreadableResponseError(url);
+  }
+
+  /// The catalog's search service: the feed's own search link, read inline
+  /// when it already carries `{searchTerms}` and fetched as a description
+  /// document when it does not.
+  ///
+  /// Any failure to resolve one answers null rather than throwing: a catalog
+  /// whose description was briefly unreachable gets another chance next
+  /// launch, and one that publishes none is a catalog without a search field,
+  /// not a failure.
+  Future<OpdsSearchTemplate?> _searchTemplate(
+    CatalogFeed feed,
+    Uri root,
+  ) async {
+    final link = feed.searchLink;
+    if (link == null) return null;
+
+    // An inline template is republished by every root fetch, so it is read
+    // from the feed rather than fetched: this path makes no request at all.
+    if (link.href.contains('{searchTerms}')) {
+      final reconciled = OpdsSearchTemplate.reconcile(link.href, root);
+      return reconciled == null
+          ? null
+          : OpdsSearchTemplate(template: reconciled, examples: const []);
+    }
+
+    final String body;
+    try {
+      body = await _body(Uri.parse(link.href), root, timeout: _strangerTimeout);
+    } on Object {
+      return null;
+    }
+    return OpdsSearchTemplate.fromDescription(body, root);
+  }
+}
