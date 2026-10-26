@@ -1,5 +1,24 @@
-/// Carina's OPDS dialect: one optional implementation of the remote catalog
-/// contract, for apps that browse OPDS feeds.
+/// OPDS: one dialect behind carina's remote-catalog contract.
 ///
-/// Filled by Phase 22. Exports nothing yet.
+/// Opt in by importing this library and registering [OpdsCatalogSource] as the
+/// app's `CatalogSource`. Nothing in `package:carina/carina.dart` imports it,
+/// so an app that browses a different kind of source never references the
+/// parser and the tree shaker drops it.
+///
+/// ```dart
+/// runCarina(
+///   config: CarinaConfig(/* … */),
+///   registry: CarinaRegistry(catalogSource: OpdsCatalogSource()),
+/// );
+/// ```
 library;
+
+export 'src/opds/gutenberg_entry_dialect.dart';
+export 'src/opds/opds_catalog_source.dart';
+export 'src/opds/opds_entry_dialect.dart';
+export 'src/opds/opds_feed_parser.dart';
+export 'src/opds/opds_language_names.dart';
+export 'src/opds/opds_parse_isolate.dart';
+export 'src/opds/opds_search_result_merger.dart';
+export 'src/opds/opds_search_template.dart';
+export 'src/opds/opds_subject_vocabulary.dart';
