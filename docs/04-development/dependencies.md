@@ -26,7 +26,9 @@ A new dependency is added with its licence in the same change — in
 | Package | Constraint | Resolved | Licence | Used by |
 |---|---|---|---|---|
 | `flutter` | SDK | — | BSD-3-Clause | everything |
-| `flutter_localizations` | SDK | — | BSD-3-Clause | `utils` — locale resolution and the fallback delegates |
+| `flutter_localizations` | SDK | — | BSD-3-Clause | `utils` — locale resolution and the fallback delegates; `l10n` — the three `Global*` delegates |
+| `intl` | `any` | 0.20.2 | BSD-3-Clause | ICU message formatting under the generated `CarinaLocalizations` |
+| `flutter_localized_locales` | `^2.0.5` | 2.0.5 | MIT | `localizedLanguageName` in the `l10n` facet |
 | `logger` | `^2.6.2` | 2.8.0 | MIT | `CarinaLogger`'s console output |
 | `image` | `^4.5.4` | 4.12.0 | MIT | JPEG re-encode and downscale in `images` |
 | `crypto` | `^3.0.3` | 3.0.7 | BSD-3-Clause | sha1 file names in `RemoteImageCache` |
@@ -66,6 +68,11 @@ both packages here are test-only anyway.
 **`http: ^1.6.0` is a floor, not a preference.** `http.AbortableRequest` and
 `http.RequestAbortedException` — what `HttpService`'s deadline is built on —
 do not exist in earlier majors.
+
+**`intl: any` is deliberate.** The Flutter SDK already pins `intl` through
+`flutter_localizations`, and generated `gen-l10n` output imports it. Naming a
+caret range here would give a consuming app two constraints to satisfy on a
+package it never chose, for no gain.
 
 **`build_runner` is pinned below 2.11.** From 2.11 its build script is
 AOT-compiled, and `dart compile` refuses any package graph carrying a build
