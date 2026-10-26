@@ -54,6 +54,22 @@ you register and the startup trace, then mounts the shell behind a splash gate.
 [`docs/02-architecture/bootstrap.md`](docs/02-architecture/bootstrap.md)
 describes the order and the five ways an app overrides it.
 
+## Tooling
+
+An app declares its identity once, in a `carina.yaml` at its root, and the
+companion command line turns that into Dart and checks the rest of the project
+against it:
+
+```sh
+dart pub global activate carina_cli
+carina generate   # writes lib/carina.g.dart
+carina doctor     # reports where the project disagrees with carina.yaml
+```
+
+`carina_cli` is pure Dart — activating it does not resolve the Flutter SDK.
+[`docs/04-development/cli.md`](docs/04-development/cli.md) holds the field
+reference, the generated-config contract and the full list of doctor checks.
+
 ## Docs
 
 - [Documentation index](docs/README.md) — what is documented, and where.

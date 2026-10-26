@@ -83,6 +83,26 @@ no Dart code from the facet is retained. Phase 31 measures that size.
 Apache-2.0 is permissive and carries a patent grant; it is not copyleft, and
 both packages here are test-only anyway.
 
+## Command line
+
+`carina_cli/` is a separate published package with its own pubspec, so these
+never reach an app that depends on `carina`. They are listed here because the
+licence rule is the repo's, not the package's.
+
+| Package | Constraint | Resolved | Licence | Used by |
+|---|---|---|---|---|
+| `args` | `^2.7.0` | 2.7.0 | BSD-3-Clause | `CarinaCommandRunner` and its two subcommands |
+| `crypto` | `^3.0.7` | 3.0.8 | BSD-3-Clause | the sha256 digest the generated config carries |
+| `path` | `^1.9.1` | 1.9.1 | BSD-3-Clause | the path joins in `TargetApp` |
+| `yaml` | `^3.1.3` | 3.1.4 | MIT | reading `carina.yaml` and the app's `pubspec.yaml` |
+| `test` | `^1.31.1` | 1.31.1 | BSD-3-Clause | the CLI suites — CLI-only, dev |
+| `lints` | `^6.1.0` | 6.1.0 | BSD-3-Clause | the base of `carina_cli/analysis_options.yaml` — CLI-only, dev |
+
+`carina_cli` depends on neither Flutter nor `carina`: an edge to a package
+whose pubspec says `flutter: sdk: flutter` would make `dart pub get` inside it
+require the Flutter SDK, which is the guarantee the separate package exists to
+keep. See [cli.md](cli.md).
+
 ## Constraints worth knowing
 
 **`http: ^1.6.0` is a floor, not a preference.** `http.AbortableRequest` and

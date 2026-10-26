@@ -1,0 +1,302 @@
+# The carina command line
+
+`carina_cli` is the tooling an app built on carina runs beside it: one file
+declares the app's identity, one command turns it into Dart, one command
+reports where the project disagrees with it.
+
+```sh
+dart pub global activate carina_cli
+cd my_app
+carina generate
+carina doctor
+```
+
+It is a **separate package**, at `carina_cli/` in this repo. Carina itself
+declares `flutter: sdk: flutter`, so a `bin/` inside it would make
+`dart pub global activate carina` resolve the whole Flutter SDK to install a
+command-line tool that never renders a widget. `carina_cli` depends on neither
+Flutter nor `carina` — the one thing the two packages must agree on, the shape
+of the generated config, is held by a fixture instead of a dependency (see
+[The generated config](#the-generated-config)).
+
+Both commands take `--root`, the app directory to operate on; it defaults to
+the current directory.
+
+## `carina.yaml`
+
+One file at the app's root. It holds what belongs to the app and nothing that
+belongs to carina: carina ships no app identity, no product id and no business
+rule, so this file is where an app declares its own.
+
+```yaml
+app:
+  name: fablum
+  description: "Fablum - Epub, PDF & Audiobook Reader"
+  version: 3.1.0
+  display_name: Fablum
+  display_names: {}
+  bundle_id: dev.madbunnies.fablum
+  application_id: dev.madbunnies.fablum
+  channel_prefix: dev.madbunnies.fablum
+  user_agent: "Fablum/3.1.0 (+https://madbunnies.dev/apps/fablum/; support@madbunnies.dev)"
+  support_email: support@madbunnies.dev
+  homepage: https://madbunnies.dev/apps/fablum/
+  organization: Mad Bunnies
+  previous_names: [epist]
+
+platforms: [ios, android, macos, windows, linux, web]
+
+icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/logo_icon_app.png"
+  remove_alpha_ios: true
+  min_sdk_android: 21
+  adaptive_icon_foreground: "assets/logo_icon_adaptive.png"
+  adaptive_icon_background: "#E8F0FE"
+  web:
+    generate: true
+    image_path: "assets/logo_icon_app.png"
+  windows:
+    generate: true
+    image_path: "assets/logo_icon_app.png"
+  macos:
+    generate: true
+    image_path: "assets/logo_icon_app.png"
+
+splash:
+  color: "#FFFFFF"
+  image: assets/logo.png
+  color_dark: "#000000"
+  image_dark: assets/logo.png
+  android_12:
+    color: "#FFFFFF"
+    color_dark: "#000000"
+    image: assets/logo_icon.png
+    image_dark: assets/logo_icon.png
+  web: false
+
+subsystems:
+  items: true
+  images: true
+  services: true
+  observability: true
+  l10n: true
+  debug: true
+  collection: true
+  acquisition: true
+  monetization: true
+  catalog: true
+  opds: true
+  viewer: true
+  guidance: true
+  help: true
+```
+
+### `app:`
+
+| Key | Required | Must be | Is |
+|---|---|---|---|
+| `name` | yes | a lowercase Dart package name, `^[a-z][a-z0-9_]*$` | the app's pub package name, as `pubspec.yaml` declares it |
+| `description` | yes | a non-empty string | the one-line pubspec and store description |
+| `version` | yes | `major.minor.patch`, optional `+build` | the app version |
+| `display_name` | yes | a non-empty string | the name the launcher shows: `android:label` and `CFBundleDisplayName` |
+| `display_names` | yes, may be `{}` | a mapping of BCP-47 tag to name | per-locale overrides of `display_name` |
+| `bundle_id` | yes | reverse-DNS | iOS `PRODUCT_BUNDLE_IDENTIFIER` for the Runner target |
+| `application_id` | yes | reverse-DNS | Android `applicationId` and `namespace` |
+| `channel_prefix` | yes | a non-empty string that does not end in `/` | the platform-channel namespace; the debug overlay listens on `<channel_prefix>/shake` |
+| `user_agent` | yes | a non-empty string | the `User-Agent` `HttpService` signs every request with |
+| `support_email` | yes | a non-empty string | where a user's support mail goes |
+| `homepage` | yes | a non-empty string | the product page |
+| `organization` | yes | a non-empty string, and not `com.example` | the publishing organisation, as a copyright line spells it |
+| `previous_names` | no, defaults to `[]` | non-empty names, none equal to `name` | names this app has shipped under, for the leftover scan |
+
+### `platforms:`, `icons:`, `splash:`, `subsystems:`
+
+`platforms:` lists the native projects this app ships. Every entry must be one
+of `ios`, `android`, `macos`, `windows`, `linux`, `web`. The doctor checks only
+the platforms listed here; one listed whose directory is missing is an error.
+
+`icons:` and `splash:` are the `flutter_launcher_icons` and
+`flutter_native_splash` blocks, verbatim. They are carried untyped on purpose:
+those two packages own their own schemas, and re-declaring their fields here
+would mean releasing `carina_cli` again every time either adds an option. The
+two donor apps carried byte-identical copies of both blocks — that duplication
+is what moving them here removes.
+
+`subsystems:` lists the carina facets the app initialises; a key outside the
+set carina ships is a schema error, which catches a typo before the doctor
+would pass it. It is **not** emitted into the generated config: an unused
+subsystem is removed by tree-shaking because nothing calls its initialiser, not
+by a runtime flag. The doctor reads it to check the app's dependencies.
+
+## The generated config
+
+`carina generate` writes the app's `lib/carina.g.dart` — and never writes
+inside the carina package, because generated identity belongs to the app that
+has an identity. Commit the file: it is source, the way `gen-l10n` output is.
+
+```dart
+// GENERATED BY carina_cli. DO NOT EDIT.
+// Source: carina.yaml
+// Digest: sha256:f3533296…
+
+/// The reverse-DNS application id — `app.application_id`.
+/// Carina takes it as `CarinaConfig.appId`.
+const carinaAppId = 'dev.madbunnies.fablum';
+…
+```
+
+| Constant | From | Carina takes it as |
+|---|---|---|
+| `carinaAppId` | `app.application_id` | `CarinaConfig.appId` |
+| `carinaAppName` | `app.display_name` | `CarinaConfig.appName` |
+| `carinaDisplayNames` | `app.display_names` | the app's own per-locale naming |
+| `carinaAppVersion` | `app.version` | the app's own "about" surfaces |
+| `carinaShakeChannel` | `app.channel_prefix` + `/shake` | `CarinaConfig.shakeChannelName` |
+| `carinaUserAgent` | `app.user_agent` | `HttpService.userAgent` |
+| `carinaSupportEmail` | `app.support_email` | the app's own support links |
+| `carinaHomepage` | `app.homepage` | the app's own product links |
+
+The app's `main.dart` then names values instead of spelling them:
+
+```dart
+void main() => runCarina(
+  CarinaConfig(
+    appId: carinaAppId,
+    appName: carinaAppName,
+    shakeChannelName: carinaShakeChannel,
+    slots: CarinaSlots(home: (context) => const LibraryScreen()),
+    services: [...],
+  ),
+);
+```
+
+**Constants, not a prebuilt `CarinaConfig`.** `CarinaConfig` requires `slots`,
+whose `home` is a `WidgetBuilder` no generator can know, and it carries the
+app's services, migrations and lifecycle hooks. A generated function
+forwarding all of them would have to change every time `CarinaConfig` gains a
+parameter, for no gain over the app writing the constructor it already writes.
+`organization` and `previous_names` are not emitted at all: nothing reads them
+at runtime.
+
+Three rules make the output stable. Strings go through a Dart escaper, so a
+`'` or `$` in a description cannot break the file. `display_names` is emitted
+in sorted order, so two runs over the same input produce the same bytes —
+`carina generate` is safe in a pre-commit hook. Declarations are wrapped where
+`dart format` would wrap them, so the file passes the app's own formatting
+check unedited.
+
+**How the two packages stay in agreement.** `carina_cli` declares no
+dependency on `carina`, so nothing would catch a renamed `CarinaConfig`
+parameter. A fixture does instead:
+
+- `test/cli/fixtures/generated_config_sample.g.dart` — real generator output,
+  committed inside the carina package, so `dart analyze` and `flutter test`
+  compile it against the live API.
+- `test/cli/generated_config_compiles_test.dart` — builds a `CarinaConfig` and
+  an `HttpService` from those constants. A rename breaks the carina suite.
+- `carina_cli/test/generate/config_emitter_test.dart` — asserts the emitter
+  still produces that file byte for byte. An emitter change that does not
+  compile fails on the carina side; one that compiles but drifts fails here.
+
+## `carina doctor`
+
+```
+$ carina doctor
+Carina doctor — /Users/mulev/Documents/projects/fablum
+
+  ✗ Android applicationId does not match carina.yaml
+      carina.yaml  app.application_id: dev.madbunnies.fablum
+      android/app/build.gradle.kts  dev.madbunnies.fablum.beta
+      fix: carina sync
+
+  ! pubspec.yaml still declares flutter_native_splash
+      carina.yaml owns this block and carina sync overwrites it.
+      fix: delete the flutter_native_splash block from pubspec.yaml
+
+1 error, 1 warning
+```
+
+Every finding carries a `fix`: a diagnostic that names a problem without
+naming its remedy sends the developer back to the docs, which is the failure
+mode the doctor exists to remove. The exit code is 1 when any error is
+present, 0 when only warnings are.
+
+A missing `carina.yaml` short-circuits every other check — there is nothing to
+compare against — and prints one actionable line instead of a cascade.
+
+### Identity checks
+
+| Reads | Compares against | When they differ |
+|---|---|---|
+| `pubspec.yaml` `name:` | `app.name` | error — fix: `carina sync` |
+| `pubspec.yaml` `version:` | `app.version` | error — fix: `carina sync` |
+| `android/app/build.gradle.kts` `applicationId` | `app.application_id` | error |
+| `android/app/build.gradle.kts` `namespace` | `app.application_id` | error |
+| `android/app/src/main/AndroidManifest.xml` `android:label` | `app.display_name` | error |
+| `ios/Runner.xcodeproj/project.pbxproj` `PRODUCT_BUNDLE_IDENTIFIER` | `app.bundle_id` | error |
+| `ios/Runner/Info.plist` `CFBundleDisplayName` | `app.display_name` | error |
+
+A platform absent from `platforms:` is skipped in silence; one present whose
+directory is missing is an error naming the directory.
+
+The Xcode check reads every `PRODUCT_BUNDLE_IDENTIFIER` in the project and
+requires that one target carries the declared id exactly. An identifier that
+*extends* it — fablum ships `dev.madbunnies.fablum.FablumIntents` and
+`dev.madbunnies.fablum.RunnerTests` beside `dev.madbunnies.fablum` — is an app
+extension being correct, not drift.
+
+### Wiring checks
+
+| Checks | When it fails |
+|---|---|
+| `lib/carina.g.dart` exists | error — fix: `carina generate` |
+| its `// Digest:` line is the sha256 of the current `carina.yaml` | error — fix: `carina generate` |
+| each enabled subsystem's packages are in `dependencies:` | error — fix: `flutter pub add <package>` |
+| with `l10n` on, some file under `lib/` names `CarinaLocalizations.delegate` | error — carina's own strings would render in English in all 51 locales, silently |
+| with `l10n` on, `pubspec.yaml` sets `flutter: generate: true` | error |
+| `pubspec.yaml` no longer declares `flutter_launcher_icons` or `flutter_native_splash` | warning — the block in `carina.yaml` is the one that survives |
+
+The digest comparison is what makes `carina.yaml` authoritative rather than
+aspirational, and it is exact: a modification-time comparison calls a
+round-tripped file stale and a restored one current.
+
+Subsystem dependencies, one row per facet that needs anything beyond carina
+itself:
+
+| Subsystem | Requires in the app's `dependencies:` |
+|---|---|
+| `items` | `sqflite`, `path` |
+| `images` | `image` |
+| `services` | `http`, `connectivity_plus`, `internet_connection_checker_plus`, `url_launcher` |
+| `observability` | `firebase_core`, `firebase_crashlytics`, `firebase_performance` |
+| `l10n` | `flutter_localizations`, `intl`, `flutter_localized_locales` |
+| `debug` | `sensors_plus` |
+| `acquisition` | `file_picker`, `path_provider`, `permission_handler` |
+| `monetization` | `in_app_purchase` |
+| `catalog`, `opds` | `http`, `xml` |
+
+`collection`, `viewer`, `guidance` and `help` need nothing beyond `carina`.
+
+## Working on carina_cli
+
+```sh
+cd carina_cli
+dart pub get
+dart test
+dart run bin/carina.dart --help
+```
+
+`carina_cli/analysis_options.yaml` is the root package's profile with its base
+swapped: `package:lints/recommended.yaml` instead of
+`package:flutter_lints/flutter.yaml`, because every Flutter-only rule in the
+latter — `use_key_in_widget_constructors`, `avoid_print` and the rest — has no
+subject in a package with no widgets and a console for a user interface. Every
+other rule the root enables is enabled here, strict casts, inference and
+raw-types included.
+
+The repo's `validators.conf` runs `dart format` and `dart analyze` from the
+repo root, which covers `carina_cli/` once it has been through `dart pub get`;
+the repo's test row runs `flutter test`, which does not. Run `dart test` here
+when you change this package.

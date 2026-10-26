@@ -10,6 +10,10 @@ validate
 validators.conf
 ledger
 
+# The companion command-line package: published on its own, from its own
+# directory, so it has no business inside this archive.
+carina_cli/
+
 # Issue tracker and agent instructions — repo-only
 .beads/
 AGENTS.md
