@@ -1,0 +1,28 @@
+{
+  "profiles": {
+    "iphone": {"platform": "ios", "match": "iPhone"},
+    "ipad": {"platform": "ios", "match": "iPad"},
+    "android": {"platform": "android", "match": "android"}
+  },
+  "shots": {
+    "S01": {
+      "slug": "collection-grid",
+      "state": "Collection grid, every card filled",
+      "devices": ["iphone", "ipad", "android"],
+      "theme": "light"
+    },
+    "S02": {
+      "slug": "search-open",
+      "state": "Search field focused, results below",
+      "devices": ["iphone", "android"],
+      "theme": "light"
+    },
+    "S03": {
+      "slug": "viewer-spread",
+      "state": "Double-page spread",
+      "devices": ["ipad"],
+      "theme": "light",
+      "optional": true
+    }
+  }
+}
