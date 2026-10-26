@@ -1,0 +1,240 @@
+import 'dart:async';
+
+import 'package:carina/carina.dart';
+import 'package:carina/debug.dart';
+import 'package:carina/design_system.dart';
+import 'package:carina/observability.dart';
+import 'package:carina/services.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+Widget _home(BuildContext context) => const Text('home');
+
+Widget _splash(BuildContext context) => const Text('splash');
+
+class _RecordingTrace implements PerformanceTrace {
+  int stops = 0;
+
+  @override
+  void start() {}
+
+  @override
+  void stop() => stops++;
+
+  @override
+  void putAttribute(String name, String value) {}
+
+  @override
+  void incrementMetric(String name, [int value = 1]) {}
+}
+
+CarinaConfig _config({
+  List<CarinaMigration> migrations = const [],
+  List<CarinaDebugAction> Function(BuildContext context)? debugActions,
+  Widget Function(BuildContext context, Widget child)? guidanceOverlay,
+  CarinaThemeOverrides? themeOverrides,
+  Future<void> Function()? onReady,
+  Future<void> Function()? onResumed,
+}) => CarinaConfig(
+  appId: 'dev.madbunnies.test',
+  appName: 'Test',
+  slots: CarinaSlots(
+    home: _home,
+    splash: _splash,
+    guidanceOverlay: guidanceOverlay,
+  ),
+  migrations: migrations,
+  debugActions: debugActions,
+  themeOverrides: themeOverrides,
+  onReady: onReady,
+  onResumed: onResumed,
+);
+
+MaterialApp _materialApp(WidgetTester tester) =>
+    tester.widget<MaterialApp>(find.byType(MaterialApp));
+
+/// Lets the splash floor's timer expire, so a test that never cared about the
+/// gate does not end with one pending — which the binding treats as a leak.
+Future<void> _drainSplashFloor(WidgetTester tester) async {
+  await tester.pump(const Duration(seconds: 2));
+  await tester.pump();
+}
+
+void main() {
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
+  tearDown(() {
+    ThemeModeNotifier.resetForTesting();
+    LocaleNotifier.resetForTesting();
+  });
+
+  group('CarinaApp splash gate', () {
+    testWidgets('shows the splash slot, then the home slot', (tester) async {
+      await tester.pumpWidget(CarinaApp(config: _config()));
+
+      expect(find.text('splash'), findsOneWidget);
+      expect(find.text('home'), findsNothing);
+
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pump();
+
+      expect(find.text('home'), findsOneWidget);
+      expect(find.text('splash'), findsNothing);
+    });
+
+    testWidgets('waits for a slow onReady past the floor', (tester) async {
+      final ready = Completer<void>();
+      await tester.pumpWidget(
+        CarinaApp(config: _config(onReady: () => ready.future)),
+      );
+
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pump();
+      expect(find.text('splash'), findsOneWidget);
+
+      ready.complete();
+      await tester.pump();
+      await tester.pump();
+
+      expect(find.text('home'), findsOneWidget);
+    });
+
+    testWidgets('stops the startup trace once, when the splash clears', (
+      tester,
+    ) async {
+      final trace = _RecordingTrace();
+      await tester.pumpWidget(
+        CarinaApp(config: _config(), startupTrace: trace),
+      );
+
+      expect(trace.stops, 0);
+
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 2));
+
+      expect(trace.stops, 1);
+    });
+  });
+
+  group('CarinaApp wiring', () {
+    testWidgets('a theme-mode change rebuilds the app', (tester) async {
+      await tester.pumpWidget(CarinaApp(config: _config()));
+      expect(_materialApp(tester).themeMode, ThemeMode.system);
+
+      await ThemeModeNotifier.instance.toggle(effectiveIsDark: false);
+      await tester.pump();
+
+      expect(_materialApp(tester).themeMode, ThemeMode.dark);
+      await _drainSplashFloor(tester);
+    });
+
+    testWidgets('a locale override rebuilds the app', (tester) async {
+      await tester.pumpWidget(CarinaApp(config: _config()));
+      expect(_materialApp(tester).locale, isNull);
+
+      LocaleNotifier.instance.setLocale(const Locale('de'));
+      await tester.pump();
+
+      expect(_materialApp(tester).locale, const Locale('de'));
+      await _drainSplashFloor(tester);
+    });
+
+    testWidgets('theme overrides reach both themes', (tester) async {
+      const brand = Color(0xFF00AA55);
+      final overrides = CarinaThemeOverrides(
+        lightColors: CarinaColorScheme.light.copyWith(primary: brand),
+        darkColors: CarinaColorScheme.dark.copyWith(primary: brand),
+      );
+
+      await tester.pumpWidget(
+        CarinaApp(config: _config(themeOverrides: overrides)),
+      );
+
+      expect(_materialApp(tester).theme?.colorScheme.primary, brand);
+      expect(_materialApp(tester).darkTheme?.colorScheme.primary, brand);
+      await _drainSplashFloor(tester);
+    });
+
+    testWidgets('resumed reaches onResumed', (tester) async {
+      var resumes = 0;
+      await tester.pumpWidget(
+        CarinaApp(config: _config(onResumed: () async => resumes++)),
+      );
+
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pump();
+
+      expect(resumes, 1);
+      await _drainSplashFloor(tester);
+    });
+  });
+
+  group('CarinaApp overlays', () {
+    testWidgets('no debug actions, no overlay', (tester) async {
+      await tester.pumpWidget(CarinaApp(config: _config()));
+
+      expect(find.byType(CarinaDebugOverlay), findsNothing);
+      await _drainSplashFloor(tester);
+    });
+
+    testWidgets('debug actions mount the overlay over the slots', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        CarinaApp(
+          config: _config(
+            debugActions: (context) => CarinaDebugActions.builtIn,
+            guidanceOverlay: (context, child) => Column(
+              children: [
+                const Text('guidance'),
+                Expanded(child: child),
+              ],
+            ),
+          ),
+        ),
+      );
+
+      expect(find.byType(CarinaDebugOverlay), findsOneWidget);
+      expect(find.text('guidance'), findsOneWidget);
+      expect(
+        find.ancestor(
+          of: find.text('guidance'),
+          matching: find.byType(CarinaDebugOverlay),
+        ),
+        findsOneWidget,
+      );
+      await _drainSplashFloor(tester);
+    });
+  });
+
+  group('CarinaApp migrations', () {
+    testWidgets('run after the first frame past the splash, never before', (
+      tester,
+    ) async {
+      final log = <String>[];
+      await tester.pumpWidget(
+        CarinaApp(
+          config: _config(
+            migrations: [
+              CarinaMigration(id: 'first_v1', run: () async => log.add('ran')),
+            ],
+          ),
+        ),
+      );
+
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(log, isEmpty, reason: 'the splash is still up');
+
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pump();
+      await tester.pumpAndSettle();
+
+      expect(log, ['ran']);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getBool('carina.migration.first_v1'), isTrue);
+    });
+  });
+}

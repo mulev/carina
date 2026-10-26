@@ -1,0 +1,152 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import '../../l10n/carina_localizations.dart';
+import '../debug/debug_overlay.dart';
+import '../design_system/theme/carina_theme.dart';
+import '../design_system/theme/theme_overrides.dart';
+import '../observability/observability.dart';
+import '../services/locale_notifier.dart';
+import '../services/theme_mode_notifier.dart';
+import '../utils/fallback_material_localizations.dart';
+import '../utils/locale_resolver.dart';
+import 'carina_config.dart';
+import 'carina_startup_migrations.dart';
+
+/// The delegates the shell registers when the app names none.
+///
+/// The two fallbacks come first because `Localizations` keeps the first
+/// delegate it meets per type: they claim `lb` and `mt`, which
+/// `flutter_localizations` ships no Material strings for, and carina's own
+/// locale set includes both.
+const List<LocalizationsDelegate<dynamic>> _defaultDelegates = [
+  FallbackMaterialLocalizationsDelegate(),
+  FallbackCupertinoLocalizationsDelegate(),
+  ...CarinaLocalizations.localizationsDelegates,
+];
+
+/// The running app: theme, locale, the splash gate, the slots and the debug
+/// overlay. `runCarina` mounts it; a test or a screenshot harness can mount it
+/// directly.
+class CarinaApp extends StatefulWidget {
+  /// Mounts the shell described by [config].
+  const CarinaApp({required this.config, super.key, this.startupTrace});
+
+  /// What the app handed carina at boot.
+  final CarinaConfig config;
+
+  /// Stopped when the splash clears. Null in tests and screenshot harnesses.
+  final PerformanceTrace? startupTrace;
+
+  @override
+  State<CarinaApp> createState() => _CarinaAppState();
+}
+
+class _CarinaAppState extends State<CarinaApp> with WidgetsBindingObserver {
+  bool _showSplash = true;
+
+  /// Built once, not per build: the overlay subscribes in its own `initState`,
+  /// and a fresh broadcast stream on every rebuild would allocate a platform
+  /// subscription nobody reads.
+  List<Stream<void>>? _debugTriggers;
+
+  @override
+  void initState() {
+    super.initState();
+    final config = widget.config;
+    WidgetsBinding.instance.addObserver(this);
+    ThemeModeNotifier.instance
+      ..addListener(_rebuild)
+      ..initialize().ignore();
+    LocaleNotifier.instance.addListener(_rebuild);
+
+    if (kDebugMode && config.debugActions != null) {
+      _debugTriggers = [
+        EventChannel(config.shakeChannel).receiveBroadcastStream().cast<void>(),
+      ];
+    }
+
+    final floor = Future<void>.delayed(config.splashMinimumDuration);
+    final ready = config.onReady?.call() ?? Future<void>.value();
+    unawaited(Future.wait([floor, ready]).then(_onStartupSettled));
+  }
+
+  void _onStartupSettled(List<void> _) {
+    widget.startupTrace?.stop();
+    if (!mounted) return;
+    setState(() => _showSplash = false);
+    // After the splash clears and after the first frame: these passes are
+    // CPU-heavy and must not compete with the frames the user is watching.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      unawaited(
+        CarinaStartupMigrations(
+          migrations: widget.config.migrations,
+          onError: (id, error, stack) => Observability.crashReporter
+              .recordError(error, stack, fatal: false)
+              .ignore(),
+        ).runPending(),
+      );
+    });
+  }
+
+  void _rebuild() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      unawaited(widget.config.onResumed?.call() ?? Future<void>.value());
+    }
+  }
+
+  @override
+  void dispose() {
+    LocaleNotifier.instance.removeListener(_rebuild);
+    ThemeModeNotifier.instance.removeListener(_rebuild);
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final config = widget.config;
+    final overrides = config.themeOverrides ?? CarinaThemeOverrides.none;
+    return MaterialApp(
+      title: config.appName,
+      debugShowCheckedModeBanner: false,
+      locale: LocaleNotifier.instance.locale,
+      theme: CarinaTheme.light(overrides: overrides),
+      darkTheme: CarinaTheme.dark(overrides: overrides),
+      themeMode: ThemeModeNotifier.instance.mode,
+      localizationsDelegates:
+          config.localizationsDelegates ?? _defaultDelegates,
+      supportedLocales:
+          config.supportedLocales ?? CarinaLocalizations.supportedLocales,
+      localeResolutionCallback: resolveLocale,
+      home: Builder(builder: _buildHome),
+    );
+  }
+
+  /// Splash-or-home, wrapped by guidance, then by the debug overlay. Innermost
+  /// first: guidance decorates the content, the overlay decorates everything.
+  Widget _buildHome(BuildContext context) {
+    final config = widget.config;
+    var child = _showSplash
+        ? config.slots.splash(context)
+        : config.slots.home(context);
+    child = config.slots.guidanceOverlay?.call(context, child) ?? child;
+
+    final actions = config.debugActions;
+    final triggers = _debugTriggers;
+    if (actions == null || triggers == null) return child;
+    return CarinaDebugOverlay(
+      actions: actions(context),
+      triggers: triggers,
+      child: child,
+    );
+  }
+}
