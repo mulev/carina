@@ -9,9 +9,10 @@
   generated API docs carry only the package.
 - Added the faceted import paths. Each `package:carina/<facet>.dart` is
   reserved and documents the phase that fills it; none exports anything yet.
-- Added the `carina_cli` companion package: `carina.yaml`, `carina generate`
-  and `carina doctor`. It is published separately and ships no Flutter
-  dependency; `docs/04-development/cli.md` documents it.
+- Added the `carina_cli` companion package: `carina.yaml`, `carina generate`,
+  `carina sync` and `carina doctor`. It is published separately and ships no
+  Flutter dependency; `docs/04-development/cli.md` and
+  `docs/04-development/sync.md` document it.
 
 ## 0.0.1
 

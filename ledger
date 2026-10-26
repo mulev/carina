@@ -1,3 +1,3 @@
-# stage=phase-exit conf=4025828404-510 commit=5f8a4d0 dirty=yes started=2026-10-26T15:47:31Z finished=2026-10-26T15:49:49Z finished_epoch=1793029789 rows=static,tests
-static	PASS	2026-10-26T15:47:36Z	No issues found!
-tests	PASS	2026-10-26T15:49:49Z	01:58 +3976: /Users/mulev/Documents/projects/carina/test/services/http_service_user_agent_test.dart: an app that never c
+# stage=phase-exit conf=4025828404-510 commit=ab4bfd5 dirty=yes started=2026-10-26T16:20:23Z finished=2026-10-26T16:22:36Z finished_epoch=1793031756 rows=static,tests
+static	PASS	2026-10-26T16:20:28Z	No issues found!
+tests	PASS	2026-10-26T16:22:36Z	01:53 +3976: /Users/mulev/Documents/projects/carina/test/services/http_service_user_agent_test.dart: an app that never c

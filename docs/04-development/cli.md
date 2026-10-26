@@ -2,12 +2,14 @@
 
 `carina_cli` is the tooling an app built on carina runs beside it: one file
 declares the app's identity, one command turns it into Dart, one command
-reports where the project disagrees with it.
+writes it into the native projects, one command reports where the project
+disagrees with it.
 
 ```sh
 dart pub global activate carina_cli
 cd my_app
 carina generate
+carina sync
 carina doctor
 ```
 
@@ -19,7 +21,7 @@ Flutter nor `carina` — the one thing the two packages must agree on, the shape
 of the generated config, is held by a fixture instead of a dependency (see
 [The generated config](#the-generated-config)).
 
-Both commands take `--root`, the app directory to operate on; it defaults to
+Every command takes `--root`, the app directory to operate on; it defaults to
 the current directory.
 
 ## `carina.yaml`
@@ -278,6 +280,28 @@ itself:
 | `catalog`, `opds` | `http`, `xml` |
 
 `collection`, `viewer`, `guidance` and `help` need nothing beyond `carina`.
+
+## `carina sync`
+
+```
+$ carina sync
+Carina sync — /Users/mulev/Documents/projects/fablum
+
+linux/runner/my_application.cc
+  gtk_header_bar_set_title, gtk_window_set_title
+macos/Runner/Configs/AppInfo.xcconfig
+  PRODUCT_COPYRIGHT
+
+stale, sync reports these and changes none:
+  fablum.iml — is named for fablum, and this app is komiro
+      fix: delete it; the tool that generated it writes a new one
+```
+
+Writes the identity `carina.yaml` declares into `pubspec.yaml` and the six
+native projects, then reports the leftovers it cannot fix. Running it twice
+changes nothing the second time, and `--dry-run` exits 1 when a tree has
+drifted, which is what CI gates on. The full key map, the idempotency rule and
+the three stale detectors are in [sync.md](sync.md).
 
 ## Working on carina_cli
 

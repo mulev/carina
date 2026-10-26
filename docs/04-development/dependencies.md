@@ -91,10 +91,11 @@ licence rule is the repo's, not the package's.
 
 | Package | Constraint | Resolved | Licence | Used by |
 |---|---|---|---|---|
-| `args` | `^2.7.0` | 2.7.0 | BSD-3-Clause | `CarinaCommandRunner` and its two subcommands |
+| `args` | `^2.7.0` | 2.7.0 | BSD-3-Clause | `CarinaCommandRunner` and its three subcommands |
 | `crypto` | `^3.0.7` | 3.0.8 | BSD-3-Clause | the sha256 digest the generated config carries |
 | `path` | `^1.9.1` | 1.9.1 | BSD-3-Clause | the path joins in `TargetApp` |
 | `yaml` | `^3.1.3` | 3.1.4 | MIT | reading `carina.yaml` and the app's `pubspec.yaml` |
+| `yaml_edit` | `^2.2.2` | 2.2.4 | BSD-3-Clause | the surgical `pubspec.yaml` edits `carina sync` makes — CLI-only |
 | `test` | `^1.31.1` | 1.31.1 | BSD-3-Clause | the CLI suites — CLI-only, dev |
 | `lints` | `^6.1.0` | 6.1.0 | BSD-3-Clause | the base of `carina_cli/analysis_options.yaml` — CLI-only, dev |
 
