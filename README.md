@@ -14,43 +14,60 @@ layer, so a new app starts from a working chassis instead of a blank
 Pre-1.0 and unstable. The public API will change without a deprecation period
 until a 1.0 tag exists, so pin an exact version if you depend on it today.
 
-Carina is being extracted from a shipping application one facet at a time. The
-import paths below are reserved now and filled in phase by phase; a facet that
-has not landed yet exports nothing. [`docs/README.md`](docs/README.md) states
-what exists today, and
+Carina was extracted from a shipping application one facet at a time, and all
+seventeen are in. [`docs/README.md`](docs/README.md) states what is documented
+and where;
 [`docs/02-architecture/package-layout.md`](docs/02-architecture/package-layout.md)
-maps every facet to the phase that fills it.
+maps every facet to its source, barrel and tests.
 
 ## Quick start
 
+Three commands to a running app:
+
 ```sh
-flutter pub add carina
+dart pub global activate carina_cli
+carina new garden_log --org dev.example --item plant --store
+cd garden_log && flutter run
 ```
 
-Carina is imported one facet at a time, so an app that never calls a facet does
-not compile it in:
+`carina new` writes the platform projects, an app that boots, and the repo
+tooling that checks it — `./validate run phase-exit` passes on the tree it
+just generated. The subsystems are chosen at generation time, so an app that
+never asked for a paywall has no import of one.
 
-```dart
-import 'package:carina/design_system.dart';
-import 'package:carina/collection.dart';
-```
+[`docs/getting-started/`](docs/getting-started/installation.md) walks it in
+four pages: installing, generating, `carina.yaml`, and the first run.
 
-An app's entry point is one call, and the config it passes:
+The generated `lib/main.dart` is one call and the config it passes:
 
 ```dart
 import 'package:carina/carina.dart';
 
 void main() => runCarina(
   CarinaConfig(
-    appId: 'dev.madbunnies.fablum',
-    appName: 'Fablum',
-    slots: CarinaSlots(home: (context) => const HomeScreen()),
+    appId: 'dev.example.garden_log',
+    appName: 'Garden Log',
+    slots: CarinaSlots(home: (context) => const PlantCollectionScreen()),
   ),
 );
 ```
 
-That boots the binding, the orientation lock, the error surface, the services
-you register and the startup trace, then mounts the shell behind a splash gate.
+Carina is imported one facet at a time, so an app that never calls a facet
+does not compile it in:
+
+```dart
+import 'package:carina/design_system.dart';
+import 'package:carina/collection.dart';
+```
+
+That claim is measured, not asserted. `example/` is a working garden app —
+`example/test/opt_in_cost_test.dart` builds it twice, once with every
+subsystem registered and once with none, and fails if a facet the second build
+never named contributes a byte to its Dart snapshot.
+
+`runCarina` boots the binding, the orientation lock, the error surface, the
+services you register and the startup trace, then mounts the shell behind a
+splash gate.
 [`docs/02-architecture/bootstrap.md`](docs/02-architecture/bootstrap.md)
 describes the order and the five ways an app overrides it.
 

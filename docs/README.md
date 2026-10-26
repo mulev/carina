@@ -9,6 +9,7 @@ that describes code which does not exist yet is worse than no page.
 
 | Section | Holds | Today |
 |---|---|---|
+| `getting-started/` | The path from no Flutter project to a running app. Unnumbered because it is a path, not reference material — read it once and never again | [installation.md](getting-started/installation.md), [first-app.md](getting-started/first-app.md), [carina-yaml.md](getting-started/carina-yaml.md), [first-run.md](getting-started/first-run.md) |
 | `01-product/` | What carina is for, and what it refuses to do | Not written yet |
 | `02-architecture/` | Package layout, facets, data flow, subsystem design | [package-layout.md](02-architecture/package-layout.md), [bootstrap.md](02-architecture/bootstrap.md), [utils.md](02-architecture/utils.md), [item-contract.md](02-architecture/item-contract.md), [item-store.md](02-architecture/item-store.md), [progress-tracking.md](02-architecture/progress-tracking.md), [image-pipeline.md](02-architecture/image-pipeline.md), [acquisition.md](02-architecture/acquisition.md), [catalog.md](02-architecture/catalog.md), [opds-dialect.md](02-architecture/opds-dialect.md), [viewer.md](02-architecture/viewer.md), [monetization.md](02-architecture/monetization.md), [observability.md](02-architecture/observability.md), [services.md](02-architecture/services.md), [guidance.md](02-architecture/guidance.md), [help.md](02-architecture/help.md) |
 | `03-design-system/` | Tokens, theme, components | [overview.md](03-design-system/overview.md), [theme-tokens.md](03-design-system/theme-tokens.md), [components.md](03-design-system/components.md), [bottom-edge-contract.md](03-design-system/bottom-edge-contract.md) |
@@ -36,6 +37,8 @@ Facet pages sit at the docs root until a numbered section claims them:
 
 ## Start here
 
+- [Getting started](getting-started/installation.md) — building an app *on*
+  carina rather than changing carina. Four pages, in order.
 - [Package layout](02-architecture/package-layout.md) — where source, barrels,
   tests and docs go, and which facet belongs to which phase. Every change to
   carina reads this one first.
