@@ -13,6 +13,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import '../helpers/stored_item.dart';
 import '../helpers/test_item.dart';
+import 'download_harness.dart';
 
 /// Reads the title and subtitle out of the stored file, on a worker isolate.
 Future<ProcessingOutcome> fixtureProcessor(ProcessingRequest request) async {
@@ -161,5 +162,63 @@ void main() {
     expect(result, isA<ItemImportRefused<StoredItem>>());
     expect(await store.count(), 0);
     expect(Directory('$documentsPath/items').existsSync(), isFalse);
+  });
+
+  test('an item is acquired from a source end to end', () async {
+    const body = 'Dracula\nBram Stoker\n';
+    final client = ScriptedClient(
+      onHead: (_) async => StreamedResponse(
+        const Stream<List<int>>.empty(),
+        200,
+        headers: {
+          'content-type': 'text/plain',
+          'content-length': body.length.toString(),
+        },
+      ),
+      onGet: (_) async =>
+          StreamedResponse(Stream.value(utf8.encode(body)), 200),
+    );
+    final manager = ItemDownloadManager<StoredItem>(
+      downloads: ItemDownloadService(
+        acceptance: const DownloadAcceptance(
+          extensions: {'.txt'},
+          mimeTypes: {'text/plain': '.txt'},
+        ),
+        httpService: HttpService(
+          userAgent: 'CarinaTest/1.0',
+          httpClient: client,
+        ),
+        temporaryDirectory: () async => tempDir,
+      ),
+      pipeline: pipeline,
+    );
+    addTearDown(manager.dispose);
+    final progress = <double>[];
+    manager.addListener(() => progress.add(manager.getProgress('remote-1')));
+
+    ItemImportResult<StoredItem>? outcome;
+    await manager.download(
+      'remote-1',
+      'https://example.com/dracula.txt',
+      testItemKind,
+      onSuccess: (result) => outcome = result,
+    );
+
+    expect(outcome, isA<ItemImportSuccess<StoredItem>>());
+    expect((outcome! as ItemImportSuccess<StoredItem>).item.title, 'Dracula');
+    expect(await store.count(), 1);
+    expect(progress.where((value) => value > 0), isNotEmpty);
+    expect(manager.hasFailed('remote-1'), isFalse);
+    // Nothing gated it: neither the manager nor the pipeline was given a rule.
+    expect(manager.admission, isNull);
+    expect(pipeline.admission, isNull);
+    // The stored copy is the only file left; the download was spent.
+    expect(Directory('$documentsPath/items').listSync(), hasLength(1));
+    expect(
+      tempDir.listSync().whereType<File>().where(
+        (file) => file.path.endsWith('.txt'),
+      ),
+      isEmpty,
+    );
   });
 }
