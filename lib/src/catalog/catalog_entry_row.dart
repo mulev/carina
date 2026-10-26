@@ -1,0 +1,206 @@
+import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import '../collection/cards/carina_item_row.dart';
+import '../design_system/theme/colors.dart';
+import '../design_system/theme/spacing.dart';
+import '../design_system/theme/typography.dart';
+import '../images/remote_image_cache.dart';
+import '../items/cover_source.dart';
+import '../items/item_kind.dart';
+import '../services/external_link_launcher.dart';
+import 'catalog_entry.dart';
+import 'catalog_link.dart';
+
+/// What one row's acquisition looks like at this moment.
+///
+/// A record and not an object: the app's own download manager answers it per
+/// row, and carina draws the answer. Phase 19's `ItemDownloadManager` carries
+/// every field under its own name.
+typedef CatalogAcquisitionStatus = ({
+  /// Whether a transfer for this row is running.
+  bool isAcquiring,
+
+  /// How far it has got, 0.0 to 1.0.
+  double progress,
+
+  /// Whether it ended in a failure the reader can retry or dismiss.
+  bool failed,
+
+  /// Whether this transfer registered a cancel hook.
+  bool canCancel,
+});
+
+/// Reads the acquisition state of one row.
+typedef CatalogAcquisitionStatusOf =
+    CatalogAcquisitionStatus Function(CatalogEntry entry);
+
+/// Nothing in flight — what a surface with no acquisition wired in answers.
+const CatalogAcquisitionStatus catalogNotAcquiring = (
+  isAcquiring: false,
+  progress: 0,
+  failed: false,
+  canCancel: false,
+);
+
+/// One entry as a list row carrying its acquisition state.
+///
+/// Deciding *what a row is* and deciding *which entries are rows* are
+/// different questions, and only this one needs the launcher and the
+/// acquisition state.
+class CatalogEntryRow extends StatelessWidget {
+  /// Draws [entry] as a row.
+  const CatalogEntryRow({
+    required this.entry,
+    required this.onOpenItem,
+    required this.onOpenLevel,
+    super.key,
+    this.isLinkOut = false,
+    this.isOwned = false,
+    this.ownedLabel,
+    this.kind,
+    this.status = catalogNotAcquiring,
+    this.onRetry,
+    this.onDismiss,
+    this.onCancel,
+    this.onWayOut,
+    this.imageCache,
+    this.opensItem = entryOffersAcquisition,
+    this.retryTooltip,
+    this.cancelLabel,
+    this.externalLaunch = launchUrl,
+  });
+
+  /// The row the source published.
+  final CatalogEntry entry;
+
+  /// True where the row's own link leaves the source's origin: it then opens
+  /// the system browser rather than another level.
+  final bool isLinkOut;
+
+  /// Whether the collection already holds this row's item. The mark itself is
+  /// [ownedLabel] — a word carina does not own.
+  final bool isOwned;
+
+  /// What an owned row is marked with, in the app's words. Null draws no mark
+  /// even where [isOwned] is true.
+  final String? ownedLabel;
+
+  /// What the app says this row is. Null draws no kind chip.
+  final ItemKind? kind;
+
+  /// This row's acquisition, right now.
+  final CatalogAcquisitionStatus status;
+
+  /// Opens the item page for this row.
+  final void Function(CatalogEntry entry) onOpenItem;
+
+  /// Walks into the level this row points at.
+  final void Function(CatalogEntry entry) onOpenLevel;
+
+  /// Retries a failed acquisition.
+  final VoidCallback? onRetry;
+
+  /// Dismisses a failed acquisition.
+  final VoidCallback? onDismiss;
+
+  /// Cancels a running acquisition. Null shows no cancel affordance.
+  final VoidCallback? onCancel;
+
+  /// Opens the way out a subject chip carries. Null leaves the chips
+  /// decorative.
+  final void Function(CatalogLink link)? onWayOut;
+
+  /// Where a remote cover's bytes are read through.
+  final RemoteImageCache? imageCache;
+
+  /// Whether this row opens an item page rather than a level.
+  final CatalogEntryPredicate opensItem;
+
+  /// Tooltip on the retry affordance, in the app's words.
+  final String? retryTooltip;
+
+  /// Announced for the cancel affordance, in the app's words.
+  final String? cancelLabel;
+
+  /// Overrides the platform launcher in tests.
+  final ExternalUrlLaunch externalLaunch;
+
+  VoidCallback? _tapHandler() {
+    if (isLinkOut) {
+      final href = entry.navigationLink!.href;
+      return () => launchExternalWebUrl(href, launch: externalLaunch);
+    }
+    // Files first: a row can carry both an acquisition link and a
+    // `kind=navigation` "more by this author" link, and testing navigation
+    // first would turn every one of them into a level.
+    if (opensItem(entry)) return () => onOpenItem(entry);
+    if (entry.isNavigationEntry) return () => onOpenLevel(entry);
+    return null;
+  }
+
+  /// Chips the source published a way out for, keyed by the label the row
+  /// draws. A chip whose subject has no way out stays decorative.
+  Map<String, VoidCallback> _subjectActions() {
+    final open = onWayOut;
+    if (open == null) return const {};
+    return {
+      for (final subject in entry.subjects)
+        if (entry.wayOutFor(subject) case final link?)
+          subject.displayLabel: () => open(link),
+    };
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final url = entry.coverUrl;
+    final mark = isOwned ? ownedLabel : null;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: CarinaSpacing.sm),
+      child: CarinaItemRow(
+        title: entry.title,
+        subtitle: entry.author,
+        // The source's own note, on levels only: on an item row it repeats
+        // what the row already shows.
+        summary: entry.isNavigationEntry && !opensItem(entry)
+            ? entry.summary
+            : null,
+        isLinkOut: isLinkOut,
+        linkOutHost: isLinkOut
+            ? Uri.tryParse(entry.navigationLink!.href)?.host
+            : null,
+        kind: kind,
+        // A catalog row is never a local copy, so a kind that streams shows
+        // the live dot wherever the app declared one.
+        kindSemanticLabel: kind?.displayName,
+        cover: url == null ? null : CoverSource.network(url),
+        imageCache: imageCache,
+        categories: entry.subjectLabels,
+        categoryActions: _subjectActions(),
+        badgeLabel: entry.language,
+        isNavigation: entry.isNavigationEntry,
+        isDownloading: status.isAcquiring,
+        downloadProgress: status.progress,
+        downloadFailed: status.failed,
+        onRetry: onRetry,
+        onDismiss: onDismiss,
+        onCancelDownload: status.canCancel ? onCancel : null,
+        cancelSemanticLabel: cancelLabel,
+        retryTooltip: retryTooltip,
+        retrySemanticLabel: retryTooltip,
+        onTap: _tapHandler(),
+        trailingWidget: mark == null
+            ? null
+            : Text(
+                mark,
+                style: CarinaTypography.caption1.copyWith(
+                  color: context.colors.tertiaryLabel,
+                ),
+              ),
+        // Drawn as words and announced as part of the row, so the one label
+        // carries it instead of a second node after it.
+        trailingSemanticLabel: mark,
+      ),
+    );
+  }
+}

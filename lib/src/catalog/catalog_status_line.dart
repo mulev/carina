@@ -1,4 +1,9 @@
-import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+
+import '../../l10n/carina_localizations.dart';
+import '../design_system/theme/colors.dart';
+import '../design_system/theme/typography.dart';
+import '../l10n/carina_l10n_context.dart';
 
 /// What the list under the trail is.
 ///
@@ -94,4 +99,98 @@ class CatalogStatusLineSpec {
 
   /// True for the one line that says a source answers neither question.
   final bool nothingToNarrow;
+
+  static const String _separator = ' · ';
+
+  bool get _sourceNarrowed => sourceLanguage != null || sourceKind != null;
+
+  bool get _appNarrowed => shownCount != null && totalCount != null;
+
+  /// This line, in the reader's own language.
+  ///
+  /// The whole grammar is here rather than in the widget, so every sentence
+  /// the catalog can produce is asserted without mounting anything.
+  String text(CarinaLocalizations l10n) {
+    if (groupedCount != null) {
+      return l10n.catalogGroupedBy(groupedCount!, groupedAxis!);
+    }
+    if (nothingToNarrow) {
+      return l10n.catalogStatusSourceNarrowed('none', '', '', '', '', '', '');
+    }
+    final base = _sourceNarrowed ? _sourceHalf(l10n) : _plainBase(l10n);
+    if (!_appNarrowed) return base;
+    return '$base$_separator'
+        '${l10n.catalogStatusAppNarrowed(shownCount!, totalCount!)}';
+  }
+
+  /// The half nobody but the source wrote.
+  ///
+  /// An app-narrowed way in drops "the source's own order": the source no
+  /// longer owns the order of what is left on screen.
+  String _plainBase(CarinaLocalizations l10n) => switch (kind) {
+    CatalogListKind.frontPage || CatalogListKind.wayIn =>
+      _appNarrowed ? subject : l10n.catalogStatusWayIn(subject),
+    CatalogListKind.crumb =>
+      sourceCount == null
+          ? subject
+          : l10n.catalogStatusCrumb(subject, sourceCount!),
+    // Nobody but the reader narrowed it, and the source published no count of
+    // its own, so the countless sentence is the only one this line produces.
+    CatalogListKind.search => l10n.catalogResultsFor(subject),
+  };
+
+  String _sourceHalf(CarinaLocalizations l10n) => switch (kind) {
+    CatalogListKind.frontPage ||
+    CatalogListKind.wayIn => l10n.catalogStatusSourceNarrowed(
+      'wayIn',
+      sourceName ?? '',
+      sourceLanguage ?? '',
+      subject,
+      '',
+      '',
+      '',
+    ),
+    CatalogListKind.crumb => l10n.catalogStatusSourceNarrowed(
+      'crumb',
+      '',
+      sourceLanguage ?? '',
+      '',
+      subject,
+      '',
+      '',
+    ),
+    CatalogListKind.search => l10n.catalogStatusSourceNarrowed(
+      'search',
+      sourceName ?? '',
+      '',
+      '',
+      '',
+      sourceKind ?? '',
+      subject,
+    ),
+  };
+}
+
+/// The one line under the trail, on every list screen.
+///
+/// A null [spec] draws the line's own height with no words in it, so the
+/// layout does not jump while a screen is still deciding what it is looking
+/// at, and the announcement fires once when the words arrive.
+class CatalogStatusLine extends StatelessWidget {
+  /// Draws [spec].
+  const CatalogStatusLine({required this.spec, super.key});
+
+  /// What this line says, or null while the screen is still deciding.
+  final CatalogStatusLineSpec? spec;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    liveRegion: true,
+    child: Text(
+      spec?.text(context.carinaL10n) ?? '',
+      style: CarinaTypography.footnote.copyWith(
+        color: context.colors.secondaryLabel,
+      ),
+    ),
+  );
 }

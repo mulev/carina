@@ -1,0 +1,212 @@
+// Ported from fablum's opds_entry_card_test.dart, opds_catalog_row_test.dart
+// and opds_entry_card_owned_test.dart. The donor's unlock badge is gone: the
+// gate is Phase 24's injected predicate and never a word this row draws.
+import 'package:carina/catalog.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../helpers/donor_item_kinds.dart';
+import 'catalog_chrome_harness.dart';
+import 'catalog_feed_builders.dart';
+
+void main() {
+  const source = 'https://source.test/front';
+
+  CatalogEntry item(String id) => catalogEntry(
+    id: id,
+    title: 'An item',
+    author: 'An author',
+    links: [catalogLink(href: 'https://source.test/$id.epub')],
+  );
+
+  CatalogEntry level(String id, {String href = 'https://source.test/shelf'}) =>
+      catalogEntry(
+        id: id,
+        title: 'A shelf',
+        summary: 'Everything on it',
+        links: [catalogNavigationLink(href: href)],
+      );
+
+  Future<void> pumpRow(
+    WidgetTester tester,
+    CatalogEntry entry, {
+    bool isLinkOut = false,
+    bool isOwned = false,
+    String? ownedLabel = 'In your collection',
+    CatalogAcquisitionStatus status = catalogNotAcquiring,
+    void Function(CatalogEntry)? onOpenItem,
+    void Function(CatalogEntry)? onOpenLevel,
+    void Function(CatalogLink)? onWayOut,
+    VoidCallback? onRetry,
+    RecordingLauncher? launch,
+  }) => pumpChrome(
+    tester,
+    CatalogEntryRow(
+      entry: entry,
+      isLinkOut: isLinkOut,
+      isOwned: isOwned,
+      ownedLabel: ownedLabel,
+      kind: epubKind,
+      status: status,
+      onRetry: onRetry,
+      onOpenItem: onOpenItem ?? (_) {},
+      onOpenLevel: onOpenLevel ?? (_) {},
+      onWayOut: onWayOut,
+      externalLaunch: (launch ?? RecordingLauncher()).call,
+    ),
+  );
+
+  group('what a tap does', () {
+    testWidgets('a row with files opens the item page', (tester) async {
+      final opened = <String>[];
+      await pumpRow(
+        tester,
+        item('1'),
+        onOpenItem: (entry) => opened.add(entry.id),
+        onOpenLevel: (entry) => fail('a row with files is not a level'),
+      );
+
+      await tester.tap(find.text('An item'));
+      expect(opened, ['1']);
+    });
+
+    testWidgets('a row that only navigates opens the level', (tester) async {
+      final opened = <String>[];
+      await pumpRow(
+        tester,
+        level('2'),
+        onOpenItem: (entry) => fail('a level is not an item'),
+        onOpenLevel: (entry) => opened.add(entry.id),
+      );
+
+      await tester.tap(find.text('A shelf'));
+      expect(opened, ['2']);
+    });
+
+    testWidgets('a row that leaves the source opens the browser', (
+      tester,
+    ) async {
+      final launcher = RecordingLauncher();
+      await pumpRow(
+        tester,
+        level('3', href: 'https://elsewhere.test/page'),
+        isLinkOut: true,
+        onOpenLevel: (_) => fail('a link out is not a level'),
+        launch: launcher,
+      );
+
+      await tester.tap(find.text('A shelf'));
+      await tester.pump();
+      expect(launcher.opened.single.toString(), 'https://elsewhere.test/page');
+    });
+
+    testWidgets('a row with neither files nor a link is inert', (tester) async {
+      await pumpRow(tester, catalogEntry(id: '4', title: 'Just a name'));
+
+      expect(
+        tester
+            .widget<Semantics>(
+              find
+                  .ancestor(
+                    of: find.text('Just a name'),
+                    matching: find.byType(Semantics),
+                  )
+                  .last,
+            )
+            .properties
+            .enabled,
+        isNot(true),
+      );
+    });
+  });
+
+  group('what the row says', () {
+    testWidgets('an owned row carries the app\'s own mark', (tester) async {
+      await pumpRow(tester, item('1'), isOwned: true);
+
+      expect(find.text('In your collection'), findsOneWidget);
+    });
+
+    testWidgets('an owned row with no word from the app draws none', (
+      tester,
+    ) async {
+      await pumpRow(tester, item('1'), isOwned: true, ownedLabel: null);
+
+      expect(find.text('In your collection'), findsNothing);
+    });
+
+    testWidgets('a level draws the source\'s own note', (tester) async {
+      await pumpRow(tester, level('2'));
+
+      expect(find.text('Everything on it'), findsOneWidget);
+    });
+
+    testWidgets('an item row does not draw the note', (tester) async {
+      await pumpRow(
+        tester,
+        catalogEntry(
+          id: '1',
+          title: 'An item',
+          summary: 'A release date',
+          links: [catalogLink(href: '/1.epub')],
+        ),
+      );
+
+      expect(find.text('A release date'), findsNothing);
+    });
+
+    testWidgets('a subject the source published a way out for is tappable', (
+      tester,
+    ) async {
+      final opened = <String>[];
+      final entry = catalogEntry(
+        id: '1',
+        title: 'An item',
+        subjects: [catalogSubject('Fiction')],
+        links: [
+          catalogLink(href: '/1.epub'),
+          catalogLink(
+            href: '/fiction',
+            rel: CatalogLinkRel.related,
+            title: 'More Fiction',
+          ),
+        ],
+      );
+      await pumpRow(tester, entry, onWayOut: (link) => opened.add(link.href));
+
+      await tester.tap(find.text('Fiction'));
+      expect(opened, ['/fiction']);
+    });
+  });
+
+  group('acquisition state', () {
+    testWidgets('a transfer in flight draws its progress', (tester) async {
+      await pumpRow(tester, item('1'), status: acquiring(0.4));
+
+      expect(find.byType(CircularProgressIndicator), findsWidgets);
+    });
+
+    testWidgets('a failed transfer offers a retry', (tester) async {
+      var retried = 0;
+      await pumpRow(
+        tester,
+        item('1'),
+        status: acquireFailed,
+        onRetry: () => retried++,
+      );
+
+      await tester.tap(find.byIcon(Icons.refresh_rounded));
+      expect(retried, 1);
+    });
+  });
+
+  testWidgets('the row reaches the source for nothing but its own fields', (
+    tester,
+  ) async {
+    // The address the row is drawn from never leaves this widget: the link-out
+    // decision is the body's, and the row only draws what it is told.
+    await pumpRow(tester, level('2', href: source));
+
+    expect(find.text('A shelf'), findsOneWidget);
+  });
+}
