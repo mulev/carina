@@ -73,7 +73,7 @@ class AppVariables {
     return AppVariables._({
       'app_name': appName,
       'display_name': displayName,
-      'description': args.option('description')!,
+      'description': _description(args.option('description')!),
       'org': org,
       'organization': holder,
       // Lowercase throughout: carina.yaml's reverse-DNS rule rejects the
@@ -250,6 +250,20 @@ class AppVariables {
     if (!RegExp(r'^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$').hasMatch(raw)) {
       throw InvalidAppInput(
         '"$raw" is not a reverse-DNS organization, e.g. com.example.',
+      );
+    }
+    return raw;
+  }
+
+  /// The description lands inside a double-quoted YAML scalar in both
+  /// `pubspec.yaml` and `carina.yaml`, so a colon is fine and the two
+  /// characters that would close or escape that scalar are not. Mustache
+  /// cannot escape them, and a generated app whose pubspec does not parse is
+  /// worse than a rejected flag.
+  static String _description(String raw) {
+    if (raw.contains('"') || raw.contains(r'\')) {
+      throw InvalidAppInput(
+        'A description cannot carry a double quote or a backslash: $raw',
       );
     }
     return raw;

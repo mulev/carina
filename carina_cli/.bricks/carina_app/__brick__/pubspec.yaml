@@ -1,5 +1,5 @@
 name: {{{app_name}}}
-description: {{{description}}}
+description: "{{{description}}}"
 publish_to: none
 version: 0.1.0+1
 {{#has_repository}}repository: {{{repository}}}

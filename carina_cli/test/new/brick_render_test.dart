@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:test/test.dart';
+import 'package:yaml/yaml.dart';
 
 import '../helpers/render_brick.dart';
 
@@ -205,6 +206,20 @@ void main() {
       allOf(contains('carina_shots: ^'), contains('flutter_driver:')),
       reason: 'the scaffolded capture entrypoints would not compile',
     );
+  });
+
+  test('a description with a colon still renders parseable YAML', () async {
+    const description = 'Reference app: a garden, not a bookshelf.';
+    final app = await renderBrick(['demo_app', '--description', description]);
+
+    final pubspec =
+        loadYaml(File('${app.path}/pubspec.yaml').readAsStringSync())
+            as YamlMap;
+    final carinaYaml =
+        loadYaml(File('${app.path}/carina.yaml').readAsStringSync()) as YamlMap;
+
+    expect(pubspec['description'], description);
+    expect((carinaYaml['app'] as YamlMap)['description'], description);
   });
 
   test('every declared brick variable is wired into a template', () {

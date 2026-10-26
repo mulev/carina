@@ -73,6 +73,22 @@ void main() {
       expect(vars['repository'], 'https://github.com/example/my_app');
       expect(vars['homepage'], 'https://github.com/example/my_app');
     });
+
+    test('a description with a colon is kept verbatim', () {
+      final vars = _map(['my_app', '--description', 'A garden: not a shelf.']);
+
+      expect(vars['description'], 'A garden: not a shelf.');
+    });
+
+    for (final bad in ['A "quoted" app.', r'A back\slash app.']) {
+      test('rejects the description $bad', () {
+        expect(
+          () => _vars(['my_app', '--description', bad]),
+          throwsA(isA<InvalidAppInput>()),
+          reason: 'the generated YAML double-quotes the description',
+        );
+      });
+    }
   });
 
   group('platforms', () {
