@@ -1,0 +1,10 @@
+# Flutter's gen-l10n, run on every build and test because pubspec sets
+# `generate: true`. The output lands beside the ARBs, in lib/l10n.
+#
+# Carina's own strings are a separate set with a separate class — see
+# CarinaLocalizations. Keys here are this app's; never start one with a carina
+# facet prefix.
+arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations

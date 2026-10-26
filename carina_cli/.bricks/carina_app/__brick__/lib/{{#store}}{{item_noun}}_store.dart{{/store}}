@@ -1,0 +1,66 @@
+import 'dart:async';
+
+import 'package:carina/items.dart';
+import 'package:path/path.dart' as p;
+import 'package:sqflite/sqflite.dart';
+
+import '{{{item_noun}}}.dart';
+
+CarinaItemStore<{{{item_label}}}>? _store;
+
+/// The open store, or null before [open{{{item_label}}}Store] has run — a
+/// widget test mounts the collection screen without a database behind it.
+CarinaItemStore<{{{item_label}}}>? get {{{item_noun}}}Store => _store;
+
+/// Opens the database behind the collection.
+///
+/// Registered with carina as a service, so it is live before the first frame
+/// and rolled back if a later registration fails.
+Future<void> open{{{item_label}}}Store() async {
+  _store = SqfliteItemStore<{{{item_label}}}>(
+    factory: databaseFactory,
+    path: p.join(await getDatabasesPath(), '{{{item_noun_plural}}}.db'),
+    schema: ItemSchema(appColumns: [ItemColumn('note', ItemColumnType.text)]),
+    codec: const {{{item_label}}}Codec(),
+  );
+}
+
+/// Closes it again. Carina's rollback is synchronous, so the close runs
+/// detached — the process is coming down either way.
+void close{{{item_label}}}Store() {
+  _store?.close().ignore();
+  _store = null;
+}
+
+/// Turns a {{{item_noun}}} into a row and back.
+///
+/// Carina's seven contract columns plus this app's `note`. Add a column to
+/// [open{{{item_label}}}Store]'s schema and to both methods here together.
+class {{{item_label}}}Codec implements ItemRowCodec<{{{item_label}}}> {
+  /// Creates the codec.
+  const {{{item_label}}}Codec();
+
+  @override
+  {{{item_label}}} fromRow(Map<String, Object?> row) => {{{item_label}}}(
+    id: row['id']! as String,
+    title: row['title']! as String,
+    subtitle: row['subtitle'] as String?,
+    addedAt: DateTime.fromMillisecondsSinceEpoch(row['addedAt']! as int),
+    openedAt: row['openedAt'] == null
+        ? null
+        : DateTime.fromMillisecondsSinceEpoch(row['openedAt']! as int),
+    note: (row['note'] as String?) ?? '',
+  );
+
+  @override
+  Map<String, Object?> toRow({{{item_label}}} item) => {
+    'id': item.id,
+    'title': item.title,
+    'subtitle': item.subtitle,
+    'cover': null,
+    'kind': item.kind.id,
+    'addedAt': item.addedAt.millisecondsSinceEpoch,
+    'openedAt': item.openedAt?.millisecondsSinceEpoch,
+    'note': item.note,
+  };
+}
