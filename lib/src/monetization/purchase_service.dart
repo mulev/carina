@@ -13,7 +13,7 @@ import 'purchase_store.dart';
 ///
 /// The donor's state machine, with the singleton taken out: the store, the
 /// entitlement and the config all arrive through the constructor, which is
-/// what makes it testable and what removes every `kDebugMode` branch — the
+/// what makes it testable and what removes every debug-gated branch — the
 /// forced outcomes are config a release build never sets, not a debug mode the
 /// framework checks for.
 ///

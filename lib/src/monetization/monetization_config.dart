@@ -59,8 +59,9 @@ class PaywallFeature {
 /// Everything a framework cannot know: which strategy, which product ids, what
 /// the purchase buys. The five override fields are configuration rather than
 /// debug state, which is what lets the facet read them unconditionally and
-/// keeps `kDebugMode` out of it entirely — a release build simply never sets
-/// them, while the debug overlay and the test suites set them the same way.
+/// keeps every debug-mode check out of it entirely — a release build simply
+/// never sets them, while the debug overlay and the test suites set them the
+/// same way.
 @immutable
 class MonetizationConfig {
   /// Declares an app's monetization. Every field has a default, and the
