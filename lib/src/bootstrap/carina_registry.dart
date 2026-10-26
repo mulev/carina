@@ -5,7 +5,7 @@ final class CarinaRegistration {
   const CarinaRegistration({
     required this.id,
     required this.apply,
-    required this.rollback,
+    this.rollback,
   });
 
   /// Stable name — returned when this registration is the one that failed.
@@ -15,7 +15,8 @@ final class CarinaRegistration {
   final Future<void> Function() apply;
 
   /// Takes it back down, so a later failure leaves nothing half-registered.
-  final void Function() rollback;
+  /// Null for a subsystem with no teardown — the undo pass skips it.
+  final void Function()? rollback;
 }
 
 /// Tier 3 of the override model: the subsystems an app brings up before its
@@ -45,7 +46,7 @@ abstract final class CarinaRegistry {
         for (final done in applied.reversed) {
           // A rollback that throws must not strand the rollbacks behind it.
           try {
-            done.rollback();
+            done.rollback?.call();
           } on Object catch (_) {}
         }
         onError?.call(registration.id, error, stack);

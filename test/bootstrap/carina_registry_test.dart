@@ -116,5 +116,24 @@ void main() {
         'rollback:a',
       ]);
     });
+
+    test(
+      'one with no rollback registers, and the undo pass skips it',
+      () async {
+        final log = <String>[];
+
+        final failed = await CarinaRegistry.register([
+          CarinaRegistration(
+            id: 'no_teardown',
+            apply: () async => log.add('apply:no_teardown'),
+          ),
+          _recording('b', log),
+          _recording('c', log, failWith: StateError('boom')),
+        ]);
+
+        expect(failed, 'c');
+        expect(log, ['apply:no_teardown', 'apply:b', 'apply:c', 'rollback:b']);
+      },
+    );
   });
 }
