@@ -15,19 +15,14 @@ const _epub = ItemKind(id: 'epub', displayName: 'EPUB');
 
 /// A runner that reports what the test told it to, without isolates or disk.
 class _StubRunner implements ItemProcessingRunner {
-  _StubRunner({
-    required this.documentsPath,
-    this.outcome = const ProcessedMetadata(),
-    this.storedPath = 'items/1_book.epub',
-    this.contentHash = 'hash-1',
-  });
+  _StubRunner({required this.documentsPath});
 
   @override
   final String documentsPath;
 
-  ProcessingOutcome outcome;
-  String? storedPath;
-  String? contentHash;
+  ProcessingOutcome outcome = const ProcessedMetadata();
+  String? storedPath = 'items/1_book.epub';
+  String? contentHash = 'hash-1';
   final calls = <String>[];
 
   @override

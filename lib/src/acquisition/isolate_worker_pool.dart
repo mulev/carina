@@ -118,12 +118,11 @@ class IsolateWorkerPool<J, R> {
     _controllers[jobId] = controller;
 
     final worker = _pickLeastBusy();
+    _jobOwners[jobId] = worker;
     worker
       ..pendingJobs += 1
-      ..jobsHandled += 1;
-    _jobOwners[jobId] = worker;
-
-    worker.sendPort!.send([jobId, 'job', job]);
+      ..jobsHandled += 1
+      ..sendPort!.send([jobId, 'job', job]);
     return JobHandle<R>(jobId, controller.stream);
   }
 
