@@ -35,8 +35,24 @@ import 'package:carina/design_system.dart';
 import 'package:carina/collection.dart';
 ```
 
-The bootstrap entry point `runCarina()` and the `CarinaConfig` override surface
-are not landed yet. Until they are, the import paths are the whole public API.
+An app's entry point is one call, and the config it passes:
+
+```dart
+import 'package:carina/carina.dart';
+
+void main() => runCarina(
+  CarinaConfig(
+    appId: 'dev.madbunnies.fablum',
+    appName: 'Fablum',
+    slots: CarinaSlots(home: (context) => const HomeScreen()),
+  ),
+);
+```
+
+That boots the binding, the orientation lock, the error surface, the services
+you register and the startup trace, then mounts the shell behind a splash gate.
+[`docs/02-architecture/bootstrap.md`](docs/02-architecture/bootstrap.md)
+describes the order and the five ways an app overrides it.
 
 ## Docs
 

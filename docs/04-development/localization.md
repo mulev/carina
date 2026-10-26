@@ -35,6 +35,7 @@ already translated.
 | `commonUnknown` | Unknown | stand-in for a missing item title or subtitle |
 | `commonGotIt` | Got it | the dismiss action on a guidance note or help tip |
 | `commonDownloadFailedRetry` | Download failed. Double tap to retry. | screen-reader label on a failed download |
+| `bootstrapErrorSurfaceMessage` | Something went wrong. Please try again. | the release-build error surface the shell renders for a widget that failed to build |
 
 Everything else is the app's. Product names, onboarding copy, anything that
 says what *your* app is — carina has no opinion on those and no key for them.
@@ -87,9 +88,9 @@ screen.
 > single carina facet that owns the string. An app must not start its own keys
 > with any of those prefixes.
 
-Reserved: `common`, `collection`, `items`, `acquisition`, `catalog`, `opds`,
-`viewer`, `monetization`, `guidance`, `help`, `debug`, `layout`, `images`,
-`services`, `observability`, `utils`.
+Reserved: `common`, `bootstrap`, `collection`, `items`, `acquisition`,
+`catalog`, `opds`, `viewer`, `monetization`, `guidance`, `help`, `debug`,
+`layout`, `images`, `services`, `observability`, `utils`.
 
 Dart symbols cannot collide here — two generated classes, two files, two
 lookups. ARB keys collide semantically instead: nothing stops an app from
