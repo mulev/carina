@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:relevance="http://a9.com/-/opensearch/extensions/relevance/1.0/">
+<id>http://www.gutenberg.org/ebooks/79733.opds</id>
+<updated>2026-10-11T21:42:12Z</updated>
+<title>Pages mystiques by Séverine</title>
+<subtitle>Free eBooks since 1971.</subtitle>
+<author>
+<name>Project Gutenberg</name>
+<uri>https://www.gutenberg.org</uri>
+<email>webmaster@gutenberg.org</email>
+</author>
+<icon>https://www.gutenberg.org/gutenberg/favicon.ico</icon>
+<link rel="search" type="application/opensearchdescription+xml" title="Project Gutenberg Catalog Search" href="https://www.gutenberg.org/catalog/osd-books.xml"/>
+<link rel="self" title="This Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks/79733.opds"/>
+<link rel="alternate" type="text/html" title="HTML Page" href="/ebooks/79733"/>
+<link rel="start" title="Start Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks.opds/"/>
+<opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+<opensearch:startIndex>1</opensearch:startIndex>
+<entry>
+<updated>2026-10-11T21:42:12Z</updated>
+<title>Pages mystiques</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition had all images removed.</p>
+<p>
+Title:
+Pages mystiques
+</p>
+<p>
+Original Publication:
+Paris: H. Simonis Empis, 1895.
+</p>
+<p>
+Contents:
+La Pitié -- La Blouse et la Soutane -- Le Maître d'école -- La terre -- Berceuse pour les vieux -- Le droit du supplicié -- L'adoption de «Mardi-Gras» -- Campagne -- L'ami des pauvres -- Au repos du mineur! -- L'âme des choses -- Les petits poitrinaires -- Notre-Dame de Bon-Secours -- La jambe de bois -- Le petit squelette -- En pays latin -- Une audience de Léon XIII: I. Chez le Souverain Pontife. II. De Paris au Vatican -- Les noix -- Le copain de Vallès -- La chanson de la Mute -- L'hymne à la bûche -- Les créanciers de Jésus -- La revue de Saint Sylvestre -- Pour la mort! -- Ma maison -- Les espoirs -- Loin -- La grande amie -- Frontière -- La Croix-Rousse -- Les rédempteurs -- Autour d'un problème: L'enfant du Temple. I. L'évasion. II. Naundorff. III. Le «vrai Roy». IV. La fin d'un prétendant. A la recherche de Louis XVII -- Fais ce que dois -- Le Christ aux mineurs -- Poupiou d'un sou -- Victimes -- Le miracle de San' Tonio -- Automne -- La boîte à musique -- La Fête des Morts -- Le voile de Véronique.
+</p>
+<p>
+Credits:
+Laurent Vogel and the Online Distributed Proofreading Team at https:<a href="//www.pgdp.net">//www.pgdp.net</a> (This file was produced from images generously made available by the Bibliothèque nationale de France (BnF/Gallica))
+</p>
+<p>Author: Séverine, 1855-1929</p>
+<p>EBook No.: 79733</p>
+<p>Published: Oct 5, 2026</p>
+<p>Downloads: 1344</p>
+<p>Language: French</p>
+<p>Subject: French essays</p>
+<p>LoCC: Language and Literatures: Romance literatures: French, Italian, Spanish, Portuguese</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:79733:2</id>
+<published>2026-10-05T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<author>
+<name>Séverine</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="French essays"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PQ" label="Language and Literatures: Romance literatures: French, Italian, Spanish, Portuguese"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>fr</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers, no images)" length="360412" href="https://www.gutenberg.org/ebooks/79733.epub.noimages"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/79733/pg79733.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/79733/pg79733.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/57632.opds" title="By Séverine…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/17706.opds" title="On French essays…"/>
+</entry>
+<entry>
+<updated>2026-10-11T21:42:12Z</updated>
+<title>Pages mystiques</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition has images.</p>
+<p>
+Title:
+Pages mystiques
+</p>
+<p>
+Original Publication:
+Paris: H. Simonis Empis, 1895.
+</p>
+<p>
+Contents:
+La Pitié -- La Blouse et la Soutane -- Le Maître d'école -- La terre -- Berceuse pour les vieux -- Le droit du supplicié -- L'adoption de «Mardi-Gras» -- Campagne -- L'ami des pauvres -- Au repos du mineur! -- L'âme des choses -- Les petits poitrinaires -- Notre-Dame de Bon-Secours -- La jambe de bois -- Le petit squelette -- En pays latin -- Une audience de Léon XIII: I. Chez le Souverain Pontife. II. De Paris au Vatican -- Les noix -- Le copain de Vallès -- La chanson de la Mute -- L'hymne à la bûche -- Les créanciers de Jésus -- La revue de Saint Sylvestre -- Pour la mort! -- Ma maison -- Les espoirs -- Loin -- La grande amie -- Frontière -- La Croix-Rousse -- Les rédempteurs -- Autour d'un problème: L'enfant du Temple. I. L'évasion. II. Naundorff. III. Le «vrai Roy». IV. La fin d'un prétendant. A la recherche de Louis XVII -- Fais ce que dois -- Le Christ aux mineurs -- Poupiou d'un sou -- Victimes -- Le miracle de San' Tonio -- Automne -- La boîte à musique -- La Fête des Morts -- Le voile de Véronique.
+</p>
+<p>
+Credits:
+Laurent Vogel and the Online Distributed Proofreading Team at https:<a href="//www.pgdp.net">//www.pgdp.net</a> (This file was produced from images generously made available by the Bibliothèque nationale de France (BnF/Gallica))
+</p>
+<p>Author: Séverine, 1855-1929</p>
+<p>EBook No.: 79733</p>
+<p>Published: Oct 5, 2026</p>
+<p>Downloads: 1344</p>
+<p>Language: French</p>
+<p>Subject: French essays</p>
+<p>LoCC: Language and Literatures: Romance literatures: French, Italian, Spanish, Portuguese</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:79733:3</id>
+<published>2026-10-05T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<author>
+<name>Séverine</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="French essays"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PQ" label="Language and Literatures: Romance literatures: French, Italian, Spanish, Portuguese"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>fr</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB3 (E-readers incl. Send-to-Kindle)" length="712846" href="https://www.gutenberg.org/ebooks/79733.epub3.images"/>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers)" length="712650" href="https://www.gutenberg.org/ebooks/79733.epub.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindles (kf8)" length="1137448" href="https://www.gutenberg.org/ebooks/79733.kf8.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Older Kindles" length="1090910" href="https://www.gutenberg.org/ebooks/79733.kindle.images"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/79733/pg79733.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/79733/pg79733.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/57632.opds" title="By Séverine…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/17706.opds" title="On French essays…"/>
+</entry>
+</feed>

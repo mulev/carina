@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:relevance="http://a9.com/-/opensearch/extensions/relevance/1.0/">
+<id>http://www.gutenberg.org/ebooks/77117.opds</id>
+<updated>2026-10-13T20:14:53Z</updated>
+<title>The Watsons by Jane Austen, Francis Brown, and Edith C. Hubback</title>
+<subtitle>Free eBooks since 1971.</subtitle>
+<author>
+<name>Project Gutenberg</name>
+<uri>https://www.gutenberg.org</uri>
+<email>webmaster@gutenberg.org</email>
+</author>
+<icon>https://www.gutenberg.org/gutenberg/favicon.ico</icon>
+<link rel="search" type="application/opensearchdescription+xml" title="Project Gutenberg Catalog Search" href="https://www.gutenberg.org/catalog/osd-books.xml"/>
+<link rel="self" title="This Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks/77117.opds"/>
+<link rel="alternate" type="text/html" title="HTML Page" href="/ebooks/77117"/>
+<link rel="start" title="Start Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks.opds/"/>
+<opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+<opensearch:startIndex>1</opensearch:startIndex>
+<entry>
+<updated>2026-10-13T20:14:53Z</updated>
+<title>The Watsons</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition had all images removed.</p>
+<p>
+Title:
+The Watsons
+</p>
+<p>
+Original Publication:
+London: Elkin Mathews &amp; Marrot Ltd., 1928.
+</p>
+<p>
+Note:
+Wikipedia page about this book: https:<a href="//en.wikipedia.org/wiki/The_Watsons">//en.wikipedia.org/wiki/The_Watsons</a>
+</p>
+<p>
+Note:
+An unfinished novel by Jane Austen "completed in accordance with her intentions by Edith (her great grand-niece) and Francis Brown."
+</p>
+<p>
+Credits:
+Carla Foust, Mary Glenn Krause, University of California, Jane Austen Books and the Online Distributed Proofreading Team at https:<a href="//www.pgdp.net">//www.pgdp.net</a> (This book was produced from images made available by the HathiTrust Digital Library.)
+</p>
+<p>
+Summary:
+The Watsons is an abandoned novel by Jane Austen, probably begun about 1803. There have been a number of arguments advanced as to why she did not complete it, and other authors have since attempted the task. A continuation by Austen's niece was published in 1850. The manuscript fragment itself was published in 1871. Further completions and adaptations of the story have continued to the present day. (This summary is from Wikipedia.)
+</p>
+<p>Author: Austen, Jane, 1775-1817</p><p>Author: Brown, Francis, 1874-1955</p><p>Author: Hubback, Edith C. (Edith Charlotte), 1876-1945</p>
+<p>EBook No.: 77117</p>
+<p>Published: Oct 24, 2025</p>
+<p>Downloads: 570</p>
+<p>Language: English</p>
+<p>Subject: England -- Social life and customs -- 19th century -- Fiction</p><p>Subject: Young women -- Fiction</p><p>Subject: Love stories</p><p>Subject: Sisters -- Fiction</p><p>Subject: Mate selection -- Fiction</p><p>Subject: Families -- Fiction</p>
+<p>LoCC: Language and Literatures: English literature</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:77117:2</id>
+<published>2025-10-24T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<author>
+<name>Hubback, Edith C. (Edith Charlotte)</name>
+</author>
+<author>
+<name>Brown, Francis</name>
+</author>
+<author>
+<name>Austen, Jane</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="England -- Social life and customs -- 19th century -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Young women -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Love stories"/><category scheme="http://purl.org/dc/terms/LCSH" term="Sisters -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Mate selection -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Families -- Fiction"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PR" label="Language and Literatures: English literature"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>en</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers, no images)" length="259060" href="https://www.gutenberg.org/ebooks/77117.epub.noimages"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/77117/pg77117.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/77117/pg77117.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/68.opds" title="By Austen, Jane…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/58747.opds" title="By Brown, Francis…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/55439.opds" title="By Hubback, Edith C. (Edith Charlotte)…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/104.opds" title="On England -- Social life and customs -- 19th century -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2481.opds" title="On Young women -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2487.opds" title="On Love stories…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2489.opds" title="On Sisters -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2545.opds" title="On Mate selection -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/11115.opds" title="On Families -- Fiction…"/>
+</entry>
+<entry>
+<updated>2026-10-13T20:14:53Z</updated>
+<title>The Watsons</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition has images.</p>
+<p>
+Title:
+The Watsons
+</p>
+<p>
+Original Publication:
+London: Elkin Mathews &amp; Marrot Ltd., 1928.
+</p>
+<p>
+Note:
+Wikipedia page about this book: https:<a href="//en.wikipedia.org/wiki/The_Watsons">//en.wikipedia.org/wiki/The_Watsons</a>
+</p>
+<p>
+Note:
+An unfinished novel by Jane Austen "completed in accordance with her intentions by Edith (her great grand-niece) and Francis Brown."
+</p>
+<p>
+Credits:
+Carla Foust, Mary Glenn Krause, University of California, Jane Austen Books and the Online Distributed Proofreading Team at https:<a href="//www.pgdp.net">//www.pgdp.net</a> (This book was produced from images made available by the HathiTrust Digital Library.)
+</p>
+<p>
+Summary:
+The Watsons is an abandoned novel by Jane Austen, probably begun about 1803. There have been a number of arguments advanced as to why she did not complete it, and other authors have since attempted the task. A continuation by Austen's niece was published in 1850. The manuscript fragment itself was published in 1871. Further completions and adaptations of the story have continued to the present day. (This summary is from Wikipedia.)
+</p>
+<p>Author: Austen, Jane, 1775-1817</p><p>Author: Brown, Francis, 1874-1955</p><p>Author: Hubback, Edith C. (Edith Charlotte), 1876-1945</p>
+<p>EBook No.: 77117</p>
+<p>Published: Oct 24, 2025</p>
+<p>Downloads: 570</p>
+<p>Language: English</p>
+<p>Subject: England -- Social life and customs -- 19th century -- Fiction</p><p>Subject: Young women -- Fiction</p><p>Subject: Love stories</p><p>Subject: Sisters -- Fiction</p><p>Subject: Mate selection -- Fiction</p><p>Subject: Families -- Fiction</p>
+<p>LoCC: Language and Literatures: English literature</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:77117:3</id>
+<published>2025-10-24T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<author>
+<name>Hubback, Edith C. (Edith Charlotte)</name>
+</author>
+<author>
+<name>Brown, Francis</name>
+</author>
+<author>
+<name>Austen, Jane</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="England -- Social life and customs -- 19th century -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Young women -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Love stories"/><category scheme="http://purl.org/dc/terms/LCSH" term="Sisters -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Mate selection -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Families -- Fiction"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PR" label="Language and Literatures: English literature"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>en</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB3 (E-readers incl. Send-to-Kindle)" length="412080" href="https://www.gutenberg.org/ebooks/77117.epub3.images"/>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers)" length="409535" href="https://www.gutenberg.org/ebooks/77117.epub.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindles (kf8)" length="735937" href="https://www.gutenberg.org/ebooks/77117.kf8.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Older Kindles" length="701651" href="https://www.gutenberg.org/ebooks/77117.kindle.images"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/77117/pg77117.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/77117/pg77117.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/68.opds" title="By Austen, Jane…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/58747.opds" title="By Brown, Francis…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/55439.opds" title="By Hubback, Edith C. (Edith Charlotte)…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/104.opds" title="On England -- Social life and customs -- 19th century -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2481.opds" title="On Young women -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2487.opds" title="On Love stories…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2489.opds" title="On Sisters -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2545.opds" title="On Mate selection -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/11115.opds" title="On Families -- Fiction…"/>
+</entry>
+</feed>

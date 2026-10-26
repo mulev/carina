@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:relevance="http://a9.com/-/opensearch/extensions/relevance/1.0/">
+<id>http://www.gutenberg.org/ebooks/79657.opds</id>
+<updated>2026-10-11T21:42:28Z</updated>
+<title>L'homme stupide by Charles Richet</title>
+<subtitle>Free eBooks since 1971.</subtitle>
+<author>
+<name>Project Gutenberg</name>
+<uri>https://www.gutenberg.org</uri>
+<email>webmaster@gutenberg.org</email>
+</author>
+<icon>https://www.gutenberg.org/gutenberg/favicon.ico</icon>
+<link rel="search" type="application/opensearchdescription+xml" title="Project Gutenberg Catalog Search" href="https://www.gutenberg.org/catalog/osd-books.xml"/>
+<link rel="self" title="This Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks/79657.opds"/>
+<link rel="alternate" type="text/html" title="HTML Page" href="/ebooks/79657"/>
+<link rel="start" title="Start Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks.opds/"/>
+<opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+<opensearch:startIndex>1</opensearch:startIndex>
+<entry>
+<updated>2026-10-11T21:42:28Z</updated>
+<title>L'homme stupide</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition had all images removed.</p>
+<p>
+LoC No.:
+19016727
+</p>
+<p>
+Title:
+L'homme stupide
+</p>
+<p>
+Original Publication:
+Paris: Ernest Flammarion, 1919.
+</p>
+<p>
+Credits:
+Laurent Vogel, Pierre Lacaze and the Online Distributed Proofreading Team at https:<a href="//www.pgdp.net">//www.pgdp.net</a> (This book was produced from scanned images of public domain material from the Google Books project.)
+</p>
+<p>Author: Richet, Charles, 1850-1935</p>
+<p>EBook No.: 79657</p>
+<p>Published: Sep 26, 2026</p>
+<p>Downloads: 1289</p>
+<p>Language: French</p>
+<p>Subject: Superstition</p><p>Subject: War</p><p>Subject: Mental efficiency</p>
+<p>LoCC: Philosophy, Psychology, Religion: Psychology, Philosophy, Psychoanalysis</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:79657:2</id>
+<published>2026-09-26T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<author>
+<name>Richet, Charles</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Superstition"/><category scheme="http://purl.org/dc/terms/LCSH" term="War"/><category scheme="http://purl.org/dc/terms/LCSH" term="Mental efficiency"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="BF" label="Philosophy, Psychology, Religion: Psychology, Philosophy, Psychoanalysis"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>fr</dcterms:language>
+<dcterms:identifier>urn:lccn:19016727</dcterms:identifier>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers, no images)" length="197521" href="https://www.gutenberg.org/ebooks/79657.epub.noimages"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/79657/pg79657.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/79657/pg79657.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/38684.opds" title="By Richet, Charles…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/562.opds" title="On Superstition…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/4862.opds" title="On War…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/7958.opds" title="On Mental efficiency…"/>
+</entry>
+<entry>
+<updated>2026-10-11T21:42:28Z</updated>
+<title>L'homme stupide</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition has images.</p>
+<p>
+LoC No.:
+19016727
+</p>
+<p>
+Title:
+L'homme stupide
+</p>
+<p>
+Original Publication:
+Paris: Ernest Flammarion, 1919.
+</p>
+<p>
+Credits:
+Laurent Vogel, Pierre Lacaze and the Online Distributed Proofreading Team at https:<a href="//www.pgdp.net">//www.pgdp.net</a> (This book was produced from scanned images of public domain material from the Google Books project.)
+</p>
+<p>Author: Richet, Charles, 1850-1935</p>
+<p>EBook No.: 79657</p>
+<p>Published: Sep 26, 2026</p>
+<p>Downloads: 1289</p>
+<p>Language: French</p>
+<p>Subject: Superstition</p><p>Subject: War</p><p>Subject: Mental efficiency</p>
+<p>LoCC: Philosophy, Psychology, Religion: Psychology, Philosophy, Psychoanalysis</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:79657:3</id>
+<published>2026-09-26T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<author>
+<name>Richet, Charles</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Superstition"/><category scheme="http://purl.org/dc/terms/LCSH" term="War"/><category scheme="http://purl.org/dc/terms/LCSH" term="Mental efficiency"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="BF" label="Philosophy, Psychology, Religion: Psychology, Philosophy, Psychoanalysis"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>fr</dcterms:language>
+<dcterms:identifier>urn:lccn:19016727</dcterms:identifier>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB3 (E-readers incl. Send-to-Kindle)" length="189794" href="https://www.gutenberg.org/ebooks/79657.epub3.images"/>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers)" length="221342" href="https://www.gutenberg.org/ebooks/79657.epub.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindles (kf8)" length="283076" href="https://www.gutenberg.org/ebooks/79657.kf8.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Older Kindles" length="245787" href="https://www.gutenberg.org/ebooks/79657.kindle.images"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/79657/pg79657.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/79657/pg79657.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/38684.opds" title="By Richet, Charles…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/562.opds" title="On Superstition…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/4862.opds" title="On War…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/7958.opds" title="On Mental efficiency…"/>
+</entry>
+</feed>

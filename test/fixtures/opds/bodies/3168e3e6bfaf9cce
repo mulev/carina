@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:relevance="http://a9.com/-/opensearch/extensions/relevance/1.0/">
+<id>http://www.gutenberg.org/ebooks/79741.opds</id>
+<updated>2026-10-11T21:42:09Z</updated>
+<title>Adorable Clio by Jean Giraudoux</title>
+<subtitle>Free eBooks since 1971.</subtitle>
+<author>
+<name>Project Gutenberg</name>
+<uri>https://www.gutenberg.org</uri>
+<email>webmaster@gutenberg.org</email>
+</author>
+<icon>https://www.gutenberg.org/gutenberg/favicon.ico</icon>
+<link rel="search" type="application/opensearchdescription+xml" title="Project Gutenberg Catalog Search" href="https://www.gutenberg.org/catalog/osd-books.xml"/>
+<link rel="self" title="This Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks/79741.opds"/>
+<link rel="alternate" type="text/html" title="HTML Page" href="/ebooks/79741"/>
+<link rel="start" title="Start Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks.opds/"/>
+<opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+<opensearch:startIndex>1</opensearch:startIndex>
+<entry>
+<updated>2026-10-11T21:42:09Z</updated>
+<title>Adorable Clio</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition had all images removed.</p>
+<p>
+Title:
+Adorable Clio
+</p>
+<p>
+Edition:
+Neuvième édition.
+</p>
+<p>
+Original Publication:
+Paris :Émile-Paul frères, 1920.
+</p>
+<p>
+Credits:
+Laurent Vogel (This file was produced from images generously made available by The Internet Archive).
+</p>
+<p>Author: Giraudoux, Jean, 1882-1944</p>
+<p>EBook No.: 79741</p>
+<p>Published: Oct 7, 2026</p>
+<p>Downloads: 926</p>
+<p>Language: French</p>
+<p>Subject: World War, 1914-1918 -- Personal narratives, French</p>
+<p>LoCC: Language and Literatures: Romance literatures: French, Italian, Spanish, Portuguese</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:79741:2</id>
+<published>2026-10-07T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<author>
+<name>Giraudoux, Jean</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="World War, 1914-1918 -- Personal narratives, French"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PQ" label="Language and Literatures: Romance literatures: French, Italian, Spanish, Portuguese"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>fr</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers, no images)" length="195419" href="https://www.gutenberg.org/ebooks/79741.epub.noimages"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/79741/pg79741.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/79741/pg79741.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/51078.opds" title="By Giraudoux, Jean…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/8526.opds" title="On World War, 1914-1918 -- Personal narratives, French…"/>
+</entry>
+<entry>
+<updated>2026-10-11T21:42:09Z</updated>
+<title>Adorable Clio</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition has images.</p>
+<p>
+Title:
+Adorable Clio
+</p>
+<p>
+Edition:
+Neuvième édition.
+</p>
+<p>
+Original Publication:
+Paris :Émile-Paul frères, 1920.
+</p>
+<p>
+Credits:
+Laurent Vogel (This file was produced from images generously made available by The Internet Archive).
+</p>
+<p>Author: Giraudoux, Jean, 1882-1944</p>
+<p>EBook No.: 79741</p>
+<p>Published: Oct 7, 2026</p>
+<p>Downloads: 926</p>
+<p>Language: French</p>
+<p>Subject: World War, 1914-1918 -- Personal narratives, French</p>
+<p>LoCC: Language and Literatures: Romance literatures: French, Italian, Spanish, Portuguese</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:79741:3</id>
+<published>2026-10-07T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<author>
+<name>Giraudoux, Jean</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="World War, 1914-1918 -- Personal narratives, French"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PQ" label="Language and Literatures: Romance literatures: French, Italian, Spanish, Portuguese"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>fr</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB3 (E-readers incl. Send-to-Kindle)" length="342260" href="https://www.gutenberg.org/ebooks/79741.epub3.images"/>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers)" length="342455" href="https://www.gutenberg.org/ebooks/79741.epub.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindles (kf8)" length="639373" href="https://www.gutenberg.org/ebooks/79741.kf8.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Older Kindles" length="622730" href="https://www.gutenberg.org/ebooks/79741.kindle.images"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/79741/pg79741.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/79741/pg79741.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/51078.opds" title="By Giraudoux, Jean…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/8526.opds" title="On World War, 1914-1918 -- Personal narratives, French…"/>
+</entry>
+</feed>

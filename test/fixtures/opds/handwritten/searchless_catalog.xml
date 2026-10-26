@@ -1,0 +1,50 @@
+<!-- HAND-WRITTEN, NOT RECORDED. Both catalogs in the archive publish a
+     rel="search" link, so nobody ever captured a catalog without one (phase 17,
+     § Producing the endings M0 can show). This is a root feed with two ways in,
+     two books and no search service at all. There is no XML declaration on
+     purpose: one would have to precede this comment. It is deliberately outside
+     manifest.json: the manifest holds recordings only. Serve it with an
+     explicit `overrides:` entry and keep that comment on the test. -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:dcterms="http://purl.org/dc/terms/">
+  <id>https://ebooks.example.org/opds/</id>
+  <title>A catalog that cannot be searched</title>
+  <updated>2026-10-13T00:00:00Z</updated>
+  <link rel="self" href="https://ebooks.example.org/opds/"
+        type="application/atom+xml;profile=opds-catalog"/>
+  <link rel="start" href="https://ebooks.example.org/opds/"
+        type="application/atom+xml;profile=opds-catalog"/>
+  <entry>
+    <id>https://ebooks.example.org/opds/novels/</id>
+    <title>Novels</title>
+    <updated>2026-10-13T00:00:00Z</updated>
+    <link href="https://ebooks.example.org/opds/novels/"
+          type="application/atom+xml;profile=opds-catalog"/>
+  </entry>
+  <entry>
+    <id>https://ebooks.example.org/opds/poetry/</id>
+    <title>Poetry</title>
+    <updated>2026-10-13T00:00:00Z</updated>
+    <link href="https://ebooks.example.org/opds/poetry/"
+          type="application/atom+xml;profile=opds-catalog"/>
+  </entry>
+  <entry>
+    <id>https://ebooks.example.org/books/1</id>
+    <title>A Room with a Window</title>
+    <author><name>Example, Ada</name></author>
+    <updated>2026-10-13T00:00:00Z</updated>
+    <dcterms:language>en</dcterms:language>
+    <link rel="http://opds-spec.org/acquisition/open-access"
+          href="https://ebooks.example.org/books/1.epub"
+          type="application/epub+zip" length="123456" title="EPUB"/>
+  </entry>
+  <entry>
+    <id>https://ebooks.example.org/books/2</id>
+    <title>The Second Shelf</title>
+    <author><name>Example, Bo</name></author>
+    <updated>2026-10-13T00:00:00Z</updated>
+    <dcterms:language>en</dcterms:language>
+    <link rel="http://opds-spec.org/acquisition/open-access"
+          href="https://ebooks.example.org/books/2.epub"
+          type="application/epub+zip" length="234567" title="EPUB"/>
+  </entry>
+</feed>

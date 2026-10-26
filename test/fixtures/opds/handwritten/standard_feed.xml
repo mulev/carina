@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"
+      xmlns:dcterms="http://purl.org/dc/terms/"
+      xmlns:opds="http://opds-spec.org/2010/catalog">
+
+  <id>http://example.com/catalog</id>
+  <title>Standard OPDS Catalog</title>
+  <updated>2024-01-01T00:00:00Z</updated>
+  <author>
+    <name>Example Publisher</name>
+  </author>
+
+  <!-- Entry 1: EPUB and PDF available -->
+  <entry>
+    <title>Sample Book One</title>
+    <id>urn:uuid:book-001</id>
+    <updated>2024-01-01T00:00:00Z</updated>
+    <author>
+      <name>John Doe</name>
+    </author>
+    <summary>A sample book for testing</summary>
+    <link rel="http://opds-spec.org/acquisition"
+          href="http://example.com/books/book1.epub"
+          type="application/epub+zip"/>
+    <link rel="http://opds-spec.org/acquisition"
+          href="http://example.com/books/book1.pdf"
+          type="application/pdf"/>
+    <link rel="http://opds-spec.org/image"
+          href="http://example.com/covers/book1.jpg"
+          type="image/jpeg"/>
+  </entry>
+
+  <!-- Entry 2: Only EPUB available -->
+  <entry>
+    <title>Sample Book Two</title>
+    <id>urn:uuid:book-002</id>
+    <updated>2024-01-01T00:00:00Z</updated>
+    <author>
+      <name>Jane Smith</name>
+    </author>
+    <summary>Another sample book for testing</summary>
+    <link rel="http://opds-spec.org/acquisition"
+          href="http://example.com/books/book2.epub"
+          type="application/epub+zip"/>
+    <link rel="http://opds-spec.org/image"
+          href="http://example.com/covers/book2.jpg"
+          type="image/jpeg"/>
+  </entry>
+
+  <!-- Entry 3: EPUB3 available -->
+  <entry>
+    <title>Sample Book Three</title>
+    <id>urn:uuid:book-003</id>
+    <updated>2024-01-01T00:00:00Z</updated>
+    <author>
+      <name>Bob Johnson</name>
+    </author>
+    <summary>A modern EPUB3 book</summary>
+    <link rel="http://opds-spec.org/acquisition"
+          href="http://example.com/books/book3.epub"
+          type="application/epub+zip;version=3"/>
+    <link rel="http://opds-spec.org/image"
+          href="http://example.com/covers/book3.jpg"
+          type="image/jpeg"/>
+  </entry>
+
+  <!-- Entry 4: Navigation entry (not a book) -->
+  <entry>
+    <title>Fiction Category</title>
+    <id>urn:uuid:category-fiction</id>
+    <updated>2024-01-01T00:00:00Z</updated>
+    <link rel="subsection"
+          href="http://example.com/catalog/fiction"
+          type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+  </entry>
+
+  <!-- Entry 5: Multiple EPUB variants -->
+  <entry>
+    <title>Sample Book Four</title>
+    <id>urn:uuid:book-004</id>
+    <updated>2024-01-01T00:00:00Z</updated>
+    <author>
+      <name>Alice Brown</name>
+    </author>
+    <summary>Book with multiple EPUB variants</summary>
+    <link rel="http://opds-spec.org/acquisition"
+          href="http://example.com/books/book4-epub3.epub"
+          type="application/epub+zip;version=3"/>
+    <link rel="http://opds-spec.org/acquisition"
+          href="http://example.com/books/book4-standard.epub"
+          type="application/epub+zip"/>
+    <link rel="http://opds-spec.org/acquisition"
+          href="http://example.com/books/book4-noimages.epub"
+          type="application/epub+zip"/>
+    <link rel="http://opds-spec.org/image"
+          href="http://example.com/covers/book4.jpg"
+          type="image/jpeg"/>
+  </entry>
+
+</feed>

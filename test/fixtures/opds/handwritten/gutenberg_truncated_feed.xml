@@ -1,0 +1,21 @@
+<!-- HAND-WRITTEN, NOT RECORDED. Every one of the 269 captured bodies parses;
+     nobody ever caught Project Gutenberg cutting a feed off mid-entry (phase
+     17, § Producing the endings M0 can show). This is an Atom feed truncated
+     inside its second entry, so no dialect can read it and the catalog ends on
+     the unreadable sentence. There is no XML declaration on purpose: one would
+     have to precede this comment, and the truncation below is meant to be the
+     only thing wrong with the document. It is deliberately outside
+     manifest.json: the manifest holds recordings only. Serve it with an
+     explicit `overrides:` entry and keep that comment on the test. -->
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>https://www.gutenberg.org/ebooks/search.opds/?sort_order=release_date</id>
+  <title>Latest</title>
+  <updated>2026-10-13T00:00:00Z</updated>
+  <entry>
+    <id>https://www.gutenberg.org/ebooks/79762</id>
+    <title>A book that arrived whole</title>
+    <updated>2026-10-13T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://www.gutenberg.org/ebooks/79763</id>
+    <title>A book the connection cut in half

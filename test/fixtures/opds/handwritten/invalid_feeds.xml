@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- This file contains various malformed XML for testing error handling -->
+
+<!-- INVALID_1: Unclosed tag -->
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>http://example.com/broken1</id>
+  <title>Broken Feed
+  <updated>2024-01-01T00:00:00Z</updated>
+</feed>

@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:dcterms="http://purl.org/dc/terms/">
+ <title>Series</title>
+ <id>cops:series</id>
+ <updated>2026-10-13T21:52:32+02:00</updated>
+ <icon>favicon.ico</icon>
+ <author>
+  <name>Didier Corbière</name>
+  <uri>https://atoll-digital-library.org</uri>
+  <email>contact@atoll-digital-library.org</email>
+ </author>
+ <link href="index.php" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="start" title="Home"/>
+ <link href="index.php?page=6" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="self"/>
+ <link href="feed.php?page=8" type="application/opensearchdescription+xml" rel="search" title="Search here"/>
+ <entry>
+  <title>Argow le pirate</title>
+  <updated>2026-10-13T21:52:32+02:00</updated>
+  <id>cops:series:3</id>
+  <content type="text">4 books</content>
+  <link href="index.php?page=7&amp;id=3" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link href="images/serie.png?v=1.1.3" type="image/png" rel="http://opds-spec.org/image/thumbnail"/>
+ </entry>
+ <entry>
+  <title>Contes d'Andersen</title>
+  <updated>2026-10-13T21:52:32+02:00</updated>
+  <id>cops:series:1</id>
+  <content type="text">8 books</content>
+  <link href="index.php?page=7&amp;id=1" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link href="images/serie.png?v=1.1.3" type="image/png" rel="http://opds-spec.org/image/thumbnail"/>
+ </entry>
+ <entry>
+  <title>Flamarande</title>
+  <updated>2026-10-13T21:52:32+02:00</updated>
+  <id>cops:series:16</id>
+  <content type="text">2 books</content>
+  <link href="index.php?page=7&amp;id=16" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link href="images/serie.png?v=1.1.3" type="image/png" rel="http://opds-spec.org/image/thumbnail"/>
+ </entry>
+ <entry>
+  <title>Heidi</title>
+  <updated>2026-10-13T21:52:32+02:00</updated>
+  <id>cops:series:18</id>
+  <content type="text">5 books</content>
+  <link href="index.php?page=7&amp;id=18" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link href="images/serie.png?v=1.1.3" type="image/png" rel="http://opds-spec.org/image/thumbnail"/>
+ </entry>
+ <entry>
+  <title>John Strobbins Le détective cambrioleur</title>
+  <updated>2026-10-13T21:52:32+02:00</updated>
+  <id>cops:series:13</id>
+  <content type="text">8 books</content>
+  <link href="index.php?page=7&amp;id=13" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link href="images/serie.png?v=1.1.3" type="image/png" rel="http://opds-spec.org/image/thumbnail"/>
+ </entry>
+ <entry>
+  <title>L'Auberge du Monde</title>
+  <updated>2026-10-13T21:52:32+02:00</updated>
+  <id>cops:series:12</id>
+  <content type="text">4 books</content>
+  <link href="index.php?page=7&amp;id=12" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link href="images/serie.png?v=1.1.3" type="image/png" rel="http://opds-spec.org/image/thumbnail"/>
+ </entry>
+ <entry>
+  <title>La Bohème tapageuse</title>
+  <updated>2026-10-13T21:52:32+02:00</updated>
+  <id>cops:series:11</id>
+  <content type="text">3 books</content>
+  <link href="index.php?page=7&amp;id=11" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link href="images/serie.png?v=1.1.3" type="image/png" rel="http://opds-spec.org/image/thumbnail"/>
+ </entry>
+ <entry>
+  <title>La Comédie humaine</title>
+  <updated>2026-10-13T21:52:32+02:00</updated>
+  <id>cops:series:4</id>
+  <content type="text">1 book</content>
+  <link href="index.php?page=7&amp;id=4" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link href="images/serie.png?v=1.1.3" type="image/png" rel="http://opds-spec.org/image/thumbnail"/>
+ </entry>
+ <entry>
+  <title>Laurence</title>
+  <updated>2026-10-13T21:52:32+02:00</updated>
+  <id>cops:series:17</id>
+  <content type="text">2 books</content>
+  <link href="index.php?page=7&amp;id=17" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link href="images/serie.png?v=1.1.3" type="image/png" rel="http://opds-spec.org/image/thumbnail"/>
+ </entry>
+ <entry>
+  <title>Le Diable Médecin</title>
+  <updated>2026-10-13T21:52:32+02:00</updated>
+  <id>cops:series:19</id>
+  <content type="text">3 books</content>
+  <link href="index.php?page=7&amp;id=19" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link href="images/serie.png?v=1.1.3" type="image/png" rel="http://opds-spec.org/image/thumbnail"/>
+ </entry>
+ <entry>
+  <title>Le Piège aux Maris</title>
+  <updated>2026-10-13T21:52:32+02:00</updated>
+  <id>cops:series:5</id>
+  <content type="text">4 books</content>
+  <link href="index.php?page=7&amp;id=5" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link href="images/serie.png?v=1.1.3" type="image/png" rel="http://opds-spec.org/image/thumbnail"/>
+ </entry>
+ <entry>
+  <title>Les Aventures du Loup solitaire</title>
+  <updated>2026-10-13T21:52:32+02:00</updated>
+  <id>cops:series:23</id>
+  <content type="text">5 books</content>
+  <link href="index.php?page=7&amp;id=23" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link href="images/serie.png?v=1.1.3" type="image/png" rel="http://opds-spec.org/image/thumbnail"/>
+ </entry>
+ <entry>
+  <title>Les Misères des Enfants trouvés</title>
+  <updated>2026-10-13T21:52:32+02:00</updated>
+  <id>cops:series:20</id>
+  <content type="text">4 books</content>
+  <link href="index.php?page=7&amp;id=20" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link href="images/serie.png?v=1.1.3" type="image/png" rel="http://opds-spec.org/image/thumbnail"/>
+ </entry>
+ <entry>
+  <title>Les Mystères de Demain</title>
+  <updated>2026-10-13T21:52:32+02:00</updated>
+  <id>cops:series:8</id>
+  <content type="text">5 books</content>
+  <link href="index.php?page=7&amp;id=8" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link href="images/serie.png?v=1.1.3" type="image/png" rel="http://opds-spec.org/image/thumbnail"/>
+ </entry>
+ <entry>
+  <title>Les sept Péchés capitaux</title>
+  <updated>2026-10-13T21:52:32+02:00</updated>
+  <id>cops:series:21</id>
+  <content type="text">7 books</content>
+  <link href="index.php?page=7&amp;id=21" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link href="images/serie.png?v=1.1.3" type="image/png" rel="http://opds-spec.org/image/thumbnail"/>
+ </entry>
+ <entry>
+  <title>Les Voyages en zigzag</title>
+  <updated>2026-10-13T21:52:32+02:00</updated>
+  <id>cops:series:22</id>
+  <content type="text">8 books</content>
+  <link href="index.php?page=7&amp;id=22" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link href="images/serie.png?v=1.1.3" type="image/png" rel="http://opds-spec.org/image/thumbnail"/>
+ </entry>
+ <entry>
+  <title>Suite ferraraise</title>
+  <updated>2026-10-13T21:52:32+02:00</updated>
+  <id>cops:series:2</id>
+  <content type="text">10 books</content>
+  <link href="index.php?page=7&amp;id=2" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link href="images/serie.png?v=1.1.3" type="image/png" rel="http://opds-spec.org/image/thumbnail"/>
+ </entry>
+ <entry>
+  <title>Théâtre</title>
+  <updated>2026-10-13T21:52:32+02:00</updated>
+  <id>cops:series:10</id>
+  <content type="text">1 book</content>
+  <link href="index.php?page=7&amp;id=10" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link href="images/serie.png?v=1.1.3" type="image/png" rel="http://opds-spec.org/image/thumbnail"/>
+ </entry>
+ <entry>
+  <title>Trilogie de guerrre</title>
+  <updated>2026-10-13T21:52:32+02:00</updated>
+  <id>cops:series:6</id>
+  <content type="text">1 book</content>
+  <link href="index.php?page=7&amp;id=6" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link href="images/serie.png?v=1.1.3" type="image/png" rel="http://opds-spec.org/image/thumbnail"/>
+ </entry>
+ <entry>
+  <title>Uli</title>
+  <updated>2026-10-13T21:52:32+02:00</updated>
+  <id>cops:series:9</id>
+  <content type="text">4 books</content>
+  <link href="index.php?page=7&amp;id=9" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link href="images/serie.png?v=1.1.3" type="image/png" rel="http://opds-spec.org/image/thumbnail"/>
+ </entry>
+ <entry>
+  <title>Une Archéologue en Perse</title>
+  <updated>2026-10-13T21:52:32+02:00</updated>
+  <id>cops:series:7</id>
+  <content type="text">4 books</content>
+  <link href="index.php?page=7&amp;id=7" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link href="images/serie.png?v=1.1.3" type="image/png" rel="http://opds-spec.org/image/thumbnail"/>
+ </entry>
+ <entry>
+  <title>Voyages très extraordinaires de Saturnin Farandoul</title>
+  <updated>2026-10-13T21:52:32+02:00</updated>
+  <id>cops:series:15</id>
+  <content type="text">1 book</content>
+  <link href="index.php?page=7&amp;id=15" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link href="images/serie.png?v=1.1.3" type="image/png" rel="http://opds-spec.org/image/thumbnail"/>
+ </entry>
+ <entry>
+  <title>À la recherche du temps perdu</title>
+  <updated>2026-10-13T21:52:32+02:00</updated>
+  <id>cops:series:14</id>
+  <content type="text">7 books</content>
+  <link href="index.php?page=7&amp;id=14" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link href="images/serie.png?v=1.1.3" type="image/png" rel="http://opds-spec.org/image/thumbnail"/>
+ </entry>
+</feed>

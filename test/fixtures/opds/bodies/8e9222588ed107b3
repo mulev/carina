@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:relevance="http://a9.com/-/opensearch/extensions/relevance/1.0/">
+<id>http://www.gutenberg.org/ebooks/79721.opds</id>
+<updated>2026-10-11T21:42:17Z</updated>
+<title>Le bienheureux Thomas More :  (1478-1535) by Henri Bremond</title>
+<subtitle>Free eBooks since 1971.</subtitle>
+<author>
+<name>Project Gutenberg</name>
+<uri>https://www.gutenberg.org</uri>
+<email>webmaster@gutenberg.org</email>
+</author>
+<icon>https://www.gutenberg.org/gutenberg/favicon.ico</icon>
+<link rel="search" type="application/opensearchdescription+xml" title="Project Gutenberg Catalog Search" href="https://www.gutenberg.org/catalog/osd-books.xml"/>
+<link rel="self" title="This Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks/79721.opds"/>
+<link rel="alternate" type="text/html" title="HTML Page" href="/ebooks/79721"/>
+<link rel="start" title="Start Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks.opds/"/>
+<opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+<opensearch:startIndex>1</opensearch:startIndex>
+<entry>
+<updated>2026-10-11T21:42:17Z</updated>
+<title>Le bienheureux Thomas More :  (1478-1535)</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition had all images removed.</p>
+<p>
+Title:
+Le bienheureux Thomas More :  (1478-1535)
+</p>
+<p>
+Original Publication:
+Paris: Victor Lecoffre, 1904.
+</p>
+<p>
+Series Title:
+Les saints
+</p>
+<p>
+Credits:
+Laurent Vogel and the Online Distributed Proofreading Team at https:<a href="//www.pgdp.net">//www.pgdp.net</a> (This file was produced from images generously made available by the Bibliothèque municipale de Lyon | Numelyo, SJ V 062/38)
+</p>
+<p>Author: Bremond, Henri, 1865-1933</p>
+<p>EBook No.: 79721</p>
+<p>Published: Oct 4, 2026</p>
+<p>Downloads: 583</p>
+<p>Language: French</p>
+<p>Subject: More, Thomas, Saint, 1478-1535</p><p>Subject: Christian saints -- Biography</p>
+<p>LoCC: History: General and Eastern Hemisphere: Great Britain, Ireland, Central Europe</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:79721:2</id>
+<published>2026-10-04T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<author>
+<name>Bremond, Henri</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="More, Thomas, Saint, 1478-1535"/><category scheme="http://purl.org/dc/terms/LCSH" term="Christian saints -- Biography"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="DA" label="History: General and Eastern Hemisphere: Great Britain, Ireland, Central Europe"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>fr</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers, no images)" length="264080" href="https://www.gutenberg.org/ebooks/79721.epub.noimages"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/79721/pg79721.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/79721/pg79721.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/59850.opds" title="By Bremond, Henri…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/1598.opds" title="On More, Thomas, Saint, 1478-1535…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/8224.opds" title="On Christian saints -- Biography…"/>
+</entry>
+<entry>
+<updated>2026-10-11T21:42:17Z</updated>
+<title>Le bienheureux Thomas More :  (1478-1535)</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition has images.</p>
+<p>
+Title:
+Le bienheureux Thomas More :  (1478-1535)
+</p>
+<p>
+Original Publication:
+Paris: Victor Lecoffre, 1904.
+</p>
+<p>
+Series Title:
+Les saints
+</p>
+<p>
+Credits:
+Laurent Vogel and the Online Distributed Proofreading Team at https:<a href="//www.pgdp.net">//www.pgdp.net</a> (This file was produced from images generously made available by the Bibliothèque municipale de Lyon | Numelyo, SJ V 062/38)
+</p>
+<p>Author: Bremond, Henri, 1865-1933</p>
+<p>EBook No.: 79721</p>
+<p>Published: Oct 4, 2026</p>
+<p>Downloads: 583</p>
+<p>Language: French</p>
+<p>Subject: More, Thomas, Saint, 1478-1535</p><p>Subject: Christian saints -- Biography</p>
+<p>LoCC: History: General and Eastern Hemisphere: Great Britain, Ireland, Central Europe</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:79721:3</id>
+<published>2026-10-04T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<author>
+<name>Bremond, Henri</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="More, Thomas, Saint, 1478-1535"/><category scheme="http://purl.org/dc/terms/LCSH" term="Christian saints -- Biography"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="DA" label="History: General and Eastern Hemisphere: Great Britain, Ireland, Central Europe"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>fr</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB3 (E-readers incl. Send-to-Kindle)" length="312657" href="https://www.gutenberg.org/ebooks/79721.epub3.images"/>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers)" length="316498" href="https://www.gutenberg.org/ebooks/79721.epub.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindles (kf8)" length="527894" href="https://www.gutenberg.org/ebooks/79721.kf8.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Older Kindles" length="509031" href="https://www.gutenberg.org/ebooks/79721.kindle.images"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/79721/pg79721.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/79721/pg79721.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/59850.opds" title="By Bremond, Henri…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/1598.opds" title="On More, Thomas, Saint, 1478-1535…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/8224.opds" title="On Christian saints -- Biography…"/>
+</entry>
+</feed>

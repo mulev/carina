@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The same two ways in as bnr_two_ways_in.xml, pointing at the same two
+     recorded pages, with the titles swapped end to end. A walk that resolved
+     by name would answer differently here; one that reads the responses
+     cannot. -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog">
+ <title>Bibliothèque numérique romande</title>
+ <id>cops:catalog</id>
+ <updated>2026-10-11T13:31:01+02:00</updated>
+ <link href="https://ebooks-bnr.com/opds/two_ways_in_renamed.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="self"/>
+ <entry>
+  <title>Zzz</title>
+  <id>cops:authors</id>
+  <content type="text">Alphabetical index of the 421 authors</content>
+  <link href="https://ebooks-bnr.com/opds/index.php?page=1" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+ </entry>
+ <entry>
+  <title>Aaa</title>
+  <id>cops:recentbooks</id>
+  <content type="text">50 most recent books</content>
+  <link href="https://ebooks-bnr.com/opds/index.php?page=10" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+ </entry>
+</feed>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:relevance="http://a9.com/-/opensearch/extensions/relevance/1.0/">
+<id>http://www.gutenberg.org/ebooks/23083.opds</id>
+<updated>2026-10-11T21:42:58Z</updated>
+<title>Majoor Frans by A. L. G. Bosboom-Toussaint</title>
+<subtitle>Free eBooks since 1971.</subtitle>
+<author>
+<name>Project Gutenberg</name>
+<uri>https://www.gutenberg.org</uri>
+<email>webmaster@gutenberg.org</email>
+</author>
+<icon>https://www.gutenberg.org/gutenberg/favicon.ico</icon>
+<link rel="search" type="application/opensearchdescription+xml" title="Project Gutenberg Catalog Search" href="https://www.gutenberg.org/catalog/osd-books.xml"/>
+<link rel="self" title="This Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks/23083.opds"/>
+<link rel="alternate" type="text/html" title="HTML Page" href="/ebooks/23083"/>
+<link rel="start" title="Start Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks.opds/"/>
+<opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+<opensearch:startIndex>1</opensearch:startIndex>
+<entry>
+<updated>2026-10-11T21:42:58Z</updated>
+<title>Majoor Frans</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>
+Title:
+Majoor Frans
+</p>
+<p>Author: Bosboom-Toussaint, A. L. G. (Anna Louisa Geertruida), 1812-1886</p>
+<p>EBook No.: 23083</p>
+<p>Published: Oct 1, 2007</p>
+<p>Downloads: 3788</p>
+<p>Language: Dutch</p>
+<p>Subject: Dutch fiction</p>
+<p>LoCC: Language and Literatures: Germanic, Scandinavian, and Icelandic literatures</p>
+<p>Category: Sound</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:23083:0</id>
+<published>2007-10-01T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<author>
+<name>Bosboom-Toussaint, A. L. G. (Anna Louisa Geertruida)</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Dutch fiction"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PT" label="Language and Literatures: Germanic, Scandinavian, and Icelandic literatures"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Sound"/>
+<dcterms:language>nl</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/23083/pg23083.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/23083/pg23083.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/9527.opds" title="By Bosboom-Toussaint, A. L. G. (Anna Louisa Geertruida)…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/4338.opds" title="On Dutch fiction…"/>
+</entry>
+</feed>

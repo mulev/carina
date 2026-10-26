@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:relevance="http://a9.com/-/opensearch/extensions/relevance/1.0/">
+<id>http://www.gutenberg.org/ebooks/25344.opds</id>
+<updated>2026-10-13T19:53:40Z</updated>
+<title>The Scarlet Letter by Nathaniel Hawthorne</title>
+<subtitle>Free eBooks since 1971.</subtitle>
+<author>
+<name>Project Gutenberg</name>
+<uri>https://www.gutenberg.org</uri>
+<email>webmaster@gutenberg.org</email>
+</author>
+<icon>https://www.gutenberg.org/gutenberg/favicon.ico</icon>
+<link rel="search" type="application/opensearchdescription+xml" title="Project Gutenberg Catalog Search" href="https://www.gutenberg.org/catalog/osd-books.xml"/>
+<link rel="self" title="This Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks/25344.opds"/>
+<link rel="alternate" type="text/html" title="HTML Page" href="/ebooks/25344"/>
+<link rel="start" title="Start Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks.opds/"/>
+<opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+<opensearch:startIndex>1</opensearch:startIndex>
+<entry>
+<updated>2026-10-13T19:53:40Z</updated>
+<title>The Scarlet Letter</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition had all images removed.</p>
+<p>
+Title:
+The Scarlet Letter
+</p>
+<p>
+Note:
+Wikipedia page about this book: https:<a href="//en.wikipedia.org/wiki/The_Scarlet_Letter">//en.wikipedia.org/wiki/The_Scarlet_Letter</a>
+</p>
+<p>
+Credits:
+Markus Brenner, Irma Spehar and the Online Distributed Proofreading Team
+</p>
+<p>
+Summary:
+"The Scarlet Letter" by Nathaniel Hawthorne is a historical novel published in 1850. Set in Puritan Massachusetts during the 1640s, it follows Hester Prynne, who bears a child out of wedlock and must wear a scarlet "A" as punishment for adultery. While she refuses to name the father, her long-lost husband arrives in town seeking revenge. The story explores themes of sin, guilt, and redemption as secrets threaten to destroy lives in this unforgiving community. (This is an automatically generated summary.)
+</p>
+<p>
+Reading Level:
+Reading ease score: 65.0 (8th &amp; 9th grade). Neither easy nor difficult to read.
+</p>
+<p>Author: Hawthorne, Nathaniel, 1804-1864</p><p>Engraver: Anthony, A. V. S. (Andrew Varick Stout), 1835-1906</p><p>Illustrator: Foote, Mary Hallock, 1847-1938</p><p>Illustrator: Ipsen, Ludvig Sandöe</p>
+<p>EBook No.: 25344</p>
+<p>Published: May 5, 2008</p>
+<p>Downloads: 39768</p>
+<p>Language: English</p>
+<p>Subject: Adultery -- Fiction</p><p>Subject: Historical fiction</p><p>Subject: Revenge -- Fiction</p><p>Subject: Psychological fiction</p><p>Subject: Married women -- Fiction</p><p>Subject: Clergy -- Fiction</p><p>Subject: Triangles (Interpersonal relations) -- Fiction</p><p>Subject: Illegitimate children -- Fiction</p><p>Subject: Women immigrants -- Fiction</p><p>Subject: Puritans -- Fiction</p><p>Subject: Boston (Mass.) -- History -- Colonial period, ca. 1600-1775 -- Fiction</p>
+<p>LoCC: Language and Literatures: American and Canadian literature</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:25344:2</id>
+<published>2008-05-05T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<contributor>
+<name>Ipsen, Ludvig Sandöe</name>
+</contributor>
+<contributor>
+<name>Foote, Mary Hallock</name>
+</contributor>
+<contributor>
+<name>Anthony, A. V. S. (Andrew Varick Stout)</name>
+</contributor>
+<author>
+<name>Hawthorne, Nathaniel</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Adultery -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Historical fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Revenge -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Psychological fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Married women -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Clergy -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Triangles (Interpersonal relations) -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Illegitimate children -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Women immigrants -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Puritans -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Boston (Mass.) -- History -- Colonial period, ca. 1600-1775 -- Fiction"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PS" label="Language and Literatures: American and Canadian literature"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>en</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers, no images)" length="474408" href="https://www.gutenberg.org/ebooks/25344.epub.noimages"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindle (no images)" length="435351" href="https://www.gutenberg.org/ebooks/25344.kindle.noimages"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/25344/pg25344.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/25344/pg25344.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/28.opds" title="By Hawthorne, Nathaniel…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/31267.opds" title="By Anthony, A. V. S. (Andrew Varick Stout)…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/2703.opds" title="By Foote, Mary Hallock…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/31265.opds" title="By Ipsen, Ludvig Sandöe…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/30.opds" title="On Adultery -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/60.opds" title="On Historical fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/1703.opds" title="On Revenge -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2430.opds" title="On Psychological fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2538.opds" title="On Married women -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2560.opds" title="On Clergy -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2602.opds" title="On Triangles (Interpersonal relations) -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2629.opds" title="On Illegitimate children -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2680.opds" title="On Women immigrants -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/3265.opds" title="On Puritans -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/3266.opds" title="On Boston (Mass.) -- History -- Colonial period, ca. 1600-1775 -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/336.opds" title="In Banned Books from Anne Haight's list…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/645.opds" title="In Category: Novels…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/649.opds" title="In Category: Classics of Literature…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/654.opds" title="In Category: American Literature…"/>
+</entry>
+<entry>
+<updated>2026-10-13T19:53:40Z</updated>
+<title>The Scarlet Letter</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition has images.</p>
+<p>
+Title:
+The Scarlet Letter
+</p>
+<p>
+Note:
+Wikipedia page about this book: https:<a href="//en.wikipedia.org/wiki/The_Scarlet_Letter">//en.wikipedia.org/wiki/The_Scarlet_Letter</a>
+</p>
+<p>
+Credits:
+Markus Brenner, Irma Spehar and the Online Distributed Proofreading Team
+</p>
+<p>
+Summary:
+"The Scarlet Letter" by Nathaniel Hawthorne is a historical novel published in 1850. Set in Puritan Massachusetts during the 1640s, it follows Hester Prynne, who bears a child out of wedlock and must wear a scarlet "A" as punishment for adultery. While she refuses to name the father, her long-lost husband arrives in town seeking revenge. The story explores themes of sin, guilt, and redemption as secrets threaten to destroy lives in this unforgiving community. (This is an automatically generated summary.)
+</p>
+<p>
+Reading Level:
+Reading ease score: 65.0 (8th &amp; 9th grade). Neither easy nor difficult to read.
+</p>
+<p>Author: Hawthorne, Nathaniel, 1804-1864</p><p>Engraver: Anthony, A. V. S. (Andrew Varick Stout), 1835-1906</p><p>Illustrator: Foote, Mary Hallock, 1847-1938</p><p>Illustrator: Ipsen, Ludvig Sandöe</p>
+<p>EBook No.: 25344</p>
+<p>Published: May 5, 2008</p>
+<p>Downloads: 39768</p>
+<p>Language: English</p>
+<p>Subject: Adultery -- Fiction</p><p>Subject: Historical fiction</p><p>Subject: Revenge -- Fiction</p><p>Subject: Psychological fiction</p><p>Subject: Married women -- Fiction</p><p>Subject: Clergy -- Fiction</p><p>Subject: Triangles (Interpersonal relations) -- Fiction</p><p>Subject: Illegitimate children -- Fiction</p><p>Subject: Women immigrants -- Fiction</p><p>Subject: Puritans -- Fiction</p><p>Subject: Boston (Mass.) -- History -- Colonial period, ca. 1600-1775 -- Fiction</p>
+<p>LoCC: Language and Literatures: American and Canadian literature</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:25344:3</id>
+<published>2008-05-05T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<contributor>
+<name>Ipsen, Ludvig Sandöe</name>
+</contributor>
+<contributor>
+<name>Foote, Mary Hallock</name>
+</contributor>
+<contributor>
+<name>Anthony, A. V. S. (Andrew Varick Stout)</name>
+</contributor>
+<author>
+<name>Hawthorne, Nathaniel</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Adultery -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Historical fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Revenge -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Psychological fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Married women -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Clergy -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Triangles (Interpersonal relations) -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Illegitimate children -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Women immigrants -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Puritans -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Boston (Mass.) -- History -- Colonial period, ca. 1600-1775 -- Fiction"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PS" label="Language and Literatures: American and Canadian literature"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>en</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB3 (E-readers incl. Send-to-Kindle)" length="4537693" href="https://www.gutenberg.org/ebooks/25344.epub3.images"/>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers)" length="4535114" href="https://www.gutenberg.org/ebooks/25344.epub.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindles (kf8)" length="5469040" href="https://www.gutenberg.org/ebooks/25344.kf8.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Older Kindles" length="5237528" href="https://www.gutenberg.org/ebooks/25344.kindle.images"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/25344/pg25344.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/25344/pg25344.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/28.opds" title="By Hawthorne, Nathaniel…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/31267.opds" title="By Anthony, A. V. S. (Andrew Varick Stout)…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/2703.opds" title="By Foote, Mary Hallock…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/31265.opds" title="By Ipsen, Ludvig Sandöe…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/30.opds" title="On Adultery -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/60.opds" title="On Historical fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/1703.opds" title="On Revenge -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2430.opds" title="On Psychological fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2538.opds" title="On Married women -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2560.opds" title="On Clergy -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2602.opds" title="On Triangles (Interpersonal relations) -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2629.opds" title="On Illegitimate children -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2680.opds" title="On Women immigrants -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/3265.opds" title="On Puritans -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/3266.opds" title="On Boston (Mass.) -- History -- Colonial period, ca. 1600-1775 -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/336.opds" title="In Banned Books from Anne Haight's list…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/645.opds" title="In Category: Novels…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/649.opds" title="In Category: Classics of Literature…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/654.opds" title="In Category: American Literature…"/>
+</entry>
+</feed>

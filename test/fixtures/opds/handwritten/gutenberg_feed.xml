@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"
+      xmlns:dcterms="http://purl.org/dc/terms/"
+      xmlns:opds="http://opds-spec.org/2010/catalog">
+
+  <id>https://www.gutenberg.org/ebooks/search/</id>
+  <title>Project Gutenberg OPDS</title>
+  <updated>2024-01-01T00:00:00Z</updated>
+  <author>
+    <name>Project Gutenberg</name>
+  </author>
+
+  <!-- Entry 1: Book with EPUB.IMAGES and EPUB.NOIMAGES variants -->
+  <entry>
+    <title>Pride and Prejudice</title>
+    <id>https://www.gutenberg.org/ebooks/1342</id>
+    <updated>2024-01-01T00:00:00Z</updated>
+    <author>
+      <name>Jane Austen</name>
+    </author>
+    <summary>A classic novel by Jane Austen</summary>
+    <link rel="http://opds-spec.org/acquisition"
+          href="https://www.gutenberg.org/ebooks/1342.epub.images"
+          type="application/epub+zip"
+          title="EPUB with images"/>
+    <link rel="http://opds-spec.org/acquisition"
+          href="https://www.gutenberg.org/ebooks/1342.epub.noimages"
+          type="application/epub+zip"
+          title="EPUB (no images)"/>
+    <link rel="http://opds-spec.org/acquisition"
+          href="https://www.gutenberg.org/ebooks/1342.kindle.images"
+          type="application/x-mobipocket-ebook"
+          title="Kindle"/>
+    <link rel="http://opds-spec.org/image"
+          href="https://www.gutenberg.org/cache/epub/1342/pg1342.cover.medium.jpg"
+          type="image/jpeg"/>
+  </entry>
+
+  <!-- Entry 2: Book detail page (not a downloadable book) -->
+  <entry>
+    <title>Book Detail: The Great Gatsby</title>
+    <id>https://www.gutenberg.org/ebooks/64317</id>
+    <updated>2024-01-01T00:00:00Z</updated>
+    <author>
+      <name>F. Scott Fitzgerald</name>
+    </author>
+    <link rel="alternate"
+          href="https://www.gutenberg.org/ebooks/64317.opds"
+          type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+  </entry>
+
+  <!-- Entry 3: EPUB3 from Gutenberg -->
+  <entry>
+    <title>Moby Dick</title>
+    <id>https://www.gutenberg.org/ebooks/2701</id>
+    <updated>2024-01-01T00:00:00Z</updated>
+    <author>
+      <name>Herman Melville</name>
+    </author>
+    <summary>The whale</summary>
+    <link rel="http://opds-spec.org/acquisition"
+          href="https://www.gutenberg.org/ebooks/2701.epub3.images"
+          type="application/epub+zip"
+          title="EPUB3 with images"/>
+    <link rel="http://opds-spec.org/acquisition"
+          href="https://www.gutenberg.org/ebooks/2701.epub.images"
+          type="application/epub+zip"
+          title="EPUB with images"/>
+  </entry>
+
+  <!-- Entry 4: Navigation to a category -->
+  <entry>
+    <title>Recent Books</title>
+    <id>https://www.gutenberg.org/ebooks/search/?sort_order=release_date</id>
+    <updated>2024-01-01T00:00:00Z</updated>
+    <link rel="subsection"
+          href="https://www.gutenberg.org/ebooks/search/?sort_order=release_date"
+          type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+  </entry>
+
+</feed>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:dcterms="http://purl.org/dc/terms/">
+ <title>Search result for *l.de*</title>
+ <id>/opds/?query=l.de&amp;sort_order=downloads</id>
+ <updated>2026-10-11T23:43:01+02:00</updated>
+ <icon>favicon.ico</icon>
+ <author>
+  <name>Didier Corbière</name>
+  <uri>https://atoll-digital-library.org</uri>
+  <email>contact@atoll-digital-library.org</email>
+ </author>
+ <link href="index.php" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="start" title="Home"/>
+ <link href="index.php?query=l.de&amp;sort_order=downloads" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="self"/>
+ <link href="feed.php?page=8" type="application/opensearchdescription+xml" rel="search" title="Search here"/>
+</feed>

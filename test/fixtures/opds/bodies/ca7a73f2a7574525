@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:relevance="http://a9.com/-/opensearch/extensions/relevance/1.0/">
+<id>http://www.gutenberg.org/ebooks/26299.opds</id>
+<updated>2026-10-11T21:42:59Z</updated>
+<title>Onder Moeders Vleugels by Louisa May Alcott</title>
+<subtitle>Free eBooks since 1971.</subtitle>
+<author>
+<name>Project Gutenberg</name>
+<uri>https://www.gutenberg.org</uri>
+<email>webmaster@gutenberg.org</email>
+</author>
+<icon>https://www.gutenberg.org/gutenberg/favicon.ico</icon>
+<link rel="search" type="application/opensearchdescription+xml" title="Project Gutenberg Catalog Search" href="https://www.gutenberg.org/catalog/osd-books.xml"/>
+<link rel="self" title="This Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks/26299.opds"/>
+<link rel="alternate" type="text/html" title="HTML Page" href="/ebooks/26299"/>
+<link rel="start" title="Start Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks.opds/"/>
+<opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+<opensearch:startIndex>1</opensearch:startIndex>
+<entry>
+<updated>2026-10-11T21:42:59Z</updated>
+<title>Onder Moeders Vleugels</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>
+Title:
+Onder Moeders Vleugels
+</p>
+<p>
+Note:
+Wikipedia page about this book: https:<a href="//en.wikipedia.org/wiki/Little_Women">//en.wikipedia.org/wiki/Little_Women</a>
+</p>
+<p>
+Note:
+Dutch version of: Little Women, part 1.
+</p>
+<p>
+Note:
+Wikipedia page about this book: https:<a href="//nl.wikipedia.org/wiki/Onder_moeders_vleugels_(boek)">//nl.wikipedia.org/wiki/Onder_moeders_vleugels_(boek)</a>
+</p>
+<p>Author: Alcott, Louisa May, 1832-1888</p><p>Editor: Elberts, G. W. (Gerardina Wilhelmina), 1868-1945</p>
+<p>EBook No.: 26299</p>
+<p>Published: Aug 1, 2008</p>
+<p>Downloads: 3654</p>
+<p>Language: Dutch</p>
+<p>Subject: Sisters -- Fiction</p><p>Subject: Family life -- New England -- Fiction</p><p>Subject: New England -- Fiction</p><p>Subject: March family (Fictitious characters) -- Fiction</p>
+<p>LoCC: Language and Literatures: Juvenile belles lettres</p><p>LoCC: Language and Literatures: American and Canadian literature</p>
+<p>Category: Sound</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:26299:0</id>
+<published>2008-08-01T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<contributor>
+<name>Elberts, G. W. (Gerardina Wilhelmina)</name>
+</contributor>
+<author>
+<name>Alcott, Louisa May</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Sisters -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Family life -- New England -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="New England -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="March family (Fictitious characters) -- Fiction"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PZ" label="Language and Literatures: Juvenile belles lettres"/><category scheme="http://purl.org/dc/terms/LCC" term="PS" label="Language and Literatures: American and Canadian literature"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Sound"/>
+<dcterms:language>nl</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/26299/pg26299.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/26299/pg26299.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/102.opds" title="By Alcott, Louisa May…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/7313.opds" title="By Elberts, G. W. (Gerardina Wilhelmina)…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2489.opds" title="On Sisters -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2519.opds" title="On Family life -- New England -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2521.opds" title="On New England -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/7107.opds" title="On March family (Fictitious characters) -- Fiction…"/>
+</entry>
+</feed>

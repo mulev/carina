@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:relevance="http://a9.com/-/opensearch/extensions/relevance/1.0/">
+<id>http://www.gutenberg.org/ebooks/56257.opds</id>
+<updated>2026-10-11T21:42:48Z</updated>
+<title>Geschiedenis van Suriname by J. Wolbers</title>
+<subtitle>Free eBooks since 1971.</subtitle>
+<author>
+<name>Project Gutenberg</name>
+<uri>https://www.gutenberg.org</uri>
+<email>webmaster@gutenberg.org</email>
+</author>
+<icon>https://www.gutenberg.org/gutenberg/favicon.ico</icon>
+<link rel="search" type="application/opensearchdescription+xml" title="Project Gutenberg Catalog Search" href="https://www.gutenberg.org/catalog/osd-books.xml"/>
+<link rel="self" title="This Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks/56257.opds"/>
+<link rel="alternate" type="text/html" title="HTML Page" href="/ebooks/56257"/>
+<link rel="start" title="Start Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks.opds/"/>
+<opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+<opensearch:startIndex>1</opensearch:startIndex>
+<entry>
+<updated>2026-10-11T21:42:48Z</updated>
+<title>Geschiedenis van Suriname</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition had all images removed.</p>
+<p>
+Title:
+Geschiedenis van Suriname
+</p>
+<p>
+Credits:
+Produced by Jeroen Hellingman and the Online Distributed<br />Proofreading Team at http:<a href="//www.pgdp.net/">//www.pgdp.net/</a> for Project<br />Gutenberg
+</p>
+<p>
+Summary:
+"Geschiedenis van Suriname" by J. Wolbers is a historical account written in the early 19th century. The book details the history of Suriname, focusing on the social, economic, and political developments in the colony over time. It seeks to evoke interest in the complexities surrounding its diverse population, which includes white, colored, and black communities.  At the start of the work, the author explains his journey to compile a comprehensive history of Suriname, acknowledging the challenges he faced in gathering sources and organizing the material. He reflects on the gaps in existing literature regarding the colony, particularly the lack of detailed accounts beyond certain historical milestones. Through diligent research, including both archival sources and contributions from various informed individuals, he aims to provide a nuanced understanding of Suriname's past, relating the plight of its slave population and other inhabitants while highlighting the broader implications of colonialism. This opening sets the stage for an in-depth exploration of the intricacies and struggles of Suriname's history, resonating with the reader's sense of curiosity about this significant yet often overlooked part of Dutch colonial heritage. (This is an automatically generated summary.)
+</p>
+<p>
+Reading Level:
+Reading ease score: 54.1 (10th to 12th grade). Somewhat difficult to read.
+</p>
+<p>Author: Wolbers, J., 1819-1889</p>
+<p>EBook No.: 56257</p>
+<p>Published: Dec 27, 2017</p>
+<p>Downloads: 4730</p>
+<p>Language: Dutch</p>
+<p>Subject: Suriname -- History</p>
+<p>LoCC: Latin America local history: Guiana</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:56257:2</id>
+<published>2017-12-27T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<author>
+<name>Wolbers, J.</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Suriname -- History"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="F2351" label="Latin America local history: Guiana"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>nl</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers, no images)" length="933057" href="https://www.gutenberg.org/ebooks/56257.epub.noimages"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindle (no images)" length="1507988" href="https://www.gutenberg.org/ebooks/56257.kindle.noimages"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/56257/pg56257.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/56257/pg56257.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/34985.opds" title="By Wolbers, J.…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/31987.opds" title="On Suriname -- History…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/655.opds" title="In Category: History - Other…"/>
+</entry>
+<entry>
+<updated>2026-10-11T21:42:48Z</updated>
+<title>Geschiedenis van Suriname</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition has images.</p>
+<p>
+Title:
+Geschiedenis van Suriname
+</p>
+<p>
+Credits:
+Produced by Jeroen Hellingman and the Online Distributed<br />Proofreading Team at http:<a href="//www.pgdp.net/">//www.pgdp.net/</a> for Project<br />Gutenberg
+</p>
+<p>
+Summary:
+"Geschiedenis van Suriname" by J. Wolbers is a historical account written in the early 19th century. The book details the history of Suriname, focusing on the social, economic, and political developments in the colony over time. It seeks to evoke interest in the complexities surrounding its diverse population, which includes white, colored, and black communities.  At the start of the work, the author explains his journey to compile a comprehensive history of Suriname, acknowledging the challenges he faced in gathering sources and organizing the material. He reflects on the gaps in existing literature regarding the colony, particularly the lack of detailed accounts beyond certain historical milestones. Through diligent research, including both archival sources and contributions from various informed individuals, he aims to provide a nuanced understanding of Suriname's past, relating the plight of its slave population and other inhabitants while highlighting the broader implications of colonialism. This opening sets the stage for an in-depth exploration of the intricacies and struggles of Suriname's history, resonating with the reader's sense of curiosity about this significant yet often overlooked part of Dutch colonial heritage. (This is an automatically generated summary.)
+</p>
+<p>
+Reading Level:
+Reading ease score: 54.1 (10th to 12th grade). Somewhat difficult to read.
+</p>
+<p>Author: Wolbers, J., 1819-1889</p>
+<p>EBook No.: 56257</p>
+<p>Published: Dec 27, 2017</p>
+<p>Downloads: 4730</p>
+<p>Language: Dutch</p>
+<p>Subject: Suriname -- History</p>
+<p>LoCC: Latin America local history: Guiana</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:56257:3</id>
+<published>2017-12-27T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<author>
+<name>Wolbers, J.</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Suriname -- History"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="F2351" label="Latin America local history: Guiana"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>nl</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB3 (E-readers incl. Send-to-Kindle)" length="884696" href="https://www.gutenberg.org/ebooks/56257.epub3.images"/>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers)" length="933057" href="https://www.gutenberg.org/ebooks/56257.epub.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindles (kf8)" length="1664720" href="https://www.gutenberg.org/ebooks/56257.kf8.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Older Kindles" length="1517483" href="https://www.gutenberg.org/ebooks/56257.kindle.images"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/56257/pg56257.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/56257/pg56257.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/34985.opds" title="By Wolbers, J.…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/31987.opds" title="On Suriname -- History…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/655.opds" title="In Category: History - Other…"/>
+</entry>
+</feed>

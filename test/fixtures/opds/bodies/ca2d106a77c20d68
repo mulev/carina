@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:relevance="http://a9.com/-/opensearch/extensions/relevance/1.0/">
+<id>http://www.gutenberg.org/ebooks/22954.opds</id>
+<updated>2026-10-11T21:42:37Z</updated>
+<title>Love and Freindship [sic] by Jane Austen</title>
+<subtitle>Free eBooks since 1971.</subtitle>
+<author>
+<name>Project Gutenberg</name>
+<uri>https://www.gutenberg.org</uri>
+<email>webmaster@gutenberg.org</email>
+</author>
+<icon>https://www.gutenberg.org/gutenberg/favicon.ico</icon>
+<link rel="search" type="application/opensearchdescription+xml" title="Project Gutenberg Catalog Search" href="https://www.gutenberg.org/catalog/osd-books.xml"/>
+<link rel="self" title="This Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks/22954.opds"/>
+<link rel="alternate" type="text/html" title="HTML Page" href="/ebooks/22954"/>
+<link rel="start" title="Start Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks.opds/"/>
+<opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+<opensearch:startIndex>1</opensearch:startIndex>
+<entry>
+<updated>2026-10-11T21:42:37Z</updated>
+<title>Love and Freindship [sic]</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>
+Title:
+Love and Freindship [sic]
+</p>
+<p>
+Alternate Title:
+Love and Friendship
+</p>
+<p>
+Note:
+Wikipedia page about this book: https:<a href="//en.wikipedia.org/wiki/Love_and_Freindship">//en.wikipedia.org/wiki/Love_and_Freindship</a>
+</p>
+<p>Author: Austen, Jane, 1775-1817</p>
+<p>EBook No.: 22954</p>
+<p>Published: Oct 1, 2007</p>
+<p>Downloads: 585</p>
+<p>Language: English</p>
+<p>Subject: Epistolary fiction</p><p>Subject: England -- Social life and customs -- 18th century -- Fiction</p>
+<p>LoCC: Language and Literatures: English literature</p>
+<p>Category: Sound</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:22954:0</id>
+<published>2007-10-01T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<author>
+<name>Austen, Jane</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Epistolary fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="England -- Social life and customs -- 18th century -- Fiction"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PR" label="Language and Literatures: English literature"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Sound"/>
+<dcterms:language>en</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/22954/pg22954.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/22954/pg22954.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/68.opds" title="By Austen, Jane…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2547.opds" title="On Epistolary fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2905.opds" title="On England -- Social life and customs -- 18th century -- Fiction…"/>
+</entry>
+</feed>

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:relevance="http://a9.com/-/opensearch/extensions/relevance/1.0/">
+<id>http://www.gutenberg.org/ebooks/79748.opds</id>
+<updated>2026-10-11T21:42:06Z</updated>
+<title>L'histoire de Guillaume le Maréchal, T. 2 :  comte de Striguil et de Pembroke,…</title>
+<subtitle>Free eBooks since 1971.</subtitle>
+<author>
+<name>Project Gutenberg</name>
+<uri>https://www.gutenberg.org</uri>
+<email>webmaster@gutenberg.org</email>
+</author>
+<icon>https://www.gutenberg.org/gutenberg/favicon.ico</icon>
+<link rel="search" type="application/opensearchdescription+xml" title="Project Gutenberg Catalog Search" href="https://www.gutenberg.org/catalog/osd-books.xml"/>
+<link rel="self" title="This Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks/79748.opds"/>
+<link rel="alternate" type="text/html" title="HTML Page" href="/ebooks/79748"/>
+<link rel="start" title="Start Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks.opds/"/>
+<opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+<opensearch:startIndex>1</opensearch:startIndex>
+<entry>
+<updated>2026-10-11T21:42:06Z</updated>
+<title>L'histoire de Guillaume le Maréchal, T. 2 :  comte de Striguil et de Pembroke, régent d'Angleterre de 1216 à 1219</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition had all images removed.</p>
+<p>
+Title:
+L'histoire de Guillaume le Maréchal, T. 2 :  comte de Striguil et de Pembroke, régent d'Angleterre de 1216 à 1219
+</p>
+<p>
+Original Publication:
+Paris: librairie Renouard, H. Laurens, successeur, 1894.
+</p>
+<p>
+Note:
+Wikipedia page about this book: https:<a href="//fr.wikipedia.org/wiki/Histoire_de_Guillaume_le_Mar%C3%A9chal">//fr.wikipedia.org/wiki/Histoire_de_Guillaume_le_Mar%C3%A9chal</a>
+</p>
+<p>
+Credits:
+François Houdebert
+</p>
+<p>Editor: Meyer, Paul, 1840-1917</p>
+<p>EBook No.: 79748</p>
+<p>Published: Oct 9, 2026</p>
+<p>Downloads: 252</p>
+<p>Language: French</p>
+<p>Subject: Pembroke, William Marshal, Earl of, 1144?-1219 -- Poetry</p><p>Subject: Great Britain -- History -- Angevin period, 1154-1216 -- Poetry</p><p>Subject: France -- History -- Capetians, 987-1328 -- Poetry</p>
+<p>LoCC: Language and Literatures: Romance literatures: French, Italian, Spanish, Portuguese</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:79748:2</id>
+<published>2026-10-09T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<contributor>
+<name>Meyer, Paul</name>
+</contributor>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Pembroke, William Marshal, Earl of, 1144?-1219 -- Poetry"/><category scheme="http://purl.org/dc/terms/LCSH" term="Great Britain -- History -- Angevin period, 1154-1216 -- Poetry"/><category scheme="http://purl.org/dc/terms/LCSH" term="France -- History -- Capetians, 987-1328 -- Poetry"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PQ" label="Language and Literatures: Romance literatures: French, Italian, Spanish, Portuguese"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>fr</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers, no images)" length="350044" href="https://www.gutenberg.org/ebooks/79748.epub.noimages"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/79748/pg79748.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/79748/pg79748.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/59862.opds" title="By Meyer, Paul…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/43024.opds" title="On Pembroke, William Marshal, Earl of, 1144?-1219 -- Poetry…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/43025.opds" title="On Great Britain -- History -- Angevin period, 1154-1216 -- Poetry…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/43026.opds" title="On France -- History -- Capetians, 987-1328 -- Poetry…"/>
+</entry>
+<entry>
+<updated>2026-10-11T21:42:06Z</updated>
+<title>L'histoire de Guillaume le Maréchal, T. 2 :  comte de Striguil et de Pembroke, régent d'Angleterre de 1216 à 1219</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition has images.</p>
+<p>
+Title:
+L'histoire de Guillaume le Maréchal, T. 2 :  comte de Striguil et de Pembroke, régent d'Angleterre de 1216 à 1219
+</p>
+<p>
+Original Publication:
+Paris: librairie Renouard, H. Laurens, successeur, 1894.
+</p>
+<p>
+Note:
+Wikipedia page about this book: https:<a href="//fr.wikipedia.org/wiki/Histoire_de_Guillaume_le_Mar%C3%A9chal">//fr.wikipedia.org/wiki/Histoire_de_Guillaume_le_Mar%C3%A9chal</a>
+</p>
+<p>
+Credits:
+François Houdebert
+</p>
+<p>Editor: Meyer, Paul, 1840-1917</p>
+<p>EBook No.: 79748</p>
+<p>Published: Oct 9, 2026</p>
+<p>Downloads: 252</p>
+<p>Language: French</p>
+<p>Subject: Pembroke, William Marshal, Earl of, 1144?-1219 -- Poetry</p><p>Subject: Great Britain -- History -- Angevin period, 1154-1216 -- Poetry</p><p>Subject: France -- History -- Capetians, 987-1328 -- Poetry</p>
+<p>LoCC: Language and Literatures: Romance literatures: French, Italian, Spanish, Portuguese</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:79748:3</id>
+<published>2026-10-09T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<contributor>
+<name>Meyer, Paul</name>
+</contributor>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Pembroke, William Marshal, Earl of, 1144?-1219 -- Poetry"/><category scheme="http://purl.org/dc/terms/LCSH" term="Great Britain -- History -- Angevin period, 1154-1216 -- Poetry"/><category scheme="http://purl.org/dc/terms/LCSH" term="France -- History -- Capetians, 987-1328 -- Poetry"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PQ" label="Language and Literatures: Romance literatures: French, Italian, Spanish, Portuguese"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>fr</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB3 (E-readers incl. Send-to-Kindle)" length="360959" href="https://www.gutenberg.org/ebooks/79748.epub3.images"/>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers)" length="368020" href="https://www.gutenberg.org/ebooks/79748.epub.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindles (kf8)" length="728599" href="https://www.gutenberg.org/ebooks/79748.kf8.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Older Kindles" length="665691" href="https://www.gutenberg.org/ebooks/79748.kindle.images"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/79748/pg79748.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/79748/pg79748.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/59862.opds" title="By Meyer, Paul…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/43024.opds" title="On Pembroke, William Marshal, Earl of, 1144?-1219 -- Poetry…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/43025.opds" title="On Great Britain -- History -- Angevin period, 1154-1216 -- Poetry…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/43026.opds" title="On France -- History -- Capetians, 987-1328 -- Poetry…"/>
+</entry>
+</feed>

@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:relevance="http://a9.com/-/opensearch/extensions/relevance/1.0/">
+<id>http://www.gutenberg.org/ebooks/28120.opds</id>
+<updated>2026-10-11T21:43:00Z</updated>
+<title>Eene Egyptische Koningsdochter by Georg Ebers</title>
+<subtitle>Free eBooks since 1971.</subtitle>
+<author>
+<name>Project Gutenberg</name>
+<uri>https://www.gutenberg.org</uri>
+<email>webmaster@gutenberg.org</email>
+</author>
+<icon>https://www.gutenberg.org/gutenberg/favicon.ico</icon>
+<link rel="search" type="application/opensearchdescription+xml" title="Project Gutenberg Catalog Search" href="https://www.gutenberg.org/catalog/osd-books.xml"/>
+<link rel="self" title="This Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks/28120.opds"/>
+<link rel="alternate" type="text/html" title="HTML Page" href="/ebooks/28120"/>
+<link rel="start" title="Start Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks.opds/"/>
+<opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+<opensearch:startIndex>1</opensearch:startIndex>
+<entry>
+<updated>2026-10-11T21:43:00Z</updated>
+<title>Eene Egyptische Koningsdochter</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition had all images removed.</p>
+<p>
+Title:
+Eene Egyptische Koningsdochter<br />Historische Roman van George Ebers
+</p>
+<p>
+Credits:
+Produced by The Online Distributed Proofreading Team at<br />https:<a href="//www.pgdp.net/">//www.pgdp.net/</a>
+</p>
+<p>
+Summary:
+"Eene Egyptische Koningsdochter" by Georg Ebers is a historical novel written in the late 19th century. The story unfolds in Ancient Egypt amidst rich landscapes and societal intricacies, centering on the character of Rhodopis, a former slave turned influential figure in society known for her beauty and wisdom. The narrative explores themes of love, identity, and the challenges faced by marginalized individuals seeking acceptance and power in a complex society.  The opening of the novel presents a vivid description of the Nile overflowing its banks, setting a serene yet dramatic backdrop. We are introduced to two men aboard a ship navigating the Nile—Phanes, a young Athenian, and Aristomachus, an older Spartan, who arrive in Naucratis from Greece. Phanes expresses eagerness to reunite with his friend Rhodopis, the widow of Charaxus, who has cultivated a notable position in society. As they approach Rhodopis' home, the narrative hints at her remarkable past and the extraordinary life she leads, drawing readers into the mystery of her character and the social dynamics of the time. (This is an automatically generated summary.)
+</p>
+<p>
+Reading Level:
+Reading ease score: 68.3 (8th &amp; 9th grade). Neither easy nor difficult to read.
+</p>
+<p>Author: Ebers, Georg, 1837-1898</p><p>Translator: Rogge, Hendrik Cornelis, 1831-1905</p>
+<p>EBook No.: 28120</p>
+<p>Published: Feb 19, 2009</p>
+<p>Downloads: 3445</p>
+<p>Language: Dutch</p>
+<p>Subject: Egypt -- History -- To 332 B.C. -- Fiction</p>
+<p>LoCC: Language and Literatures: Germanic, Scandinavian, and Icelandic literatures</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:28120:2</id>
+<published>2009-02-19T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<contributor>
+<name>Rogge, Hendrik Cornelis</name>
+</contributor>
+<author>
+<name>Ebers, Georg</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Egypt -- History -- To 332 B.C. -- Fiction"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PT" label="Language and Literatures: Germanic, Scandinavian, and Icelandic literatures"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>nl</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers, no images)" length="642972" href="https://www.gutenberg.org/ebooks/28120.epub.noimages"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindle (no images)" length="1017772" href="https://www.gutenberg.org/ebooks/28120.kindle.noimages"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/28120/pg28120.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/28120/pg28120.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/1800.opds" title="By Ebers, Georg…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/33157.opds" title="By Rogge, Hendrik Cornelis…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2418.opds" title="On Egypt -- History -- To 332 B.C. -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/635.opds" title="In Category: Historical Novels…"/>
+</entry>
+<entry>
+<updated>2026-10-11T21:43:00Z</updated>
+<title>Eene Egyptische Koningsdochter</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition has images.</p>
+<p>
+Title:
+Eene Egyptische Koningsdochter<br />Historische Roman van George Ebers
+</p>
+<p>
+Credits:
+Produced by The Online Distributed Proofreading Team at<br />https:<a href="//www.pgdp.net/">//www.pgdp.net/</a>
+</p>
+<p>
+Summary:
+"Eene Egyptische Koningsdochter" by Georg Ebers is a historical novel written in the late 19th century. The story unfolds in Ancient Egypt amidst rich landscapes and societal intricacies, centering on the character of Rhodopis, a former slave turned influential figure in society known for her beauty and wisdom. The narrative explores themes of love, identity, and the challenges faced by marginalized individuals seeking acceptance and power in a complex society.  The opening of the novel presents a vivid description of the Nile overflowing its banks, setting a serene yet dramatic backdrop. We are introduced to two men aboard a ship navigating the Nile—Phanes, a young Athenian, and Aristomachus, an older Spartan, who arrive in Naucratis from Greece. Phanes expresses eagerness to reunite with his friend Rhodopis, the widow of Charaxus, who has cultivated a notable position in society. As they approach Rhodopis' home, the narrative hints at her remarkable past and the extraordinary life she leads, drawing readers into the mystery of her character and the social dynamics of the time. (This is an automatically generated summary.)
+</p>
+<p>
+Reading Level:
+Reading ease score: 68.3 (8th &amp; 9th grade). Neither easy nor difficult to read.
+</p>
+<p>Author: Ebers, Georg, 1837-1898</p><p>Translator: Rogge, Hendrik Cornelis, 1831-1905</p>
+<p>EBook No.: 28120</p>
+<p>Published: Feb 19, 2009</p>
+<p>Downloads: 3445</p>
+<p>Language: Dutch</p>
+<p>Subject: Egypt -- History -- To 332 B.C. -- Fiction</p>
+<p>LoCC: Language and Literatures: Germanic, Scandinavian, and Icelandic literatures</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:28120:3</id>
+<published>2009-02-19T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<contributor>
+<name>Rogge, Hendrik Cornelis</name>
+</contributor>
+<author>
+<name>Ebers, Georg</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Egypt -- History -- To 332 B.C. -- Fiction"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PT" label="Language and Literatures: Germanic, Scandinavian, and Icelandic literatures"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>nl</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB3 (E-readers incl. Send-to-Kindle)" length="1482456" href="https://www.gutenberg.org/ebooks/28120.epub3.images"/>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers)" length="1501899" href="https://www.gutenberg.org/ebooks/28120.epub.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindles (kf8)" length="1987183" href="https://www.gutenberg.org/ebooks/28120.kf8.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Older Kindles" length="1906514" href="https://www.gutenberg.org/ebooks/28120.kindle.images"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/28120/pg28120.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/28120/pg28120.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/1800.opds" title="By Ebers, Georg…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/33157.opds" title="By Rogge, Hendrik Cornelis…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2418.opds" title="On Egypt -- History -- To 332 B.C. -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/635.opds" title="In Category: Historical Novels…"/>
+</entry>
+</feed>
