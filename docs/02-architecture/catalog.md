@@ -1,4 +1,4 @@
-# Remote catalog — the contract
+# Remote catalog — the contract and the chrome
 
 Carina browses a remote source of items you can acquire: it walks a trail of
 levels, pages a list, narrows it by language and kind, searches it, remembers
@@ -11,8 +11,8 @@ app supplies.
 import 'package:carina/catalog.dart';
 ```
 
-> This page covers the contract and the headless browsing state. The chrome
-> that draws it arrives with Phase 21b and is documented below it.
+> The first half is the contract and the headless browsing state. The second,
+> from *Drawing a source* on, is the chrome that draws it.
 
 | Entry point | What it is |
 |---|---|
@@ -27,6 +27,11 @@ import 'package:carina/catalog.dart';
 | `OwnedItems` / `OwnedItemLookup` | Which rows on screen your collection already holds |
 | `CatalogEntryDetail` | The detail responses a row opens into, unioned |
 | `CatalogEntryGrouping` | Headings for a flat list, read off the rows |
+| `CatalogBrowseSpec` | Everything one browsing session is configured with |
+| `CatalogView` / `CatalogPage` / `CatalogSheet` | The session, and the two hosts it is mounted in |
+| `CatalogBody` / `CatalogEntryList` / `CatalogEntryRow` / `CatalogEntryTile` | One level, in the shape the window calls for |
+| `CatalogItemPage` / `CatalogAcquisitionController` | One row's own page, and the acquire it starts |
+| `CatalogSwitcher` / `CatalogSwitcherList` / `AddCatalogSourceDialog` | The saved sources, and the address that joins them |
 
 ## The source seam
 
@@ -187,11 +192,93 @@ against your collection — identifier, title and author, file hash — is your
 question; carina only asks it. Pass a `Listenable` as `collectionChanges` and
 an item added elsewhere marks its row without a reload.
 
+## Drawing a source
+
+One browsing session is one `CatalogView`. It takes a `CatalogBrowseSpec` —
+the source, the controllers, and the words carina does not own — and hands its
+body to whichever host mounted it:
+
+```dart
+CatalogPage(
+  spec: CatalogBrowseSpec(
+    source: myDialect,
+    initialUrl: record.address,
+    initialTitle: record.title,
+    session: catalogSession,
+    controllers: CatalogBrowseControllers(ownedItemLookup: lookup),
+    kinds: myKinds,
+    kindsOf: myKindsOf,
+    labelOf: (link) => myFormatName(link.type),
+    acquireLabel: l10n.addToLibrary,
+    openLabel: l10n.read,
+    onAcquire: (entry, link) => pipeline.acquire(entry, link),
+  ),
+  onSwitchSource: (anchorKey) => showMySwitcher(anchorKey),
+)
+```
+
+`CatalogSheet` takes the same spec and a drag controller. Both hosts own a
+frame and nothing else: the trail, the filters, the search, the paging and the
+open item live in the session, so the two can never drift apart.
+
+| Surface | Draws |
+|---|---|
+| `CatalogFrontPage` | A source's own table of contents: its ways in, its items, its search field |
+| `CatalogBody` | One level, in all of its states: loading, failed, empty, listed, paging |
+| `CatalogEntryList` | That level as rows in a single column, as a grid of covers beside a rail |
+| `CatalogTrailBar` | Where the reader is, with every earlier crumb tappable |
+| `CatalogRail` / `CatalogShell` | The source's own controls beside the grid, and the pane when a window can hold one |
+| `CatalogItemPage` | One row as the page the source's own response already describes |
+| `CatalogSwitcherList` | Every saved source, with its tick and its removal |
+
+### Where the open item goes
+
+Above the layout facet's pane threshold the open item is a right-hand pane;
+below it, a sheet over the list. Moving between the two is not navigation —
+`CatalogOpenItem` carries the same page and the same scroll offset across the
+swap, and nothing refetches. Beside a pane the grid stays live, so opening a
+second item while the first is up is ordinary interaction: the newest page owns
+the trail's crumb, and the first one's `await` returns when it closes.
+
+### Five places to change what you see
+
+1. **The theme.** Every surface draws through the design system, so your tokens
+   reach it without naming the catalog at all.
+2. **The breakpoints.** `CatalogBrowseSpec.breakpoints` is the layout facet's
+   own value object: move a band and the rail, the grid and the pane follow.
+   The catalog declares no width of its own — a test in
+   `test/catalog/catalog_mount_rules_test.dart` enforces it.
+3. **The injected collaborators.** `CatalogSource` answers the requests and
+   `OwnedItemLookup` answers which rows you already hold.
+4. **The words.** `labelOf`, `acquireLabel`, `openLabel`, `ownedLabel`,
+   `kindFootnote`, `rowKindOf`, `linkKindOf` and `preferredLink` are the app's:
+   carina ships no media-type table and no format preference.
+5. **Not mounting it.** The facet is one import. An app that browses nothing
+   links none of it.
+
+### A list, never a wheel
+
+`CatalogFilterPickerSheet` is a list of rows. A wheel shows three rows of many
+and fires on every settle, so scrolling a language dial sent a request per
+settle — one of them for a language nobody chose. The sheet sends nothing until
+a row is tapped, and it returns **the row** rather than its value, which is what
+keeps "no narrowing" distinguishable from "closed without choosing". The device
+locale decides the row the list opens on and nothing else. The case that holds
+this is `scrolling the list answers nothing at all`; do not replace it.
+
+### What the chrome asks the source for
+
+One open of a source costs the root response, one capability probe, and one
+request for the items behind its primary way in. Walking back to the front page
+costs nothing, a rebuild costs nothing, and opening a row whose files are
+already on it costs nothing. `test/catalog/acceptance/catalog_request_budget_test.dart`
+pins every one of those numbers.
+
 ## Boundaries
 
 | Belongs to | Not here because |
 |---|---|
-| [Layout](../layout.md) | `CatalogLayout` and every width, breakpoint and pane threshold live there; this facet declares none |
+| [Layout](../layout.md) | `AdaptiveLayout` and every width, breakpoint and pane threshold live there; this facet declares none |
 | [Acquisition](acquisition.md) | Retry, cooldown and progress are the download manager's; the catalog reads a status and calls back into it |
 | Your dialect | Parsing, address schemes, media types, recorded fixtures — everything `CatalogCapabilities.sourceDialect` names |
 | Your app | Entitlement and ownership arrive as injected predicates, never as a rule carina encodes |
