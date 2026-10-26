@@ -4,11 +4,15 @@ import 'app_variables.dart';
 
 /// How a command is run. `Process.run` satisfies it; a suite passes a fake and
 /// reads back the argv.
+///
+/// [environment] is what `carina shots` sets for the driver process it
+/// starts; a step that needs none passes none.
 typedef ProcessRunner =
     Future<ProcessResult> Function(
       String executable,
       List<String> arguments, {
       String? workingDirectory,
+      Map<String, String>? environment,
     });
 
 /// A toolchain step that did not succeed.

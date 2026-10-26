@@ -1,0 +1,167 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:args/command_runner.dart';
+import 'package:carina_cli/src/shots/shots_command.dart';
+import 'package:test/test.dart';
+
+import 'recording_process.dart';
+
+/// The contract every `carina shots` case captures against.
+const shotsContract = '''
+{
+  "profiles": {
+    "iphone":  {"platform": "ios",     "match": "iPhone"},
+    "android": {"platform": "android", "match": "android"}
+  },
+  "shots": {
+    "S01": {"slug": "collection-grid", "state": "Grid",
+            "devices": ["iphone", "android"], "theme": "light"},
+    "S02": {"slug": "search-open", "state": "Search",
+            "devices": ["iphone"], "theme": "light"}
+  }
+}
+''';
+
+/// The devices the scan sees, matching [shotsContract]'s two profiles.
+const shotsDevices = '''
+[{"name": "iPhone 16 Pro", "id": "UDID-1", "isSupported": true,
+  "targetPlatform": "ios", "emulator": true, "sdk": "iOS 18.2"},
+ {"name": "sdk gphone64 arm64", "id": "emulator-5554", "isSupported": true,
+  "targetPlatform": "android-arm64", "emulator": true, "sdk": "Android 15"}]
+''';
+
+/// A project tree `carina shots` can be pointed at.
+///
+/// Carries a pubspec with the `carina_shots` dev_dependency, the contract and
+/// a fixture directory — everything the command checks before it touches a
+/// device.
+String createShotsProject({
+  bool withCarinaShots = true,
+  String contract = shotsContract,
+}) {
+  final root = Directory.systemTemp.createTempSync('carina_shots_project_');
+  addTearDown(() {
+    if (root.existsSync()) root.deleteSync(recursive: true);
+  });
+  File('${root.path}/pubspec.yaml').writeAsStringSync('''
+name: demo
+version: 1.2.0+3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+${withCarinaShots ? '  carina_shots: ^0.0.1\n' : ''}''');
+  File('${root.path}/carina.yaml').writeAsStringSync('''
+app:
+  name: demo
+  description: A demo app.
+  version: 1.2.0
+  display_name: Demo
+  bundle_id: dev.example.demo
+  application_id: dev.example.demo
+  channel_prefix: dev.example.demo
+  user_agent: Demo/1.2.0
+  support_email: support@example.com
+  homepage: https://example.com
+  organization: Example
+  display_names: {}
+  previous_names: []
+
+platforms: [ios, android]
+
+icons:
+  ios: true
+  android: "launcher_icon"
+  image_path: "assets/logo.png"
+
+splash:
+  color: "#FFFFFF"
+  image: assets/logo.png
+
+subsystems:
+  collection: true
+''');
+  Directory(
+    '${root.path}/integration_test/store_assets/fixtures',
+  ).createSync(recursive: true);
+  File(
+    '${root.path}/integration_test/store_assets/fixtures/demo.json',
+  ).writeAsStringSync('{}');
+  File(
+    '${root.path}/integration_test/store_assets/shots.json',
+  ).writeAsStringSync(contract);
+  return root.path;
+}
+
+/// A host that answers every tool `carina shots` runs.
+///
+/// `flutter drive` behaves like a passing capture: it writes the PNGs the
+/// contract expects into the build root and leaves the report behind.
+/// [missing] names `profile/shot` pairs it does not photograph, and
+/// [driveFails] the profiles whose drive exits non-zero.
+RecordingProcessRunner shotsHost({
+  required String root,
+  Set<String> missing = const {},
+  Set<String> driveFails = const {},
+  String devices = shotsDevices,
+}) => RecordingProcessRunner((call) {
+  if (call.arguments.contains('--machine')) {
+    return ProcessResult(1, 0, devices, '');
+  }
+  if (call.arguments.contains('get_app_container')) {
+    return ProcessResult(1, 0, '$root/container\n', '');
+  }
+  if (call.arguments.first != 'drive') return ProcessResult(1, 0, '', '');
+
+  final profile = _define(call.arguments, 'CARINA_SHOT_DEVICE');
+  final locales = _define(call.arguments, 'CARINA_SHOT_LOCALES').split(',');
+  final shots = <String>[];
+  for (final locale in locales) {
+    for (final shot in _shotsFor(profile)) {
+      if (missing.contains('$profile/$shot')) continue;
+      File('$root/build/carina_shots/$locale/$profile/$shot.png')
+        ..createSync(recursive: true)
+        ..writeAsBytesSync([137, 80, 78, 71]);
+      shots.add('$locale/$profile/$shot');
+    }
+  }
+  File(
+      '${call.environment!['FLUTTER_TEST_OUTPUTS_DIR']}'
+      '/integration_response_data.json',
+    )
+    ..createSync(recursive: true)
+    ..writeAsStringSync(
+      jsonEncode({
+        'carina_shots': {'device': profile, 'locales': locales, 'shots': shots},
+      }),
+    );
+  return ProcessResult(1, driveFails.contains(profile) ? 1 : 0, '', 'boom');
+});
+
+/// Runs `carina shots` in process, with [run] standing in for every tool.
+Future<({int code, String out})> runShots(
+  List<String> args,
+  RecordingProcessRunner run,
+) async {
+  final printed = StringBuffer();
+  final runner = CommandRunner<int>('carina', 'test runner')
+    ..argParser.addOption('root', defaultsTo: '.')
+    ..addCommand(ShotsCommand(run: run.call));
+  final code = await runZoned(
+    () => runner.run(args),
+    zoneSpecification: ZoneSpecification(
+      print: (self, parent, zone, line) => printed.writeln(line),
+    ),
+  );
+  return (code: code ?? 0, out: printed.toString());
+}
+
+List<String> _shotsFor(String profile) =>
+    profile == 'iphone' ? ['S01', 'S02'] : ['S01'];
+
+String _define(List<String> arguments, String name) => arguments
+    .firstWhere((argument) => argument.startsWith('--dart-define=$name='))
+    .split('=')
+    .last;

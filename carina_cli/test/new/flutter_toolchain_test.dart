@@ -22,6 +22,7 @@ class _FakeRunner {
     String executable,
     List<String> arguments, {
     String? workingDirectory,
+    Map<String, String>? environment,
   }) async {
     final line = '$executable ${arguments.join(' ')} @$workingDirectory';
     calls.add(line);
