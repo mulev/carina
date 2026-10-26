@@ -7,5 +7,10 @@
   "commonRetry": "再試行",
   "commonUnknown": "不明",
   "bootstrapErrorSurfaceMessage": "問題が発生しました。もう一度お試しください。",
-  "collectionActionEdit": "詳細を編集"
+  "collectionActionEdit": "詳細を編集",
+  "collectionSearchHint": "検索",
+  "collectionFilterAll": "すべて",
+  "collectionFabOpenActions": "追加オプションを開く",
+  "collectionOfflineMode": "オフラインモード",
+  "collectionSortTooltip": "並べ替え"
 }

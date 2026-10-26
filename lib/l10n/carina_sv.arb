@@ -7,5 +7,10 @@
   "commonRetry": "Försök igen",
   "commonUnknown": "Okänd",
   "bootstrapErrorSurfaceMessage": "Något gick fel. Vänligen försök igen.",
-  "collectionActionEdit": "Redigera detaljer"
+  "collectionActionEdit": "Redigera detaljer",
+  "collectionSearchHint": "Sök",
+  "collectionFilterAll": "Alla",
+  "collectionFabOpenActions": "Öppna lägg till-alternativ",
+  "collectionOfflineMode": "Offlineläge",
+  "collectionSortTooltip": "Sortera"
 }

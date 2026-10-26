@@ -18,6 +18,21 @@ class CarinaLocalizationsCs extends CarinaLocalizations {
   String get collectionActionEdit => 'Upravit detaily';
 
   @override
+  String get collectionFabOpenActions => 'Otevřít možnosti přidání';
+
+  @override
+  String get collectionFilterAll => 'Vše';
+
+  @override
+  String get collectionOfflineMode => 'Offline režim';
+
+  @override
+  String get collectionSearchHint => 'Hledat';
+
+  @override
+  String get collectionSortTooltip => 'Seřadit';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Stažení se nezdařilo. Dvojitým klepnutím to zkuste znovu.';
 

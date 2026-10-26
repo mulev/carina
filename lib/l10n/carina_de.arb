@@ -7,5 +7,10 @@
   "commonRetry": "Erneut versuchen",
   "commonUnknown": "Unbekannt",
   "bootstrapErrorSurfaceMessage": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
-  "collectionActionEdit": "Details bearbeiten"
+  "collectionActionEdit": "Details bearbeiten",
+  "collectionSearchHint": "Suchen",
+  "collectionFilterAll": "Alle",
+  "collectionFabOpenActions": "Hinzufügen-Optionen öffnen",
+  "collectionOfflineMode": "Offline-Modus",
+  "collectionSortTooltip": "Sortieren"
 }

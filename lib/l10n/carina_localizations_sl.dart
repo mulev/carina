@@ -18,6 +18,21 @@ class CarinaLocalizationsSl extends CarinaLocalizations {
   String get collectionActionEdit => 'Uredi podrobnosti';
 
   @override
+  String get collectionFabOpenActions => 'Odpri možnosti dodajanja';
+
+  @override
+  String get collectionFilterAll => 'Vse';
+
+  @override
+  String get collectionOfflineMode => 'Brez povezave';
+
+  @override
+  String get collectionSearchHint => 'Iskanje';
+
+  @override
+  String get collectionSortTooltip => 'Razvrsti';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Prenos ni uspel. Dvakrat tapnite za vnovičen poskus.';
 

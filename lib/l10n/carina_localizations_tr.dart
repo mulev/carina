@@ -18,6 +18,21 @@ class CarinaLocalizationsTr extends CarinaLocalizations {
   String get collectionActionEdit => 'Ayrıntıları düzenle';
 
   @override
+  String get collectionFabOpenActions => 'Ekleme seçeneklerini aç';
+
+  @override
+  String get collectionFilterAll => 'Tümü';
+
+  @override
+  String get collectionOfflineMode => 'Çevrimdışı mod';
+
+  @override
+  String get collectionSearchHint => 'Ara';
+
+  @override
+  String get collectionSortTooltip => 'Sırala';
+
+  @override
   String get commonDownloadFailedRetry =>
       'İndirme başarısız oldu. Yeniden denemek için iki kez dokunun.';
 

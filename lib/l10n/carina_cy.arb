@@ -7,5 +7,10 @@
   "commonRetry": "Ceisio eto",
   "commonUnknown": "Anhysbys",
   "bootstrapErrorSurfaceMessage": "Aeth rhywbeth o'i le. Ceisiwch eto.",
-  "collectionActionEdit": "Golygu manylion"
+  "collectionActionEdit": "Golygu manylion",
+  "collectionSearchHint": "Chwilio",
+  "collectionFilterAll": "Pob",
+  "collectionFabOpenActions": "Agor opsiynau ychwanegu",
+  "collectionOfflineMode": "Modd oddi ar-lein",
+  "collectionSortTooltip": "Trefnu"
 }

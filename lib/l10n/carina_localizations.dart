@@ -208,6 +208,36 @@ abstract class CarinaLocalizations {
   /// **'Edit Details'**
   String get collectionActionEdit;
 
+  /// Screen-reader label on the collection's add button, which expands into the ways an item enters the collection
+  ///
+  /// In en, this message translates to:
+  /// **'Open add options'**
+  String get collectionFabOpenActions;
+
+  /// Label of the chip that clears a collection's filter dimension, when the app declares no wording of its own
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get collectionFilterAll;
+
+  /// Warning row the collection's add button appends while the device has no connection
+  ///
+  /// In en, this message translates to:
+  /// **'Offline mode'**
+  String get collectionOfflineMode;
+
+  /// Placeholder in the collection app bar's search field, when the app names no fields of its own
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get collectionSearchHint;
+
+  /// Tooltip on the collection app bar's button that opens the sort dimensions
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get collectionSortTooltip;
+
   /// Screen-reader label on a failed download's retry affordance
   ///
   /// In en, this message translates to:

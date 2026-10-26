@@ -8,6 +8,26 @@
   "@collectionActionEdit": {
     "description": "Label of the collection context-menu row that opens an item's details for editing"
   },
+  "collectionFabOpenActions": "Open add options",
+  "@collectionFabOpenActions": {
+    "description": "Screen-reader label on the collection's add button, which expands into the ways an item enters the collection"
+  },
+  "collectionFilterAll": "All",
+  "@collectionFilterAll": {
+    "description": "Label of the chip that clears a collection's filter dimension, when the app declares no wording of its own"
+  },
+  "collectionOfflineMode": "Offline mode",
+  "@collectionOfflineMode": {
+    "description": "Warning row the collection's add button appends while the device has no connection"
+  },
+  "collectionSearchHint": "Search",
+  "@collectionSearchHint": {
+    "description": "Placeholder in the collection app bar's search field, when the app names no fields of its own"
+  },
+  "collectionSortTooltip": "Sort",
+  "@collectionSortTooltip": {
+    "description": "Tooltip on the collection app bar's button that opens the sort dimensions"
+  },
   "commonDownloadFailedRetry": "Download failed. Double tap to retry.",
   "@commonDownloadFailedRetry": {
     "description": "Screen-reader label on a failed download's retry affordance"

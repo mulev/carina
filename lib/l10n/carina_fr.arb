@@ -7,5 +7,10 @@
   "commonRetry": "Réessayer",
   "commonUnknown": "Inconnu",
   "bootstrapErrorSurfaceMessage": "Une erreur s'est produite. Veuillez réessayer.",
-  "collectionActionEdit": "Modifier les détails"
+  "collectionActionEdit": "Modifier les détails",
+  "collectionSearchHint": "Rechercher",
+  "collectionFilterAll": "Tout",
+  "collectionFabOpenActions": "Ouvrir les options d’ajout",
+  "collectionOfflineMode": "Mode hors ligne",
+  "collectionSortTooltip": "Trier"
 }

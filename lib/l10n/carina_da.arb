@@ -7,5 +7,10 @@
   "commonRetry": "Prøv igen",
   "commonUnknown": "Ukendt",
   "bootstrapErrorSurfaceMessage": "Noget gik galt. Prøv venligst igen.",
-  "collectionActionEdit": "Rediger detaljer"
+  "collectionActionEdit": "Rediger detaljer",
+  "collectionSearchHint": "Søg",
+  "collectionFilterAll": "Alle",
+  "collectionFabOpenActions": "Åbn tilføjelsesindstillinger",
+  "collectionOfflineMode": "Offlinetilstand",
+  "collectionSortTooltip": "Sortér"
 }

@@ -18,6 +18,21 @@ class CarinaLocalizationsRo extends CarinaLocalizations {
   String get collectionActionEdit => 'Editează detalii';
 
   @override
+  String get collectionFabOpenActions => 'Deschide opțiunile de adăugare';
+
+  @override
+  String get collectionFilterAll => 'Toate';
+
+  @override
+  String get collectionOfflineMode => 'Mod offline';
+
+  @override
+  String get collectionSearchHint => 'Caută';
+
+  @override
+  String get collectionSortTooltip => 'Sortare';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Descărcarea a eșuat. Atinge de două ori pentru a reîncerca.';
 

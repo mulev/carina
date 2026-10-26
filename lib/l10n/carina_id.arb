@@ -7,5 +7,10 @@
   "commonRetry": "Coba lagi",
   "commonUnknown": "Tidak diketahui",
   "bootstrapErrorSurfaceMessage": "Ada yang salah. Silakan coba lagi.",
-  "collectionActionEdit": "Edit Detail"
+  "collectionActionEdit": "Edit Detail",
+  "collectionSearchHint": "Cari",
+  "collectionFilterAll": "Semua",
+  "collectionFabOpenActions": "Buka opsi tambah",
+  "collectionOfflineMode": "Mode offline",
+  "collectionSortTooltip": "Urutkan"
 }

@@ -7,5 +7,10 @@
   "commonRetry": "Saiatu berriro",
   "commonUnknown": "Ezezaguna",
   "bootstrapErrorSurfaceMessage": "Zerbait oker joan da. Mesedez saiatu berriro.",
-  "collectionActionEdit": "Xehetasunak editatu"
+  "collectionActionEdit": "Xehetasunak editatu",
+  "collectionSearchHint": "Bilatu",
+  "collectionFilterAll": "Guztiak",
+  "collectionFabOpenActions": "Ireki gehitzeko aukerak",
+  "collectionOfflineMode": "Lineaz kanpoko",
+  "collectionSortTooltip": "Ordenatu"
 }

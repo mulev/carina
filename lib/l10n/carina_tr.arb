@@ -7,5 +7,10 @@
   "commonRetry": "Tekrar Dene",
   "commonUnknown": "Bilinmiyor",
   "bootstrapErrorSurfaceMessage": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
-  "collectionActionEdit": "Ayrıntıları düzenle"
+  "collectionActionEdit": "Ayrıntıları düzenle",
+  "collectionSearchHint": "Ara",
+  "collectionFilterAll": "Tümü",
+  "collectionFabOpenActions": "Ekleme seçeneklerini aç",
+  "collectionOfflineMode": "Çevrimdışı mod",
+  "collectionSortTooltip": "Sırala"
 }

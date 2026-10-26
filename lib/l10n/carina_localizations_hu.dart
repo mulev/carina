@@ -18,6 +18,21 @@ class CarinaLocalizationsHu extends CarinaLocalizations {
   String get collectionActionEdit => 'Részletek szerkesztése';
 
   @override
+  String get collectionFabOpenActions => 'Hozzáadási lehetőségek megnyitása';
+
+  @override
+  String get collectionFilterAll => 'Összes';
+
+  @override
+  String get collectionOfflineMode => 'Offline mód';
+
+  @override
+  String get collectionSearchHint => 'Keresés';
+
+  @override
+  String get collectionSortTooltip => 'Rendezés';
+
+  @override
   String get commonDownloadFailedRetry =>
       'A letöltés nem sikerült. Koppintson duplán az újrapróbálkozáshoz.';
 

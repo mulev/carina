@@ -7,5 +7,10 @@
   "commonRetry": "Proovi uuesti",
   "commonUnknown": "Tundmatu",
   "bootstrapErrorSurfaceMessage": "Midagi läks valesti. Palun proovige uuesti.",
-  "collectionActionEdit": "Muuda üksikasju"
+  "collectionActionEdit": "Muuda üksikasju",
+  "collectionSearchHint": "Otsi",
+  "collectionFilterAll": "Kõik",
+  "collectionFabOpenActions": "Ava lisamise valikud",
+  "collectionOfflineMode": "Võrguühenduseta",
+  "collectionSortTooltip": "Sorteeri"
 }

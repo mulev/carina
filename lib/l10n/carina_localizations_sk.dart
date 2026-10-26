@@ -18,6 +18,21 @@ class CarinaLocalizationsSk extends CarinaLocalizations {
   String get collectionActionEdit => 'Upraviť podrobnosti';
 
   @override
+  String get collectionFabOpenActions => 'Otvoriť možnosti pridania';
+
+  @override
+  String get collectionFilterAll => 'Všetky';
+
+  @override
+  String get collectionOfflineMode => 'Offline režim';
+
+  @override
+  String get collectionSearchHint => 'Hľadať';
+
+  @override
+  String get collectionSortTooltip => 'Zoradiť';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Sťahovanie zlyhalo. Dvojitým ťuknutím to skúste znova.';
 

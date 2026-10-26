@@ -7,5 +7,10 @@
   "commonRetry": "Torna-ho a intentar",
   "commonUnknown": "Desconegut",
   "bootstrapErrorSurfaceMessage": "Alguna cosa ha anat malament. Torna-ho a intentar.",
-  "collectionActionEdit": "Editar detalls"
+  "collectionActionEdit": "Editar detalls",
+  "collectionSearchHint": "Cerca",
+  "collectionFilterAll": "Tot",
+  "collectionFabOpenActions": "Obre les opcions d’addició",
+  "collectionOfflineMode": "Fora de línia",
+  "collectionSortTooltip": "Ordena"
 }

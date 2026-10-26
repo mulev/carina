@@ -7,5 +7,10 @@
   "commonRetry": "Pokušaj ponovo",
   "commonUnknown": "Nepoznato",
   "bootstrapErrorSurfaceMessage": "Nešto je pošlo po krivu. Molimo pokušajte ponovno.",
-  "collectionActionEdit": "Uredi detalje"
+  "collectionActionEdit": "Uredi detalje",
+  "collectionSearchHint": "Pretraži",
+  "collectionFilterAll": "Sve",
+  "collectionFabOpenActions": "Otvori mogućnosti dodavanja",
+  "collectionOfflineMode": "Izvanmrežni način",
+  "collectionSortTooltip": "Sortiraj"
 }

@@ -18,6 +18,21 @@ class CarinaLocalizationsFi extends CarinaLocalizations {
   String get collectionActionEdit => 'Muokkaa tietoja';
 
   @override
+  String get collectionFabOpenActions => 'Avaa lisäysasetukset';
+
+  @override
+  String get collectionFilterAll => 'Kaikki';
+
+  @override
+  String get collectionOfflineMode => 'Offline-tila';
+
+  @override
+  String get collectionSearchHint => 'Hae';
+
+  @override
+  String get collectionSortTooltip => 'Lajittele';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Lataus epäonnistui. Yritä uudelleen kaksoisnapauttamalla.';
 

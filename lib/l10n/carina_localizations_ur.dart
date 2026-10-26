@@ -18,6 +18,21 @@ class CarinaLocalizationsUr extends CarinaLocalizations {
   String get collectionActionEdit => 'تفصیلات ترمیم کریں';
 
   @override
+  String get collectionFabOpenActions => 'شامل کرنے کے اختیارات کھولیں';
+
+  @override
+  String get collectionFilterAll => 'سب';
+
+  @override
+  String get collectionOfflineMode => 'آف لائن موڈ';
+
+  @override
+  String get collectionSearchHint => 'تلاش';
+
+  @override
+  String get collectionSortTooltip => 'ترتیب دیں';
+
+  @override
   String get commonDownloadFailedRetry =>
       'ڈاؤن لوڈ ناکام۔ دوبارہ کوشش کے لیے دو بار تھپتھپائیں۔';
 

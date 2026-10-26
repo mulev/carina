@@ -7,5 +7,10 @@
   "commonRetry": "Tentar novamente",
   "commonUnknown": "Desconhecido",
   "bootstrapErrorSurfaceMessage": "Algo correu mal. Tenta novamente.",
-  "collectionActionEdit": "Editar detalhes"
+  "collectionActionEdit": "Editar detalhes",
+  "collectionSearchHint": "Pesquisar",
+  "collectionFilterAll": "Tudo",
+  "collectionFabOpenActions": "Abrir opções de adição",
+  "collectionOfflineMode": "Modo offline",
+  "collectionSortTooltip": "Ordenar"
 }

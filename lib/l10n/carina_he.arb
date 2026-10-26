@@ -7,5 +7,10 @@
   "commonRetry": "נסה שוב",
   "commonUnknown": "לא ידוע",
   "bootstrapErrorSurfaceMessage": "משהו השתבש. אנא נסה שוב.",
-  "collectionActionEdit": "ערוך פרטים"
+  "collectionActionEdit": "ערוך פרטים",
+  "collectionSearchHint": "חיפוש",
+  "collectionFilterAll": "הכל",
+  "collectionFabOpenActions": "פתח אפשרויות הוספה",
+  "collectionOfflineMode": "מצב לא מקוון",
+  "collectionSortTooltip": "מיון"
 }

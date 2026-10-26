@@ -7,5 +7,10 @@
   "commonRetry": "Паспрабаваць зноў",
   "commonUnknown": "Невядома",
   "bootstrapErrorSurfaceMessage": "Нешта пайшло не так. Калі ласка, паўтарыце спробу.",
-  "collectionActionEdit": "Змяніць дэталі"
+  "collectionActionEdit": "Змяніць дэталі",
+  "collectionSearchHint": "Пошук",
+  "collectionFilterAll": "Усе",
+  "collectionFabOpenActions": "Адкрыць параметры дадання",
+  "collectionOfflineMode": "Аўтаномны рэжым",
+  "collectionSortTooltip": "Сартаванне"
 }

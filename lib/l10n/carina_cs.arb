@@ -7,5 +7,10 @@
   "commonRetry": "Zkusit znovu",
   "commonUnknown": "Neznámý",
   "bootstrapErrorSurfaceMessage": "Něco se pokazilo. Prosím zkuste to znovu.",
-  "collectionActionEdit": "Upravit detaily"
+  "collectionActionEdit": "Upravit detaily",
+  "collectionSearchHint": "Hledat",
+  "collectionFilterAll": "Vše",
+  "collectionFabOpenActions": "Otevřít možnosti přidání",
+  "collectionOfflineMode": "Offline režim",
+  "collectionSortTooltip": "Seřadit"
 }

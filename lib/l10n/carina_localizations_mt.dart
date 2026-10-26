@@ -18,6 +18,21 @@ class CarinaLocalizationsMt extends CarinaLocalizations {
   String get collectionActionEdit => 'Editja d-dettalji';
 
   @override
+  String get collectionFabOpenActions => 'Iftaħ l-għażliet tal-żieda';
+
+  @override
+  String get collectionFilterAll => 'Kollox';
+
+  @override
+  String get collectionOfflineMode => 'Modalità offline';
+
+  @override
+  String get collectionSearchHint => 'Fittex';
+
+  @override
+  String get collectionSortTooltip => 'Issortja';
+
+  @override
   String get commonDownloadFailedRetry =>
       'It-tniżżil falla. Ittaptap darbtejn biex terġa\' tipprova.';
 

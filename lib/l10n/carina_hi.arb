@@ -7,5 +7,10 @@
   "commonRetry": "पुनः प्रयास करें",
   "commonUnknown": "अज्ञात",
   "bootstrapErrorSurfaceMessage": "कुछ गलत हो गया। कृपया फिर से प्रयास करें।",
-  "collectionActionEdit": "विवरण संपादित करें"
+  "collectionActionEdit": "विवरण संपादित करें",
+  "collectionSearchHint": "खोजें",
+  "collectionFilterAll": "सभी",
+  "collectionFabOpenActions": "जोड़ने के विकल्प खोलें",
+  "collectionOfflineMode": "ऑफ़लाइन मोड",
+  "collectionSortTooltip": "क्रमबद्ध करें"
 }

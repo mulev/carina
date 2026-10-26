@@ -17,6 +17,21 @@ class CarinaLocalizationsVi extends CarinaLocalizations {
   String get collectionActionEdit => 'Chỉnh sửa chi tiết';
 
   @override
+  String get collectionFabOpenActions => 'Mở tùy chọn thêm';
+
+  @override
+  String get collectionFilterAll => 'Tất cả';
+
+  @override
+  String get collectionOfflineMode => 'Chế độ ngoại tuyến';
+
+  @override
+  String get collectionSearchHint => 'Tìm kiếm';
+
+  @override
+  String get collectionSortTooltip => 'Sắp xếp';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Tải xuống không thành công. Nhấn đúp để thử lại.';
 

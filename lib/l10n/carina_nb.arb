@@ -7,5 +7,10 @@
   "commonRetry": "Prøv igjen",
   "commonUnknown": "Ukjent",
   "bootstrapErrorSurfaceMessage": "Noe gikk galt. Vennligst prøv igjen.",
-  "collectionActionEdit": "Rediger detaljer"
+  "collectionActionEdit": "Rediger detaljer",
+  "collectionSearchHint": "Søk",
+  "collectionFilterAll": "Alle",
+  "collectionFabOpenActions": "Åpne legg-til-alternativer",
+  "collectionOfflineMode": "Frakoblet modus",
+  "collectionSortTooltip": "Sorter"
 }

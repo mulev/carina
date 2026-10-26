@@ -18,6 +18,21 @@ class CarinaLocalizationsLv extends CarinaLocalizations {
   String get collectionActionEdit => 'Rediģēt detaļas';
 
   @override
+  String get collectionFabOpenActions => 'Atvērt pievienošanas opcijas';
+
+  @override
+  String get collectionFilterAll => 'Visi';
+
+  @override
+  String get collectionOfflineMode => 'Bezsaistes režīms';
+
+  @override
+  String get collectionSearchHint => 'Meklēt';
+
+  @override
+  String get collectionSortTooltip => 'Kārtot';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Lejupielāde neizdevās. Divreiz pieskarieties, lai mēģinātu vēlreiz.';
 

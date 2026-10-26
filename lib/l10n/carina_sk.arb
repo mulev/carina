@@ -7,5 +7,10 @@
   "commonRetry": "Skúsiť znova",
   "commonUnknown": "Neznámy",
   "bootstrapErrorSurfaceMessage": "Niečo sa pokazilo. Skúste to prosím znova.",
-  "collectionActionEdit": "Upraviť podrobnosti"
+  "collectionActionEdit": "Upraviť podrobnosti",
+  "collectionSearchHint": "Hľadať",
+  "collectionFilterAll": "Všetky",
+  "collectionFabOpenActions": "Otvoriť možnosti pridania",
+  "collectionOfflineMode": "Offline režim",
+  "collectionSortTooltip": "Zoradiť"
 }

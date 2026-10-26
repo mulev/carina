@@ -18,6 +18,21 @@ class CarinaLocalizationsLb extends CarinaLocalizations {
   String get collectionActionEdit => 'Detailer änneren';
 
   @override
+  String get collectionFabOpenActions => 'Dobäisetz-Optiounen opmaachen';
+
+  @override
+  String get collectionFilterAll => 'All';
+
+  @override
+  String get collectionOfflineMode => 'Offline-Modus';
+
+  @override
+  String get collectionSearchHint => 'Sichen';
+
+  @override
+  String get collectionSortTooltip => 'Zortéieren';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Download feelgeschloen. Zweemol tippen fir et nach eng Kéier ze probéieren.';
 

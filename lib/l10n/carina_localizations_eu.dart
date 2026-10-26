@@ -18,6 +18,21 @@ class CarinaLocalizationsEu extends CarinaLocalizations {
   String get collectionActionEdit => 'Xehetasunak editatu';
 
   @override
+  String get collectionFabOpenActions => 'Ireki gehitzeko aukerak';
+
+  @override
+  String get collectionFilterAll => 'Guztiak';
+
+  @override
+  String get collectionOfflineMode => 'Lineaz kanpoko';
+
+  @override
+  String get collectionSearchHint => 'Bilatu';
+
+  @override
+  String get collectionSortTooltip => 'Ordenatu';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Deskargak huts egin du. Sakatu bi aldiz berriro saiatzeko.';
 

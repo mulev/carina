@@ -18,6 +18,21 @@ class CarinaLocalizationsMk extends CarinaLocalizations {
   String get collectionActionEdit => 'Измени детали';
 
   @override
+  String get collectionFabOpenActions => 'Отвори опции за додавање';
+
+  @override
+  String get collectionFilterAll => 'Сите';
+
+  @override
+  String get collectionOfflineMode => 'Офлајн режим';
+
+  @override
+  String get collectionSearchHint => 'Пребарај';
+
+  @override
+  String get collectionSortTooltip => 'Подреди';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Преземањето не успеа. Допрете двапати за да се обидете повторно.';
 

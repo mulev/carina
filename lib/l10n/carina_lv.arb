@@ -7,5 +7,10 @@
   "commonRetry": "Mēģināt vēlreiz",
   "commonUnknown": "Nezināms",
   "bootstrapErrorSurfaceMessage": "Kaut kas nogāja greizi. Lūdzu, mēģiniet vēlreiz.",
-  "collectionActionEdit": "Rediģēt detaļas"
+  "collectionActionEdit": "Rediģēt detaļas",
+  "collectionSearchHint": "Meklēt",
+  "collectionFilterAll": "Visi",
+  "collectionFabOpenActions": "Atvērt pievienošanas opcijas",
+  "collectionOfflineMode": "Bezsaistes režīms",
+  "collectionSortTooltip": "Kārtot"
 }

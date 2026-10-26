@@ -7,5 +7,10 @@
   "commonRetry": "Nach eng Kéier probéieren",
   "commonUnknown": "Onbekannt",
   "bootstrapErrorSurfaceMessage": "Eppes ass schief gaangen. Wann ech glift nees probéieren.",
-  "collectionActionEdit": "Detailer änneren"
+  "collectionActionEdit": "Detailer änneren",
+  "collectionSearchHint": "Sichen",
+  "collectionFilterAll": "All",
+  "collectionFabOpenActions": "Dobäisetz-Optiounen opmaachen",
+  "collectionOfflineMode": "Offline-Modus",
+  "collectionSortTooltip": "Zortéieren"
 }

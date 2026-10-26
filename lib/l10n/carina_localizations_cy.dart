@@ -18,6 +18,21 @@ class CarinaLocalizationsCy extends CarinaLocalizations {
   String get collectionActionEdit => 'Golygu manylion';
 
   @override
+  String get collectionFabOpenActions => 'Agor opsiynau ychwanegu';
+
+  @override
+  String get collectionFilterAll => 'Pob';
+
+  @override
+  String get collectionOfflineMode => 'Modd oddi ar-lein';
+
+  @override
+  String get collectionSearchHint => 'Chwilio';
+
+  @override
+  String get collectionSortTooltip => 'Trefnu';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Methodd y llwytho i lawr. Tapiwch ddwywaith i ailgeisio.';
 

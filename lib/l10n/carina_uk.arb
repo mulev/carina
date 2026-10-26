@@ -7,5 +7,10 @@
   "commonRetry": "Повторити",
   "commonUnknown": "Невідомо",
   "bootstrapErrorSurfaceMessage": "Щось пішло не так. Будь ласка, спробуйте ще раз.",
-  "collectionActionEdit": "Редагувати деталі"
+  "collectionActionEdit": "Редагувати деталі",
+  "collectionSearchHint": "Пошук",
+  "collectionFilterAll": "Всі",
+  "collectionFabOpenActions": "Відкрити варіанти додавання",
+  "collectionOfflineMode": "Офлайн-режим",
+  "collectionSortTooltip": "Сортування"
 }

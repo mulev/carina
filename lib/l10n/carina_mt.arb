@@ -7,5 +7,10 @@
   "commonRetry": "Erġa' pprova",
   "commonUnknown": "Mhux magħruf",
   "bootstrapErrorSurfaceMessage": "Xi ħaġa marret ħażin. Jekk jogħġbok erġa' pprova.",
-  "collectionActionEdit": "Editja d-dettalji"
+  "collectionActionEdit": "Editja d-dettalji",
+  "collectionSearchHint": "Fittex",
+  "collectionFilterAll": "Kollox",
+  "collectionFabOpenActions": "Iftaħ l-għażliet tal-żieda",
+  "collectionOfflineMode": "Modalità offline",
+  "collectionSortTooltip": "Issortja"
 }

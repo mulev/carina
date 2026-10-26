@@ -7,5 +7,10 @@
   "commonRetry": "Poskusi znova",
   "commonUnknown": "Neznano",
   "bootstrapErrorSurfaceMessage": "Nekaj je šlo narobe. Prosimo poskusite znova.",
-  "collectionActionEdit": "Uredi podrobnosti"
+  "collectionActionEdit": "Uredi podrobnosti",
+  "collectionSearchHint": "Iskanje",
+  "collectionFilterAll": "Vse",
+  "collectionFabOpenActions": "Odpri možnosti dodajanja",
+  "collectionOfflineMode": "Brez povezave",
+  "collectionSortTooltip": "Razvrsti"
 }

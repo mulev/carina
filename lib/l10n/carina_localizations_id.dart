@@ -18,6 +18,21 @@ class CarinaLocalizationsId extends CarinaLocalizations {
   String get collectionActionEdit => 'Edit Detail';
 
   @override
+  String get collectionFabOpenActions => 'Buka opsi tambah';
+
+  @override
+  String get collectionFilterAll => 'Semua';
+
+  @override
+  String get collectionOfflineMode => 'Mode offline';
+
+  @override
+  String get collectionSearchHint => 'Cari';
+
+  @override
+  String get collectionSortTooltip => 'Urutkan';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Pengunduhan gagal. Ketuk dua kali untuk mencoba lagi.';
 

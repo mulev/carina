@@ -18,6 +18,21 @@ class CarinaLocalizationsSq extends CarinaLocalizations {
   String get collectionActionEdit => 'Ndrysho detajet';
 
   @override
+  String get collectionFabOpenActions => 'Hap opsionet e shtimit';
+
+  @override
+  String get collectionFilterAll => 'Të gjitha';
+
+  @override
+  String get collectionOfflineMode => 'Jashtë linje';
+
+  @override
+  String get collectionSearchHint => 'Kërko';
+
+  @override
+  String get collectionSortTooltip => 'Rendit';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Shkarkimi dështoi. Trokitni dy herë për të riprovuar.';
 

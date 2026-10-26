@@ -7,5 +7,10 @@
   "commonRetry": "Provo përsëri",
   "commonUnknown": "I panjohur",
   "bootstrapErrorSurfaceMessage": "Diçka shkoi keq. Ju lutem provoni përsëri.",
-  "collectionActionEdit": "Ndrysho detajet"
+  "collectionActionEdit": "Ndrysho detajet",
+  "collectionSearchHint": "Kërko",
+  "collectionFilterAll": "Të gjitha",
+  "collectionFabOpenActions": "Hap opsionet e shtimit",
+  "collectionOfflineMode": "Jashtë linje",
+  "collectionSortTooltip": "Rendit"
 }

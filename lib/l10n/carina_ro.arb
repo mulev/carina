@@ -7,5 +7,10 @@
   "commonRetry": "Reîncearcă",
   "commonUnknown": "Necunoscut",
   "bootstrapErrorSurfaceMessage": "Ceva a mers prost. Te rog încearcă din nou.",
-  "collectionActionEdit": "Editează detalii"
+  "collectionActionEdit": "Editează detalii",
+  "collectionSearchHint": "Caută",
+  "collectionFilterAll": "Toate",
+  "collectionFabOpenActions": "Deschide opțiunile de adăugare",
+  "collectionOfflineMode": "Mod offline",
+  "collectionSortTooltip": "Sortare"
 }

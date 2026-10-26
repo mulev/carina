@@ -18,6 +18,21 @@ class CarinaLocalizationsPt extends CarinaLocalizations {
   String get collectionActionEdit => 'Editar detalhes';
 
   @override
+  String get collectionFabOpenActions => 'Abrir opções de adição';
+
+  @override
+  String get collectionFilterAll => 'Tudo';
+
+  @override
+  String get collectionOfflineMode => 'Modo offline';
+
+  @override
+  String get collectionSearchHint => 'Pesquisar';
+
+  @override
+  String get collectionSortTooltip => 'Ordenar';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Falha na transferência. Toque duas vezes para tentar novamente.';
 
@@ -47,6 +62,21 @@ class CarinaLocalizationsPtBr extends CarinaLocalizationsPt {
 
   @override
   String get collectionActionEdit => 'Editar detalhes';
+
+  @override
+  String get collectionFabOpenActions => 'Abrir opções de adição';
+
+  @override
+  String get collectionFilterAll => 'Tudo';
+
+  @override
+  String get collectionOfflineMode => 'Modo offline';
+
+  @override
+  String get collectionSearchHint => 'Buscar';
+
+  @override
+  String get collectionSortTooltip => 'Classificar';
 
   @override
   String get commonDownloadFailedRetry =>

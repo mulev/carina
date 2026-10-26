@@ -18,6 +18,21 @@ class CarinaLocalizationsRu extends CarinaLocalizations {
   String get collectionActionEdit => 'Редактировать детали';
 
   @override
+  String get collectionFabOpenActions => 'Открыть параметры добавления';
+
+  @override
+  String get collectionFilterAll => 'Все';
+
+  @override
+  String get collectionOfflineMode => 'Офлайн-режим';
+
+  @override
+  String get collectionSearchHint => 'Поиск';
+
+  @override
+  String get collectionSortTooltip => 'Сортировка';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Не удалось загрузить. Коснитесь дважды, чтобы повторить.';
 

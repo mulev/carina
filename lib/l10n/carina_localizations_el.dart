@@ -18,6 +18,21 @@ class CarinaLocalizationsEl extends CarinaLocalizations {
   String get collectionActionEdit => 'Επεξεργασία λεπτομερειών';
 
   @override
+  String get collectionFabOpenActions => 'Άνοιγμα επιλογών προσθήκης';
+
+  @override
+  String get collectionFilterAll => 'Όλα';
+
+  @override
+  String get collectionOfflineMode => 'Εκτός σύνδεσης';
+
+  @override
+  String get collectionSearchHint => 'Αναζήτηση';
+
+  @override
+  String get collectionSortTooltip => 'Ταξινόμηση';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Η λήψη απέτυχε. Πατήστε δύο φορές για επανάληψη.';
 

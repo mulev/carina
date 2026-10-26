@@ -7,5 +7,10 @@
   "commonRetry": "دوبارہ کوشش کریں",
   "commonUnknown": "نامعلوم",
   "bootstrapErrorSurfaceMessage": "کچھ غلط ہو گیا۔ براہ کرم دوبارہ کوشش کریں۔",
-  "collectionActionEdit": "تفصیلات ترمیم کریں"
+  "collectionActionEdit": "تفصیلات ترمیم کریں",
+  "collectionSearchHint": "تلاش",
+  "collectionFilterAll": "سب",
+  "collectionFabOpenActions": "شامل کرنے کے اختیارات کھولیں",
+  "collectionOfflineMode": "آف لائن موڈ",
+  "collectionSortTooltip": "ترتیب دیں"
 }

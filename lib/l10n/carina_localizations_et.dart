@@ -18,6 +18,21 @@ class CarinaLocalizationsEt extends CarinaLocalizations {
   String get collectionActionEdit => 'Muuda üksikasju';
 
   @override
+  String get collectionFabOpenActions => 'Ava lisamise valikud';
+
+  @override
+  String get collectionFilterAll => 'Kõik';
+
+  @override
+  String get collectionOfflineMode => 'Võrguühenduseta';
+
+  @override
+  String get collectionSearchHint => 'Otsi';
+
+  @override
+  String get collectionSortTooltip => 'Sorteeri';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Allalaadimine ebaõnnestus. Uuesti proovimiseks tehke topeltpuudutus.';
 

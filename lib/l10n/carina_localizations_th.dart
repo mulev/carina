@@ -18,6 +18,21 @@ class CarinaLocalizationsTh extends CarinaLocalizations {
   String get collectionActionEdit => 'แก้ไขรายละเอียด';
 
   @override
+  String get collectionFabOpenActions => 'เปิดตัวเลือกการเพิ่ม';
+
+  @override
+  String get collectionFilterAll => 'ทั้งหมด';
+
+  @override
+  String get collectionOfflineMode => 'โหมดออฟไลน์';
+
+  @override
+  String get collectionSearchHint => 'ค้นหา';
+
+  @override
+  String get collectionSortTooltip => 'จัดเรียง';
+
+  @override
   String get commonDownloadFailedRetry =>
       'ดาวน์โหลดไม่สำเร็จ แตะสองครั้งเพื่อลองใหม่';
 

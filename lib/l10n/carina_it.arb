@@ -7,5 +7,10 @@
   "commonRetry": "Riprova",
   "commonUnknown": "Sconosciuto",
   "bootstrapErrorSurfaceMessage": "Qualcosa è andato storto. Riprova.",
-  "collectionActionEdit": "Modifica dettagli"
+  "collectionActionEdit": "Modifica dettagli",
+  "collectionSearchHint": "Cerca",
+  "collectionFilterAll": "Tutto",
+  "collectionFabOpenActions": "Apri opzioni di aggiunta",
+  "collectionOfflineMode": "Modalità offline",
+  "collectionSortTooltip": "Ordina"
 }

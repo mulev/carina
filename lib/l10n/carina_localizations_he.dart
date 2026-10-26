@@ -17,6 +17,21 @@ class CarinaLocalizationsHe extends CarinaLocalizations {
   String get collectionActionEdit => 'ערוך פרטים';
 
   @override
+  String get collectionFabOpenActions => 'פתח אפשרויות הוספה';
+
+  @override
+  String get collectionFilterAll => 'הכל';
+
+  @override
+  String get collectionOfflineMode => 'מצב לא מקוון';
+
+  @override
+  String get collectionSearchHint => 'חיפוש';
+
+  @override
+  String get collectionSortTooltip => 'מיון';
+
+  @override
   String get commonDownloadFailedRetry =>
       'ההורדה נכשלה. הקישו הקשה כפולה כדי לנסות שוב.';
 

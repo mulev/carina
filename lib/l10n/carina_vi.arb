@@ -7,5 +7,10 @@
   "commonRetry": "Thử lại",
   "commonUnknown": "Không rõ",
   "bootstrapErrorSurfaceMessage": "Đã xảy ra lỗi. Vui lòng thử lại.",
-  "collectionActionEdit": "Chỉnh sửa chi tiết"
+  "collectionActionEdit": "Chỉnh sửa chi tiết",
+  "collectionSearchHint": "Tìm kiếm",
+  "collectionFilterAll": "Tất cả",
+  "collectionFabOpenActions": "Mở tùy chọn thêm",
+  "collectionOfflineMode": "Chế độ ngoại tuyến",
+  "collectionSortTooltip": "Sắp xếp"
 }

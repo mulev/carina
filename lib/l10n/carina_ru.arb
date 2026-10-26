@@ -7,5 +7,10 @@
   "commonRetry": "Повторить",
   "commonUnknown": "Неизвестно",
   "bootstrapErrorSurfaceMessage": "Что-то пошло не так. Повторите попытку.",
-  "collectionActionEdit": "Редактировать детали"
+  "collectionActionEdit": "Редактировать детали",
+  "collectionSearchHint": "Поиск",
+  "collectionFilterAll": "Все",
+  "collectionFabOpenActions": "Открыть параметры добавления",
+  "collectionOfflineMode": "Офлайн-режим",
+  "collectionSortTooltip": "Сортировка"
 }

@@ -7,5 +7,10 @@
   "commonRetry": "Reyna aftur",
   "commonUnknown": "Óþekkt",
   "bootstrapErrorSurfaceMessage": "Eitthvað fór úrskeiðis. Reyndu aftur.",
-  "collectionActionEdit": "Breyta upplýsingum"
+  "collectionActionEdit": "Breyta upplýsingum",
+  "collectionSearchHint": "Leita",
+  "collectionFilterAll": "Allt",
+  "collectionFabOpenActions": "Opna bætivalmynd",
+  "collectionOfflineMode": "Offline-hamur",
+  "collectionSortTooltip": "Raða"
 }

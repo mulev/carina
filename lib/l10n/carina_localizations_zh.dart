@@ -17,6 +17,21 @@ class CarinaLocalizationsZh extends CarinaLocalizations {
   String get collectionActionEdit => '编辑详情';
 
   @override
+  String get collectionFabOpenActions => '打开添加选项';
+
+  @override
+  String get collectionFilterAll => '全部';
+
+  @override
+  String get collectionOfflineMode => '离线模式';
+
+  @override
+  String get collectionSearchHint => '搜索';
+
+  @override
+  String get collectionSortTooltip => '排序';
+
+  @override
   String get commonDownloadFailedRetry => '下载失败。双击以重试。';
 
   @override
@@ -44,6 +59,21 @@ class CarinaLocalizationsZhTw extends CarinaLocalizationsZh {
 
   @override
   String get collectionActionEdit => '編輯詳情';
+
+  @override
+  String get collectionFabOpenActions => '開啟新增選項';
+
+  @override
+  String get collectionFilterAll => '全部';
+
+  @override
+  String get collectionOfflineMode => '離線模式';
+
+  @override
+  String get collectionSearchHint => '搜尋';
+
+  @override
+  String get collectionSortTooltip => '排序';
 
   @override
   String get commonDownloadFailedRetry => '下載失敗。點兩下以重試。';

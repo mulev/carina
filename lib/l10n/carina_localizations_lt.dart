@@ -18,6 +18,21 @@ class CarinaLocalizationsLt extends CarinaLocalizations {
   String get collectionActionEdit => 'Redaguoti informaciją';
 
   @override
+  String get collectionFabOpenActions => 'Atidaryti pridėjimo parinktis';
+
+  @override
+  String get collectionFilterAll => 'Visi';
+
+  @override
+  String get collectionOfflineMode => 'Atjungties būsena';
+
+  @override
+  String get collectionSearchHint => 'Ieškoti';
+
+  @override
+  String get collectionSortTooltip => 'Rikiuoti';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Nepavyko atsisiųsti. Bakstelėkite dukart, kad bandytumėte dar kartą.';
 

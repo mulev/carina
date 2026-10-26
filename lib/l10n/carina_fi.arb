@@ -7,5 +7,10 @@
   "commonRetry": "Yritä uudelleen",
   "commonUnknown": "Tuntematon",
   "bootstrapErrorSurfaceMessage": "Jotain meni pieleen. Yritä uudelleen.",
-  "collectionActionEdit": "Muokkaa tietoja"
+  "collectionActionEdit": "Muokkaa tietoja",
+  "collectionSearchHint": "Hae",
+  "collectionFilterAll": "Kaikki",
+  "collectionFabOpenActions": "Avaa lisäysasetukset",
+  "collectionOfflineMode": "Offline-tila",
+  "collectionSortTooltip": "Lajittele"
 }

@@ -7,5 +7,10 @@
   "commonRetry": "Újrapróbálás",
   "commonUnknown": "Ismeretlen",
   "bootstrapErrorSurfaceMessage": "Valami hiba történt. Kérjük, próbáld újra.",
-  "collectionActionEdit": "Részletek szerkesztése"
+  "collectionActionEdit": "Részletek szerkesztése",
+  "collectionSearchHint": "Keresés",
+  "collectionFilterAll": "Összes",
+  "collectionFabOpenActions": "Hozzáadási lehetőségek megnyitása",
+  "collectionOfflineMode": "Offline mód",
+  "collectionSortTooltip": "Rendezés"
 }

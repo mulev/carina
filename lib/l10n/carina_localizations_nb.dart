@@ -18,6 +18,21 @@ class CarinaLocalizationsNb extends CarinaLocalizations {
   String get collectionActionEdit => 'Rediger detaljer';
 
   @override
+  String get collectionFabOpenActions => 'Åpne legg-til-alternativer';
+
+  @override
+  String get collectionFilterAll => 'Alle';
+
+  @override
+  String get collectionOfflineMode => 'Frakoblet modus';
+
+  @override
+  String get collectionSearchHint => 'Søk';
+
+  @override
+  String get collectionSortTooltip => 'Sorter';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Nedlastingen mislyktes. Dobbelttrykk for å prøve igjen.';
 

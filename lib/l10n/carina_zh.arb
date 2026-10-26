@@ -7,5 +7,10 @@
   "commonRetry": "重试",
   "commonUnknown": "未知",
   "bootstrapErrorSurfaceMessage": "出现了问题，请重试。",
-  "collectionActionEdit": "编辑详情"
+  "collectionActionEdit": "编辑详情",
+  "collectionSearchHint": "搜索",
+  "collectionFilterAll": "全部",
+  "collectionFabOpenActions": "打开添加选项",
+  "collectionOfflineMode": "离线模式",
+  "collectionSortTooltip": "排序"
 }

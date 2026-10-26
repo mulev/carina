@@ -18,6 +18,21 @@ class CarinaLocalizationsIs extends CarinaLocalizations {
   String get collectionActionEdit => 'Breyta upplýsingum';
 
   @override
+  String get collectionFabOpenActions => 'Opna bætivalmynd';
+
+  @override
+  String get collectionFilterAll => 'Allt';
+
+  @override
+  String get collectionOfflineMode => 'Offline-hamur';
+
+  @override
+  String get collectionSearchHint => 'Leita';
+
+  @override
+  String get collectionSortTooltip => 'Raða';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Niðurhal mistókst. Ýttu tvisvar til að reyna aftur.';
 

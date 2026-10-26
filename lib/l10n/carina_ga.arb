@@ -7,5 +7,10 @@
   "commonRetry": "Athiarracht",
   "commonUnknown": "Anaithnid",
   "bootstrapErrorSurfaceMessage": "Chuaigh rud éigin mícheart. Bain triail as arís.",
-  "collectionActionEdit": "Cuir in eagar sonraí"
+  "collectionActionEdit": "Cuir in eagar sonraí",
+  "collectionSearchHint": "Cuardaigh",
+  "collectionFilterAll": "Gach",
+  "collectionFabOpenActions": "Oscail roghanna cur leis",
+  "collectionOfflineMode": "Mód as líne",
+  "collectionSortTooltip": "Sórtáil"
 }

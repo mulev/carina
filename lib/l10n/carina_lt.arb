@@ -7,5 +7,10 @@
   "commonRetry": "Bandyti dar kartą",
   "commonUnknown": "Nežinoma",
   "bootstrapErrorSurfaceMessage": "Kažkas nutiko. Prašome bandyti dar kartą.",
-  "collectionActionEdit": "Redaguoti informaciją"
+  "collectionActionEdit": "Redaguoti informaciją",
+  "collectionSearchHint": "Ieškoti",
+  "collectionFilterAll": "Visi",
+  "collectionFabOpenActions": "Atidaryti pridėjimo parinktis",
+  "collectionOfflineMode": "Atjungties būsena",
+  "collectionSortTooltip": "Rikiuoti"
 }

@@ -18,6 +18,21 @@ class CarinaLocalizationsEn extends CarinaLocalizations {
   String get collectionActionEdit => 'Edit Details';
 
   @override
+  String get collectionFabOpenActions => 'Open add options';
+
+  @override
+  String get collectionFilterAll => 'All';
+
+  @override
+  String get collectionOfflineMode => 'Offline mode';
+
+  @override
+  String get collectionSearchHint => 'Search';
+
+  @override
+  String get collectionSortTooltip => 'Sort';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Download failed. Double tap to retry.';
 

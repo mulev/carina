@@ -18,6 +18,21 @@ class CarinaLocalizationsBe extends CarinaLocalizations {
   String get collectionActionEdit => 'Змяніць дэталі';
 
   @override
+  String get collectionFabOpenActions => 'Адкрыць параметры дадання';
+
+  @override
+  String get collectionFilterAll => 'Усе';
+
+  @override
+  String get collectionOfflineMode => 'Аўтаномны рэжым';
+
+  @override
+  String get collectionSearchHint => 'Пошук';
+
+  @override
+  String get collectionSortTooltip => 'Сартаванне';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Не ўдалося спампаваць. Націсніце двойчы, каб паўтарыць.';
 

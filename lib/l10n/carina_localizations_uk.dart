@@ -18,6 +18,21 @@ class CarinaLocalizationsUk extends CarinaLocalizations {
   String get collectionActionEdit => 'Редагувати деталі';
 
   @override
+  String get collectionFabOpenActions => 'Відкрити варіанти додавання';
+
+  @override
+  String get collectionFilterAll => 'Всі';
+
+  @override
+  String get collectionOfflineMode => 'Офлайн-режим';
+
+  @override
+  String get collectionSearchHint => 'Пошук';
+
+  @override
+  String get collectionSortTooltip => 'Сортування';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Не вдалося завантажити. Двічі торкніться, щоб повторити.';
 

@@ -18,6 +18,21 @@ class CarinaLocalizationsBg extends CarinaLocalizations {
   String get collectionActionEdit => 'Редактиране на детайли';
 
   @override
+  String get collectionFabOpenActions => 'Отвори опции за добавяне';
+
+  @override
+  String get collectionFilterAll => 'Всички';
+
+  @override
+  String get collectionOfflineMode => 'Офлайн режим';
+
+  @override
+  String get collectionSearchHint => 'Търси';
+
+  @override
+  String get collectionSortTooltip => 'Сортиране';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Изтеглянето е неуспешно. Докоснете двукратно за нов опит.';
 

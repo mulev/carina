@@ -7,5 +7,10 @@
   "commonRetry": "Opnieuw proberen",
   "commonUnknown": "Onbekend",
   "bootstrapErrorSurfaceMessage": "Er is iets misgegaan. Probeer het opnieuw.",
-  "collectionActionEdit": "Details bewerken"
+  "collectionActionEdit": "Details bewerken",
+  "collectionSearchHint": "Zoeken",
+  "collectionFilterAll": "Alles",
+  "collectionFabOpenActions": "Toevoegopties openen",
+  "collectionOfflineMode": "Offlinemodus",
+  "collectionSortTooltip": "Sorteren"
 }

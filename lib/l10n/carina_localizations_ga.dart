@@ -18,6 +18,21 @@ class CarinaLocalizationsGa extends CarinaLocalizations {
   String get collectionActionEdit => 'Cuir in eagar sonraí';
 
   @override
+  String get collectionFabOpenActions => 'Oscail roghanna cur leis';
+
+  @override
+  String get collectionFilterAll => 'Gach';
+
+  @override
+  String get collectionOfflineMode => 'Mód as líne';
+
+  @override
+  String get collectionSearchHint => 'Cuardaigh';
+
+  @override
+  String get collectionSortTooltip => 'Sórtáil';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Theip ar an íoslódáil. Tapáil faoi dhó chun triail eile a bhaint as.';
 

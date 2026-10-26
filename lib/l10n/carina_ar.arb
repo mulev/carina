@@ -7,5 +7,10 @@
   "commonRetry": "إعادة المحاولة",
   "commonUnknown": "غير معروف",
   "bootstrapErrorSurfaceMessage": "حدث خطأ ما. يرجى المحاولة مجددًا.",
-  "collectionActionEdit": "تعديل التفاصيل"
+  "collectionActionEdit": "تعديل التفاصيل",
+  "collectionSearchHint": "بحث",
+  "collectionFilterAll": "الكل",
+  "collectionFabOpenActions": "فتح خيارات الإضافة",
+  "collectionOfflineMode": "وضع عدم الاتصال",
+  "collectionSortTooltip": "فرز"
 }

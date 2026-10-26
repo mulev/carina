@@ -7,5 +7,10 @@
   "commonRetry": "Επανάληψη",
   "commonUnknown": "Άγνωστο",
   "bootstrapErrorSurfaceMessage": "Κάτι πήγε στραβά. Παρακαλώ δοκιμάστε ξανά.",
-  "collectionActionEdit": "Επεξεργασία λεπτομερειών"
+  "collectionActionEdit": "Επεξεργασία λεπτομερειών",
+  "collectionSearchHint": "Αναζήτηση",
+  "collectionFilterAll": "Όλα",
+  "collectionFabOpenActions": "Άνοιγμα επιλογών προσθήκης",
+  "collectionOfflineMode": "Εκτός σύνδεσης",
+  "collectionSortTooltip": "Ταξινόμηση"
 }

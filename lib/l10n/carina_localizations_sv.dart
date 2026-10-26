@@ -18,6 +18,21 @@ class CarinaLocalizationsSv extends CarinaLocalizations {
   String get collectionActionEdit => 'Redigera detaljer';
 
   @override
+  String get collectionFabOpenActions => 'Öppna lägg till-alternativ';
+
+  @override
+  String get collectionFilterAll => 'Alla';
+
+  @override
+  String get collectionOfflineMode => 'Offlineläge';
+
+  @override
+  String get collectionSearchHint => 'Sök';
+
+  @override
+  String get collectionSortTooltip => 'Sortera';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Nedladdningen misslyckades. Tryck två gånger för att försöka igen.';
 
