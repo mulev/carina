@@ -80,6 +80,9 @@ dependencies:
   # The Android SDK level that decides which of the two storage permissions
   # to ask for. BSD-3-Clause, The Chromium Authors.
   device_info_plus: ^10.1.2
+  # The Atom documents the opds facet reads. Opt-in at the import level:
+  # nothing reachable from `carina.dart` names it. MIT, Lukas Renggli.
+  xml: ^6.3.0
 
 dev_dependencies:
   flutter_test:
