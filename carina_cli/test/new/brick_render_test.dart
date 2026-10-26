@@ -187,6 +187,9 @@ void main() {
         'integration_test/fixtures/sample_item.json',
         'scripts/run_integration_tests.sh',
         'scripts/selftest_integration_runner.sh',
+        'integration_test/store_assets_test.dart',
+        'integration_test/store_assets/shots.json',
+        'test_driver/store_assets_driver.dart',
       ]),
     );
     expect(
@@ -196,6 +199,11 @@ void main() {
     expect(
       File('${app.path}/validators.conf').readAsStringSync(),
       contains('run_all_tests.sh --skip-integration'),
+    );
+    expect(
+      File('${app.path}/pubspec.yaml').readAsStringSync(),
+      allOf(contains('carina_shots: ^'), contains('flutter_driver:')),
+      reason: 'the scaffolded capture entrypoints would not compile',
     );
   });
 

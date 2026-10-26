@@ -23,13 +23,17 @@ final appMonetization = Monetization.fromConfig(
   ),
 );
 
-{{/monetization}}/// Boots {{{display_name}}}.
+{{/monetization}}/// What {{{display_name}}} hands carina at boot.
 ///
-/// Everything carina needs is in this one call: who the app is, what its first
-/// screen is, and which subsystems come up before the first frame. A subsystem
-/// this app did not ask for is not imported here, so it is not linked in.
-void main() => runCarina(
-  CarinaConfig(
+/// Everything carina needs is in this one value: who the app is, what its
+/// first screen is, and which subsystems come up before the first frame. A
+/// subsystem this app did not ask for is not imported here, so it is not
+/// linked in.
+///
+/// Named rather than inlined so a harness can mount the same app a user
+/// gets — `integration_test/store_assets_test.dart` pumps `CarinaApp` with
+/// exactly this config.
+final CarinaConfig appConfig = CarinaConfig(
     appId: '{{{bundle_id}}}',
     appName: '{{{display_name}}}',
     slots: CarinaSlots(
@@ -56,5 +60,7 @@ void main() => runCarina(
       ),
 {{/store}}    ],
 {{/has_services}}{{#debug_overlay}}    debugActions: (context) => CarinaDebugActions.builtIn,
-{{/debug_overlay}}  ),
-);
+{{/debug_overlay}});
+
+/// Boots {{{display_name}}}.
+void main() => runCarina(appConfig);

@@ -97,6 +97,11 @@ class AppVariables {
       'carina_dependency': carinaPath == null
           ? '^$_publishedCarinaVersion'
           : '\n    path: $carinaPath',
+      // The rig lives beside carina in the same checkout, so a --carina-path
+      // app resolves both from source rather than half from pub.dev.
+      'carina_shots_dependency': carinaPath == null
+          ? '^$_publishedCarinaShotsVersion'
+          : '\n    path: $carinaPath/carina_shots',
       for (final platform in AppPlatform.values)
         'platform_${platform.name}': platforms.contains(platform),
       'monetization': monetization,
@@ -204,6 +209,10 @@ class AppVariables {
 
   /// The version constraint a generated pubspec depends on carina with.
   static const _publishedCarinaVersion = '0.0.1';
+
+  /// The version constraint a generated pubspec depends on the capture rig
+  /// with. Its own package, so its own version.
+  static const _publishedCarinaShotsVersion = '0.0.1';
 
   final Map<String, Object?> _values;
 

@@ -31,6 +31,13 @@ dev_dependencies:
   flutter_lints: ^6.0.0
 {{#integration_tests}}  integration_test:
     sdk: flutter
+  # The store-asset capture rig: the harness
+  # integration_test/store_assets_test.dart drives, and the driver half
+  # test_driver/store_assets_driver.dart runs on the host. A dev_dependency,
+  # never a dependency — it pulls in flutter_test.
+  carina_shots: {{{carina_shots_dependency}}}
+  flutter_driver:
+    sdk: flutter
 {{/integration_tests}}
 flutter:
   # Runs gen-l10n from l10n.yaml on every build and test.
