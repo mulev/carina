@@ -1,0 +1,39 @@
+name: carina_cli
+description: >-
+  Command-line tooling for the Carina application framework: carina.yaml schema,
+  typed config generation and project diagnostics.
+version: 0.1.0
+homepage: https://madbunnies.dev
+repository: https://github.com/mulev/carina
+issue_tracker: https://github.com/mulev/carina/issues
+topics:
+  - cli
+  - codegen
+  - carina
+
+environment:
+  sdk: ^3.10.4
+
+executables:
+  carina: carina
+
+dependencies:
+  # Subcommand parsing behind CarinaCommandRunner. BSD-3-Clause, Dart project
+  # authors.
+  args: ^2.7.0
+  # The sha256 digest the generated config carries, so `carina doctor` can tell
+  # a stale file from a current one without comparing modification times.
+  # BSD-3-Clause, Dart project authors.
+  crypto: ^3.0.7
+  # Path joins in TargetApp. BSD-3-Clause, Dart project authors.
+  path: ^1.9.1
+  # Reading carina.yaml and the consuming app's pubspec.yaml. MIT, Dart project
+  # authors.
+  yaml: ^3.1.3
+
+dev_dependencies:
+  # The suites. BSD-3-Clause, Dart project authors.
+  test: ^1.31.1
+  # The pure-Dart base of analysis_options.yaml, in place of the root
+  # package's flutter_lints. BSD-3-Clause, Dart project authors.
+  lints: ^6.1.0

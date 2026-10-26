@@ -1,0 +1,8 @@
+# Tooling and build output
+.dart_tool/
+build/
+coverage/
+
+# The fixture app the suites copy into a temp directory: four native project
+# files and a pubspec, readable in the repo and useless from a pub cache.
+test/fixtures/
