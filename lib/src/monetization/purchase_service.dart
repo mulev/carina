@@ -1,0 +1,290 @@
+import 'dart:async';
+
+import 'package:in_app_purchase/in_app_purchase.dart';
+
+import '../utils/carina_logger.dart';
+import 'entitlement.dart';
+import 'monetization_config.dart';
+import 'purchase_product_loader.dart';
+import 'purchase_state.dart';
+import 'purchase_store.dart';
+
+/// Runs the store lifecycle for the products an app configured.
+///
+/// The donor's state machine, with the singleton taken out: the store, the
+/// entitlement and the config all arrive through the constructor, which is
+/// what makes it testable and what removes every `kDebugMode` branch — the
+/// forced outcomes are config a release build never sets, not a debug mode the
+/// framework checks for.
+///
+/// Receipts are not verified. The store's `purchased` and `restored` callbacks
+/// are trusted, which for a subscription means the entitlement stands until a
+/// later restore contradicts it. See `docs/02-architecture/monetization.md`.
+class CarinaPurchaseService {
+  /// Charges for [config]'s products through [store], granting [entitlement].
+  CarinaPurchaseService({
+    required PurchaseStore store,
+    required CarinaEntitlement entitlement,
+    required MonetizationConfig config,
+  }) : _store = store,
+       _entitlement = entitlement,
+       _config = config;
+
+  final PurchaseStore _store;
+  final CarinaEntitlement _entitlement;
+  final MonetizationConfig _config;
+  final _stateController = StreamController<PurchaseState>.broadcast();
+
+  StreamSubscription<List<PurchaseDetails>>? _subscription;
+  List<ProductDetails> _products = const [];
+  PurchaseState _state = PurchaseState.idle;
+  Completer<RestoreOutcome>? _restoreCompleter;
+
+  /// Every state the lifecycle passes through, for a surface to follow.
+  Stream<PurchaseState> get stateStream => _stateController.stream;
+
+  /// Where the lifecycle is now.
+  PurchaseState get state => _state;
+
+  /// Whether there is anything to sell, with the configured override applied.
+  bool get isAvailable =>
+      _config.storeAvailableOverride ?? _products.isNotEmpty;
+
+  /// The product to charge for, with the configured overrides applied.
+  ///
+  /// Carina supplies no title, description or price of its own: an override
+  /// with no loaded product behind it leaves those empty rather than inventing
+  /// an app's wording.
+  ProductDetails? get productDetails {
+    if (_config.storeAvailableOverride == false) return null;
+    final base = _products.isEmpty ? null : _products.first;
+    final overridden =
+        _config.storeAvailableOverride == true ||
+        _config.productPriceOverride != null ||
+        _config.productIdOverride != null;
+    if (!overridden) return base;
+    return ProductDetails(
+      id: _config.productIdOverride ?? base?.id ?? '',
+      title: base?.title ?? '',
+      description: base?.description ?? '',
+      price: _config.productPriceOverride ?? base?.price ?? '',
+      rawPrice: base?.rawPrice ?? 0,
+      currencyCode: base?.currencyCode ?? '',
+      currencySymbol: base?.currencySymbol ?? '',
+    );
+  }
+
+  /// Subscribes to the store's updates and loads the configured products.
+  Future<void> initialize() async {
+    _subscription ??= _store.purchaseStream.listen(
+      _handlePurchaseUpdates,
+      onError: (Object error) {
+        CarinaLogger.error(
+          'purchase stream failed',
+          channel: monetizationLogChannel,
+          error: error,
+        );
+        // The subscription lives as long as the app, so this can land
+        // mid-restore. Releasing the restore here is what keeps one in flight
+        // from waiting out its timeout instead.
+        _completeRestore(RestoreOutcome.failed);
+        _setState(PurchaseState.error);
+      },
+    );
+    _products = await loadMonetizationProducts(
+      store: _store,
+      productIds: _config.resolvedProductIds,
+      onStateChange: _setState,
+    );
+  }
+
+  /// Starts a purchase. The answer is whether the store accepted the request,
+  /// not whether the purchase completed — that arrives on [stateStream].
+  Future<bool> purchase() async {
+    switch (_config.purchaseOutcome) {
+      case ForcedPurchaseOutcome.success:
+        _setState(PurchaseState.purchasing);
+        await _entitlement.grant();
+        _setState(PurchaseState.purchased);
+        return true;
+      case ForcedPurchaseOutcome.error:
+        _setState(PurchaseState.purchasing);
+        _setState(PurchaseState.error);
+        return false;
+      case ForcedPurchaseOutcome.canceled:
+        _setState(PurchaseState.purchasing);
+        _setState(PurchaseState.idle);
+        return false;
+      case ForcedPurchaseOutcome.pending:
+        _setState(PurchaseState.purchasing);
+        return true;
+      case ForcedPurchaseOutcome.real:
+        break;
+    }
+
+    final product = productDetails;
+    if (product == null) return false;
+    _setState(PurchaseState.purchasing);
+    try {
+      return await _store.buyNonConsumable(
+        purchaseParam: PurchaseParam(productDetails: product),
+      );
+    } on Object catch (error, stack) {
+      CarinaLogger.error(
+        'buyNonConsumable threw',
+        channel: monetizationLogChannel,
+        error: error,
+        stackTrace: stack,
+      );
+      _setState(PurchaseState.error);
+      return false;
+    }
+  }
+
+  /// Asks the store for an owned purchase, and grants when it finds one.
+  Future<bool> restorePurchases() async {
+    switch (_config.restoreOutcome) {
+      case ForcedRestoreOutcome.restored:
+        _setState(PurchaseState.restoring);
+        await _entitlement.grant();
+        _setState(PurchaseState.restored);
+        return true;
+      case ForcedRestoreOutcome.notFound:
+        _setState(PurchaseState.restoring);
+        _setState(PurchaseState.idle);
+        return false;
+      case ForcedRestoreOutcome.error:
+        _setState(PurchaseState.restoring);
+        _setState(PurchaseState.error);
+        return false;
+      case ForcedRestoreOutcome.pending:
+        _setState(PurchaseState.restoring);
+        return false;
+      case ForcedRestoreOutcome.real:
+        break;
+    }
+
+    final active = _restoreCompleter;
+    if (active != null && !active.isCompleted) {
+      // A double tap on "Restore" is one restore: the second caller waits on
+      // the first call's completer instead of starting a second store round.
+      return active.future.then(_wasRestored);
+    }
+
+    final completer = Completer<RestoreOutcome>();
+    _restoreCompleter = completer;
+    _setState(PurchaseState.restoring);
+    try {
+      await _store.restorePurchases();
+    } on Object catch (error, stack) {
+      CarinaLogger.error(
+        'restorePurchases threw',
+        channel: monetizationLogChannel,
+        error: error,
+        stackTrace: stack,
+      );
+      _completeRestore(RestoreOutcome.failed);
+      if (identical(_restoreCompleter, completer)) _restoreCompleter = null;
+      _setState(PurchaseState.error);
+      return false;
+    }
+
+    final outcome = await completer.future.timeout(
+      _config.restoreTimeout,
+      onTimeout: () {
+        // Resolve the completer itself, not just the future awaited here: a
+        // re-entrant caller is waiting on the completer and would otherwise
+        // hang on a restore that only ever timed out.
+        _completeRestore(RestoreOutcome.empty);
+        return RestoreOutcome.empty;
+      },
+    );
+    final restored = _wasRestored(outcome);
+    if (!restored && _state == PurchaseState.restoring) {
+      _setState(PurchaseState.idle);
+    }
+    if (identical(_restoreCompleter, completer)) _restoreCompleter = null;
+    CarinaLogger.debug(
+      'restore completed outcome=${outcome.value}',
+      channel: monetizationLogChannel,
+    );
+    return restored;
+  }
+
+  /// Closes the store subscription and the state stream.
+  void dispose() {
+    _subscription?.cancel();
+    _subscription = null;
+    if (!_stateController.isClosed) _stateController.close();
+  }
+
+  Future<void> _handlePurchaseUpdates(List<PurchaseDetails> purchases) async {
+    for (final purchase in purchases) {
+      if (!_isOurs(purchase)) continue;
+      switch (purchase.status) {
+        case PurchaseStatus.pending:
+          _setState(PurchaseState.purchasing);
+        case PurchaseStatus.purchased:
+          await _grantAndComplete(purchase, PurchaseState.purchased);
+        case PurchaseStatus.restored:
+          await _grantAndComplete(purchase, PurchaseState.restored);
+        case PurchaseStatus.error:
+          CarinaLogger.error(
+            'purchase failed: ${purchase.error?.message}',
+            channel: monetizationLogChannel,
+            error: purchase.error,
+          );
+          _completeRestore(RestoreOutcome.failed);
+          _setState(PurchaseState.error);
+        case PurchaseStatus.canceled:
+          _completeRestore(RestoreOutcome.canceled);
+          _setState(PurchaseState.idle);
+      }
+    }
+  }
+
+  /// Whether [purchase] is one of ours.
+  ///
+  /// Google Play delivers canceled and failed updates with an empty
+  /// `productID`. Those are treated as ours so the state machine can recover;
+  /// an update naming somebody else's product is not.
+  bool _isOurs(PurchaseDetails purchase) {
+    if (_config.resolvedProductIds.contains(purchase.productID)) return true;
+    return purchase.productID.isEmpty &&
+        (purchase.status == PurchaseStatus.canceled ||
+            purchase.status == PurchaseStatus.error);
+  }
+
+  Future<void> _grantAndComplete(
+    PurchaseDetails purchase,
+    PurchaseState successState,
+  ) async {
+    await _entitlement.grant();
+    if (purchase.pendingCompletePurchase) {
+      await _store.completePurchase(purchase);
+    }
+    _setState(successState);
+    if (successState == PurchaseState.restored) {
+      _completeRestore(RestoreOutcome.restored);
+    }
+  }
+
+  void _completeRestore(RestoreOutcome outcome) {
+    final completer = _restoreCompleter;
+    if (completer != null && !completer.isCompleted) {
+      completer.complete(outcome);
+    }
+  }
+
+  static bool _wasRestored(RestoreOutcome outcome) =>
+      outcome == RestoreOutcome.restored;
+
+  void _setState(PurchaseState state) {
+    _state = state;
+    CarinaLogger.debug(
+      'state → ${state.name}',
+      channel: monetizationLogChannel,
+    );
+    if (!_stateController.isClosed) _stateController.add(state);
+  }
+}

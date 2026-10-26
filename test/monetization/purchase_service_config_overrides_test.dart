@@ -1,0 +1,224 @@
+// Ported from fablum's `purchase_service_debug_overrides_test.dart`, all 10
+// cases. The donor set them on a mutable debug singleton; carina reads them off
+// the `MonetizationConfig` the service was built with, which is what removes
+// every `kDebugMode` branch from the facet.
+import 'package:carina/monetization.dart';
+import 'package:carina/utils.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'purchase_service_test_harness.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUpAll(CarinaLogger.enableTestMode);
+
+  group('CarinaPurchaseService config overrides', () {
+    late FakePurchaseStore store;
+    late StoredEntitlement entitlement;
+
+    Future<CarinaPurchaseService> build(MonetizationConfig config) async {
+      final service = CarinaPurchaseService(
+        store: store,
+        entitlement: entitlement,
+        config: config,
+      );
+      await service.initialize();
+      return service;
+    }
+
+    setUp(() {
+      SharedPreferences.setMockInitialValues({});
+      store = FakePurchaseStore()..products = [purchaseProduct()];
+      entitlement = StoredEntitlement();
+    });
+
+    tearDown(() async {
+      entitlement.dispose();
+      await store.dispose();
+    });
+
+    test('a forced-unavailable store reports isAvailable false', () async {
+      final service = await build(
+        const MonetizationConfig(
+          productIds: {testProductId},
+          storeAvailableOverride: false,
+        ),
+      );
+
+      expect(service.isAvailable, isFalse);
+      service.dispose();
+    });
+
+    test('a forced-available store needs no loaded product', () async {
+      final emptyStore = FakePurchaseStore();
+      final service = CarinaPurchaseService(
+        store: emptyStore,
+        entitlement: entitlement,
+        config: const MonetizationConfig(
+          productIds: {testProductId},
+          storeAvailableOverride: true,
+        ),
+      );
+
+      expect(service.isAvailable, isTrue);
+      service.dispose();
+      await emptyStore.dispose();
+    });
+
+    test('a forced price appears in productDetails', () async {
+      final service = await build(
+        const MonetizationConfig(
+          productIds: {testProductId},
+          storeAvailableOverride: true,
+          productPriceOverride: r'$19.99',
+        ),
+      );
+
+      expect(service.productDetails?.price, r'$19.99');
+      service.dispose();
+    });
+
+    test('a forced-unavailable store has no productDetails', () async {
+      final service = await build(
+        const MonetizationConfig(
+          productIds: {testProductId},
+          storeAvailableOverride: false,
+        ),
+      );
+
+      expect(service.productDetails, isNull);
+      service.dispose();
+    });
+
+    test('a forced id is the one queried and the one shown', () async {
+      final service = await build(
+        const MonetizationConfig(
+          productIds: {'configured_id'},
+          productIdOverride: testProductId,
+        ),
+      );
+
+      expect(store.queriedProductIds, {testProductId});
+      expect(service.productDetails?.id, testProductId);
+      service.dispose();
+    });
+
+    test('a forced purchase success grants without the store', () async {
+      final service = await build(
+        const MonetizationConfig(
+          productIds: {testProductId},
+          purchaseOutcome: ForcedPurchaseOutcome.success,
+        ),
+      );
+      final states = <PurchaseState>[];
+      final subscription = service.stateStream.listen(states.add);
+
+      await service.purchase();
+      await pumpEventQueue();
+
+      expect(entitlement.isEntitled, isTrue);
+      expect(states, contains(PurchaseState.purchased));
+      expect(store.buyCount, 0);
+      await subscription.cancel();
+      service.dispose();
+    });
+
+    test('a forced purchase error reports error without the store', () async {
+      final service = await build(
+        const MonetizationConfig(
+          productIds: {testProductId},
+          purchaseOutcome: ForcedPurchaseOutcome.error,
+        ),
+      );
+      final states = <PurchaseState>[];
+      final subscription = service.stateStream.listen(states.add);
+
+      await service.purchase();
+      await pumpEventQueue();
+
+      expect(entitlement.isEntitled, isFalse);
+      expect(states, contains(PurchaseState.error));
+      expect(store.buyCount, 0);
+      await subscription.cancel();
+      service.dispose();
+    });
+
+    test('a forced purchase cancel returns to idle', () async {
+      final service = await build(
+        const MonetizationConfig(
+          productIds: {testProductId},
+          purchaseOutcome: ForcedPurchaseOutcome.canceled,
+        ),
+      );
+      final states = <PurchaseState>[];
+      final subscription = service.stateStream.listen(states.add);
+
+      await service.purchase();
+      await pumpEventQueue();
+
+      expect(states, contains(PurchaseState.idle));
+      expect(store.buyCount, 0);
+      await subscription.cancel();
+      service.dispose();
+    });
+
+    test('a forced restore success grants without the store', () async {
+      final service = await build(
+        const MonetizationConfig(
+          productIds: {testProductId},
+          restoreOutcome: ForcedRestoreOutcome.restored,
+        ),
+      );
+      final states = <PurchaseState>[];
+      final subscription = service.stateStream.listen(states.add);
+
+      final result = await service.restorePurchases();
+      await pumpEventQueue();
+
+      expect(result, isTrue);
+      expect(entitlement.isEntitled, isTrue);
+      expect(states, contains(PurchaseState.restored));
+      expect(store.restoreCount, 0);
+      await subscription.cancel();
+      service.dispose();
+    });
+
+    test('a forced not-found restore grants nothing', () async {
+      final service = await build(
+        const MonetizationConfig(
+          productIds: {testProductId},
+          restoreOutcome: ForcedRestoreOutcome.notFound,
+        ),
+      );
+      final states = <PurchaseState>[];
+      final subscription = service.stateStream.listen(states.add);
+
+      final result = await service.restorePurchases();
+      await pumpEventQueue();
+
+      expect(result, isFalse);
+      expect(entitlement.isEntitled, isFalse);
+      expect(states, contains(PurchaseState.idle));
+      expect(store.restoreCount, 0);
+      await subscription.cancel();
+      service.dispose();
+    });
+
+    test('the real outcome falls through to the store', () async {
+      final service = await build(
+        const MonetizationConfig(productIds: {testProductId}),
+      );
+      final states = <PurchaseState>[];
+      final subscription = service.stateStream.listen(states.add);
+
+      await service.purchase();
+      await pumpEventQueue();
+
+      expect(store.buyCount, 1);
+      await subscription.cancel();
+      service.dispose();
+    });
+  });
+}
