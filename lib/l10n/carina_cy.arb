@@ -72,5 +72,14 @@
   "catalogAddSourceAction": "Ychwanegu",
   "catalogAddSourceHint": "Cyfeiriad",
   "catalogAddSourceUnreachable": "Ni atebodd y cyfeiriad hwnnw.",
-  "catalogRemoveSource": "Tynnu"
+  "catalogRemoveSource": "Tynnu",
+  "viewerCloseTooltip": "Cau",
+  "viewerSettingsTooltip": "Gosodiadau",
+  "viewerContentsTooltip": "Cynnwys",
+  "viewerPreviousUnitTooltip": "Tudalen flaenorol",
+  "viewerNextUnitTooltip": "Tudalen nesaf",
+  "viewerPreviousSectionTooltip": "Adran flaenorol",
+  "viewerNextSectionTooltip": "Adran nesaf",
+  "viewerProgressPercent": "{percent}%",
+  "viewerUnitOfUnits": "Tudalen {current} o {total}"
 }

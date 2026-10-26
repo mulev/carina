@@ -312,4 +312,35 @@ class CarinaLocalizationsSq extends CarinaLocalizations {
 
   @override
   String get commonUnknown => 'I panjohur';
+
+  @override
+  String get viewerCloseTooltip => 'Mbyll';
+
+  @override
+  String get viewerContentsTooltip => 'Përmbajtja';
+
+  @override
+  String get viewerNextSectionTooltip => 'Seksioni tjetër';
+
+  @override
+  String get viewerNextUnitTooltip => 'Faqja tjetër';
+
+  @override
+  String get viewerPreviousSectionTooltip => 'Seksioni i mëparshëm';
+
+  @override
+  String get viewerPreviousUnitTooltip => 'Faqja e mëparshme';
+
+  @override
+  String viewerProgressPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get viewerSettingsTooltip => 'Cilësimet';
+
+  @override
+  String viewerUnitOfUnits(int current, int total) {
+    return 'Faqja $current nga $total';
+  }
 }

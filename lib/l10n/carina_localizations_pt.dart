@@ -314,6 +314,37 @@ class CarinaLocalizationsPt extends CarinaLocalizations {
 
   @override
   String get commonUnknown => 'Desconhecido';
+
+  @override
+  String get viewerCloseTooltip => 'Fechar';
+
+  @override
+  String get viewerContentsTooltip => 'Índice';
+
+  @override
+  String get viewerNextSectionTooltip => 'Secção seguinte';
+
+  @override
+  String get viewerNextUnitTooltip => 'Página seguinte';
+
+  @override
+  String get viewerPreviousSectionTooltip => 'Secção anterior';
+
+  @override
+  String get viewerPreviousUnitTooltip => 'Página anterior';
+
+  @override
+  String viewerProgressPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get viewerSettingsTooltip => 'Definições';
+
+  @override
+  String viewerUnitOfUnits(int current, int total) {
+    return 'Página $current de $total';
+  }
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -622,4 +653,35 @@ class CarinaLocalizationsPtBr extends CarinaLocalizationsPt {
 
   @override
   String get commonUnknown => 'Desconhecido';
+
+  @override
+  String get viewerCloseTooltip => 'Fechar';
+
+  @override
+  String get viewerContentsTooltip => 'Sumário';
+
+  @override
+  String get viewerNextSectionTooltip => 'Próxima seção';
+
+  @override
+  String get viewerNextUnitTooltip => 'Próxima página';
+
+  @override
+  String get viewerPreviousSectionTooltip => 'Seção anterior';
+
+  @override
+  String get viewerPreviousUnitTooltip => 'Página anterior';
+
+  @override
+  String viewerProgressPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get viewerSettingsTooltip => 'Configurações';
+
+  @override
+  String viewerUnitOfUnits(int current, int total) {
+    return 'Página $current de $total';
+  }
 }

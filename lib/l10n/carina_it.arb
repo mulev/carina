@@ -72,5 +72,14 @@
   "catalogAddSourceAction": "Aggiungi",
   "catalogAddSourceHint": "Indirizzo",
   "catalogAddSourceUnreachable": "Questo indirizzo non ha risposto.",
-  "catalogRemoveSource": "Rimuovi"
+  "catalogRemoveSource": "Rimuovi",
+  "viewerCloseTooltip": "Chiudi",
+  "viewerSettingsTooltip": "Impostazioni",
+  "viewerContentsTooltip": "Sommario",
+  "viewerPreviousUnitTooltip": "Pagina precedente",
+  "viewerNextUnitTooltip": "Pagina successiva",
+  "viewerPreviousSectionTooltip": "Sezione precedente",
+  "viewerNextSectionTooltip": "Sezione successiva",
+  "viewerProgressPercent": "{percent}%",
+  "viewerUnitOfUnits": "Pagina {current} di {total}"
 }

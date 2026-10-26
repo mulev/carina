@@ -311,4 +311,35 @@ class CarinaLocalizationsBg extends CarinaLocalizations {
 
   @override
   String get commonUnknown => 'Неизвестно';
+
+  @override
+  String get viewerCloseTooltip => 'Затвори';
+
+  @override
+  String get viewerContentsTooltip => 'Съдържание';
+
+  @override
+  String get viewerNextSectionTooltip => 'Следващ раздел';
+
+  @override
+  String get viewerNextUnitTooltip => 'Следваща страница';
+
+  @override
+  String get viewerPreviousSectionTooltip => 'Предишен раздел';
+
+  @override
+  String get viewerPreviousUnitTooltip => 'Предишна страница';
+
+  @override
+  String viewerProgressPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get viewerSettingsTooltip => 'Настройки';
+
+  @override
+  String viewerUnitOfUnits(int current, int total) {
+    return 'Страница $current от $total';
+  }
 }

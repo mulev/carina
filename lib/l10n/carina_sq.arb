@@ -72,5 +72,14 @@
   "catalogAddSourceAction": "Shto",
   "catalogAddSourceHint": "Adresa",
   "catalogAddSourceUnreachable": "Kjo adresë nuk u përgjigj.",
-  "catalogRemoveSource": "Hiq"
+  "catalogRemoveSource": "Hiq",
+  "viewerCloseTooltip": "Mbyll",
+  "viewerSettingsTooltip": "Cilësimet",
+  "viewerContentsTooltip": "Përmbajtja",
+  "viewerPreviousUnitTooltip": "Faqja e mëparshme",
+  "viewerNextUnitTooltip": "Faqja tjetër",
+  "viewerPreviousSectionTooltip": "Seksioni i mëparshëm",
+  "viewerNextSectionTooltip": "Seksioni tjetër",
+  "viewerProgressPercent": "{percent}%",
+  "viewerUnitOfUnits": "Faqja {current} nga {total}"
 }

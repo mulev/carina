@@ -318,4 +318,35 @@ class CarinaLocalizationsMt extends CarinaLocalizations {
 
   @override
   String get commonUnknown => 'Mhux magħruf';
+
+  @override
+  String get viewerCloseTooltip => 'Agħlaq';
+
+  @override
+  String get viewerContentsTooltip => 'Werrej';
+
+  @override
+  String get viewerNextSectionTooltip => 'It-taqsima li jmiss';
+
+  @override
+  String get viewerNextUnitTooltip => 'Il-paġna li jmiss';
+
+  @override
+  String get viewerPreviousSectionTooltip => 'It-taqsima ta\' qabel';
+
+  @override
+  String get viewerPreviousUnitTooltip => 'Paġna ta\' qabel';
+
+  @override
+  String viewerProgressPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get viewerSettingsTooltip => 'Impostazzjonijiet';
+
+  @override
+  String viewerUnitOfUnits(int current, int total) {
+    return 'Paġna $current minn $total';
+  }
 }

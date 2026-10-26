@@ -72,5 +72,14 @@
   "catalogAddSourceAction": "Pievienot",
   "catalogAddSourceHint": "Adrese",
   "catalogAddSourceUnreachable": "Šī adrese neatbildēja.",
-  "catalogRemoveSource": "Noņemt"
+  "catalogRemoveSource": "Noņemt",
+  "viewerCloseTooltip": "Aizvērt",
+  "viewerSettingsTooltip": "Iestatījumi",
+  "viewerContentsTooltip": "Saturs",
+  "viewerPreviousUnitTooltip": "Iepriekšējā lapa",
+  "viewerNextUnitTooltip": "Nākamā lapa",
+  "viewerPreviousSectionTooltip": "Iepriekšējā sadaļa",
+  "viewerNextSectionTooltip": "Nākamā sadaļa",
+  "viewerProgressPercent": "{percent}%",
+  "viewerUnitOfUnits": "{current}. lappuse no {total}"
 }

@@ -308,4 +308,35 @@ class CarinaLocalizationsTh extends CarinaLocalizations {
 
   @override
   String get commonUnknown => 'ไม่ทราบ';
+
+  @override
+  String get viewerCloseTooltip => 'ปิด';
+
+  @override
+  String get viewerContentsTooltip => 'สารบัญ';
+
+  @override
+  String get viewerNextSectionTooltip => 'ส่วนถัดไป';
+
+  @override
+  String get viewerNextUnitTooltip => 'หน้าถัดไป';
+
+  @override
+  String get viewerPreviousSectionTooltip => 'ส่วนก่อนหน้า';
+
+  @override
+  String get viewerPreviousUnitTooltip => 'หน้าก่อนหน้า';
+
+  @override
+  String viewerProgressPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get viewerSettingsTooltip => 'การตั้งค่า';
+
+  @override
+  String viewerUnitOfUnits(int current, int total) {
+    return 'หน้า $current จาก $total';
+  }
 }

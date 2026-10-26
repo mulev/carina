@@ -72,5 +72,14 @@
   "catalogAddSourceAction": "Додај",
   "catalogAddSourceHint": "Адреса",
   "catalogAddSourceUnreachable": "Таа адреса не одговори.",
-  "catalogRemoveSource": "Отстрани"
+  "catalogRemoveSource": "Отстрани",
+  "viewerCloseTooltip": "Затвори",
+  "viewerSettingsTooltip": "Поставки",
+  "viewerContentsTooltip": "Содржина",
+  "viewerPreviousUnitTooltip": "Претходна страница",
+  "viewerNextUnitTooltip": "Следна страница",
+  "viewerPreviousSectionTooltip": "Претходен дел",
+  "viewerNextSectionTooltip": "Следен дел",
+  "viewerProgressPercent": "{percent} %",
+  "viewerUnitOfUnits": "Страница {current} од {total}"
 }

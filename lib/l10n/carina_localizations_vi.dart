@@ -308,4 +308,35 @@ class CarinaLocalizationsVi extends CarinaLocalizations {
 
   @override
   String get commonUnknown => 'Không rõ';
+
+  @override
+  String get viewerCloseTooltip => 'Đóng';
+
+  @override
+  String get viewerContentsTooltip => 'Mục lục';
+
+  @override
+  String get viewerNextSectionTooltip => 'Phần tiếp theo';
+
+  @override
+  String get viewerNextUnitTooltip => 'Trang tiếp theo';
+
+  @override
+  String get viewerPreviousSectionTooltip => 'Phần trước';
+
+  @override
+  String get viewerPreviousUnitTooltip => 'Trang trước';
+
+  @override
+  String viewerProgressPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get viewerSettingsTooltip => 'Cài đặt';
+
+  @override
+  String viewerUnitOfUnits(int current, int total) {
+    return 'Trang $current trên $total';
+  }
 }

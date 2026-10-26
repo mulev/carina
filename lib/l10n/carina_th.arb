@@ -72,5 +72,14 @@
   "catalogAddSourceAction": "เพิ่ม",
   "catalogAddSourceHint": "ที่อยู่",
   "catalogAddSourceUnreachable": "ที่อยู่นี้ไม่ตอบสนอง",
-  "catalogRemoveSource": "นำออก"
+  "catalogRemoveSource": "นำออก",
+  "viewerCloseTooltip": "ปิด",
+  "viewerSettingsTooltip": "การตั้งค่า",
+  "viewerContentsTooltip": "สารบัญ",
+  "viewerPreviousUnitTooltip": "หน้าก่อนหน้า",
+  "viewerNextUnitTooltip": "หน้าถัดไป",
+  "viewerPreviousSectionTooltip": "ส่วนก่อนหน้า",
+  "viewerNextSectionTooltip": "ส่วนถัดไป",
+  "viewerProgressPercent": "{percent}%",
+  "viewerUnitOfUnits": "หน้า {current} จาก {total}"
 }

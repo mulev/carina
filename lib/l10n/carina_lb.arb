@@ -72,5 +72,14 @@
   "catalogAddSourceAction": "Dobäisetzen",
   "catalogAddSourceHint": "Adress",
   "catalogAddSourceUnreachable": "Dës Adress huet net geäntwert.",
-  "catalogRemoveSource": "Ewechhuelen"
+  "catalogRemoveSource": "Ewechhuelen",
+  "viewerCloseTooltip": "Zoumaachen",
+  "viewerSettingsTooltip": "Astellungen",
+  "viewerContentsTooltip": "Inhalt",
+  "viewerPreviousUnitTooltip": "Virecht Säit",
+  "viewerNextUnitTooltip": "Nächst Säit",
+  "viewerPreviousSectionTooltip": "Vireg Sektioun",
+  "viewerNextSectionTooltip": "Nächst Sektioun",
+  "viewerProgressPercent": "{percent} %",
+  "viewerUnitOfUnits": "Säit {current} vun {total}"
 }

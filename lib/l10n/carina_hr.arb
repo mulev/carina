@@ -72,5 +72,14 @@
   "catalogAddSourceAction": "Dodaj",
   "catalogAddSourceHint": "Adresa",
   "catalogAddSourceUnreachable": "Ta adresa nije odgovorila.",
-  "catalogRemoveSource": "Ukloni"
+  "catalogRemoveSource": "Ukloni",
+  "viewerCloseTooltip": "Zatvori",
+  "viewerSettingsTooltip": "Postavke",
+  "viewerContentsTooltip": "Sadržaj",
+  "viewerPreviousUnitTooltip": "Prethodna stranica",
+  "viewerNextUnitTooltip": "Sljedeća stranica",
+  "viewerPreviousSectionTooltip": "Prethodni odjeljak",
+  "viewerNextSectionTooltip": "Sljedeći odjeljak",
+  "viewerProgressPercent": "{percent} %",
+  "viewerUnitOfUnits": "Stranica {current} od {total}"
 }

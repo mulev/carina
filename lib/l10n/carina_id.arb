@@ -72,5 +72,14 @@
   "catalogAddSourceAction": "Tambah",
   "catalogAddSourceHint": "Alamat",
   "catalogAddSourceUnreachable": "Alamat itu tidak menjawab.",
-  "catalogRemoveSource": "Hapus"
+  "catalogRemoveSource": "Hapus",
+  "viewerCloseTooltip": "Tutup",
+  "viewerSettingsTooltip": "Pengaturan",
+  "viewerContentsTooltip": "Daftar isi",
+  "viewerPreviousUnitTooltip": "Halaman sebelumnya",
+  "viewerNextUnitTooltip": "Halaman berikutnya",
+  "viewerPreviousSectionTooltip": "Bagian sebelumnya",
+  "viewerNextSectionTooltip": "Bagian berikutnya",
+  "viewerProgressPercent": "{percent}%",
+  "viewerUnitOfUnits": "Halaman {current} dari {total}"
 }

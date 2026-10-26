@@ -72,5 +72,14 @@
   "catalogAddSourceAction": "添加",
   "catalogAddSourceHint": "地址",
   "catalogAddSourceUnreachable": "该地址没有响应。",
-  "catalogRemoveSource": "移除"
+  "catalogRemoveSource": "移除",
+  "viewerCloseTooltip": "关闭",
+  "viewerSettingsTooltip": "设置",
+  "viewerContentsTooltip": "目录",
+  "viewerPreviousUnitTooltip": "上一页",
+  "viewerNextUnitTooltip": "下一页",
+  "viewerPreviousSectionTooltip": "上一节",
+  "viewerNextSectionTooltip": "下一节",
+  "viewerProgressPercent": "{percent}%",
+  "viewerUnitOfUnits": "第 {current} 页，共 {total} 页"
 }

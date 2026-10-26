@@ -72,5 +72,14 @@
   "catalogAddSourceAction": "추가",
   "catalogAddSourceHint": "주소",
   "catalogAddSourceUnreachable": "해당 주소가 응답하지 않았습니다.",
-  "catalogRemoveSource": "제거"
+  "catalogRemoveSource": "제거",
+  "viewerCloseTooltip": "닫기",
+  "viewerSettingsTooltip": "설정",
+  "viewerContentsTooltip": "목차",
+  "viewerPreviousUnitTooltip": "이전 페이지",
+  "viewerNextUnitTooltip": "다음 페이지",
+  "viewerPreviousSectionTooltip": "이전 섹션",
+  "viewerNextSectionTooltip": "다음 섹션",
+  "viewerProgressPercent": "{percent}%",
+  "viewerUnitOfUnits": "{total}페이지 중 {current}페이지"
 }

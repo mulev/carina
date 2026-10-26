@@ -319,4 +319,35 @@ class CarinaLocalizationsAr extends CarinaLocalizations {
 
   @override
   String get commonUnknown => 'غير معروف';
+
+  @override
+  String get viewerCloseTooltip => 'إغلاق';
+
+  @override
+  String get viewerContentsTooltip => 'المحتويات';
+
+  @override
+  String get viewerNextSectionTooltip => 'القسم التالي';
+
+  @override
+  String get viewerNextUnitTooltip => 'الصفحة التالية';
+
+  @override
+  String get viewerPreviousSectionTooltip => 'القسم السابق';
+
+  @override
+  String get viewerPreviousUnitTooltip => 'الصفحة السابقة';
+
+  @override
+  String viewerProgressPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get viewerSettingsTooltip => 'الإعدادات';
+
+  @override
+  String viewerUnitOfUnits(int current, int total) {
+    return 'الصفحة $current من $total';
+  }
 }

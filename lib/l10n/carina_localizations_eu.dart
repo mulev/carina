@@ -312,4 +312,35 @@ class CarinaLocalizationsEu extends CarinaLocalizations {
 
   @override
   String get commonUnknown => 'Ezezaguna';
+
+  @override
+  String get viewerCloseTooltip => 'Itxi';
+
+  @override
+  String get viewerContentsTooltip => 'Aurkibidea';
+
+  @override
+  String get viewerNextSectionTooltip => 'Hurrengo atala';
+
+  @override
+  String get viewerNextUnitTooltip => 'Hurrengo orrialdea';
+
+  @override
+  String get viewerPreviousSectionTooltip => 'Aurreko atala';
+
+  @override
+  String get viewerPreviousUnitTooltip => 'Aurreko orrialdea';
+
+  @override
+  String viewerProgressPercent(int percent) {
+    return '% $percent';
+  }
+
+  @override
+  String get viewerSettingsTooltip => 'Ezarpenak';
+
+  @override
+  String viewerUnitOfUnits(int current, int total) {
+    return '$current. orrialdea ${total}tik';
+  }
 }

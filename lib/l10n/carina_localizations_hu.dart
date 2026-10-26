@@ -312,4 +312,35 @@ class CarinaLocalizationsHu extends CarinaLocalizations {
 
   @override
   String get commonUnknown => 'Ismeretlen';
+
+  @override
+  String get viewerCloseTooltip => 'Bezárás';
+
+  @override
+  String get viewerContentsTooltip => 'Tartalom';
+
+  @override
+  String get viewerNextSectionTooltip => 'Következő szakasz';
+
+  @override
+  String get viewerNextUnitTooltip => 'Következő oldal';
+
+  @override
+  String get viewerPreviousSectionTooltip => 'Előző szakasz';
+
+  @override
+  String get viewerPreviousUnitTooltip => 'Előző oldal';
+
+  @override
+  String viewerProgressPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get viewerSettingsTooltip => 'Beállítások';
+
+  @override
+  String viewerUnitOfUnits(int current, int total) {
+    return '$current. oldal, összesen $total';
+  }
 }

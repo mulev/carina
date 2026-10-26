@@ -313,4 +313,35 @@ class CarinaLocalizationsBs extends CarinaLocalizations {
 
   @override
   String get commonUnknown => 'Nepoznato';
+
+  @override
+  String get viewerCloseTooltip => 'Zatvori';
+
+  @override
+  String get viewerContentsTooltip => 'Sadržaj';
+
+  @override
+  String get viewerNextSectionTooltip => 'Sljedeći odjeljak';
+
+  @override
+  String get viewerNextUnitTooltip => 'Sljedeća stranica';
+
+  @override
+  String get viewerPreviousSectionTooltip => 'Prethodni odjeljak';
+
+  @override
+  String get viewerPreviousUnitTooltip => 'Prethodna stranica';
+
+  @override
+  String viewerProgressPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get viewerSettingsTooltip => 'Postavke';
+
+  @override
+  String viewerUnitOfUnits(int current, int total) {
+    return 'Stranica $current od $total';
+  }
 }

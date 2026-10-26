@@ -310,4 +310,35 @@ class CarinaLocalizationsIs extends CarinaLocalizations {
 
   @override
   String get commonUnknown => 'Óþekkt';
+
+  @override
+  String get viewerCloseTooltip => 'Loka';
+
+  @override
+  String get viewerContentsTooltip => 'Efni';
+
+  @override
+  String get viewerNextSectionTooltip => 'Næsti hluti';
+
+  @override
+  String get viewerNextUnitTooltip => 'Næsta síða';
+
+  @override
+  String get viewerPreviousSectionTooltip => 'Fyrri hluti';
+
+  @override
+  String get viewerPreviousUnitTooltip => 'Fyrri síða';
+
+  @override
+  String viewerProgressPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get viewerSettingsTooltip => 'Stillingar';
+
+  @override
+  String viewerUnitOfUnits(int current, int total) {
+    return 'Síða $current af $total';
+  }
 }

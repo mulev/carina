@@ -316,4 +316,35 @@ class CarinaLocalizationsCs extends CarinaLocalizations {
 
   @override
   String get commonUnknown => 'Neznámý';
+
+  @override
+  String get viewerCloseTooltip => 'Zavřít';
+
+  @override
+  String get viewerContentsTooltip => 'Obsah';
+
+  @override
+  String get viewerNextSectionTooltip => 'Další oddíl';
+
+  @override
+  String get viewerNextUnitTooltip => 'Další strana';
+
+  @override
+  String get viewerPreviousSectionTooltip => 'Předchozí oddíl';
+
+  @override
+  String get viewerPreviousUnitTooltip => 'Předchozí strana';
+
+  @override
+  String viewerProgressPercent(int percent) {
+    return '$percent %';
+  }
+
+  @override
+  String get viewerSettingsTooltip => 'Nastavení';
+
+  @override
+  String viewerUnitOfUnits(int current, int total) {
+    return 'Stránka $current z $total';
+  }
 }

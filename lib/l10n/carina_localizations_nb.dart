@@ -312,4 +312,35 @@ class CarinaLocalizationsNb extends CarinaLocalizations {
 
   @override
   String get commonUnknown => 'Ukjent';
+
+  @override
+  String get viewerCloseTooltip => 'Lukk';
+
+  @override
+  String get viewerContentsTooltip => 'Innhold';
+
+  @override
+  String get viewerNextSectionTooltip => 'Neste del';
+
+  @override
+  String get viewerNextUnitTooltip => 'Neste side';
+
+  @override
+  String get viewerPreviousSectionTooltip => 'Forrige del';
+
+  @override
+  String get viewerPreviousUnitTooltip => 'Forrige side';
+
+  @override
+  String viewerProgressPercent(int percent) {
+    return '$percent %';
+  }
+
+  @override
+  String get viewerSettingsTooltip => 'Innstillinger';
+
+  @override
+  String viewerUnitOfUnits(int current, int total) {
+    return 'Side $current av $total';
+  }
 }

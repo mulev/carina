@@ -72,5 +72,14 @@
   "catalogAddSourceAction": "Lisää",
   "catalogAddSourceHint": "Osoite",
   "catalogAddSourceUnreachable": "Osoite ei vastannut.",
-  "catalogRemoveSource": "Poista"
+  "catalogRemoveSource": "Poista",
+  "viewerCloseTooltip": "Sulje",
+  "viewerSettingsTooltip": "Asetukset",
+  "viewerContentsTooltip": "Sisältö",
+  "viewerPreviousUnitTooltip": "Edellinen sivu",
+  "viewerNextUnitTooltip": "Seuraava sivu",
+  "viewerPreviousSectionTooltip": "Edellinen osio",
+  "viewerNextSectionTooltip": "Seuraava osio",
+  "viewerProgressPercent": "{percent} %",
+  "viewerUnitOfUnits": "Sivu {current}/{total}"
 }

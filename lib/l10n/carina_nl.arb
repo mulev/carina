@@ -72,5 +72,14 @@
   "catalogAddSourceAction": "Toevoegen",
   "catalogAddSourceHint": "Adres",
   "catalogAddSourceUnreachable": "Dat adres gaf geen antwoord.",
-  "catalogRemoveSource": "Verwijderen"
+  "catalogRemoveSource": "Verwijderen",
+  "viewerCloseTooltip": "Sluiten",
+  "viewerSettingsTooltip": "Instellingen",
+  "viewerContentsTooltip": "Inhoud",
+  "viewerPreviousUnitTooltip": "Vorige pagina",
+  "viewerNextUnitTooltip": "Volgende pagina",
+  "viewerPreviousSectionTooltip": "Vorige sectie",
+  "viewerNextSectionTooltip": "Volgende sectie",
+  "viewerProgressPercent": "{percent}%",
+  "viewerUnitOfUnits": "Pagina {current} van {total}"
 }

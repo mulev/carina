@@ -72,5 +72,14 @@
   "catalogAddSourceAction": "Lisa",
   "catalogAddSourceHint": "Aadress",
   "catalogAddSourceUnreachable": "See aadress ei vastanud.",
-  "catalogRemoveSource": "Eemalda"
+  "catalogRemoveSource": "Eemalda",
+  "viewerCloseTooltip": "Sulge",
+  "viewerSettingsTooltip": "Seaded",
+  "viewerContentsTooltip": "Sisukord",
+  "viewerPreviousUnitTooltip": "Eelmine leht",
+  "viewerNextUnitTooltip": "Järgmine leht",
+  "viewerPreviousSectionTooltip": "Eelmine jaotis",
+  "viewerNextSectionTooltip": "Järgmine jaotis",
+  "viewerProgressPercent": "{percent}%",
+  "viewerUnitOfUnits": "Lehekülg {current} / {total}"
 }

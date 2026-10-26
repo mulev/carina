@@ -72,5 +72,14 @@
   "catalogAddSourceAction": "जोड़ें",
   "catalogAddSourceHint": "पता",
   "catalogAddSourceUnreachable": "उस पते ने जवाब नहीं दिया।",
-  "catalogRemoveSource": "हटाएँ"
+  "catalogRemoveSource": "हटाएँ",
+  "viewerCloseTooltip": "बंद करें",
+  "viewerSettingsTooltip": "सेटिंग",
+  "viewerContentsTooltip": "विषय-सूची",
+  "viewerPreviousUnitTooltip": "पिछला पृष्ठ",
+  "viewerNextUnitTooltip": "अगला पृष्ठ",
+  "viewerPreviousSectionTooltip": "पिछला अनुभाग",
+  "viewerNextSectionTooltip": "अगला अनुभाग",
+  "viewerProgressPercent": "{percent}%",
+  "viewerUnitOfUnits": "{total} में से पृष्ठ {current}"
 }

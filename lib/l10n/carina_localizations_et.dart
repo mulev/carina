@@ -311,4 +311,35 @@ class CarinaLocalizationsEt extends CarinaLocalizations {
 
   @override
   String get commonUnknown => 'Tundmatu';
+
+  @override
+  String get viewerCloseTooltip => 'Sulge';
+
+  @override
+  String get viewerContentsTooltip => 'Sisukord';
+
+  @override
+  String get viewerNextSectionTooltip => 'Järgmine jaotis';
+
+  @override
+  String get viewerNextUnitTooltip => 'Järgmine leht';
+
+  @override
+  String get viewerPreviousSectionTooltip => 'Eelmine jaotis';
+
+  @override
+  String get viewerPreviousUnitTooltip => 'Eelmine leht';
+
+  @override
+  String viewerProgressPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get viewerSettingsTooltip => 'Seaded';
+
+  @override
+  String viewerUnitOfUnits(int current, int total) {
+    return 'Lehekülg $current / $total';
+  }
 }

@@ -72,5 +72,14 @@
   "catalogAddSourceAction": "إضافة",
   "catalogAddSourceHint": "العنوان",
   "catalogAddSourceUnreachable": "لم يستجب هذا العنوان.",
-  "catalogRemoveSource": "إزالة"
+  "catalogRemoveSource": "إزالة",
+  "viewerCloseTooltip": "إغلاق",
+  "viewerSettingsTooltip": "الإعدادات",
+  "viewerContentsTooltip": "المحتويات",
+  "viewerPreviousUnitTooltip": "الصفحة السابقة",
+  "viewerNextUnitTooltip": "الصفحة التالية",
+  "viewerPreviousSectionTooltip": "القسم السابق",
+  "viewerNextSectionTooltip": "القسم التالي",
+  "viewerProgressPercent": "{percent}%",
+  "viewerUnitOfUnits": "الصفحة {current} من {total}"
 }

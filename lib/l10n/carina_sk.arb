@@ -72,5 +72,14 @@
   "catalogAddSourceAction": "Pridať",
   "catalogAddSourceHint": "Adresa",
   "catalogAddSourceUnreachable": "Táto adresa neodpovedala.",
-  "catalogRemoveSource": "Odstrániť"
+  "catalogRemoveSource": "Odstrániť",
+  "viewerCloseTooltip": "Zatvoriť",
+  "viewerSettingsTooltip": "Nastavenia",
+  "viewerContentsTooltip": "Obsah",
+  "viewerPreviousUnitTooltip": "Predchádzajúca strana",
+  "viewerNextUnitTooltip": "Ďalšia strana",
+  "viewerPreviousSectionTooltip": "Predchádzajúci oddiel",
+  "viewerNextSectionTooltip": "Ďalší oddiel",
+  "viewerProgressPercent": "{percent} %",
+  "viewerUnitOfUnits": "Strana {current} z {total}"
 }

@@ -72,5 +72,14 @@
   "catalogAddSourceAction": "Thêm",
   "catalogAddSourceHint": "Địa chỉ",
   "catalogAddSourceUnreachable": "Địa chỉ đó không phản hồi.",
-  "catalogRemoveSource": "Xóa"
+  "catalogRemoveSource": "Xóa",
+  "viewerCloseTooltip": "Đóng",
+  "viewerSettingsTooltip": "Cài đặt",
+  "viewerContentsTooltip": "Mục lục",
+  "viewerPreviousUnitTooltip": "Trang trước",
+  "viewerNextUnitTooltip": "Trang tiếp theo",
+  "viewerPreviousSectionTooltip": "Phần trước",
+  "viewerNextSectionTooltip": "Phần tiếp theo",
+  "viewerProgressPercent": "{percent}%",
+  "viewerUnitOfUnits": "Trang {current} trên {total}"
 }

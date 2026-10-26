@@ -641,6 +641,60 @@ abstract class CarinaLocalizations {
   /// In en, this message translates to:
   /// **'Unknown'**
   String get commonUnknown;
+
+  /// Tooltip and screen-reader label of the viewer top bar's close button
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get viewerCloseTooltip;
+
+  /// Tooltip and screen-reader label of the viewer bottom bar's contents button, which opens the app-supplied contents sheet or the page dock
+  ///
+  /// In en, this message translates to:
+  /// **'Contents'**
+  String get viewerContentsTooltip;
+
+  /// Tooltip and screen-reader label of the viewer navigation button that jumps to the next section, shown only when the renderer has sections
+  ///
+  /// In en, this message translates to:
+  /// **'Next section'**
+  String get viewerNextSectionTooltip;
+
+  /// Tooltip and screen-reader label of the viewer navigation button that steps one unit forward
+  ///
+  /// In en, this message translates to:
+  /// **'Next page'**
+  String get viewerNextUnitTooltip;
+
+  /// Tooltip and screen-reader label of the viewer navigation button that jumps to the previous section, shown only when the renderer has sections
+  ///
+  /// In en, this message translates to:
+  /// **'Previous section'**
+  String get viewerPreviousSectionTooltip;
+
+  /// Tooltip and screen-reader label of the viewer navigation button that steps one unit back
+  ///
+  /// In en, this message translates to:
+  /// **'Previous page'**
+  String get viewerPreviousUnitTooltip;
+
+  /// Position readout in the viewer bottom bar, as a whole percentage of the item. The percent sign is part of the translation because its position and spacing differ by locale
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%'**
+  String viewerProgressPercent(int percent);
+
+  /// Tooltip and screen-reader label of the viewer top bar's settings button, which opens the app-supplied settings sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get viewerSettingsTooltip;
+
+  /// Screen-reader label of the page dock's meta strip, announcing the current unit out of the total
+  ///
+  /// In en, this message translates to:
+  /// **'Page {current} of {total}'**
+  String viewerUnitOfUnits(int current, int total);
 }
 
 class _CarinaLocalizationsDelegate

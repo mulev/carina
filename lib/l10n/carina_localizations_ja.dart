@@ -305,4 +305,35 @@ class CarinaLocalizationsJa extends CarinaLocalizations {
 
   @override
   String get commonUnknown => '不明';
+
+  @override
+  String get viewerCloseTooltip => '閉じる';
+
+  @override
+  String get viewerContentsTooltip => '目次';
+
+  @override
+  String get viewerNextSectionTooltip => '次のセクション';
+
+  @override
+  String get viewerNextUnitTooltip => '次のページ';
+
+  @override
+  String get viewerPreviousSectionTooltip => '前のセクション';
+
+  @override
+  String get viewerPreviousUnitTooltip => '前のページ';
+
+  @override
+  String viewerProgressPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get viewerSettingsTooltip => '設定';
+
+  @override
+  String viewerUnitOfUnits(int current, int total) {
+    return '$totalページ中$currentページ';
+  }
 }

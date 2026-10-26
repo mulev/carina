@@ -72,5 +72,14 @@
   "catalogAddSourceAction": "Gehitu",
   "catalogAddSourceHint": "Helbidea",
   "catalogAddSourceUnreachable": "Helbide horrek ez du erantzun.",
-  "catalogRemoveSource": "Kendu"
+  "catalogRemoveSource": "Kendu",
+  "viewerCloseTooltip": "Itxi",
+  "viewerSettingsTooltip": "Ezarpenak",
+  "viewerContentsTooltip": "Aurkibidea",
+  "viewerPreviousUnitTooltip": "Aurreko orrialdea",
+  "viewerNextUnitTooltip": "Hurrengo orrialdea",
+  "viewerPreviousSectionTooltip": "Aurreko atala",
+  "viewerNextSectionTooltip": "Hurrengo atala",
+  "viewerProgressPercent": "% {percent}",
+  "viewerUnitOfUnits": "{current}. orrialdea {total}tik"
 }

@@ -72,5 +72,14 @@
   "catalogAddSourceAction": "Engadir",
   "catalogAddSourceHint": "Enderezo",
   "catalogAddSourceUnreachable": "Ese enderezo non respondeu.",
-  "catalogRemoveSource": "Quitar"
+  "catalogRemoveSource": "Quitar",
+  "viewerCloseTooltip": "Pechar",
+  "viewerSettingsTooltip": "Configuración",
+  "viewerContentsTooltip": "Contidos",
+  "viewerPreviousUnitTooltip": "Páxina anterior",
+  "viewerNextUnitTooltip": "Páxina seguinte",
+  "viewerPreviousSectionTooltip": "Sección anterior",
+  "viewerNextSectionTooltip": "Sección seguinte",
+  "viewerProgressPercent": "{percent} %",
+  "viewerUnitOfUnits": "Páxina {current} de {total}"
 }

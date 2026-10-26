@@ -319,4 +319,35 @@ class CarinaLocalizationsGa extends CarinaLocalizations {
 
   @override
   String get commonUnknown => 'Anaithnid';
+
+  @override
+  String get viewerCloseTooltip => 'Dún';
+
+  @override
+  String get viewerContentsTooltip => 'Clár';
+
+  @override
+  String get viewerNextSectionTooltip => 'An chéad rannóg eile';
+
+  @override
+  String get viewerNextUnitTooltip => 'An chéad leathanach eile';
+
+  @override
+  String get viewerPreviousSectionTooltip => 'An rannóg roimhe';
+
+  @override
+  String get viewerPreviousUnitTooltip => 'An leathanach roimhe';
+
+  @override
+  String viewerProgressPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get viewerSettingsTooltip => 'Socruithe';
+
+  @override
+  String viewerUnitOfUnits(int current, int total) {
+    return 'Leathanach $current as $total';
+  }
 }

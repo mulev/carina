@@ -72,5 +72,14 @@
   "catalogAddSourceAction": "Προσθήκη",
   "catalogAddSourceHint": "Διεύθυνση",
   "catalogAddSourceUnreachable": "Αυτή η διεύθυνση δεν απάντησε.",
-  "catalogRemoveSource": "Αφαίρεση"
+  "catalogRemoveSource": "Αφαίρεση",
+  "viewerCloseTooltip": "Κλείσιμο",
+  "viewerSettingsTooltip": "Ρυθμίσεις",
+  "viewerContentsTooltip": "Περιεχόμενα",
+  "viewerPreviousUnitTooltip": "Προηγούμενη σελίδα",
+  "viewerNextUnitTooltip": "Επόμενη σελίδα",
+  "viewerPreviousSectionTooltip": "Προηγούμενη ενότητα",
+  "viewerNextSectionTooltip": "Επόμενη ενότητα",
+  "viewerProgressPercent": "{percent}%",
+  "viewerUnitOfUnits": "Σελίδα {current} από {total}"
 }

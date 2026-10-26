@@ -310,4 +310,35 @@ class CarinaLocalizationsId extends CarinaLocalizations {
 
   @override
   String get commonUnknown => 'Tidak diketahui';
+
+  @override
+  String get viewerCloseTooltip => 'Tutup';
+
+  @override
+  String get viewerContentsTooltip => 'Daftar isi';
+
+  @override
+  String get viewerNextSectionTooltip => 'Bagian berikutnya';
+
+  @override
+  String get viewerNextUnitTooltip => 'Halaman berikutnya';
+
+  @override
+  String get viewerPreviousSectionTooltip => 'Bagian sebelumnya';
+
+  @override
+  String get viewerPreviousUnitTooltip => 'Halaman sebelumnya';
+
+  @override
+  String viewerProgressPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get viewerSettingsTooltip => 'Pengaturan';
+
+  @override
+  String viewerUnitOfUnits(int current, int total) {
+    return 'Halaman $current dari $total';
+  }
 }

@@ -72,5 +72,14 @@
   "catalogAddSourceAction": "新增",
   "catalogAddSourceHint": "位址",
   "catalogAddSourceUnreachable": "該位址沒有回應。",
-  "catalogRemoveSource": "移除"
+  "catalogRemoveSource": "移除",
+  "viewerCloseTooltip": "關閉",
+  "viewerSettingsTooltip": "設定",
+  "viewerContentsTooltip": "目錄",
+  "viewerPreviousUnitTooltip": "上一頁",
+  "viewerNextUnitTooltip": "下一頁",
+  "viewerPreviousSectionTooltip": "上一節",
+  "viewerNextSectionTooltip": "下一節",
+  "viewerProgressPercent": "{percent}%",
+  "viewerUnitOfUnits": "第 {current} 頁，共 {total} 頁"
 }

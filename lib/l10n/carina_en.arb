@@ -456,5 +456,57 @@
   "commonUnknown": "Unknown",
   "@commonUnknown": {
     "description": "Stand-in for an item title or subtitle that is missing"
+  },
+  "viewerCloseTooltip": "Close",
+  "@viewerCloseTooltip": {
+    "description": "Tooltip and screen-reader label of the viewer top bar's close button"
+  },
+  "viewerContentsTooltip": "Contents",
+  "@viewerContentsTooltip": {
+    "description": "Tooltip and screen-reader label of the viewer bottom bar's contents button, which opens the app-supplied contents sheet or the page dock"
+  },
+  "viewerNextSectionTooltip": "Next section",
+  "@viewerNextSectionTooltip": {
+    "description": "Tooltip and screen-reader label of the viewer navigation button that jumps to the next section, shown only when the renderer has sections"
+  },
+  "viewerNextUnitTooltip": "Next page",
+  "@viewerNextUnitTooltip": {
+    "description": "Tooltip and screen-reader label of the viewer navigation button that steps one unit forward"
+  },
+  "viewerPreviousSectionTooltip": "Previous section",
+  "@viewerPreviousSectionTooltip": {
+    "description": "Tooltip and screen-reader label of the viewer navigation button that jumps to the previous section, shown only when the renderer has sections"
+  },
+  "viewerPreviousUnitTooltip": "Previous page",
+  "@viewerPreviousUnitTooltip": {
+    "description": "Tooltip and screen-reader label of the viewer navigation button that steps one unit back"
+  },
+  "viewerProgressPercent": "{percent}%",
+  "@viewerProgressPercent": {
+    "description": "Position readout in the viewer bottom bar, as a whole percentage of the item. The percent sign is part of the translation because its position and spacing differ by locale",
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
+  "viewerSettingsTooltip": "Settings",
+  "@viewerSettingsTooltip": {
+    "description": "Tooltip and screen-reader label of the viewer top bar's settings button, which opens the app-supplied settings sheet"
+  },
+  "viewerUnitOfUnits": "Page {current} of {total}",
+  "@viewerUnitOfUnits": {
+    "description": "Screen-reader label of the page dock's meta strip, announcing the current unit out of the total",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "example": "31"
+      },
+      "total": {
+        "type": "int",
+        "example": "200"
+      }
+    }
   }
 }

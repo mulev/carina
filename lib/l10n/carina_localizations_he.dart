@@ -313,4 +313,35 @@ class CarinaLocalizationsHe extends CarinaLocalizations {
 
   @override
   String get commonUnknown => 'לא ידוע';
+
+  @override
+  String get viewerCloseTooltip => 'סגור';
+
+  @override
+  String get viewerContentsTooltip => 'תוכן';
+
+  @override
+  String get viewerNextSectionTooltip => 'המקטע הבא';
+
+  @override
+  String get viewerNextUnitTooltip => 'עמוד הבא';
+
+  @override
+  String get viewerPreviousSectionTooltip => 'מקטע קודם';
+
+  @override
+  String get viewerPreviousUnitTooltip => 'עמוד קודם';
+
+  @override
+  String viewerProgressPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get viewerSettingsTooltip => 'הגדרות';
+
+  @override
+  String viewerUnitOfUnits(int current, int total) {
+    return 'עמוד $current מתוך $total';
+  }
 }

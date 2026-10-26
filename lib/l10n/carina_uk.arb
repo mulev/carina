@@ -72,5 +72,14 @@
   "catalogAddSourceAction": "Додати",
   "catalogAddSourceHint": "Адреса",
   "catalogAddSourceUnreachable": "Ця адреса не відповіла.",
-  "catalogRemoveSource": "Вилучити"
+  "catalogRemoveSource": "Вилучити",
+  "viewerCloseTooltip": "Закрити",
+  "viewerSettingsTooltip": "Налаштування",
+  "viewerContentsTooltip": "Зміст",
+  "viewerPreviousUnitTooltip": "Попередня сторінка",
+  "viewerNextUnitTooltip": "Наступна сторінка",
+  "viewerPreviousSectionTooltip": "Попередній розділ",
+  "viewerNextSectionTooltip": "Наступний розділ",
+  "viewerProgressPercent": "{percent}%",
+  "viewerUnitOfUnits": "Сторінка {current} з {total}"
 }

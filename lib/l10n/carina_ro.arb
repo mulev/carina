@@ -72,5 +72,14 @@
   "catalogAddSourceAction": "Adaugă",
   "catalogAddSourceHint": "Adresă",
   "catalogAddSourceUnreachable": "Această adresă nu a răspuns.",
-  "catalogRemoveSource": "Elimină"
+  "catalogRemoveSource": "Elimină",
+  "viewerCloseTooltip": "Închide",
+  "viewerSettingsTooltip": "Setări",
+  "viewerContentsTooltip": "Cuprins",
+  "viewerPreviousUnitTooltip": "Pagina anterioară",
+  "viewerNextUnitTooltip": "Pagina următoare",
+  "viewerPreviousSectionTooltip": "Secțiunea anterioară",
+  "viewerNextSectionTooltip": "Secțiunea următoare",
+  "viewerProgressPercent": "{percent} %",
+  "viewerUnitOfUnits": "Pagina {current} din {total}"
 }

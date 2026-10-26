@@ -72,5 +72,14 @@
   "catalogAddSourceAction": "הוספה",
   "catalogAddSourceHint": "כתובת",
   "catalogAddSourceUnreachable": "הכתובת הזו לא הגיבה.",
-  "catalogRemoveSource": "הסרה"
+  "catalogRemoveSource": "הסרה",
+  "viewerCloseTooltip": "סגור",
+  "viewerSettingsTooltip": "הגדרות",
+  "viewerContentsTooltip": "תוכן",
+  "viewerPreviousUnitTooltip": "עמוד קודם",
+  "viewerNextUnitTooltip": "עמוד הבא",
+  "viewerPreviousSectionTooltip": "מקטע קודם",
+  "viewerNextSectionTooltip": "המקטע הבא",
+  "viewerProgressPercent": "{percent}%",
+  "viewerUnitOfUnits": "עמוד {current} מתוך {total}"
 }

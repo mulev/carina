@@ -72,5 +72,14 @@
   "catalogAddSourceAction": "追加",
   "catalogAddSourceHint": "アドレス",
   "catalogAddSourceUnreachable": "そのアドレスからの応答はありませんでした。",
-  "catalogRemoveSource": "削除"
+  "catalogRemoveSource": "削除",
+  "viewerCloseTooltip": "閉じる",
+  "viewerSettingsTooltip": "設定",
+  "viewerContentsTooltip": "目次",
+  "viewerPreviousUnitTooltip": "前のページ",
+  "viewerNextUnitTooltip": "次のページ",
+  "viewerPreviousSectionTooltip": "前のセクション",
+  "viewerNextSectionTooltip": "次のセクション",
+  "viewerProgressPercent": "{percent}%",
+  "viewerUnitOfUnits": "{total}ページ中{current}ページ"
 }

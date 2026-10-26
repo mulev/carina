@@ -72,5 +72,14 @@
   "catalogAddSourceAction": "Hozzáadás",
   "catalogAddSourceHint": "Cím",
   "catalogAddSourceUnreachable": "Ez a cím nem válaszolt.",
-  "catalogRemoveSource": "Eltávolítás"
+  "catalogRemoveSource": "Eltávolítás",
+  "viewerCloseTooltip": "Bezárás",
+  "viewerSettingsTooltip": "Beállítások",
+  "viewerContentsTooltip": "Tartalom",
+  "viewerPreviousUnitTooltip": "Előző oldal",
+  "viewerNextUnitTooltip": "Következő oldal",
+  "viewerPreviousSectionTooltip": "Előző szakasz",
+  "viewerNextSectionTooltip": "Következő szakasz",
+  "viewerProgressPercent": "{percent}%",
+  "viewerUnitOfUnits": "{current}. oldal, összesen {total}"
 }

@@ -314,4 +314,35 @@ class CarinaLocalizationsLv extends CarinaLocalizations {
 
   @override
   String get commonUnknown => 'Nezināms';
+
+  @override
+  String get viewerCloseTooltip => 'Aizvērt';
+
+  @override
+  String get viewerContentsTooltip => 'Saturs';
+
+  @override
+  String get viewerNextSectionTooltip => 'Nākamā sadaļa';
+
+  @override
+  String get viewerNextUnitTooltip => 'Nākamā lapa';
+
+  @override
+  String get viewerPreviousSectionTooltip => 'Iepriekšējā sadaļa';
+
+  @override
+  String get viewerPreviousUnitTooltip => 'Iepriekšējā lapa';
+
+  @override
+  String viewerProgressPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get viewerSettingsTooltip => 'Iestatījumi';
+
+  @override
+  String viewerUnitOfUnits(int current, int total) {
+    return '$current. lappuse no $total';
+  }
 }

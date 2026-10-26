@@ -72,5 +72,14 @@
   "catalogAddSourceAction": "Pridėti",
   "catalogAddSourceHint": "Adresas",
   "catalogAddSourceUnreachable": "Šis adresas neatsakė.",
-  "catalogRemoveSource": "Pašalinti"
+  "catalogRemoveSource": "Pašalinti",
+  "viewerCloseTooltip": "Uždaryti",
+  "viewerSettingsTooltip": "Nustatymai",
+  "viewerContentsTooltip": "Turinys",
+  "viewerPreviousUnitTooltip": "Ankstesnis puslapis",
+  "viewerNextUnitTooltip": "Kitas puslapis",
+  "viewerPreviousSectionTooltip": "Ankstesnis skirsnis",
+  "viewerNextSectionTooltip": "Kitas skirsnis",
+  "viewerProgressPercent": "{percent} %",
+  "viewerUnitOfUnits": "{current} puslapis iš {total}"
 }

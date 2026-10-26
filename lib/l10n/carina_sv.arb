@@ -72,5 +72,14 @@
   "catalogAddSourceAction": "Lägg till",
   "catalogAddSourceHint": "Adress",
   "catalogAddSourceUnreachable": "Adressen svarade inte.",
-  "catalogRemoveSource": "Ta bort"
+  "catalogRemoveSource": "Ta bort",
+  "viewerCloseTooltip": "Stäng",
+  "viewerSettingsTooltip": "Inställningar",
+  "viewerContentsTooltip": "Innehåll",
+  "viewerPreviousUnitTooltip": "Föregående sida",
+  "viewerNextUnitTooltip": "Nästa sida",
+  "viewerPreviousSectionTooltip": "Föregående avsnitt",
+  "viewerNextSectionTooltip": "Nästa avsnitt",
+  "viewerProgressPercent": "{percent} %",
+  "viewerUnitOfUnits": "Sida {current} av {total}"
 }

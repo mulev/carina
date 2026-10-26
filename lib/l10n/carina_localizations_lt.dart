@@ -314,4 +314,35 @@ class CarinaLocalizationsLt extends CarinaLocalizations {
 
   @override
   String get commonUnknown => 'Nežinoma';
+
+  @override
+  String get viewerCloseTooltip => 'Uždaryti';
+
+  @override
+  String get viewerContentsTooltip => 'Turinys';
+
+  @override
+  String get viewerNextSectionTooltip => 'Kitas skirsnis';
+
+  @override
+  String get viewerNextUnitTooltip => 'Kitas puslapis';
+
+  @override
+  String get viewerPreviousSectionTooltip => 'Ankstesnis skirsnis';
+
+  @override
+  String get viewerPreviousUnitTooltip => 'Ankstesnis puslapis';
+
+  @override
+  String viewerProgressPercent(int percent) {
+    return '$percent %';
+  }
+
+  @override
+  String get viewerSettingsTooltip => 'Nustatymai';
+
+  @override
+  String viewerUnitOfUnits(int current, int total) {
+    return '$current puslapis iš $total';
+  }
 }

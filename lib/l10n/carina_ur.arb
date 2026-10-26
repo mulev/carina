@@ -72,5 +72,14 @@
   "catalogAddSourceAction": "شامل کریں",
   "catalogAddSourceHint": "پتہ",
   "catalogAddSourceUnreachable": "اس پتے نے جواب نہیں دیا۔",
-  "catalogRemoveSource": "ہٹائیں"
+  "catalogRemoveSource": "ہٹائیں",
+  "viewerCloseTooltip": "بند کریں",
+  "viewerSettingsTooltip": "ترتیبات",
+  "viewerContentsTooltip": "فہرست",
+  "viewerPreviousUnitTooltip": "پچھلا صفحہ",
+  "viewerNextUnitTooltip": "اگلا صفحہ",
+  "viewerPreviousSectionTooltip": "پچھلا حصہ",
+  "viewerNextSectionTooltip": "اگلا حصہ",
+  "viewerProgressPercent": "{percent}%",
+  "viewerUnitOfUnits": "{total} میں سے صفحہ {current}"
 }

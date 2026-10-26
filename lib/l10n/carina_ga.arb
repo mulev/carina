@@ -72,5 +72,14 @@
   "catalogAddSourceAction": "Cuir leis",
   "catalogAddSourceHint": "Seoladh",
   "catalogAddSourceUnreachable": "Níor fhreagair an seoladh sin.",
-  "catalogRemoveSource": "Bain"
+  "catalogRemoveSource": "Bain",
+  "viewerCloseTooltip": "Dún",
+  "viewerSettingsTooltip": "Socruithe",
+  "viewerContentsTooltip": "Clár",
+  "viewerPreviousUnitTooltip": "An leathanach roimhe",
+  "viewerNextUnitTooltip": "An chéad leathanach eile",
+  "viewerPreviousSectionTooltip": "An rannóg roimhe",
+  "viewerNextSectionTooltip": "An chéad rannóg eile",
+  "viewerProgressPercent": "{percent}%",
+  "viewerUnitOfUnits": "Leathanach {current} as {total}"
 }

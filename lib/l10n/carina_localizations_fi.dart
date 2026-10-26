@@ -310,4 +310,35 @@ class CarinaLocalizationsFi extends CarinaLocalizations {
 
   @override
   String get commonUnknown => 'Tuntematon';
+
+  @override
+  String get viewerCloseTooltip => 'Sulje';
+
+  @override
+  String get viewerContentsTooltip => 'Sisältö';
+
+  @override
+  String get viewerNextSectionTooltip => 'Seuraava osio';
+
+  @override
+  String get viewerNextUnitTooltip => 'Seuraava sivu';
+
+  @override
+  String get viewerPreviousSectionTooltip => 'Edellinen osio';
+
+  @override
+  String get viewerPreviousUnitTooltip => 'Edellinen sivu';
+
+  @override
+  String viewerProgressPercent(int percent) {
+    return '$percent %';
+  }
+
+  @override
+  String get viewerSettingsTooltip => 'Asetukset';
+
+  @override
+  String viewerUnitOfUnits(int current, int total) {
+    return 'Sivu $current/$total';
+  }
 }

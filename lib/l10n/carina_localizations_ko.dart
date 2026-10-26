@@ -304,4 +304,35 @@ class CarinaLocalizationsKo extends CarinaLocalizations {
 
   @override
   String get commonUnknown => '알 수 없음';
+
+  @override
+  String get viewerCloseTooltip => '닫기';
+
+  @override
+  String get viewerContentsTooltip => '목차';
+
+  @override
+  String get viewerNextSectionTooltip => '다음 섹션';
+
+  @override
+  String get viewerNextUnitTooltip => '다음 페이지';
+
+  @override
+  String get viewerPreviousSectionTooltip => '이전 섹션';
+
+  @override
+  String get viewerPreviousUnitTooltip => '이전 페이지';
+
+  @override
+  String viewerProgressPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get viewerSettingsTooltip => '설정';
+
+  @override
+  String viewerUnitOfUnits(int current, int total) {
+    return '$total페이지 중 $current페이지';
+  }
 }

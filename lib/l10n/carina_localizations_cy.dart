@@ -320,4 +320,35 @@ class CarinaLocalizationsCy extends CarinaLocalizations {
 
   @override
   String get commonUnknown => 'Anhysbys';
+
+  @override
+  String get viewerCloseTooltip => 'Cau';
+
+  @override
+  String get viewerContentsTooltip => 'Cynnwys';
+
+  @override
+  String get viewerNextSectionTooltip => 'Adran nesaf';
+
+  @override
+  String get viewerNextUnitTooltip => 'Tudalen nesaf';
+
+  @override
+  String get viewerPreviousSectionTooltip => 'Adran flaenorol';
+
+  @override
+  String get viewerPreviousUnitTooltip => 'Tudalen flaenorol';
+
+  @override
+  String viewerProgressPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get viewerSettingsTooltip => 'Gosodiadau';
+
+  @override
+  String viewerUnitOfUnits(int current, int total) {
+    return 'Tudalen $current o $total';
+  }
 }

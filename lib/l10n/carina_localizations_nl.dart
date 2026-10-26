@@ -312,4 +312,35 @@ class CarinaLocalizationsNl extends CarinaLocalizations {
 
   @override
   String get commonUnknown => 'Onbekend';
+
+  @override
+  String get viewerCloseTooltip => 'Sluiten';
+
+  @override
+  String get viewerContentsTooltip => 'Inhoud';
+
+  @override
+  String get viewerNextSectionTooltip => 'Volgende sectie';
+
+  @override
+  String get viewerNextUnitTooltip => 'Volgende pagina';
+
+  @override
+  String get viewerPreviousSectionTooltip => 'Vorige sectie';
+
+  @override
+  String get viewerPreviousUnitTooltip => 'Vorige pagina';
+
+  @override
+  String viewerProgressPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get viewerSettingsTooltip => 'Instellingen';
+
+  @override
+  String viewerUnitOfUnits(int current, int total) {
+    return 'Pagina $current van $total';
+  }
 }

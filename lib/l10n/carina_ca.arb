@@ -72,5 +72,14 @@
   "catalogAddSourceAction": "Afegeix",
   "catalogAddSourceHint": "Adreça",
   "catalogAddSourceUnreachable": "Aquesta adreça no ha respost.",
-  "catalogRemoveSource": "Elimina"
+  "catalogRemoveSource": "Elimina",
+  "viewerCloseTooltip": "Tanca",
+  "viewerSettingsTooltip": "Configuració",
+  "viewerContentsTooltip": "Continguts",
+  "viewerPreviousUnitTooltip": "Pàgina anterior",
+  "viewerNextUnitTooltip": "Pàgina següent",
+  "viewerPreviousSectionTooltip": "Secció anterior",
+  "viewerNextSectionTooltip": "Secció següent",
+  "viewerProgressPercent": "{percent} %",
+  "viewerUnitOfUnits": "Pàgina {current} de {total}"
 }

@@ -72,5 +72,14 @@
   "catalogAddSourceAction": "Legg til",
   "catalogAddSourceHint": "Adresse",
   "catalogAddSourceUnreachable": "Adressen svarte ikke.",
-  "catalogRemoveSource": "Fjern"
+  "catalogRemoveSource": "Fjern",
+  "viewerCloseTooltip": "Lukk",
+  "viewerSettingsTooltip": "Innstillinger",
+  "viewerContentsTooltip": "Innhold",
+  "viewerPreviousUnitTooltip": "Forrige side",
+  "viewerNextUnitTooltip": "Neste side",
+  "viewerPreviousSectionTooltip": "Forrige del",
+  "viewerNextSectionTooltip": "Neste del",
+  "viewerProgressPercent": "{percent} %",
+  "viewerUnitOfUnits": "Side {current} av {total}"
 }

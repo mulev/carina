@@ -72,5 +72,14 @@
   "catalogAddSourceAction": "Bæta við",
   "catalogAddSourceHint": "Vistfang",
   "catalogAddSourceUnreachable": "Þetta vistfang svaraði ekki.",
-  "catalogRemoveSource": "Fjarlægja"
+  "catalogRemoveSource": "Fjarlægja",
+  "viewerCloseTooltip": "Loka",
+  "viewerSettingsTooltip": "Stillingar",
+  "viewerContentsTooltip": "Efni",
+  "viewerPreviousUnitTooltip": "Fyrri síða",
+  "viewerNextUnitTooltip": "Næsta síða",
+  "viewerPreviousSectionTooltip": "Fyrri hluti",
+  "viewerNextSectionTooltip": "Næsti hluti",
+  "viewerProgressPercent": "{percent}%",
+  "viewerUnitOfUnits": "Síða {current} af {total}"
 }

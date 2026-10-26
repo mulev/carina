@@ -72,5 +72,14 @@
   "catalogAddSourceAction": "Żid",
   "catalogAddSourceHint": "Indirizz",
   "catalogAddSourceUnreachable": "Dan l-indirizz ma weġibx.",
-  "catalogRemoveSource": "Neħħi"
+  "catalogRemoveSource": "Neħħi",
+  "viewerCloseTooltip": "Agħlaq",
+  "viewerSettingsTooltip": "Impostazzjonijiet",
+  "viewerContentsTooltip": "Werrej",
+  "viewerPreviousUnitTooltip": "Paġna ta' qabel",
+  "viewerNextUnitTooltip": "Il-paġna li jmiss",
+  "viewerPreviousSectionTooltip": "It-taqsima ta' qabel",
+  "viewerNextSectionTooltip": "It-taqsima li jmiss",
+  "viewerProgressPercent": "{percent}%",
+  "viewerUnitOfUnits": "Paġna {current} minn {total}"
 }

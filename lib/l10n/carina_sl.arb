@@ -72,5 +72,14 @@
   "catalogAddSourceAction": "Dodaj",
   "catalogAddSourceHint": "Naslov",
   "catalogAddSourceUnreachable": "Ta naslov se ni odzval.",
-  "catalogRemoveSource": "Odstrani"
+  "catalogRemoveSource": "Odstrani",
+  "viewerCloseTooltip": "Zapri",
+  "viewerSettingsTooltip": "Nastavitve",
+  "viewerContentsTooltip": "Kazalo",
+  "viewerPreviousUnitTooltip": "Prejšnja stran",
+  "viewerNextUnitTooltip": "Naslednja stran",
+  "viewerPreviousSectionTooltip": "Prejšnji razdelek",
+  "viewerNextSectionTooltip": "Naslednji razdelek",
+  "viewerProgressPercent": "{percent} %",
+  "viewerUnitOfUnits": "Stran {current} od {total}"
 }

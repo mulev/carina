@@ -72,5 +72,14 @@
   "catalogAddSourceAction": "Ekle",
   "catalogAddSourceHint": "Adres",
   "catalogAddSourceUnreachable": "Bu adres yanıt vermedi.",
-  "catalogRemoveSource": "Kaldır"
+  "catalogRemoveSource": "Kaldır",
+  "viewerCloseTooltip": "Kapat",
+  "viewerSettingsTooltip": "Ayarlar",
+  "viewerContentsTooltip": "İçindekiler",
+  "viewerPreviousUnitTooltip": "Önceki sayfa",
+  "viewerNextUnitTooltip": "Sonraki sayfa",
+  "viewerPreviousSectionTooltip": "Önceki bölüm",
+  "viewerNextSectionTooltip": "Sonraki bölüm",
+  "viewerProgressPercent": "%{percent}",
+  "viewerUnitOfUnits": "{total} sayfadan {current}. sayfa"
 }

@@ -72,5 +72,14 @@
   "catalogAddSourceAction": "Дадаць",
   "catalogAddSourceHint": "Адрас",
   "catalogAddSourceUnreachable": "Гэты адрас не адказаў.",
-  "catalogRemoveSource": "Выдаліць"
+  "catalogRemoveSource": "Выдаліць",
+  "viewerCloseTooltip": "Закрыць",
+  "viewerSettingsTooltip": "Налады",
+  "viewerContentsTooltip": "Змест",
+  "viewerPreviousUnitTooltip": "Папярэдняя старонка",
+  "viewerNextUnitTooltip": "Наступная старонка",
+  "viewerPreviousSectionTooltip": "Папярэдні раздзел",
+  "viewerNextSectionTooltip": "Наступны раздзел",
+  "viewerProgressPercent": "{percent} %",
+  "viewerUnitOfUnits": "Старонка {current} з {total}"
 }

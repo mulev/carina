@@ -300,6 +300,37 @@ class CarinaLocalizationsZh extends CarinaLocalizations {
 
   @override
   String get commonUnknown => '未知';
+
+  @override
+  String get viewerCloseTooltip => '关闭';
+
+  @override
+  String get viewerContentsTooltip => '目录';
+
+  @override
+  String get viewerNextSectionTooltip => '下一节';
+
+  @override
+  String get viewerNextUnitTooltip => '下一页';
+
+  @override
+  String get viewerPreviousSectionTooltip => '上一节';
+
+  @override
+  String get viewerPreviousUnitTooltip => '上一页';
+
+  @override
+  String viewerProgressPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get viewerSettingsTooltip => '设置';
+
+  @override
+  String viewerUnitOfUnits(int current, int total) {
+    return '第 $current 页，共 $total 页';
+  }
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -596,4 +627,35 @@ class CarinaLocalizationsZhTw extends CarinaLocalizationsZh {
 
   @override
   String get commonUnknown => '未知';
+
+  @override
+  String get viewerCloseTooltip => '關閉';
+
+  @override
+  String get viewerContentsTooltip => '目錄';
+
+  @override
+  String get viewerNextSectionTooltip => '下一節';
+
+  @override
+  String get viewerNextUnitTooltip => '下一頁';
+
+  @override
+  String get viewerPreviousSectionTooltip => '上一節';
+
+  @override
+  String get viewerPreviousUnitTooltip => '上一頁';
+
+  @override
+  String viewerProgressPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get viewerSettingsTooltip => '設定';
+
+  @override
+  String viewerUnitOfUnits(int current, int total) {
+    return '第 $current 頁，共 $total 頁';
+  }
 }
