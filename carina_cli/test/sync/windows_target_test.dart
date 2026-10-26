@@ -36,13 +36,7 @@ void main() {
 
       final resource = File(app.windowsResource).readAsStringSync();
       expect(resource, contains('VALUE "CompanyName", "Mad Bunnies"'));
-      expect(
-        resource,
-        contains(
-          'VALUE "FileDescription", "Komiro - Epub, PDF & Audiobook '
-          'Reader"',
-        ),
-      );
+      expect(resource, contains('VALUE "FileDescription", "Komiro"'));
       expect(resource, contains('VALUE "InternalName", "komiro"'));
       expect(
         resource,
@@ -56,6 +50,26 @@ void main() {
       expect(resource, isNot(contains('com.example')));
       expect(resource, contains('VALUE "FileVersion", VERSION_AS_STRING'));
     });
+
+    test(
+      'writes the display name into FileDescription, not the description',
+      () {
+        final app = copyAppTree();
+        renameToKomiro(app);
+        final identity = configOf(app).app;
+
+        applyChanges(target.apply(app, configOf(app)));
+
+        expect(identity.displayName, isNot(identity.description));
+        expect(
+          File(app.windowsResource).readAsStringSync(),
+          allOf(
+            contains('VALUE "FileDescription", "${identity.displayName}"'),
+            isNot(contains(identity.description)),
+          ),
+        );
+      },
+    );
 
     test('writes the window title main.cpp creates', () {
       final app = copyAppTree();

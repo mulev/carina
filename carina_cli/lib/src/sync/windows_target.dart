@@ -45,7 +45,7 @@ class WindowsTarget implements SyncTarget {
     final resource = FileEdit(app.windowsResource);
     for (final entry in {
       'CompanyName': identity.organization,
-      'FileDescription': identity.description,
+      'FileDescription': identity.displayName,
       'InternalName': identity.name,
       'OriginalFilename': '${identity.name}.exe',
       'ProductName': identity.displayName,
