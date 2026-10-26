@@ -2343,7 +2343,7 @@ void main() {
       (tester) async {
         // Mirrors the exact param combination used by the genre filter
         // onboarding step in home_screen.dart. Primary target is the genre
-        // chip (top-center), secondary is the book cover (left side).
+        // chip (top-center), secondary is the item cover (left side).
         final primaryKey = GlobalKey(debugLabel: 'genre_chip');
         final secondaryKey = GlobalKey(debugLabel: 'book_cover');
         final steps = [
@@ -2371,7 +2371,7 @@ void main() {
                     top: 100,
                     child: SizedBox(key: primaryKey, width: 80, height: 36),
                   ),
-                  // Book cover at left side, below
+                  // Item cover at left side, below
                   Positioned(
                     left: 20,
                     top: 180,
@@ -2391,7 +2391,7 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        // Annotation should be anchored to the secondary target (book cover)
+        // Annotation should be anchored to the secondary target (the cover)
         // horizontally, not the primary (genre chip).
         final annotationPositioned = tester.widget<Positioned>(
           find

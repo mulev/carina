@@ -272,22 +272,199 @@ measured obstructions and the two exits — and nothing else. A renderer cannot
 reach the engine, the ledger, or another lesson, which is what keeps "one
 engine, two renderers" true rather than aspirational.
 
-Carina's own renderers, and how to pick between them or write a third, are the
-second half of this page; they land with the renderer stage of this facet.
+## The two renderers carina ships
+
+One is quiet and one is loud, and the difference is not decoration: it is how
+much of the screen the lesson is allowed to take.
+
+| | `InlineNotePresenter` | `SpotlightPresenter` |
+|---|---|---|
+| Draws | One card beside the control | A dimmed screen with a hole in it |
+| Taps elsewhere | Reach the screen underneath | Are swallowed by the backdrop |
+| Covers | One control | A sequence of them |
+| Ends when | The user dismisses it | The sequence runs out, or the user leaves |
+| Good for | A control the user nearly found | A first open, where nothing is familiar yet |
+
+```dart
+GuidanceHost(
+  engine: engine,
+  surface: Surfaces.collection,
+  presenter: const InlineNotePresenter(),
+  anchorFor: (lesson) => anchors[lesson.id],
+)
+```
+
+That is the whole of the note. It takes the target rect, the sentence and the
+obstructions the host measured, anchors a card to whichever edge of the target
+has more room, and keeps a caret pointing at the target even after a screen
+edge has pushed the card off centre. The card is opaque and the dismiss action
+is a real button of 44pt, both of which the form it replaced could not manage:
+drawing 13pt italic text over a cover measured 1.00:1 against the artwork
+underneath.
+
+The spotlight is the same seam with more of the screen:
+
+```dart
+SpotlightPresenter(
+  stepsFor: (lesson) => switch (lesson.id) {
+    'lesson_collection_tour' => [
+      SpotlightStep(
+        targetKey: filterKey,
+        annotationText: context.l10n.tourFilters,   // your ARB
+        arrowDirection: SpotlightArrowDirection.up,
+      ),
+      SpotlightStep(
+        targetKey: sortKey,
+        annotationText: context.l10n.tourSort,
+        arrowDirection: SpotlightArrowDirection.up,
+        spotlightShape: SpotlightShape.roundedRect,
+      ),
+    ],
+    _ => const [],
+  },
+  analytics: observability.analytics,
+)
+```
+
+`stepsFor` is the app's, and it has to be: carina knows a sequence has steps,
+not what they point at. The engine still decides whether the lesson runs at
+all, which is the point of putting a tour behind a presenter rather than
+calling it from a screen's `initState` — a tour that has already been walked
+does not run again, and one the user is too busy for does not interrupt them.
+
+Reaching the end of the sequence is the completed exit. Leaving it through
+Skip is the dismiss exit. Both spend the lesson, and the ledger keeps the same
+row for either, because what differs is the user's mood and not what they now
+know.
+
+### What a step can say
+
+`SpotlightStep` carries the geometry of one moment. The fields that decide
+what a step looks like:
+
+- **`spotlightShape`** is a circle by default, sized by `spotlightRadius`. For
+  anything that is not round — a row, a card, a text field — use
+  `SpotlightShape.roundedRect`, which reads the target's own bounds and pads
+  them.
+- **`annotationPosition`** defaults to `auto`, which puts the sentence under
+  the target when there is room and above it when there is not. The `left` and
+  `right` overrides anchor it beside the target instead, which is what a wide
+  screen wants.
+- **`secondaryTargetKey`** lights a second control alongside the first. Two
+  holes, one sentence.
+- **`customContent`** is a widget drawn over the backdrop and under the
+  sentence. It is the slot for a gesture demonstration — a hand swiping a page
+  — which is the kind of thing a framework has no business shipping and an app
+  has every reason to own.
+- **`onActivated`** fires when the step takes the screen. Use it to open
+  whatever the step is about to point at, so the hole lands on a control that
+  is actually visible.
+
+The geometry itself is a pure function, `SpotlightLayout.of`, over a screen
+size and two rects. That is not an implementation detail so much as the reason
+the maths is trustworthy: every placement rule on this page is asserted
+directly in `spotlight_layout_test.dart`, with no widget pumped.
+
+### Accessibility, which is not optional here
+
+A spotlight dims the screen and eats taps, so getting this wrong locks someone
+out of their own app. Three rules hold:
+
+- Each of the three controls is a button with a name — `Next`, `Back` and
+  whatever word you pass as `skipLabel` — in a box of at least one touch
+  target. komiro's originals were bare icons with no semantics at all, which a
+  screen reader announced as nothing.
+- The back affordance on the first step is invisible, inert **and** excluded
+  from the semantics tree, so a reader does not offer a control that does
+  nothing.
+- Each step's sentence is announced as one live region when the step arrives.
+  The note does the same, for the same reason: a reader should hear a sentence
+  rather than its fragments.
+
+## Writing a third
+
+Implement the interface. The presentation is everything a renderer gets, and
+that is deliberate:
+
+```dart
+class CoachMarkPresenter implements GuidancePresenter {
+  const CoachMarkPresenter();
+
+  @override
+  Widget build(BuildContext context, GuidancePresentation presentation) =>
+      MyCoachMark(
+        rect: presentation.target,
+        text: presentation.lesson.copy(context),
+        safeArea: presentation.obstructions,
+        onClose: presentation.onDismiss,
+      );
+}
+```
+
+Two obligations, and no others. Resolve the copy inside `build`, against the
+context you were handed, so a language change mid-session takes effect. And
+call exactly one exit, exactly once: `onDismiss` when the user closes it,
+`onCompleted` when they do the thing it was explaining. Everything else — what
+it looks like, how it animates, whether it has a backdrop — is yours.
+
+A presenter holds no state. It is rebuilt on every frame of the host's build,
+so anything that needs to persist belongs in the widget it returns.
+
+## The five ways out
+
+Carina's override model, as it applies here. Each tier is cheaper than the one
+below it:
+
+| Tier | What it changes | How |
+|---|---|---|
+| 1. Tune | Budgets, the offer cap, what counts as earned | `GuidanceEngine`'s constructor and your own triggers |
+| 2. Restyle | The face of a sentence, the word for leaving | `annotationStyle` and `skipLabel` on `GuidanceSpotlight`, or the presenter that holds them |
+| 3. Swap the renderer | How every lesson on one surface is drawn | `GuidanceHost.presenter` — carina's two, or a different one per surface |
+| 4. Write a renderer | All of it, keeping the engine | `implements GuidancePresenter` |
+| 5. Omit the facet | Everything | Never import `package:carina/guidance.dart` |
+
+Tier 2 is where the font question lands. Carina takes no font dependency, so
+`annotationStyle` defaults to `CarinaTypography.title3` in white and an app
+that wants a handwritten face passes one in. komiro's tours used Caveat; that
+stays in komiro, where the dependency belongs.
+
+## Coming from an onboarding flow of your own
+
+An app replacing a tour it already shipped has users who have seen it. Retire
+what that flow taught, once, as a migration:
+
+```dart
+for (final id in previouslyTaught) {
+  await ledger.markRetired(id);
+}
+```
+
+`markRetired` rather than `markShown`, because retiring costs nothing and
+marking shown spends the upgrader's earned budget on lessons they have already
+had. The flag names belong to the app that wrote them, so the migration does
+too — register it with `CarinaRegistry`'s runner and it runs once per install.
 
 ## Analytics
 
-The engine reports three facts through the Phase 6 analytics slot, which is a
-no-op until an app installs a backend:
+Four facts go through the Phase 6 analytics slot, which is a no-op until an
+app installs a backend:
 
 | Event | Emitted from |
 |---|---|
 | `guidance_offered` | `markShown`, once the offer stuck |
+| `guidance_step_viewed` | `SpotlightPresenter`, per step the user reaches |
 | `guidance_dismissed` | `markTaught` |
 | `guidance_completed` | `markCompleted` |
 
-Each carries `lesson_id`, `surface` and `tier`. No copy is ever a parameter:
-copy is app content and may carry a title the user typed.
+Each carries `lesson_id`, `surface` and `tier`; the step event adds
+`step_index` and `step_count`. No copy is ever a parameter: copy is app
+content and may carry a title the user typed.
+
+The step event is the renderer's rather than the engine's, and it is the only
+one that is. The engine hears that a lesson was offered and how it ended, so
+where in a sequence people give up is a fact only the thing drawing the
+sequence has. Pass `analytics:` to `SpotlightPresenter` to collect it; leave
+it off and nothing is reported.
 
 ## Opting out
 

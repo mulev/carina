@@ -1,6 +1,7 @@
 // New. The spotlight's half of the presenter seam: komiro ran its tours
 // directly, with nothing deciding whether the tour was owed at all.
 import 'package:carina/guidance.dart';
+import 'package:carina/observability.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -142,4 +143,74 @@ void main() {
       style,
     );
   });
+
+  testWidgets('each step the user reaches is one analytics event', (
+    tester,
+  ) async {
+    final analytics = _RecordingAnalytics();
+    await pumpPresenter(
+      tester,
+      presenter: SpotlightPresenter(stepsFor: twoSteps, analytics: analytics),
+    );
+
+    // The first step is the offer the engine already reported; only the
+    // moves the user makes through the sequence are this renderer's to
+    // report.
+    expect(analytics.events, isEmpty);
+
+    await tester.tap(find.byIcon(Icons.chevron_right));
+    await tester.pumpAndSettle();
+
+    expect(analytics.events.single.name, 'guidance_step_viewed');
+    expect(analytics.events.single.parameters, {
+      'lesson_id': 'lesson_collection_tour',
+      'surface': 'collection',
+      'tier': 'earned',
+      'step_index': 1,
+      'step_count': 2,
+    });
+  });
+
+  testWidgets('no backend installed, nothing reported and nothing thrown', (
+    tester,
+  ) async {
+    await pumpPresenter(
+      tester,
+      presenter: SpotlightPresenter(stepsFor: twoSteps),
+    );
+
+    await tester.tap(find.byIcon(Icons.chevron_right));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Step two'), findsOneWidget);
+  });
+}
+
+/// One logged event, kept so a case can read its name and payload.
+class _Event {
+  _Event(this.name, this.parameters);
+
+  final String name;
+  final Map<String, Object>? parameters;
+}
+
+/// An analytics backend that keeps what it was handed.
+class _RecordingAnalytics implements AnalyticsService {
+  final events = <_Event>[];
+
+  @override
+  Future<void> logEvent(String name, {Map<String, Object>? parameters}) async =>
+      events.add(_Event(name, parameters));
+
+  @override
+  Future<void> initialize() async {}
+
+  @override
+  Future<void> setUserId(String? userId) async {}
+
+  @override
+  Future<void> setUserProperty(String name, String? value) async {}
+
+  @override
+  bool get isEnabled => true;
 }
