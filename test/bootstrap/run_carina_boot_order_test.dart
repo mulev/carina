@@ -1,0 +1,187 @@
+import 'dart:ui' show PlatformDispatcher;
+
+import 'package:carina/carina.dart';
+import 'package:carina/observability.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+Widget _home(BuildContext context) => const SizedBox();
+
+class _RecordingTrace implements PerformanceTrace {
+  @override
+  void start() {}
+
+  @override
+  void stop() {}
+
+  @override
+  void putAttribute(String name, String value) {}
+
+  @override
+  void incrementMetric(String name, [int value = 1]) {}
+}
+
+class _RecordingMonitor implements PerformanceMonitor {
+  _RecordingMonitor(this.onStartTrace);
+
+  final void Function(String name) onStartTrace;
+
+  @override
+  Future<void> initialize() async {}
+
+  @override
+  PerformanceTrace startTrace(String name) {
+    onStartTrace(name);
+    return _RecordingTrace();
+  }
+
+  @override
+  bool get isEnabled => true;
+}
+
+void main() {
+  late List<String> steps;
+  late ErrorWidgetBuilder originalErrorWidget;
+  late void Function(FlutterErrorDetails details)? originalOnError;
+  late bool Function(Object error, StackTrace stack)? originalPlatformOnError;
+
+  setUp(() {
+    steps = <String>[];
+    originalErrorWidget = ErrorWidget.builder;
+    originalOnError = FlutterError.onError;
+    originalPlatformOnError = PlatformDispatcher.instance.onError;
+
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(SystemChannels.platform, (call) async {
+          if (call.method == 'SystemChrome.setPreferredOrientations') {
+            steps.add('orientation');
+          }
+          return null;
+        });
+  });
+
+  tearDown(() {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(SystemChannels.platform, null);
+    ErrorWidget.builder = originalErrorWidget;
+    FlutterError.onError = originalOnError;
+    PlatformDispatcher.instance.onError = originalPlatformOnError;
+    Observability.reset();
+  });
+
+  CarinaRegistration recording(String id, {Object? failWith}) =>
+      CarinaRegistration(
+        id: id,
+        apply: () async {
+          steps.add('apply:$id');
+          if (failWith != null) throw failWith;
+        },
+        rollback: () => steps.add('rollback:$id'),
+      );
+
+  test('runs the documented boot order', () async {
+    var errorSurfaceReadyAtFirstApply = false;
+    var handlersUntouchedAtTraceStart = false;
+    await Observability.initialize(
+      performanceMonitor: _RecordingMonitor((name) {
+        steps.add('trace:$name');
+        handlersUntouchedAtTraceStart = identical(
+          FlutterError.onError,
+          originalOnError,
+        );
+      }),
+    );
+
+    late CarinaConfig config;
+    config = CarinaConfig(
+      appId: 'dev.madbunnies.test',
+      appName: 'Test',
+      slots: const CarinaSlots(home: _home),
+      services: [
+        CarinaRegistration(
+          id: 'a',
+          apply: () async {
+            steps.add('apply:a');
+            errorSurfaceReadyAtFirstApply = identical(
+              ErrorWidget.builder,
+              config.slots.errorSurface,
+            );
+          },
+          rollback: () {},
+        ),
+        recording('b'),
+      ],
+    );
+
+    final result = await bootCarina(config);
+
+    expect(steps, ['orientation', 'apply:a', 'apply:b', 'trace:app_startup']);
+    expect(errorSurfaceReadyAtFirstApply, isTrue);
+    expect(handlersUntouchedAtTraceStart, isTrue);
+    expect(ErrorWidget.builder, same(config.slots.errorSurface));
+    expect(FlutterError.onError, isNot(same(originalOnError)));
+    expect(PlatformDispatcher.instance.onError, isNotNull);
+    expect(result.startupTrace, isNotNull);
+    expect(result.failedRegistration, isNull);
+    expect(carinaRootIsolateToken, RootIsolateToken.instance);
+  });
+
+  test('lockOrientation: false skips the orientation step', () async {
+    await bootCarina(
+      CarinaConfig(
+        appId: 'dev.madbunnies.test',
+        appName: 'Test',
+        slots: const CarinaSlots(home: _home),
+        lockOrientation: false,
+        services: [recording('a')],
+      ),
+    );
+
+    expect(steps, ['apply:a']);
+  });
+
+  test('a failed registration is reported, and boot still completes', () async {
+    final result = await bootCarina(
+      CarinaConfig(
+        appId: 'dev.madbunnies.test',
+        appName: 'Test',
+        slots: const CarinaSlots(home: _home),
+        lockOrientation: false,
+        services: [
+          recording('a'),
+          recording('b', failWith: StateError('x')),
+        ],
+      ),
+    );
+
+    expect(result.failedRegistration, 'b');
+    expect(result.startupTrace, isNotNull);
+    expect(steps, ['apply:a', 'apply:b', 'rollback:a']);
+  });
+
+  test(
+    'createBinding is not consulted when a binding is already live',
+    () async {
+      // The whole suite runs under the binding `test/flutter_test_config.dart`
+      // boots, so this is the branch a test can reach: constructing a second
+      // binding is what `BindingBase` throws on, and boot must not do it.
+      var built = 0;
+
+      await bootCarina(
+        CarinaConfig(
+          appId: 'dev.madbunnies.test',
+          appName: 'Test',
+          slots: const CarinaSlots(home: _home),
+          lockOrientation: false,
+          createBinding: () {
+            built++;
+            return CarinaWidgetsBinding();
+          },
+        ),
+      );
+
+      expect(built, 0);
+    },
+  );
+}

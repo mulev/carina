@@ -1,0 +1,94 @@
+import 'dart:async';
+import 'dart:ui' show PlatformDispatcher;
+
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+
+import '../layout/window_orientation_lock.dart';
+import '../observability/observability.dart';
+import 'carina_app.dart';
+import 'carina_config.dart';
+import 'carina_registry.dart';
+import 'carina_widgets_binding.dart';
+import 'debug_log_sink.dart';
+
+/// Captured by [bootCarina] so a background isolate can attach the binary
+/// messenger with `BackgroundIsolateBinaryMessenger.ensureInitialized` before
+/// it touches a platform channel.
+///
+/// Null where the platform reports no root isolate, which is what a unit test
+/// run looks like.
+RootIsolateToken? carinaRootIsolateToken;
+
+/// What [bootCarina] completed, for the shell and for tests.
+typedef CarinaBootResult = ({
+  PerformanceTrace? startupTrace,
+  String? failedRegistration,
+});
+
+/// Boots carina and runs the app. An app's `main.dart` is this call and the
+/// config it passes.
+void runCarina(CarinaConfig config) {
+  final logSink = openDebugLogSink(
+    const String.fromEnvironment('DEBUG_LOG_DIR'),
+  );
+  runZoned(
+    () async {
+      final boot = await bootCarina(config);
+      runApp(CarinaApp(config: config, startupTrace: boot.startupTrace));
+    },
+    zoneSpecification: logSink == null
+        ? null
+        : ZoneSpecification(
+            print: (self, parent, zone, line) {
+              parent.print(zone, line);
+              logSink.writeln(line);
+            },
+          ),
+  );
+}
+
+/// Everything [runCarina] does except `runApp`, in the documented order:
+/// binding → root isolate token → orientation lock → error surface →
+/// registrations → startup trace → error handlers.
+///
+/// Separate from [runCarina] so the order is assertable in a test rather than
+/// only observable in a running app.
+@visibleForTesting
+Future<CarinaBootResult> bootCarina(CarinaConfig config) async {
+  // First, always: a plugin call before the binding exists throws, and the
+  // binding can only be chosen once per process.
+  CarinaWidgetsBinding.ensureInitialized(create: config.createBinding);
+  carinaRootIsolateToken = RootIsolateToken.instance;
+
+  // An observer, not a one-shot reading, so a foldable that launches folded is
+  // not locked that way for the session.
+  if (config.lockOrientation) await WindowOrientationLock.install();
+
+  // The earliest a build error can be rendered is the first `runApp` frame.
+  ErrorWidget.builder = config.slots.errorSurface;
+
+  // Subsystems come up before the trace and the handlers that report into them.
+  final failed = await CarinaRegistry.register(
+    config.services,
+    // A failed observability registration has left the no-ops in place by this
+    // point, so this is a line in the boot log, not a crash report.
+    onError: (id, error, stack) => debugPrint('[carina] $id failed: $error'),
+  );
+
+  final trace = Observability.performanceMonitor.startTrace('app_startup')
+    ..start();
+
+  // After registration, so they forward to a live crash reporter.
+  FlutterError.onError = (details) =>
+      Observability.crashReporter.recordFlutterError(details).ignore();
+  // The real dispatcher, not `WidgetsBinding.instance.platformDispatcher`:
+  // under `flutter_test` that one is a wrapper whose `onError` setter drops
+  // the handler, so the app would ship an error path no test ever exercises.
+  PlatformDispatcher.instance.onError = (error, stack) {
+    Observability.crashReporter.recordError(error, stack, fatal: true).ignore();
+    return true;
+  };
+
+  return (startupTrace: trace, failedRegistration: failed);
+}
