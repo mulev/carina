@@ -45,6 +45,8 @@ A new dependency is added with its licence in the same change — in
 | `url_launcher` | `^6.3.0` | 6.3.2 | BSD-3-Clause | `launchExternalWebUrl` |
 | `shared_preferences` | `^2.2.2` | 2.5.5 | BSD-3-Clause | `ThemePreferenceService` |
 | `sqflite_common` | `^2.5.6` | 2.5.6 | BSD-2-Clause | `SqfliteItemStore`'s `Database`, `DatabaseFactory` and `DatabaseExecutor` |
+| `permission_handler` | `^11.3.1` | 11.4.0 | MIT | the OS prompt `requestStoragePermission` raises in `acquisition` |
+| `device_info_plus` | `^10.1.2` | 10.1.2 | BSD-3-Clause | the Android SDK level that picks which storage permission to ask for |
 
 Nothing reachable from `observability.dart` names a Firebase package. The five
 of them are pulled in only by the second entrypoint, which an app imports or

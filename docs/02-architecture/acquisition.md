@@ -205,6 +205,117 @@ not on disk.
 path that prepared its own copy enters there, past the admission gate its own
 caller ran.
 
+## Acquiring from a URL
+
+`ItemDownloadService` probes a URL, agrees on a format, streams it to a temp
+file and hands the path back. It is a consumer of Phase 7's `HttpService`, not
+a second HTTP stack: redirects, the User-Agent and the deadline are decided
+there, once.
+
+What it will take is the app's call, passed in:
+
+```dart
+final downloads = ItemDownloadService(
+  acceptance: DownloadAcceptance(
+    extensions: {'.epub', '.pdf'},
+    mimeTypes: {
+      'application/epub+zip': '.epub',
+      'application/pdf': '.pdf',
+    },
+    validateBytes: (extension, head) => myFormats.validate(extension, head),
+  ),
+);
+```
+
+The extension comes from the URL path first and the `content-type` second. A
+type outside `extensions` is refused before a byte is transferred, an empty
+file is deleted, and `validateBytes` sees the first eight bytes of the
+finished file — the magic-byte check, with the table on the app's side.
+A transient transport error is retried once; everything else is reported as a
+failure rather than thrown, because a download is a user action and every way
+it ends is a thing to show.
+
+## Download state
+
+`ItemDownloadManager` is the `ChangeNotifier` a collection listens to, so a
+grid cell and a detail screen render the same progress for the same id.
+
+```dart
+final downloadManager = ItemDownloadManager<Book>(
+  downloads: downloads,
+  pipeline: pipeline,
+  admission: myAdmissionCheck,   // optional, and checked before any bytes
+);
+
+await downloadManager.download(
+  entry.id,
+  entry.url,
+  BookKinds.epub,
+  onSuccess: (result) => resolve(result),
+  onError: showError,
+);
+```
+
+Progress is recorded per chunk and broadcast per whole percent — a progress
+bar has a hundred visible states, and broadcasting every HTTP chunk rebuilt
+the donor's grid for no visible change. A failed id keeps its progress frozen
+and its error until `retry` or `dismiss`; `retry` re-runs the task that was
+kept, and `cancel` trips a cooperative hook if the run registered one.
+
+Two things the donor had are gone. It threaded a `BuildContext` through `run`
+and `retry` so the import could show a sheet; carina's import reports a
+duplicate instead, the manager holds no context, and the caller decides.
+And it checked a purchased book limit *after* the import failed, then deleted
+the file — here the admission predicate runs first, so a refused acquisition
+never fetches anything. The temp file is deleted either way: the pipeline
+copied what it kept into the store.
+
+## Asking for permission to read files
+
+```dart
+final permission = await requestStoragePermission();
+if (permission != StoragePermissionResult.granted) {
+  showMessage(permission.message(context.carinaL10n)!);
+  return;
+}
+```
+
+Android 13 and later grants media access per type, so the request is for
+photos there and for storage below it; iOS has one storage permission;
+anywhere else the result is `unsupportedPlatform`. Carina renders nothing —
+the donor called a toast from inside the handler, which made the granted path
+untestable without a widget pump. The outcome carries its own wording, and
+where it appears is yours. `permanentlyDenied` is the case to pair with
+`openAppSettings()` from `permission_handler`.
+
+## The duplicate sheet
+
+`DuplicateItemSheet` turns a duplicate report into the user's answer, built on
+`CarinaBottomSheet` and `CarinaButton`:
+
+```dart
+final resolved = await DuplicateItemSheet.resolve<Book>(
+  context,
+  duplicate: result,            // the ItemImportDuplicate you were handed
+  pipeline: pipeline,
+  onOpenExisting: () => openItem(result.existingItem),
+);
+```
+
+It reports the duplicate back when the user opened what was already there,
+an `ItemImportSuccess` when they added anyway, and null when they dismissed —
+by which point the pending copy is deleted. That is the whole duplicate arm of
+an import, which the donor had buried inside a workflow class under paywall
+and toast code.
+
+The body sentence follows the scan's confidence. `bodyOverride` replaces it
+with the app's own: "you already have this in a better format" needs knowledge
+of the format, which carina does not have. It never removes an action.
+
+Six of carina's nine `acquisition*` ARB keys render here, three in
+`StoragePermissionResult.message`. An app that wants other words replaces them
+through `CarinaLocalizationsOverride` — see `docs/04-development/localization.md`.
+
 ## What carina refuses to carry
 
 - **File formats.** No format list, no magic-byte table, no parser. Your kinds
