@@ -1,0 +1,218 @@
+# Monetization
+
+Purchase plumbing, an entitlement rule the app writes, and a paywall the app
+can replace.
+
+```dart
+final monetization = Monetization.fromConfig(
+  const MonetizationConfig(
+    strategy: MonetizationStrategy.lifetimeUnlock,
+    productIds: {'com.example.app.unlock'},   // yours
+    paywallFeatures: [                        // your claims
+      PaywallFeature(icon: Icons.all_inclusive, label: 'As many as you like'),
+    ],
+  ),
+  entitlement: MyRule(),                      // yours
+);
+await monetization.initialize();
+```
+
+Carina ships no product id, no price, no limit and no tier. It cannot: a
+framework that names a number has already decided what the app sells.
+
+## The rule is the app's
+
+The two donor apps gate on different things. fablum counts items — five free,
+then pay, with the count coming from `SELECT COUNT(*) FROM books`. komiro looks
+at the format — EPUB and PDF free, CBZ and Divina paid. Put either rule in a
+framework and the other app cannot use it.
+
+So carina ships the question, not the answer:
+
+```dart
+abstract interface class CarinaEntitlement implements Listenable {
+  bool get isEntitled;
+  bool allows({Object? subject, int quantity = 1});
+  Future<void> grant();
+}
+```
+
+`subject` is an app payload carried through untouched; `quantity` is how many
+the caller is about to add. Those two parameters are exactly what the two donor
+rules need, and nothing else is offered — a rule needing more state closes over
+it.
+
+**fablum's count rule, in fablum:**
+
+```dart
+class BookQuotaEntitlement extends ChangeNotifier implements CarinaEntitlement {
+  static const freeBookLimit = 5;             // fablum's number, in fablum
+
+  @override
+  bool allows({Object? subject, int quantity = 1}) =>
+      isEntitled || _lifetimeCount + quantity <= freeBookLimit;
+}
+```
+
+**komiro's format rule, in komiro:**
+
+```dart
+class FreeKindEntitlement extends ChangeNotifier implements CarinaEntitlement {
+  final Set<ItemKind> _freeKinds;             // komiro passes {epub, pdf}
+
+  @override
+  bool allows({Object? subject, int quantity = 1}) =>
+      isEntitled || _freeKinds.contains(subject);
+}
+```
+
+Both are in `test/monetization/entitlement_worked_examples_test.dart`, asserted
+against the same contract and the same `StoredEntitlement` for persistence.
+That suite is what keeps the seam honest: if a future change makes either rule
+inexpressible, it fails.
+
+The counter widget does not come across either. "3 of 5 books" renders a rule
+carina does not own, so an app draws its own into the Phase 18 collection-chrome
+slot, reading whatever its entitlement exposes.
+
+## The four strategies
+
+| Strategy | Entitlement | Purchase service | Store queried |
+|---|---|---|---|
+| `none` | `UnmeteredEntitlement` | — | no |
+| `paidUpfront` | `UnmeteredEntitlement` | — | no |
+| `lifetimeUnlock` | `StoredEntitlement` | yes | yes |
+| `subscription` | `StoredEntitlement` | yes | yes |
+
+An injected entitlement always wins over the default, including under a free
+strategy. Both store strategies buy through `buyNonConsumable` —
+`in_app_purchase` routes auto-renewing subscriptions the same way.
+
+## Purchase lifecycle
+
+`CarinaPurchaseService` subscribes to the store's update stream once, and maps
+each update onto one observable state:
+
+| Store status | `PurchaseState` | Effect |
+|---|---|---|
+| `pending` | `purchasing` | Keep the purchase UI in progress. |
+| `purchased` | `purchased` | Grant, then acknowledge the transaction. |
+| `restored` | `restored` | Grant, acknowledge, and resolve the pending restore. |
+| `error` | `error` | Grant nothing. |
+| `canceled` | `idle` | Grant nothing. |
+
+An update naming another product is ignored, with one exception: Google Play
+delivers canceled and failed updates with an empty `productID`, and those are
+treated as ours so the state machine can leave `purchasing`.
+
+A restore resolves through a single completer. A second tap waits on the first
+call rather than starting a second store round, and `restoreTimeout` (3 seconds
+by default) resolves the completer itself, so a re-entrant caller cannot hang on
+a restore that only ever timed out.
+
+## Stored state
+
+| Key | Value | Purpose |
+|---|---|---|
+| `carina_entitled` | `bool` | Whether the entitlement has been granted. |
+
+`StoredEntitlement.load()` reads it. On the launch that finds no key at all it
+asks the injected `grantOnFirstRun` callback whether this install predates
+monetization, and writes the answer either way — so an app that shipped free
+before it charged can grandfather its existing users without carina knowing what
+"existing" means:
+
+```dart
+StoredEntitlement(
+  grantOnFirstRun: () async => await myDatabase.itemCount() > 0,
+);
+```
+
+The probe runs once. A user who adds items after that first launch is not
+grandfathered, which is the donor's behaviour and the one the ported suite pins.
+
+## Receipt verification ceiling
+
+Carina trusts the store's `purchased` and `restored` callbacks. It runs no
+server-side and no local cryptographic receipt verification, and it ships no
+backend to run one against.
+
+For `lifetimeUnlock` this is the policy fablum shipped: StoreKit and Play
+Billing gate those callbacks behind their own transaction systems, and the
+residual risk on one non-consumable is acceptable.
+
+For `subscription` the ceiling is sharper and worth stating plainly: **a granted
+entitlement stands until a later restore contradicts it.** Carina does not poll
+for expiry and does not see a lapsed renewal. An app that needs expiry
+enforcement implements `CarinaEntitlement` over its own receipt check — the same
+seam the count rule and the format rule go through.
+
+## The five override tiers
+
+1. **Config** — `MonetizationConfig`: strategy, product ids, feature lines,
+   restore timeout, and the five forced-outcome fields.
+2. **Theme tokens** — every surface is built from `CarinaButton`,
+   `CarinaBottomSheet`, `CarinaDialog` and `CarinaToast`, so
+   `CarinaThemeOverrides` restyles the paywall without touching it.
+3. **Swap an implementation** — pass your own `CarinaEntitlement` to
+   `Monetization.fromConfig`, or your own `PurchaseStore` for a platform
+   `in_app_purchase` does not cover.
+4. **Replace the surface** — register a builder in `CarinaSlots.paywall` and
+   pass those slots to `CarinaPaywall.show` or `guard`. Your widget is shown
+   instead of carina's sheet, and whatever it pops is the answer.
+5. **Opt out** — build no `Monetization` at all. Nothing in `carina.dart`
+   references this facet, so an app that never imports
+   `package:carina/monetization.dart` links no paywall and calls no store.
+
+## The forced outcomes are config, not debug
+
+`kDebugMode` does not appear anywhere in `lib/src/monetization/`, and that is
+deliberate: a debug-only entitlement bypass compiled into a published framework
+is a security hole in every app that depends on it. The overrides —
+`storeAvailableOverride`, `productIdOverride`, `productPriceOverride`,
+`entitlementOverride`, `purchaseOutcome`, `restoreOutcome` — are plain
+configuration the service reads unconditionally. A release build never sets
+them; the debug overlay and the test suites set them the same way.
+
+One rule decides entitlement on every surface: `config.entitlementOverride ??
+entitlement.isEntitled`. That is what the status row, the nudge and `guard` all
+read, so a forced value cannot mean one thing in one place and another
+elsewhere.
+
+## The gate an app writes once
+
+```dart
+await CarinaPaywall.guard(
+  context,
+  entitlement: monetization.entitlement,
+  purchases: monetization.purchases,   // null when nothing is for sale
+  subject: kind,                       // whatever your rule reasons about
+  quantity: files.length,
+  action: () => importer.add(files),
+);
+```
+
+Allowed → the action runs. Denied → the paywall opens, and the action runs only
+if the rule allows it afterwards. With `purchases` null there is nothing to
+open, so the rule's answer is final and one call site serves every strategy.
+
+## Remote configuration
+
+Not here. fablum's CHANGELOG 3.0.1 records the free limit moving off a server
+into a local constant, and carina keeps the simpler end: an app that wants a
+remote number reads it through the Phase 6 observability slot and builds its own
+`MonetizationConfig` from it before boot. This facet depends on no network
+beyond the store.
+
+## Dependency
+
+`in_app_purchase: ^3.3.0` (resolved 3.3.1), BSD-3-Clause, The Flutter Authors —
+recorded with its licence in
+[dependencies.md](../04-development/dependencies.md).
+
+It is a plugin, so every consumer links its platform code: the Android and
+StoreKit implementations ship in the app binary whether or not monetization is
+initialised. What an app that never calls this facet does *not* pay is Dart-side
+— nothing reachable from `carina.dart` names `in_app_purchase`, so the tree
+shaker drops the service, the loader and the surfaces. The binary cost of the
+plugin itself is measured in Phase 31.

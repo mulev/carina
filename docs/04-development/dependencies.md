@@ -48,6 +48,7 @@ A new dependency is added with its licence in the same change — in
 | `permission_handler` | `^11.3.1` | 11.4.0 | MIT | the OS prompt `requestStoragePermission` raises in `acquisition` |
 | `device_info_plus` | `^10.1.2` | 10.1.2 | BSD-3-Clause | the Android SDK level that picks which storage permission to ask for |
 | `xml` | `^6.3.0` | 6.6.1 | MIT | the Atom documents `OpdsFeedParser` reads, in `opds.dart` only |
+| `in_app_purchase` | `^3.3.0` | 3.3.1 | BSD-3-Clause | the store calls behind `PurchaseStore`, in `monetization.dart` only |
 
 Nothing reachable from `observability.dart` names a Firebase package. The five
 of them are pulled in only by the second entrypoint, which an app imports or
@@ -58,6 +59,14 @@ way: nothing reachable from `carina.dart` names it. It still resolves into
 every consumer's graph — carina is one package — but no code in it is
 referenced unless the app imports `package:carina/opds.dart`, so the tree
 shaker drops the parser from an app that browses something else.
+
+`in_app_purchase` is opt-in the same way on the Dart side — nothing reachable
+from `carina.dart` names it — but it is a *plugin*, so unlike `xml` its
+platform code (the Play Billing and StoreKit implementations, plus the three
+federated packages they bring) is linked into every consumer's binary whether
+or not that app ever builds a `Monetization`. An app that never initialises the
+facet pays the plugin's binary size and nothing else: no store query runs and
+no Dart code from the facet is retained. Phase 31 measures that size.
 
 ## Development
 
