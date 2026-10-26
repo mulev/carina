@@ -1,3 +1,3 @@
-# stage=phase-exit conf=4025828404-510 commit=badd83a dirty=yes started=2026-10-26T19:39:39Z finished=2026-10-26T19:49:29Z finished_epoch=1793044170 rows=static,tests
-static	PASS	2026-10-26T19:40:31Z	No issues found!
-tests	PASS	2026-10-26T19:49:29Z	07:48 +4000 ~1: /Users/mulev/Documents/projects/carina/test/package/publishable_test.dart: (suite)                      
+# stage=phase-exit conf=4025828404-510 commit=8f352d9 dirty=yes started=2026-10-26T21:02:18Z finished=2026-10-26T21:04:56Z finished_epoch=1793048696 rows=static,tests
+static	PASS	2026-10-26T21:02:44Z	No issues found!
+tests	PASS	2026-10-26T21:04:55Z	<asynchronous suspension>

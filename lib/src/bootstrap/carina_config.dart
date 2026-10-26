@@ -28,6 +28,7 @@ final class CarinaConfig {
     this.services = const [],
     this.migrations = const [],
     this.debugActions,
+    this.debugTriggers,
     this.createBinding,
     this.onReady,
     this.onResumed,
@@ -74,6 +75,14 @@ final class CarinaConfig {
   /// Debug-overlay entries, built lazily so they can capture a
   /// [BuildContext]. Null leaves the overlay unmounted even in a debug build.
   final List<CarinaDebugAction> Function(BuildContext context)? debugActions;
+
+  /// Extra streams that toggle the debug overlay's badge, built lazily so an
+  /// app pays for its sensor plugin only in the debug build that mounts the
+  /// overlay. The shell always listens on [shakeChannel] as well, and one
+  /// 500 ms debounce is shared across every source. Read only when
+  /// [debugActions] is non-null — without actions there is no overlay to
+  /// toggle. See `carinaShakeTrigger` for an accelerometer source.
+  final List<Stream<void>> Function()? debugTriggers;
 
   /// Installs an app's own [CarinaWidgetsBinding] subclass. Null boots
   /// carina's own — and nothing at all when a binding already exists.

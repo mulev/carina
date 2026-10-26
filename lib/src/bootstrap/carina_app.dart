@@ -66,6 +66,7 @@ class _CarinaAppState extends State<CarinaApp> with WidgetsBindingObserver {
     if (kDebugMode && config.debugActions != null) {
       _debugTriggers = [
         EventChannel(config.shakeChannel).receiveBroadcastStream().cast<void>(),
+        ...?config.debugTriggers?.call(),
       ];
     }
 

@@ -6,6 +6,7 @@ import 'package:carina/design_system.dart';
 import 'package:carina/observability.dart';
 import 'package:carina/services.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -32,6 +33,7 @@ class _RecordingTrace implements PerformanceTrace {
 CarinaConfig _config({
   List<CarinaMigration> migrations = const [],
   List<CarinaDebugAction> Function(BuildContext context)? debugActions,
+  List<Stream<void>> Function()? debugTriggers,
   Widget Function(BuildContext context, Widget child)? guidanceOverlay,
   CarinaThemeOverrides? themeOverrides,
   Future<void> Function()? onReady,
@@ -46,6 +48,7 @@ CarinaConfig _config({
   ),
   migrations: migrations,
   debugActions: debugActions,
+  debugTriggers: debugTriggers,
   themeOverrides: themeOverrides,
   onReady: onReady,
   onResumed: onResumed,
@@ -59,6 +62,16 @@ MaterialApp _materialApp(WidgetTester tester) =>
 Future<void> _drainSplashFloor(WidgetTester tester) async {
   await tester.pump(const Duration(seconds: 2));
   await tester.pump();
+}
+
+/// Answers the native shake channel the shell always subscribes to, so a test
+/// that lets real async run does not trip over a missing plugin.
+void _mockShakeChannel() {
+  const channel = MethodChannel('dev.madbunnies.test/shake');
+  final messenger =
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        ..setMockMethodCallHandler(channel, (call) async => null);
+  addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
 }
 
 void main() {
@@ -206,6 +219,58 @@ void main() {
           matching: find.byType(CarinaDebugOverlay),
         ),
         findsOneWidget,
+      );
+    });
+
+    testWidgets('both config triggers reach the overlay the shell hosts', (
+      tester,
+    ) async {
+      final shake = StreamController<void>.broadcast(sync: true);
+      final simulator = StreamController<void>.broadcast(sync: true);
+      addTearDown(shake.close);
+      addTearDown(simulator.close);
+      // The shell always subscribes to the native shake channel; without a
+      // mock its `listen` call throws MissingPluginException the moment the
+      // test lets real async run.
+      _mockShakeChannel();
+
+      await tester.pumpWidget(
+        CarinaApp(
+          config: _config(
+            debugActions: (context) => CarinaDebugActions.builtIn,
+            debugTriggers: () => [shake.stream, simulator.stream],
+          ),
+        ),
+      );
+      await _drainSplashFloor(tester);
+      expect(find.text('DEV'), findsOneWidget);
+
+      shake.add(null);
+      await tester.pump();
+      expect(
+        find.text('DEV'),
+        findsNothing,
+        reason: 'the first config stream toggles the hosted overlay',
+      );
+
+      simulator.add(null);
+      await tester.pump();
+      expect(
+        find.text('DEV'),
+        findsNothing,
+        reason: 'the 500 ms debounce is shared across both config streams',
+      );
+
+      // Real time, not pumped time: the debounce reads the wall clock.
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 600)),
+      );
+      simulator.add(null);
+      await tester.pump();
+      expect(
+        find.text('DEV'),
+        findsOneWidget,
+        reason: 'the second config stream reaches the same overlay',
       );
     });
 
