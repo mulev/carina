@@ -1,0 +1,152 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:crypto/crypto.dart';
+import 'package:yaml/yaml.dart';
+
+import '../schema/carina_yaml.dart';
+import 'doctor_finding.dart';
+import 'target_app.dart';
+
+/// Reports subsystems, delegates and generated files the app has not wired.
+List<DoctorFinding> checkWiring(CarinaYaml yaml, TargetApp app) {
+  final pubspec = _pubspec(app);
+  return [
+    ..._generatedConfigFindings(app),
+    if (pubspec != null) ..._dependencyFindings(yaml, pubspec),
+    if (pubspec != null && yaml.subsystems.contains('l10n'))
+      ..._localizationFindings(app, pubspec),
+    if (pubspec != null) ..._duplicateIdentityFindings(pubspec),
+  ];
+}
+
+/// What each facet needs in the consuming app's `dependencies:`. Every entry
+/// is a package both donor apps already declare; a facet that needs nothing
+/// beyond `carina` itself carries no row.
+const _subsystemDependencies = <String, List<String>>{
+  'items': ['sqflite', 'path'],
+  'images': ['image'],
+  'services': [
+    'http',
+    'connectivity_plus',
+    'internet_connection_checker_plus',
+    'url_launcher',
+  ],
+  'observability': [
+    'firebase_core',
+    'firebase_crashlytics',
+    'firebase_performance',
+  ],
+  'l10n': ['flutter_localizations', 'intl', 'flutter_localized_locales'],
+  'debug': ['sensors_plus'],
+  'acquisition': ['file_picker', 'path_provider', 'permission_handler'],
+  'monetization': ['in_app_purchase'],
+  'catalog': ['http', 'xml'],
+  'opds': ['http', 'xml'],
+};
+
+/// The symbol an app must hand `localizationsDelegates`, or carina's own
+/// strings render in English in every locale, silently.
+const _delegate = 'CarinaLocalizations.delegate';
+
+final _digestLine = RegExp(r'^// Digest: sha256:([0-9a-f]+)$', multiLine: true);
+
+/// The generated config must exist and must carry the digest of the
+/// `carina.yaml` that is on disk now — which is what makes the file
+/// authoritative rather than aspirational.
+List<DoctorFinding> _generatedConfigFindings(TargetApp app) {
+  final generated = File(app.generatedConfig);
+  if (!generated.existsSync()) {
+    return [
+      const DoctorFinding.error(
+        'The app has no generated config',
+        detail: 'missing lib/carina.g.dart',
+        fix: 'carina generate',
+      ),
+    ];
+  }
+
+  final digest = sha256
+      .convert(utf8.encode(File(app.carinaYaml).readAsStringSync()))
+      .toString();
+  final carried = _digestLine
+      .firstMatch(generated.readAsStringSync())
+      ?.group(1);
+  if (carried == digest) return const [];
+
+  return [
+    DoctorFinding.error(
+      'The generated config is stale',
+      detail:
+          'carina.yaml  sha256:$digest\n'
+          'lib/carina.g.dart  ${carried == null ? '(no digest)' : 'sha256:$carried'}',
+      fix: 'carina generate',
+    ),
+  ];
+}
+
+List<DoctorFinding> _dependencyFindings(CarinaYaml yaml, YamlMap pubspec) {
+  final dependencies = pubspec['dependencies'];
+  final declared = dependencies is YamlMap
+      ? dependencies.keys.map((key) => key.toString()).toSet()
+      : const <String>{};
+  return [
+    for (final subsystem in yaml.subsystems)
+      for (final package in _subsystemDependencies[subsystem] ?? const [])
+        if (!declared.contains(package))
+          DoctorFinding.error(
+            'Subsystem "$subsystem" is enabled but $package is not a '
+            'dependency',
+            detail: 'pubspec.yaml declares no $package',
+            fix: 'flutter pub add $package',
+          ),
+  ];
+}
+
+List<DoctorFinding> _localizationFindings(TargetApp app, YamlMap pubspec) {
+  final flutter = pubspec['flutter'];
+  final generates = flutter is YamlMap && flutter['generate'] == true;
+  return [
+    if (!_libContains(app, _delegate))
+      const DoctorFinding.error(
+        'No widget hands Localizations the $_delegate',
+        detail: 'nothing under lib/ names $_delegate',
+        fix: "add $_delegate to the app's localizationsDelegates",
+      ),
+    if (!generates)
+      const DoctorFinding.error(
+        'The app does not run gen-l10n',
+        detail: 'pubspec.yaml does not set flutter: generate: true',
+        fix: 'set generate: true under the flutter: key in pubspec.yaml',
+      ),
+  ];
+}
+
+/// `carina sync` owns the icon and splash blocks now, so a copy left in the
+/// pubspec is a hand edit waiting to be overwritten — a warning, not an error.
+List<DoctorFinding> _duplicateIdentityFindings(YamlMap pubspec) => [
+  for (final block in ['flutter_launcher_icons', 'flutter_native_splash'])
+    if (pubspec.containsKey(block))
+      DoctorFinding.warning(
+        'pubspec.yaml still declares $block',
+        detail: 'carina.yaml owns this block and carina sync overwrites it.',
+        fix: 'delete the $block block from pubspec.yaml',
+      ),
+];
+
+bool _libContains(TargetApp app, String symbol) {
+  final lib = Directory(app.libDir);
+  if (!lib.existsSync()) return false;
+  return lib
+      .listSync(recursive: true)
+      .whereType<File>()
+      .where((file) => file.path.endsWith('.dart'))
+      .any((file) => file.readAsStringSync().contains(symbol));
+}
+
+YamlMap? _pubspec(TargetApp app) {
+  final file = File(app.pubspec);
+  if (!file.existsSync()) return null;
+  final document = loadYaml(file.readAsStringSync());
+  return document is YamlMap ? document : null;
+}

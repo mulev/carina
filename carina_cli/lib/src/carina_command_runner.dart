@@ -1,0 +1,23 @@
+import 'package:args/command_runner.dart';
+
+import 'doctor/doctor_command.dart';
+import 'generate/generate_command.dart';
+
+/// Registers carina's subcommands on one runner.
+///
+/// `--root` is global because every command answers the same question: which
+/// app am I pointed at.
+class CarinaCommandRunner extends CommandRunner<int> {
+  /// Builds the runner the `carina` executable and the suites both drive.
+  CarinaCommandRunner()
+    : super('carina', 'Tooling for apps built on the Carina framework.') {
+    argParser.addOption(
+      'root',
+      help: 'The app directory to operate on.',
+      defaultsTo: '.',
+    );
+    this
+      ..addCommand(GenerateCommand())
+      ..addCommand(DoctorCommand());
+  }
+}
