@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:path/path.dart' as p;
 
 /// Resolves the paths of a consuming Flutter app from its root directory.
@@ -37,6 +39,52 @@ class TargetApp {
   /// The Xcode project, which holds every `PRODUCT_BUNDLE_IDENTIFIER`.
   String get iosPbxproj =>
       p.join(root, 'ios', 'Runner.xcodeproj', 'project.pbxproj');
+
+  /// The macOS application settings, which hold the product name, the bundle
+  /// identifier and the copyright line.
+  String get macosAppInfoXcconfig =>
+      p.join(root, 'macos', 'Runner', 'Configs', 'AppInfo.xcconfig');
+
+  /// The macOS Xcode project, which holds the test target's bundle id.
+  String get macosPbxproj =>
+      p.join(root, 'macos', 'Runner.xcodeproj', 'project.pbxproj');
+
+  /// The Windows project file, which names the executable.
+  String get windowsCmake => p.join(root, 'windows', 'CMakeLists.txt');
+
+  /// The Windows resource script, which holds the version block Explorer
+  /// shows.
+  String get windowsResource => p.join(root, 'windows', 'runner', 'Runner.rc');
+
+  /// The Windows entry point, which names the window it creates.
+  String get windowsMain => p.join(root, 'windows', 'runner', 'main.cpp');
+
+  /// The Linux project file, which holds the binary name and the GTK
+  /// application id.
+  String get linuxCmake => p.join(root, 'linux', 'CMakeLists.txt');
+
+  /// The Linux application source, which sets both window titles.
+  String get linuxApplication =>
+      p.join(root, 'linux', 'runner', 'my_application.cc');
+
+  /// The web entry page, which holds the title and the description.
+  String get webIndex => p.join(root, 'web', 'index.html');
+
+  /// The web app manifest, which holds the installable app's names.
+  String get webManifest => p.join(root, 'web', 'manifest.json');
+
+  /// Every `ios/Runner/<locale>.lproj` directory that exists.
+  ///
+  /// Only directories the app already has, because creating one registers a
+  /// locale with iOS — a project decision, not identity propagation.
+  List<Directory> get iosLprojDirs {
+    final runner = Directory(p.join(root, 'ios', 'Runner'));
+    if (!runner.existsSync()) return const [];
+    return [
+      for (final entity in runner.listSync())
+        if (entity is Directory && p.extension(entity.path) == '.lproj') entity,
+    ];
+  }
 
   /// The directory a declared [platform]'s native project lives in.
   String platformDir(String platform) => p.join(root, platform);

@@ -30,6 +30,9 @@ dependencies:
   # Reading carina.yaml and the consuming app's pubspec.yaml. MIT, Dart project
   # authors.
   yaml: ^3.1.3
+  # Surgical edits to the app's pubspec.yaml, so `carina sync` keeps its
+  # comments and key order. BSD-3-Clause, Dart project authors.
+  yaml_edit: ^2.2.2
 
 dev_dependencies:
   # The suites. BSD-3-Clause, Dart project authors.

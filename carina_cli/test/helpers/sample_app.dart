@@ -1,8 +1,25 @@
+import 'dart:async';
 import 'dart:io';
 
+import 'package:carina_cli/src/carina_command_runner.dart';
 import 'package:carina_cli/src/doctor/target_app.dart';
+import 'package:carina_cli/src/schema/carina_yaml.dart';
+import 'package:carina_cli/src/sync/sync_report.dart';
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
+
+/// Runs the CLI the way the `carina` executable does, capturing what it
+/// printed so a case can assert on the report rather than on internals.
+Future<({int code, String out})> runCarina(List<String> args) async {
+  final printed = StringBuffer();
+  final code = await runZoned(
+    () => CarinaCommandRunner().run(args),
+    zoneSpecification: ZoneSpecification(
+      print: (self, parent, zone, line) => printed.writeln(line),
+    ),
+  );
+  return (code: code ?? 0, out: printed.toString());
+}
 
 /// Copies the fixture app into a fresh temp directory and returns it.
 ///
@@ -13,6 +30,47 @@ TargetApp copySampleApp() {
   addTearDown(() => target.deleteSync(recursive: true));
   _copyDirectory(Directory('test/fixtures/sample_app'), target.path);
   return TargetApp.at(target.path);
+}
+
+/// Copies the identity fixture tree into a fresh temp directory.
+///
+/// The tree is fablum's own native projects, drift included, which is what
+/// makes a sync case a regression oracle rather than a miniature.
+TargetApp copyAppTree() {
+  final target = Directory.systemTemp.createTempSync('carina_cli_tree_');
+  addTearDown(() => target.deleteSync(recursive: true));
+  _copyDirectory(Directory('test/fixtures/app_tree'), target.path);
+  return TargetApp.at(target.path);
+}
+
+/// Parses the `carina.yaml` at the root of [app].
+CarinaYaml configOf(TargetApp app) => CarinaYaml.parse(
+  File(app.carinaYaml).readAsStringSync(),
+  path: app.carinaYaml,
+);
+
+/// Rewrites [app]'s `carina.yaml` to the komiro identity, the rename every
+/// sync case drives towards.
+void renameToKomiro(TargetApp app) {
+  final file = File(app.carinaYaml);
+  file.writeAsStringSync(
+    file
+        .readAsStringSync()
+        .replaceAll('fablum', 'komiro')
+        .replaceAll('Fablum', 'Komiro')
+        .replaceAll(
+          'previous_names: [epist]',
+          'previous_names: [fablum, epist]',
+        ),
+  );
+}
+
+/// Performs [changes] the way `IdentitySync` does, so a case can run one
+/// target twice and assert the second run is a no-op.
+void applyChanges(List<SyncChange> changes) {
+  for (final change in changes.where((c) => c.isWrite)) {
+    File(change.path).writeAsStringSync(change.after);
+  }
 }
 
 /// Rewrites [path], replacing every occurrence of [from] with [to].
