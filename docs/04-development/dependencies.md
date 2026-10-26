@@ -112,6 +112,27 @@ read from that package's own `LICENSE`; none is copyleft, and none is pulled
 into an app — the brick is rendered at generation time and nothing in it ships
 with the framework.
 
+## Store-asset capture
+
+`carina_shots/` is the third published package in this repo. An app takes it
+as a `dev_dependency`, so none of this reaches a release build — which is the
+whole reason the harness is not inside `carina`.
+
+| Package | Constraint | Resolved | Licence | Used by |
+|---|---|---|---|---|
+| `flutter` | SDK | — | BSD-3-Clause | the widgets the capture loop drives |
+| `flutter_test` | SDK | — | BSD-3-Clause | `WidgetTester` is in this package's public API — shots-only |
+| `path_provider` | `^2.1.0` | 2.1.6 | BSD-3-Clause | the documents directory the fixtures are staged into |
+| `flutter_lints` | `^6.0.0` | 6.0.0 | BSD-3-Clause | the base of `carina_shots/analysis_options.yaml` — shots-only, dev |
+| `path_provider_platform_interface` | `^2.1.0` | 2.1.3 | BSD-3-Clause | the fake documents directory in `test/helpers/` — shots-only, dev |
+
+`carina_shots` depends on neither `carina` nor `carina_cli`. It knows nothing
+about items, collections or services: everything app-shaped arrives as a
+parameter of `runShotCapture`, so there is no edge to add. The host half it
+talks to — `flutter_driver` and `integration_test` — is the app's
+`dev_dependency`, passed in as two functions rather than imported here. See
+[store-assets.md](store-assets.md).
+
 ## Constraints worth knowing
 
 **`http: ^1.6.0` is a floor, not a preference.** `http.AbortableRequest` and

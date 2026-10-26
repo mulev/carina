@@ -16,3 +16,10 @@
   resolved, formatted tree. The subsystems are chosen at generation time, so
   an app that did not ask for a paywall carries no import of one, and the
   generated repo validates itself from its first command.
+- `carina shots` photographs the app for a store listing: it resolves one
+  device per profile the app's `shots.json` declares, stages the fixtures,
+  freezes the status bar at 9:41, drives the capture through `carina_shots`,
+  copies the PNGs under the app version and fails on a shot the contract
+  expected but the run did not produce. `carina new --integration-tests` now
+  scaffolds the two entrypoints, a starter contract and the dev dependency
+  the capture needs.

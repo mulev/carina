@@ -13,6 +13,13 @@
   `carina generate`, `carina sync` and `carina doctor`. It is published
   separately and ships no Flutter dependency; `docs/04-development/cli.md`,
   `docs/04-development/new.md` and `docs/04-development/sync.md` document it.
+- Added the `carina_shots` companion package and the `carina shots` command:
+  a store-asset capture rig that photographs an app on a device in every
+  locale it ships. Carina owns the scene contract, the capture loop, the
+  guards and the host handshake; the shot list, the scenes, the fixtures and
+  the locale set stay in the app. Apps take `carina_shots` as a
+  `dev_dependency`, so nothing of it reaches a release build;
+  `docs/04-development/store-assets.md` documents it.
 
 ## 0.0.1
 

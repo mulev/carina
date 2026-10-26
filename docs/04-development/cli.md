@@ -3,7 +3,8 @@
 `carina_cli` is the tooling an app built on carina runs beside it: one command
 scaffolds the app, one file declares its identity, one command turns that into
 Dart, one command writes it into the native projects, one command reports
-where the project disagrees with it.
+where the project disagrees with it, and one photographs it for a store
+listing.
 
 ```sh
 dart pub global activate carina_cli
@@ -12,6 +13,7 @@ cd my_app
 carina generate
 carina sync
 carina doctor
+carina shots --locales en,de
 ```
 
 It is a **separate package**, at `carina_cli/` in this repo. Carina itself
@@ -319,6 +321,24 @@ identity it just wrote, and leaves the tree resolved and formatted — so the
 generated app passes its own `./validate run phase-exit` as its first act.
 The full option surface, the brick's variables and the list of what it
 deliberately does not do are in [new.md](new.md).
+
+## `carina shots`
+
+```
+$ carina shots --locales en,de
+iphone: copied 12 PNG(s) to build/store_assets/1.2.0
+android: copied 12 PNG(s) to build/store_assets/1.2.0
+```
+
+Photographs the app in every locale a store lists it in, one device profile
+at a time: resolve the device, stage the fixtures, freeze the status bar at
+9:41, drive the capture, deliver the PNGs and fail on a shot the contract
+expected but the run did not produce. The app declares what to photograph in
+`integration_test/store_assets/shots.json`; carina ships no shot, no scene and
+no locale set. It needs a booted device or simulator, and the app's harness
+package `carina_shots` as a `dev_dependency`. The contract format, the six
+seams of the capture loop and every flag are in
+[store-assets.md](store-assets.md).
 
 ## Working on carina_cli
 
