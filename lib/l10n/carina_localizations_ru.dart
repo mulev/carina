@@ -50,6 +50,233 @@ class CarinaLocalizationsRu extends CarinaLocalizations {
       'Что-то пошло не так. Повторите попытку.';
 
   @override
+  String get catalogAddSourceAction => 'Добавить';
+
+  @override
+  String get catalogAddSourceHint => 'Адрес';
+
+  @override
+  String get catalogAddSourceTitle => 'Добавить каталог';
+
+  @override
+  String get catalogAddSourceUnreachable => 'Этот адрес не ответил.';
+
+  @override
+  String get catalogAxisAuthor => 'Автор';
+
+  @override
+  String get catalogAxisLanguage => 'Язык';
+
+  @override
+  String get catalogAxisSubject => 'Тема';
+
+  @override
+  String get catalogBackToFrontPage => 'На главную страницу';
+
+  @override
+  String get catalogCancelSearch => 'Отменить поиск';
+
+  @override
+  String get catalogClearSearch => 'Очистить поиск';
+
+  @override
+  String get catalogDropKind => 'Убрать тип';
+
+  @override
+  String get catalogDropLanguage => 'Убрать язык';
+
+  @override
+  String catalogEmptyBothBody(String source, String kind, String language) {
+    return 'В $source есть $kind и есть элементы на языке $language. Но нет ничего, что было бы и тем и другим.';
+  }
+
+  @override
+  String catalogEmptyBothTitle(String kind, String language) {
+    return 'Нет $kind на языке $language';
+  }
+
+  @override
+  String get catalogErrorNetwork => 'Проверьте подключение и попробуйте снова.';
+
+  @override
+  String catalogFailBusy(String source) {
+    return '$source сейчас занят.';
+  }
+
+  @override
+  String catalogFailGone(String source, String what) {
+    return '$source больше не предлагает $what.';
+  }
+
+  @override
+  String catalogFailRefused(String source, String what) {
+    return '$source не открыл $what.';
+  }
+
+  @override
+  String catalogFailSignIn(String source) {
+    return '$source просит вход, который это приложение пока не умеет.';
+  }
+
+  @override
+  String catalogFailUnreadable(String host) {
+    return '$host ответил чем-то, что это приложение не смогло прочитать.';
+  }
+
+  @override
+  String get catalogFrontPage => 'главную страницу';
+
+  @override
+  String get catalogGroupEverythingElse => 'Всё остальное';
+
+  @override
+  String catalogGroupedBy(int count, String axis) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count элемента на этом экране. Группировка: $axis',
+      many: '$count элементов на этом экране. Группировка: $axis',
+      few: '$count элемента на этом экране. Группировка: $axis',
+      one: '$count элемент на этом экране. Группировка: $axis',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogLevelEmpty(String crumb) {
+    return 'В $crumb ничего нет.';
+  }
+
+  @override
+  String get catalogMoreFromSource => 'Ещё из этого каталога';
+
+  @override
+  String get catalogMoreInformation => 'Подробнее';
+
+  @override
+  String get catalogNothingToAcquire => 'Нет доступных форматов для загрузки';
+
+  @override
+  String catalogNothingToShow(String source) {
+    return '$source не опубликовал ничего для показа.';
+  }
+
+  @override
+  String get catalogOtherFormats => 'Другие форматы';
+
+  @override
+  String get catalogPickerHeaderAppAnswers =>
+      'Это приложение сужает элементы только на этом экране. Остальной каталог не меняется.';
+
+  @override
+  String catalogPickerHeaderSourceAnswers(String source) {
+    return '$source отвечает на это сам, поэтому сужается весь каталог.';
+  }
+
+  @override
+  String get catalogPillAnyKind => 'Всё';
+
+  @override
+  String get catalogPillAnyLanguage => 'Любой язык';
+
+  @override
+  String catalogPillKindAnswer(String kind) {
+    return 'Тип · $kind';
+  }
+
+  @override
+  String catalogPillLanguageAnswer(String language) {
+    return 'Язык · $language';
+  }
+
+  @override
+  String get catalogRemoveSource => 'Удалить';
+
+  @override
+  String catalogResultsFor(String query) {
+    return 'Результаты для «$query»';
+  }
+
+  @override
+  String catalogRowNotAnswering(String host) {
+    return '$host · сегодня не отвечает';
+  }
+
+  @override
+  String get catalogSearchHint => 'Искать в этом каталоге';
+
+  @override
+  String catalogSearchNothingFound(String source, String query) {
+    return 'В каталоге $source ничего не найдено по запросу «$query».';
+  }
+
+  @override
+  String get catalogSearchTooltip => 'Поиск';
+
+  @override
+  String catalogSourceAlreadySaved(String source) {
+    return '$source уже есть в вашем списке';
+  }
+
+  @override
+  String catalogStatusAppNarrowed(int n, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n из $total на этом экране',
+      many: '$n из $total на этом экране',
+      few: '$n из $total на этом экране',
+      one: '$n из $total на этом экране',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogStatusCrumb(String crumb, String count) {
+    return '$crumb · $count';
+  }
+
+  @override
+  String catalogStatusSourceNarrowed(
+    String listKind,
+    String source,
+    String language,
+    String wayIn,
+    String crumb,
+    String kind,
+    String query,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(listKind, {
+      'wayIn': 'элементы на $language из $source в разделе $wayIn',
+      'crumb': '$crumb · только на $language, по данным каталога',
+      'search': '$source искал «$query» среди своих $kind',
+      'other': 'Один язык, один тип файла: так говорит сам каталог.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String catalogStatusWayIn(String wayIn) {
+    return '$wayIn · порядок самого каталога';
+  }
+
+  @override
+  String get catalogSwitcherTitle => 'Каталоги';
+
+  @override
+  String catalogTrailFrontPage(String source) {
+    return 'Главная страница $source';
+  }
+
+  @override
+  String get catalogTryAgain => 'Повторить';
+
+  @override
+  String catalogVisitWebsite(String source) {
+    return 'Открыть $source';
+  }
+
+  @override
   String get collectionActionEdit => 'Редактировать детали';
 
   @override
@@ -66,6 +293,9 @@ class CarinaLocalizationsRu extends CarinaLocalizations {
 
   @override
   String get collectionSortTooltip => 'Сортировка';
+
+  @override
+  String get commonCancel => 'Отмена';
 
   @override
   String get commonDownloadFailedRetry =>

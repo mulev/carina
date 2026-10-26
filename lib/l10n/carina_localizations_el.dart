@@ -50,6 +50,230 @@ class CarinaLocalizationsEl extends CarinaLocalizations {
       'Κάτι πήγε στραβά. Παρακαλώ δοκιμάστε ξανά.';
 
   @override
+  String get catalogAddSourceAction => 'Προσθήκη';
+
+  @override
+  String get catalogAddSourceHint => 'Διεύθυνση';
+
+  @override
+  String get catalogAddSourceTitle => 'Προσθήκη καταλόγου';
+
+  @override
+  String get catalogAddSourceUnreachable => 'Αυτή η διεύθυνση δεν απάντησε.';
+
+  @override
+  String get catalogAxisAuthor => 'Συγγραφέας';
+
+  @override
+  String get catalogAxisLanguage => 'Γλώσσα';
+
+  @override
+  String get catalogAxisSubject => 'Θέμα';
+
+  @override
+  String get catalogBackToFrontPage => 'Πίσω στην αρχική σελίδα';
+
+  @override
+  String get catalogCancelSearch => 'Ακύρωση αναζήτησης';
+
+  @override
+  String get catalogClearSearch => 'Καθαρισμός αναζήτησης';
+
+  @override
+  String get catalogDropKind => 'Κατάργηση είδους';
+
+  @override
+  String get catalogDropLanguage => 'Κατάργηση γλώσσας';
+
+  @override
+  String catalogEmptyBothBody(String source, String kind, String language) {
+    return 'Το $source έχει $kind και έχει στοιχεία στα $language. Αλλά τίποτα που να είναι και τα δύο.';
+  }
+
+  @override
+  String catalogEmptyBothTitle(String kind, String language) {
+    return 'Δεν υπάρχουν $kind στα $language';
+  }
+
+  @override
+  String get catalogErrorNetwork =>
+      'Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.';
+
+  @override
+  String catalogFailBusy(String source) {
+    return '$source: απασχολημένο αυτή τη στιγμή.';
+  }
+
+  @override
+  String catalogFailGone(String source, String what) {
+    return '$source: δεν έχει πια $what.';
+  }
+
+  @override
+  String catalogFailRefused(String source, String what) {
+    return '$source: δεν άνοιξε $what.';
+  }
+
+  @override
+  String catalogFailSignIn(String source) {
+    return '$source: ζητά σύνδεση που αυτή η εφαρμογή δεν μπορεί ακόμη να δώσει.';
+  }
+
+  @override
+  String catalogFailUnreadable(String host) {
+    return '$host: απάντησε με κάτι που αυτή η εφαρμογή δεν μπόρεσε να διαβάσει.';
+  }
+
+  @override
+  String get catalogFrontPage => 'την αρχική σελίδα';
+
+  @override
+  String get catalogGroupEverythingElse => 'Όλα τα υπόλοιπα';
+
+  @override
+  String catalogGroupedBy(int count, String axis) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count στοιχεία σε αυτήν την οθόνη. Ομαδοποίηση: $axis',
+      one: '$count στοιχείο σε αυτήν την οθόνη. Ομαδοποίηση: $axis',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogLevelEmpty(String crumb) {
+    return 'Δεν υπάρχει τίποτα στο $crumb.';
+  }
+
+  @override
+  String get catalogMoreFromSource => 'Περισσότερα από αυτόν τον κατάλογο';
+
+  @override
+  String get catalogMoreInformation => 'Περισσότερες πληροφορίες';
+
+  @override
+  String get catalogNothingToAcquire => 'Δεν υπάρχουν διαθέσιμες μορφές λήψης';
+
+  @override
+  String catalogNothingToShow(String source) {
+    return 'Ο $source δεν δημοσίευσε τίποτα για εμφάνιση.';
+  }
+
+  @override
+  String get catalogOtherFormats => 'Άλλες μορφές';
+
+  @override
+  String get catalogPickerHeaderAppAnswers =>
+      'Αυτή η εφαρμογή περιορίζει τα στοιχεία αυτής της οθόνης. Ο υπόλοιπος κατάλογος μένει ίδιος.';
+
+  @override
+  String catalogPickerHeaderSourceAnswers(String source) {
+    return 'Το $source απαντά μόνο του, οπότε περιορίζεται ολόκληρος ο κατάλογος.';
+  }
+
+  @override
+  String get catalogPillAnyKind => 'Οτιδήποτε';
+
+  @override
+  String get catalogPillAnyLanguage => 'Όλες οι γλώσσες';
+
+  @override
+  String catalogPillKindAnswer(String kind) {
+    return 'Είδος · $kind';
+  }
+
+  @override
+  String catalogPillLanguageAnswer(String language) {
+    return 'Γλώσσα · $language';
+  }
+
+  @override
+  String get catalogRemoveSource => 'Αφαίρεση';
+
+  @override
+  String catalogResultsFor(String query) {
+    return 'Αποτελέσματα για «$query»';
+  }
+
+  @override
+  String catalogRowNotAnswering(String host) {
+    return '$host · δεν απαντά σήμερα';
+  }
+
+  @override
+  String get catalogSearchHint => 'Αναζήτηση σε αυτόν τον κατάλογο';
+
+  @override
+  String catalogSearchNothingFound(String source, String query) {
+    return 'Τίποτα στον $source δεν ταιριάζει με «$query».';
+  }
+
+  @override
+  String get catalogSearchTooltip => 'Αναζήτηση';
+
+  @override
+  String catalogSourceAlreadySaved(String source) {
+    return 'Το $source υπάρχει ήδη στη λίστα σας';
+  }
+
+  @override
+  String catalogStatusAppNarrowed(int n, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n από τα $total σε αυτήν την οθόνη',
+      one: '$n από τα $total σε αυτήν την οθόνη',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogStatusCrumb(String crumb, String count) {
+    return '$crumb · $count';
+  }
+
+  @override
+  String catalogStatusSourceNarrowed(
+    String listKind,
+    String source,
+    String language,
+    String wayIn,
+    String crumb,
+    String kind,
+    String query,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(listKind, {
+      'wayIn': 'στοιχεία στα $language από $source στο $wayIn',
+      'crumb': '$crumb · μόνο στα $language, σύμφωνα με τον κατάλογο',
+      'search': 'Ο $source αναζήτησε «$query» στα $kind του',
+      'other': 'Μία γλώσσα, ένας τύπος αρχείου: το λέει ο ίδιος ο κατάλογος.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String catalogStatusWayIn(String wayIn) {
+    return '$wayIn · η σειρά του ίδιου του καταλόγου';
+  }
+
+  @override
+  String get catalogSwitcherTitle => 'Κατάλογοι';
+
+  @override
+  String catalogTrailFrontPage(String source) {
+    return 'Αρχική σελίδα του $source';
+  }
+
+  @override
+  String get catalogTryAgain => 'Δοκιμάστε ξανά';
+
+  @override
+  String catalogVisitWebsite(String source) {
+    return 'Επίσκεψη στο $source';
+  }
+
+  @override
   String get collectionActionEdit => 'Επεξεργασία λεπτομερειών';
 
   @override
@@ -66,6 +290,9 @@ class CarinaLocalizationsEl extends CarinaLocalizations {
 
   @override
   String get collectionSortTooltip => 'Ταξινόμηση';
+
+  @override
+  String get commonCancel => 'Ακύρωση';
 
   @override
   String get commonDownloadFailedRetry =>

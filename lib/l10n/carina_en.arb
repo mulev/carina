@@ -45,6 +45,366 @@
   "@bootstrapErrorSurfaceMessage": {
     "description": "The release-build error surface carina's shell renders in place of a widget that failed to build"
   },
+  "catalogAddSourceAction": "Add",
+  "@catalogAddSourceAction": {
+    "description": "Button that saves the address typed into the add-source dialog"
+  },
+  "catalogAddSourceHint": "Address",
+  "@catalogAddSourceHint": {
+    "description": "Placeholder of the field a new source's address is typed into"
+  },
+  "catalogAddSourceTitle": "Add Catalog",
+  "@catalogAddSourceTitle": {
+    "description": "Title of the dialog that saves a new source"
+  },
+  "catalogAddSourceUnreachable": "That address did not answer.",
+  "@catalogAddSourceUnreachable": {
+    "description": "Shown in the add-source dialog when the address typed in answered nothing a source implementation could read"
+  },
+  "catalogAxisAuthor": "Author",
+  "@catalogAxisAuthor": {
+    "description": "Chip naming the author grouping axis"
+  },
+  "catalogAxisLanguage": "Language",
+  "@catalogAxisLanguage": {
+    "description": "Chip naming the language grouping axis"
+  },
+  "catalogAxisSubject": "Subject",
+  "@catalogAxisSubject": {
+    "description": "Chip naming the subject grouping axis"
+  },
+  "catalogBackToFrontPage": "Back to the front page",
+  "@catalogBackToFrontPage": {
+    "description": "Button on an ending only a different address could clear"
+  },
+  "catalogCancelSearch": "Cancel search",
+  "@catalogCancelSearch": {
+    "description": "Tooltip of the control that leaves the header's search field"
+  },
+  "catalogClearSearch": "Clear Search",
+  "@catalogClearSearch": {
+    "description": "Button that leaves a search"
+  },
+  "catalogDropKind": "Drop the kind",
+  "@catalogDropKind": {
+    "description": "Button that clears the kind answer on the screen where both answers emptied the list"
+  },
+  "catalogDropLanguage": "Drop the language",
+  "@catalogDropLanguage": {
+    "description": "Button that clears the language answer on the screen where both answers emptied the list"
+  },
+  "catalogEmptyBothBody": "{source} has {kind}, and it has {language} items. It has none that are both.",
+  "@catalogEmptyBothBody": {
+    "description": "Body of the screen a source gives when both filter answers together empty the list",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "kind": {
+        "type": "String"
+      },
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogEmptyBothTitle": "No {kind} in {language}",
+  "@catalogEmptyBothTitle": {
+    "description": "Title of the screen a source gives when it holds each of the two things asked for and nothing that is both",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogErrorNetwork": "Check your connection and try again.",
+  "@catalogErrorNetwork": {
+    "description": "Ending for a request that never reached the source"
+  },
+  "catalogFailBusy": "{source} is busy right now.",
+  "@catalogFailBusy": {
+    "description": "Ending for a request the source refused because it is overloaded",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogFailGone": "{source} no longer has {what}.",
+  "@catalogFailGone": {
+    "description": "Ending for a request whose address the source no longer serves",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogFailRefused": "{source} would not open {what}.",
+  "@catalogFailRefused": {
+    "description": "Ending for a request the source refused outright",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogFailSignIn": "{source} asks for a sign-in this app cannot give yet.",
+  "@catalogFailSignIn": {
+    "description": "Ending for a request the source answered with an authentication demand",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogFailUnreadable": "{host} answered with something this app could not read.",
+  "@catalogFailUnreadable": {
+    "description": "Ending for a response whose body the app's own source implementation could not parse",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogFrontPage": "the front page",
+  "@catalogFrontPage": {
+    "description": "What a failure sentence calls the level that failed when the source's own front page is the one that would not open"
+  },
+  "catalogGroupEverythingElse": "Everything else",
+  "@catalogGroupEverythingElse": {
+    "description": "Heading of the group holding the rows that carry no value for the chosen axis"
+  },
+  "catalogGroupedBy": "{count, plural, =1{The item on this screen, by {axis}} other{The {count} items on this screen, by {axis}}}",
+  "@catalogGroupedBy": {
+    "description": "Line above a flat list the app grouped itself, naming how many rows and which axis",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "axis": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogLevelEmpty": "{crumb} is empty.",
+  "@catalogLevelEmpty": {
+    "description": "Shown when a level the source served holds no rows at all",
+    "placeholders": {
+      "crumb": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogMoreFromSource": "More from this catalog",
+  "@catalogMoreFromSource": {
+    "description": "Heading of the item page section holding the related links the source published"
+  },
+  "catalogMoreInformation": "More information",
+  "@catalogMoreInformation": {
+    "description": "Heading of the item page section holding what the source filed around its summary"
+  },
+  "catalogNothingToAcquire": "No download formats available",
+  "@catalogNothingToAcquire": {
+    "description": "Shown on an item page the source published no acquisition link for"
+  },
+  "catalogNothingToShow": "{source} published nothing to show.",
+  "@catalogNothingToShow": {
+    "description": "Shown when a source's front page carries neither ways in nor rows",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogOtherFormats": "Other formats",
+  "@catalogOtherFormats": {
+    "description": "Heading of the item page section holding the acquisition links the primary button does not take"
+  },
+  "catalogPickerHeaderAppAnswers": "This app narrows the items on this screen. The rest of the catalog is unchanged.",
+  "@catalogPickerHeaderAppAnswers": {
+    "description": "First line of a filter picker whose question the source cannot answer, so the app narrows the rows on screen"
+  },
+  "catalogPickerHeaderSourceAnswers": "{source} answers this itself, so the whole catalog is narrowed.",
+  "@catalogPickerHeaderSourceAnswers": {
+    "description": "First line of a filter picker whose question the source answers through its own query token",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogPillAnyKind": "Anything",
+  "@catalogPillAnyKind": {
+    "description": "The kind pill while the question is unanswered, and the label of the tap that drops the answer"
+  },
+  "catalogPillAnyLanguage": "Any language",
+  "@catalogPillAnyLanguage": {
+    "description": "The language pill while the question is unanswered, and the label of the tap that drops the answer"
+  },
+  "catalogPillKindAnswer": "Kind · {kind}",
+  "@catalogPillKindAnswer": {
+    "description": "The kind pill carrying its answer, which is the app's own word for that kind",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogPillLanguageAnswer": "Language · {language}",
+  "@catalogPillLanguageAnswer": {
+    "description": "The language pill carrying its answer",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogRemoveSource": "Remove",
+  "@catalogRemoveSource": {
+    "description": "Label of the control that takes a saved source off the list"
+  },
+  "catalogResultsFor": "Results for “{query}”",
+  "@catalogResultsFor": {
+    "description": "Line above the answer to a search the reader typed",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogRowNotAnswering": "{host} · not answering today",
+  "@catalogRowNotAnswering": {
+    "description": "Subtitle of a saved source that did not answer when it was probed",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogSearchHint": "Search this catalog",
+  "@catalogSearchHint": {
+    "description": "Placeholder of the search field drawn where a source published a search service"
+  },
+  "catalogSearchNothingFound": "Nothing in {source} matches “{query}”.",
+  "@catalogSearchNothingFound": {
+    "description": "Shown when a search the source answered returned no rows",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogSearchTooltip": "Search",
+  "@catalogSearchTooltip": {
+    "description": "Tooltip of the header control that opens the search field"
+  },
+  "catalogSourceAlreadySaved": "{source} is already in your list",
+  "@catalogSourceAlreadySaved": {
+    "description": "Shown in the add-source dialog when the address typed in is one the list already holds",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogStatusAppNarrowed": "{n, plural, one{{n} of the {total} on this screen} other{{n} of the {total} on this screen}}",
+  "@catalogStatusAppNarrowed": {
+    "description": "Half-line appended when the app, not the source, narrowed what is on screen",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogStatusCrumb": "{crumb} · {count}",
+  "@catalogStatusCrumb": {
+    "description": "Line above a level deeper than a way in: the level's own title and the count the source itself wrote",
+    "placeholders": {
+      "crumb": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogStatusSourceNarrowed": "{listKind, select, wayIn{{source}'s {language} items in {wayIn}} crumb{{crumb} · {language} only, from the catalog} search{{source} searched its {kind} for “{query}”} other{One language, one kind: this catalog says so itself.}}",
+  "@catalogStatusSourceNarrowed": {
+    "description": "Line above a list the source itself narrowed, by the kind of list it is; the 'other' branch is the line for a source that can narrow nothing",
+    "placeholders": {
+      "listKind": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      },
+      "language": {
+        "type": "String"
+      },
+      "wayIn": {
+        "type": "String"
+      },
+      "crumb": {
+        "type": "String"
+      },
+      "kind": {
+        "type": "String"
+      },
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogStatusWayIn": "{wayIn} · the catalog's own order",
+  "@catalogStatusWayIn": {
+    "description": "Line above a way in's list, naming the way in and saying the rows are in the order the source published them",
+    "placeholders": {
+      "wayIn": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogSwitcherTitle": "Catalogs",
+  "@catalogSwitcherTitle": {
+    "description": "Title of the list of saved sources, and the action the source's name announces"
+  },
+  "catalogTrailFrontPage": "{source} front page",
+  "@catalogTrailFrontPage": {
+    "description": "Announced for the trail's first crumb, which is a glyph on screen",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogTryAgain": "Try again",
+  "@catalogTryAgain": {
+    "description": "Button on an ending that repeating the same request could clear"
+  },
+  "catalogVisitWebsite": "Visit {source}",
+  "@catalogVisitWebsite": {
+    "description": "Row at the foot of an item page opening the page the source published for that item",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
   "collectionActionEdit": "Edit Details",
   "@collectionActionEdit": {
     "description": "Label of the collection context-menu row that opens an item's details for editing"
@@ -68,6 +428,10 @@
   "collectionSortTooltip": "Sort",
   "@collectionSortTooltip": {
     "description": "Tooltip on the collection app bar's button that opens the sort dimensions"
+  },
+  "commonCancel": "Cancel",
+  "@commonCancel": {
+    "description": "Label of a dialog action that abandons what it opened"
   },
   "commonDownloadFailedRetry": "Download failed. Double tap to retry.",
   "@commonDownloadFailedRetry": {

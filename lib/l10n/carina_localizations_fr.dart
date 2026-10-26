@@ -50,6 +50,230 @@ class CarinaLocalizationsFr extends CarinaLocalizations {
       'Une erreur s\'est produite. Veuillez réessayer.';
 
   @override
+  String get catalogAddSourceAction => 'Ajouter';
+
+  @override
+  String get catalogAddSourceHint => 'Adresse';
+
+  @override
+  String get catalogAddSourceTitle => 'Ajouter un catalogue';
+
+  @override
+  String get catalogAddSourceUnreachable => 'Cette adresse n’a pas répondu.';
+
+  @override
+  String get catalogAxisAuthor => 'Auteur';
+
+  @override
+  String get catalogAxisLanguage => 'Langue';
+
+  @override
+  String get catalogAxisSubject => 'Sujet';
+
+  @override
+  String get catalogBackToFrontPage => 'Retour à la page d\'accueil';
+
+  @override
+  String get catalogCancelSearch => 'Annuler la recherche';
+
+  @override
+  String get catalogClearSearch => 'Effacer la recherche';
+
+  @override
+  String get catalogDropKind => 'Retirer le type';
+
+  @override
+  String get catalogDropLanguage => 'Retirer la langue';
+
+  @override
+  String catalogEmptyBothBody(String source, String kind, String language) {
+    return '$source a $kind, et a des éléments en $language. Mais rien qui soit les deux à la fois.';
+  }
+
+  @override
+  String catalogEmptyBothTitle(String kind, String language) {
+    return 'Pas de $kind en $language';
+  }
+
+  @override
+  String get catalogErrorNetwork => 'Vérifiez votre connexion et réessayez.';
+
+  @override
+  String catalogFailBusy(String source) {
+    return '$source est très sollicité en ce moment.';
+  }
+
+  @override
+  String catalogFailGone(String source, String what) {
+    return '$source n\'a plus $what.';
+  }
+
+  @override
+  String catalogFailRefused(String source, String what) {
+    return '$source n\'a pas ouvert $what.';
+  }
+
+  @override
+  String catalogFailSignIn(String source) {
+    return '$source demande une connexion que cette application ne peut pas encore fournir.';
+  }
+
+  @override
+  String catalogFailUnreadable(String host) {
+    return '$host a répondu quelque chose que cette application n\'a pas pu lire.';
+  }
+
+  @override
+  String get catalogFrontPage => 'la page d\'accueil';
+
+  @override
+  String get catalogGroupEverythingElse => 'Tout le reste';
+
+  @override
+  String catalogGroupedBy(int count, String axis) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count éléments sur cet écran, par $axis',
+      one: '$count élément sur cet écran, par $axis',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogLevelEmpty(String crumb) {
+    return 'Il n\'y a rien dans $crumb.';
+  }
+
+  @override
+  String get catalogMoreFromSource => 'Plus dans ce catalogue';
+
+  @override
+  String get catalogMoreInformation => 'Plus d\'informations';
+
+  @override
+  String get catalogNothingToAcquire =>
+      'Aucun format de téléchargement disponible';
+
+  @override
+  String catalogNothingToShow(String source) {
+    return '$source n\'a rien publié à afficher.';
+  }
+
+  @override
+  String get catalogOtherFormats => 'Autres formats';
+
+  @override
+  String get catalogPickerHeaderAppAnswers =>
+      'Cette application filtre les éléments de cet écran. Le reste du catalogue ne change pas.';
+
+  @override
+  String catalogPickerHeaderSourceAnswers(String source) {
+    return '$source y répond lui-même : c\'est tout le catalogue qui est filtré.';
+  }
+
+  @override
+  String get catalogPillAnyKind => 'Tout';
+
+  @override
+  String get catalogPillAnyLanguage => 'Toutes les langues';
+
+  @override
+  String catalogPillKindAnswer(String kind) {
+    return 'Type · $kind';
+  }
+
+  @override
+  String catalogPillLanguageAnswer(String language) {
+    return 'Langue · $language';
+  }
+
+  @override
+  String get catalogRemoveSource => 'Retirer';
+
+  @override
+  String catalogResultsFor(String query) {
+    return 'Résultats pour « $query »';
+  }
+
+  @override
+  String catalogRowNotAnswering(String host) {
+    return '$host · ne répond pas aujourd’hui';
+  }
+
+  @override
+  String get catalogSearchHint => 'Rechercher dans ce catalogue';
+
+  @override
+  String catalogSearchNothingFound(String source, String query) {
+    return 'Rien dans $source ne correspond à « $query ».';
+  }
+
+  @override
+  String get catalogSearchTooltip => 'Rechercher';
+
+  @override
+  String catalogSourceAlreadySaved(String source) {
+    return '$source est déjà dans votre liste';
+  }
+
+  @override
+  String catalogStatusAppNarrowed(int n, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n sur $total à l\'écran',
+      one: '$n sur $total à l\'écran',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogStatusCrumb(String crumb, String count) {
+    return '$crumb · $count';
+  }
+
+  @override
+  String catalogStatusSourceNarrowed(
+    String listKind,
+    String source,
+    String language,
+    String wayIn,
+    String crumb,
+    String kind,
+    String query,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(listKind, {
+      'wayIn': 'éléments en $language de $source dans $wayIn',
+      'crumb': '$crumb · uniquement en $language, d\'après le catalogue',
+      'search': '$source a cherché « $query » dans ses $kind',
+      'other': 'Une langue, un type de fichier : le catalogue le dit lui-même.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String catalogStatusWayIn(String wayIn) {
+    return '$wayIn · l\'ordre du catalogue lui-même';
+  }
+
+  @override
+  String get catalogSwitcherTitle => 'Catalogues';
+
+  @override
+  String catalogTrailFrontPage(String source) {
+    return 'Page d\'accueil de $source';
+  }
+
+  @override
+  String get catalogTryAgain => 'Réessayer';
+
+  @override
+  String catalogVisitWebsite(String source) {
+    return 'Visiter $source';
+  }
+
+  @override
   String get collectionActionEdit => 'Modifier les détails';
 
   @override
@@ -66,6 +290,9 @@ class CarinaLocalizationsFr extends CarinaLocalizations {
 
   @override
   String get collectionSortTooltip => 'Trier';
+
+  @override
+  String get commonCancel => 'Annuler';
 
   @override
   String get commonDownloadFailedRetry =>

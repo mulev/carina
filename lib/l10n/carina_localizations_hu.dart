@@ -50,6 +50,230 @@ class CarinaLocalizationsHu extends CarinaLocalizations {
       'Valami hiba történt. Kérjük, próbáld újra.';
 
   @override
+  String get catalogAddSourceAction => 'Hozzáadás';
+
+  @override
+  String get catalogAddSourceHint => 'Cím';
+
+  @override
+  String get catalogAddSourceTitle => 'Katalógus hozzáadása';
+
+  @override
+  String get catalogAddSourceUnreachable => 'Ez a cím nem válaszolt.';
+
+  @override
+  String get catalogAxisAuthor => 'Szerző';
+
+  @override
+  String get catalogAxisLanguage => 'Nyelv';
+
+  @override
+  String get catalogAxisSubject => 'Téma';
+
+  @override
+  String get catalogBackToFrontPage => 'Vissza a nyitóoldalra';
+
+  @override
+  String get catalogCancelSearch => 'Keresés megszakítása';
+
+  @override
+  String get catalogClearSearch => 'Keresés törlése';
+
+  @override
+  String get catalogDropKind => 'Típus törlése';
+
+  @override
+  String get catalogDropLanguage => 'Nyelv törlése';
+
+  @override
+  String catalogEmptyBothBody(String source, String kind, String language) {
+    return 'A(z) $source kínál $kind és $language nyelvű elemeket is. De olyat nem, ami mindkettő.';
+  }
+
+  @override
+  String catalogEmptyBothTitle(String kind, String language) {
+    return 'Nincs $kind $language nyelven';
+  }
+
+  @override
+  String get catalogErrorNetwork =>
+      'Ellenőrizze a kapcsolatot, és próbálja újra.';
+
+  @override
+  String catalogFailBusy(String source) {
+    return 'A(z) $source éppen elfoglalt.';
+  }
+
+  @override
+  String catalogFailGone(String source, String what) {
+    return 'A(z) $source már nem kínálja ezt: $what';
+  }
+
+  @override
+  String catalogFailRefused(String source, String what) {
+    return 'A(z) $source nem nyitotta meg ezt: $what';
+  }
+
+  @override
+  String catalogFailSignIn(String source) {
+    return 'A(z) $source bejelentkezést kér, amit ez az alkalmazás még nem tud megadni.';
+  }
+
+  @override
+  String catalogFailUnreadable(String host) {
+    return 'A(z) $host olyasmit válaszolt, amit ez az alkalmazás nem tudott elolvasni.';
+  }
+
+  @override
+  String get catalogFrontPage => 'a nyitóoldal';
+
+  @override
+  String get catalogGroupEverythingElse => 'Minden más';
+
+  @override
+  String catalogGroupedBy(int count, String axis) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count elem ezen a képernyőn, $axis szerint',
+      one: '$count elem ezen a képernyőn, $axis szerint',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogLevelEmpty(String crumb) {
+    return 'A(z) $crumb üres.';
+  }
+
+  @override
+  String get catalogMoreFromSource => 'Több ebből a katalógusból';
+
+  @override
+  String get catalogMoreInformation => 'További adatok';
+
+  @override
+  String get catalogNothingToAcquire => 'Nincs elérhető letöltési formátum';
+
+  @override
+  String catalogNothingToShow(String source) {
+    return 'A(z) $source nem tett közzé megjeleníthetőt.';
+  }
+
+  @override
+  String get catalogOtherFormats => 'Más formátumok';
+
+  @override
+  String get catalogPickerHeaderAppAnswers =>
+      'Ez az alkalmazás csak ezen a képernyőn szűkíti az elemeket. A katalógus többi része változatlan.';
+
+  @override
+  String catalogPickerHeaderSourceAnswers(String source) {
+    return 'Erre maga a(z) $source válaszol, így az egész katalógus szűkül.';
+  }
+
+  @override
+  String get catalogPillAnyKind => 'Bármi';
+
+  @override
+  String get catalogPillAnyLanguage => 'Bármely nyelv';
+
+  @override
+  String catalogPillKindAnswer(String kind) {
+    return 'Típus · $kind';
+  }
+
+  @override
+  String catalogPillLanguageAnswer(String language) {
+    return 'Nyelv · $language';
+  }
+
+  @override
+  String get catalogRemoveSource => 'Eltávolítás';
+
+  @override
+  String catalogResultsFor(String query) {
+    return 'Találatok: „$query”';
+  }
+
+  @override
+  String catalogRowNotAnswering(String host) {
+    return '$host · ma nem válaszol';
+  }
+
+  @override
+  String get catalogSearchHint => 'Keresés ebben a katalógusban';
+
+  @override
+  String catalogSearchNothingFound(String source, String query) {
+    return 'A(z) $source katalógusban semmi sem felel meg a(z) „$query” kifejezésnek.';
+  }
+
+  @override
+  String get catalogSearchTooltip => 'Keresés';
+
+  @override
+  String catalogSourceAlreadySaved(String source) {
+    return '$source már szerepel a listájában';
+  }
+
+  @override
+  String catalogStatusAppNarrowed(int n, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n / $total ezen a képernyőn',
+      one: '$n / $total ezen a képernyőn',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogStatusCrumb(String crumb, String count) {
+    return '$crumb · $count';
+  }
+
+  @override
+  String catalogStatusSourceNarrowed(
+    String listKind,
+    String source,
+    String language,
+    String wayIn,
+    String crumb,
+    String kind,
+    String query,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(listKind, {
+      'wayIn': '$language nyelvű elemek a(z) $source katalógusból, $wayIn',
+      'crumb': '$crumb · a katalógus szerint csak $language nyelven',
+      'search': 'A(z) $source a(z) „$query” kifejezést kereste a $kind között',
+      'other': 'Egy nyelv, egy fájltípus: ezt maga a katalógus mondja.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String catalogStatusWayIn(String wayIn) {
+    return '$wayIn · a katalógus saját sorrendje';
+  }
+
+  @override
+  String get catalogSwitcherTitle => 'Katalógusok';
+
+  @override
+  String catalogTrailFrontPage(String source) {
+    return '$source kezdőlapja';
+  }
+
+  @override
+  String get catalogTryAgain => 'Újra';
+
+  @override
+  String catalogVisitWebsite(String source) {
+    return '$source megnyitása';
+  }
+
+  @override
   String get collectionActionEdit => 'Részletek szerkesztése';
 
   @override
@@ -66,6 +290,9 @@ class CarinaLocalizationsHu extends CarinaLocalizations {
 
   @override
   String get collectionSortTooltip => 'Rendezés';
+
+  @override
+  String get commonCancel => 'Mégse';
 
   @override
   String get commonDownloadFailedRetry =>

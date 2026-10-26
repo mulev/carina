@@ -50,6 +50,230 @@ class CarinaLocalizationsMk extends CarinaLocalizations {
       'Нешто тргна наопаку. Ве молиме обидете се повторно.';
 
   @override
+  String get catalogAddSourceAction => 'Додај';
+
+  @override
+  String get catalogAddSourceHint => 'Адреса';
+
+  @override
+  String get catalogAddSourceTitle => 'Додај каталог';
+
+  @override
+  String get catalogAddSourceUnreachable => 'Таа адреса не одговори.';
+
+  @override
+  String get catalogAxisAuthor => 'Автор';
+
+  @override
+  String get catalogAxisLanguage => 'Јазик';
+
+  @override
+  String get catalogAxisSubject => 'Тема';
+
+  @override
+  String get catalogBackToFrontPage => 'Назад на почетната страница';
+
+  @override
+  String get catalogCancelSearch => 'Откажи пребарување';
+
+  @override
+  String get catalogClearSearch => 'Избриши пребарување';
+
+  @override
+  String get catalogDropKind => 'Отстрани го видот';
+
+  @override
+  String get catalogDropLanguage => 'Отстрани го јазикот';
+
+  @override
+  String catalogEmptyBothBody(String source, String kind, String language) {
+    return '$source има $kind и има ставки на $language. Но ништо што е и двете.';
+  }
+
+  @override
+  String catalogEmptyBothTitle(String kind, String language) {
+    return 'Нема $kind на $language';
+  }
+
+  @override
+  String get catalogErrorNetwork =>
+      'Проверете ја врската и обидете се повторно.';
+
+  @override
+  String catalogFailBusy(String source) {
+    return '$source е зафатен во моментов.';
+  }
+
+  @override
+  String catalogFailGone(String source, String what) {
+    return '$source повеќе нема $what.';
+  }
+
+  @override
+  String catalogFailRefused(String source, String what) {
+    return '$source не отвори $what.';
+  }
+
+  @override
+  String catalogFailSignIn(String source) {
+    return '$source бара најава што оваа апликација сè уште не може да ја даде.';
+  }
+
+  @override
+  String catalogFailUnreadable(String host) {
+    return '$host одговори со нешто што оваа апликација не можеше да го прочита.';
+  }
+
+  @override
+  String get catalogFrontPage => 'почетната страница';
+
+  @override
+  String get catalogGroupEverythingElse => 'Сè останато';
+
+  @override
+  String catalogGroupedBy(int count, String axis) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ставки на овој екран, по $axis',
+      one: '$count ставка на овој екран, по $axis',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogLevelEmpty(String crumb) {
+    return 'Во $crumb нема ништо.';
+  }
+
+  @override
+  String get catalogMoreFromSource => 'Повеќе од овој каталог';
+
+  @override
+  String get catalogMoreInformation => 'Повеќе информации';
+
+  @override
+  String get catalogNothingToAcquire => 'Нема достапни формати за преземање';
+
+  @override
+  String catalogNothingToShow(String source) {
+    return '$source не објави ништо за прикажување.';
+  }
+
+  @override
+  String get catalogOtherFormats => 'Други формати';
+
+  @override
+  String get catalogPickerHeaderAppAnswers =>
+      'Оваа апликација ги стеснува ставките само на овој екран. Остатокот од каталогот останува ист.';
+
+  @override
+  String catalogPickerHeaderSourceAnswers(String source) {
+    return '$source одговара на ова сам, па се стеснува целиот каталог.';
+  }
+
+  @override
+  String get catalogPillAnyKind => 'Сè';
+
+  @override
+  String get catalogPillAnyLanguage => 'Сите јазици';
+
+  @override
+  String catalogPillKindAnswer(String kind) {
+    return 'Вид · $kind';
+  }
+
+  @override
+  String catalogPillLanguageAnswer(String language) {
+    return 'Јазик · $language';
+  }
+
+  @override
+  String get catalogRemoveSource => 'Отстрани';
+
+  @override
+  String catalogResultsFor(String query) {
+    return 'Резултати за „$query“';
+  }
+
+  @override
+  String catalogRowNotAnswering(String host) {
+    return '$host · денес не одговара';
+  }
+
+  @override
+  String get catalogSearchHint => 'Пребарај во овој каталог';
+
+  @override
+  String catalogSearchNothingFound(String source, String query) {
+    return 'Во $source нема ништо што одговара на „$query“.';
+  }
+
+  @override
+  String get catalogSearchTooltip => 'Пребарај';
+
+  @override
+  String catalogSourceAlreadySaved(String source) {
+    return '$source веќе е на вашата листа';
+  }
+
+  @override
+  String catalogStatusAppNarrowed(int n, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n од $total на овој екран',
+      one: '$n од $total на овој екран',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogStatusCrumb(String crumb, String count) {
+    return '$crumb · $count';
+  }
+
+  @override
+  String catalogStatusSourceNarrowed(
+    String listKind,
+    String source,
+    String language,
+    String wayIn,
+    String crumb,
+    String kind,
+    String query,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(listKind, {
+      'wayIn': 'ставки на $language од $source во $wayIn',
+      'crumb': '$crumb · само на $language, според каталогот',
+      'search': '$source пребара „$query“ во своите $kind',
+      'other': 'Еден јазик, еден тип датотека: така вели самиот каталог.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String catalogStatusWayIn(String wayIn) {
+    return '$wayIn · редоследот на самиот каталог';
+  }
+
+  @override
+  String get catalogSwitcherTitle => 'Каталози';
+
+  @override
+  String catalogTrailFrontPage(String source) {
+    return 'Почетна страница на $source';
+  }
+
+  @override
+  String get catalogTryAgain => 'Обиди се повторно';
+
+  @override
+  String catalogVisitWebsite(String source) {
+    return 'Посети $source';
+  }
+
+  @override
   String get collectionActionEdit => 'Измени детали';
 
   @override
@@ -66,6 +290,9 @@ class CarinaLocalizationsMk extends CarinaLocalizations {
 
   @override
   String get collectionSortTooltip => 'Подреди';
+
+  @override
+  String get commonCancel => 'Откажи';
 
   @override
   String get commonDownloadFailedRetry =>

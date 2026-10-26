@@ -43,6 +43,226 @@ class CarinaLocalizationsZh extends CarinaLocalizations {
   String get bootstrapErrorSurfaceMessage => '出现了问题，请重试。';
 
   @override
+  String get catalogAddSourceAction => '添加';
+
+  @override
+  String get catalogAddSourceHint => '地址';
+
+  @override
+  String get catalogAddSourceTitle => '添加目录';
+
+  @override
+  String get catalogAddSourceUnreachable => '该地址没有响应。';
+
+  @override
+  String get catalogAxisAuthor => '作者';
+
+  @override
+  String get catalogAxisLanguage => '语言';
+
+  @override
+  String get catalogAxisSubject => '主题';
+
+  @override
+  String get catalogBackToFrontPage => '返回首页';
+
+  @override
+  String get catalogCancelSearch => '取消搜索';
+
+  @override
+  String get catalogClearSearch => '清除搜索';
+
+  @override
+  String get catalogDropKind => '取消类型';
+
+  @override
+  String get catalogDropLanguage => '取消语言';
+
+  @override
+  String catalogEmptyBothBody(String source, String kind, String language) {
+    return '$source 有$kind，也有$language的书，但没有两者兼具的。';
+  }
+
+  @override
+  String catalogEmptyBothTitle(String kind, String language) {
+    return '没有$language的$kind';
+  }
+
+  @override
+  String get catalogErrorNetwork => '请检查网络连接后重试。';
+
+  @override
+  String catalogFailBusy(String source) {
+    return '$source 现在很忙。';
+  }
+
+  @override
+  String catalogFailGone(String source, String what) {
+    return '$source 上已经没有$what了。';
+  }
+
+  @override
+  String catalogFailRefused(String source, String what) {
+    return '$source 没有打开$what。';
+  }
+
+  @override
+  String catalogFailSignIn(String source) {
+    return '$source 要求登录，此应用暂时还不支持。';
+  }
+
+  @override
+  String catalogFailUnreadable(String host) {
+    return '$host 的回应此应用无法读取。';
+  }
+
+  @override
+  String get catalogFrontPage => '首页';
+
+  @override
+  String get catalogGroupEverythingElse => '其他';
+
+  @override
+  String catalogGroupedBy(int count, String axis) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '本屏幕的 $count 个项目，按$axis分组',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogLevelEmpty(String crumb) {
+    return '$crumb 中没有内容。';
+  }
+
+  @override
+  String get catalogMoreFromSource => '此书目中的更多内容';
+
+  @override
+  String get catalogMoreInformation => '更多信息';
+
+  @override
+  String get catalogNothingToAcquire => '没有可用的下载格式';
+
+  @override
+  String catalogNothingToShow(String source) {
+    return '$source没有发布可显示的内容。';
+  }
+
+  @override
+  String get catalogOtherFormats => '其他格式';
+
+  @override
+  String get catalogPickerHeaderAppAnswers => '此应用只筛选本页的项目，书目的其余部分不变。';
+
+  @override
+  String catalogPickerHeaderSourceAnswers(String source) {
+    return '$source 自己处理这个条件，因此整个书目都会被筛选。';
+  }
+
+  @override
+  String get catalogPillAnyKind => '全部';
+
+  @override
+  String get catalogPillAnyLanguage => '所有语言';
+
+  @override
+  String catalogPillKindAnswer(String kind) {
+    return '类型 · $kind';
+  }
+
+  @override
+  String catalogPillLanguageAnswer(String language) {
+    return '语言 · $language';
+  }
+
+  @override
+  String get catalogRemoveSource => '移除';
+
+  @override
+  String catalogResultsFor(String query) {
+    return '“$query”的搜索结果';
+  }
+
+  @override
+  String catalogRowNotAnswering(String host) {
+    return '$host · 今天没有响应';
+  }
+
+  @override
+  String get catalogSearchHint => '搜索此目录';
+
+  @override
+  String catalogSearchNothingFound(String source, String query) {
+    return '$source中没有与“$query”匹配的内容。';
+  }
+
+  @override
+  String get catalogSearchTooltip => '搜索';
+
+  @override
+  String catalogSourceAlreadySaved(String source) {
+    return '$source 已在您的列表中';
+  }
+
+  @override
+  String catalogStatusAppNarrowed(int n, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '本屏显示 $total 项中的 $n 项',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogStatusCrumb(String crumb, String count) {
+    return '$crumb·$count';
+  }
+
+  @override
+  String catalogStatusSourceNarrowed(
+    String listKind,
+    String source,
+    String language,
+    String wayIn,
+    String crumb,
+    String kind,
+    String query,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(listKind, {
+      'wayIn': '$source中$language项目：$wayIn',
+      'crumb': '$crumb·据目录，仅$language',
+      'search': '$source在$kind中搜索了“$query”',
+      'other': '一种语言、一种文件类型：目录自己这么说。',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String catalogStatusWayIn(String wayIn) {
+    return '$wayIn·目录自己的排序';
+  }
+
+  @override
+  String get catalogSwitcherTitle => '书库';
+
+  @override
+  String catalogTrailFrontPage(String source) {
+    return '$source 首页';
+  }
+
+  @override
+  String get catalogTryAgain => '重试';
+
+  @override
+  String catalogVisitWebsite(String source) {
+    return '访问 $source';
+  }
+
+  @override
   String get collectionActionEdit => '编辑详情';
 
   @override
@@ -59,6 +279,9 @@ class CarinaLocalizationsZh extends CarinaLocalizations {
 
   @override
   String get collectionSortTooltip => '排序';
+
+  @override
+  String get commonCancel => '取消';
 
   @override
   String get commonDownloadFailedRetry => '下载失败。双击以重试。';
@@ -116,6 +339,226 @@ class CarinaLocalizationsZhTw extends CarinaLocalizationsZh {
   String get bootstrapErrorSurfaceMessage => '發生了問題，請重試。';
 
   @override
+  String get catalogAddSourceAction => '新增';
+
+  @override
+  String get catalogAddSourceHint => '位址';
+
+  @override
+  String get catalogAddSourceTitle => '新增目錄';
+
+  @override
+  String get catalogAddSourceUnreachable => '該位址沒有回應。';
+
+  @override
+  String get catalogAxisAuthor => '作者';
+
+  @override
+  String get catalogAxisLanguage => '語言';
+
+  @override
+  String get catalogAxisSubject => '主題';
+
+  @override
+  String get catalogBackToFrontPage => '返回首頁';
+
+  @override
+  String get catalogCancelSearch => '取消搜尋';
+
+  @override
+  String get catalogClearSearch => '清除搜尋';
+
+  @override
+  String get catalogDropKind => '清除類型';
+
+  @override
+  String get catalogDropLanguage => '清除語言';
+
+  @override
+  String catalogEmptyBothBody(String source, String kind, String language) {
+    return '$source 有$kind，也有$language的書，但沒有同時符合兩者的。';
+  }
+
+  @override
+  String catalogEmptyBothTitle(String kind, String language) {
+    return '找不到$language的$kind';
+  }
+
+  @override
+  String get catalogErrorNetwork => '請檢查網路連線後重試。';
+
+  @override
+  String catalogFailBusy(String source) {
+    return '$source 目前忙碌中。';
+  }
+
+  @override
+  String catalogFailGone(String source, String what) {
+    return '$source 已經沒有$what了。';
+  }
+
+  @override
+  String catalogFailRefused(String source, String what) {
+    return '$source 沒有開啟$what。';
+  }
+
+  @override
+  String catalogFailSignIn(String source) {
+    return '$source 要求登入，此應用程式目前還無法提供。';
+  }
+
+  @override
+  String catalogFailUnreadable(String host) {
+    return '$host 的回應此應用程式無法讀取。';
+  }
+
+  @override
+  String get catalogFrontPage => '首頁';
+
+  @override
+  String get catalogGroupEverythingElse => '其他';
+
+  @override
+  String catalogGroupedBy(int count, String axis) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '本畫面的 $count 個項目，依$axis分組',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogLevelEmpty(String crumb) {
+    return '$crumb 裡沒有任何內容。';
+  }
+
+  @override
+  String get catalogMoreFromSource => '此書目中的更多內容';
+
+  @override
+  String get catalogMoreInformation => '更多資訊';
+
+  @override
+  String get catalogNothingToAcquire => '沒有可用的下載格式';
+
+  @override
+  String catalogNothingToShow(String source) {
+    return '$source沒有發布可顯示的內容。';
+  }
+
+  @override
+  String get catalogOtherFormats => '其他格式';
+
+  @override
+  String get catalogPickerHeaderAppAnswers => '此應用程式只篩選本畫面的項目，書目的其他部分不變。';
+
+  @override
+  String catalogPickerHeaderSourceAnswers(String source) {
+    return '$source 會自行處理這個條件，因此整個書目都會篩選。';
+  }
+
+  @override
+  String get catalogPillAnyKind => '全部';
+
+  @override
+  String get catalogPillAnyLanguage => '所有語言';
+
+  @override
+  String catalogPillKindAnswer(String kind) {
+    return '類型 · $kind';
+  }
+
+  @override
+  String catalogPillLanguageAnswer(String language) {
+    return '語言 · $language';
+  }
+
+  @override
+  String get catalogRemoveSource => '移除';
+
+  @override
+  String catalogResultsFor(String query) {
+    return '「$query」的搜尋結果';
+  }
+
+  @override
+  String catalogRowNotAnswering(String host) {
+    return '$host · 今天沒有回應';
+  }
+
+  @override
+  String get catalogSearchHint => '搜尋此目錄';
+
+  @override
+  String catalogSearchNothingFound(String source, String query) {
+    return '$source中沒有與「$query」相符的內容。';
+  }
+
+  @override
+  String get catalogSearchTooltip => '搜尋';
+
+  @override
+  String catalogSourceAlreadySaved(String source) {
+    return '$source 已在您的清單中';
+  }
+
+  @override
+  String catalogStatusAppNarrowed(int n, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '本畫面顯示 $total 項中的 $n 項',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogStatusCrumb(String crumb, String count) {
+    return '$crumb·$count';
+  }
+
+  @override
+  String catalogStatusSourceNarrowed(
+    String listKind,
+    String source,
+    String language,
+    String wayIn,
+    String crumb,
+    String kind,
+    String query,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(listKind, {
+      'wayIn': '$source的$language項目：$wayIn',
+      'crumb': '$crumb·根據目錄，僅限$language',
+      'search': '$source在$kind中搜尋了「$query」',
+      'other': '一種語言、一種檔案類型：目錄自己這麼說。',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String catalogStatusWayIn(String wayIn) {
+    return '$wayIn·目錄本身的排序';
+  }
+
+  @override
+  String get catalogSwitcherTitle => '書庫';
+
+  @override
+  String catalogTrailFrontPage(String source) {
+    return '$source 首頁';
+  }
+
+  @override
+  String get catalogTryAgain => '重試';
+
+  @override
+  String catalogVisitWebsite(String source) {
+    return '前往 $source';
+  }
+
+  @override
   String get collectionActionEdit => '編輯詳情';
 
   @override
@@ -132,6 +575,9 @@ class CarinaLocalizationsZhTw extends CarinaLocalizationsZh {
 
   @override
   String get collectionSortTooltip => '排序';
+
+  @override
+  String get commonCancel => '取消';
 
   @override
   String get commonDownloadFailedRetry => '下載失敗。點兩下以重試。';

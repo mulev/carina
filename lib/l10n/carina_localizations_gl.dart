@@ -50,6 +50,230 @@ class CarinaLocalizationsGl extends CarinaLocalizations {
       'Algo foi mal. Por favor, téntao de novo.';
 
   @override
+  String get catalogAddSourceAction => 'Engadir';
+
+  @override
+  String get catalogAddSourceHint => 'Enderezo';
+
+  @override
+  String get catalogAddSourceTitle => 'Engadir catálogo';
+
+  @override
+  String get catalogAddSourceUnreachable => 'Ese enderezo non respondeu.';
+
+  @override
+  String get catalogAxisAuthor => 'Autoría';
+
+  @override
+  String get catalogAxisLanguage => 'Idioma';
+
+  @override
+  String get catalogAxisSubject => 'Tema';
+
+  @override
+  String get catalogBackToFrontPage => 'Volver á páxina de inicio';
+
+  @override
+  String get catalogCancelSearch => 'Cancelar busca';
+
+  @override
+  String get catalogClearSearch => 'Borrar busca';
+
+  @override
+  String get catalogDropKind => 'Quitar o tipo';
+
+  @override
+  String get catalogDropLanguage => 'Quitar o idioma';
+
+  @override
+  String catalogEmptyBothBody(String source, String kind, String language) {
+    return '$source ten $kind e ten elementos en $language. Pero nada que sexa as dúas cousas.';
+  }
+
+  @override
+  String catalogEmptyBothTitle(String kind, String language) {
+    return 'Non hai $kind en $language';
+  }
+
+  @override
+  String get catalogErrorNetwork => 'Comproba a túa conexión e téntao de novo.';
+
+  @override
+  String catalogFailBusy(String source) {
+    return '$source está ocupado agora mesmo.';
+  }
+
+  @override
+  String catalogFailGone(String source, String what) {
+    return '$source xa non ten $what.';
+  }
+
+  @override
+  String catalogFailRefused(String source, String what) {
+    return '$source non abriu $what.';
+  }
+
+  @override
+  String catalogFailSignIn(String source) {
+    return '$source pide un inicio de sesión que esta aplicación aínda non pode dar.';
+  }
+
+  @override
+  String catalogFailUnreadable(String host) {
+    return '$host respondeu con algo que esta aplicación non puido ler.';
+  }
+
+  @override
+  String get catalogFrontPage => 'a páxina de inicio';
+
+  @override
+  String get catalogGroupEverythingElse => 'Todo o demais';
+
+  @override
+  String catalogGroupedBy(int count, String axis) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count elementos nesta pantalla, por $axis',
+      one: '$count elemento nesta pantalla, por $axis',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogLevelEmpty(String crumb) {
+    return 'Non hai nada en $crumb.';
+  }
+
+  @override
+  String get catalogMoreFromSource => 'Máis deste catálogo';
+
+  @override
+  String get catalogMoreInformation => 'Máis información';
+
+  @override
+  String get catalogNothingToAcquire =>
+      'Non hai formatos de descarga dispoñibles';
+
+  @override
+  String catalogNothingToShow(String source) {
+    return '$source non publicou nada que amosar.';
+  }
+
+  @override
+  String get catalogOtherFormats => 'Outros formatos';
+
+  @override
+  String get catalogPickerHeaderAppAnswers =>
+      'Esta aplicación filtra os elementos desta pantalla. O resto do catálogo non cambia.';
+
+  @override
+  String catalogPickerHeaderSourceAnswers(String source) {
+    return '$source responde a isto por si mesmo, así que se filtra todo o catálogo.';
+  }
+
+  @override
+  String get catalogPillAnyKind => 'Calquera cousa';
+
+  @override
+  String get catalogPillAnyLanguage => 'Calquera idioma';
+
+  @override
+  String catalogPillKindAnswer(String kind) {
+    return 'Tipo · $kind';
+  }
+
+  @override
+  String catalogPillLanguageAnswer(String language) {
+    return 'Idioma · $language';
+  }
+
+  @override
+  String get catalogRemoveSource => 'Quitar';
+
+  @override
+  String catalogResultsFor(String query) {
+    return 'Resultados para «$query»';
+  }
+
+  @override
+  String catalogRowNotAnswering(String host) {
+    return '$host · hoxe non responde';
+  }
+
+  @override
+  String get catalogSearchHint => 'Buscar neste catálogo';
+
+  @override
+  String catalogSearchNothingFound(String source, String query) {
+    return 'En $source non hai nada que coincida con «$query».';
+  }
+
+  @override
+  String get catalogSearchTooltip => 'Buscar';
+
+  @override
+  String catalogSourceAlreadySaved(String source) {
+    return '$source xa está na túa lista';
+  }
+
+  @override
+  String catalogStatusAppNarrowed(int n, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n de $total nesta pantalla',
+      one: '$n de $total nesta pantalla',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogStatusCrumb(String crumb, String count) {
+    return '$crumb · $count';
+  }
+
+  @override
+  String catalogStatusSourceNarrowed(
+    String listKind,
+    String source,
+    String language,
+    String wayIn,
+    String crumb,
+    String kind,
+    String query,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(listKind, {
+      'wayIn': 'elementos en $language de $source en $wayIn',
+      'crumb': '$crumb · só en $language, segundo o catálogo',
+      'search': '$source buscou «$query» nos seus $kind',
+      'other': 'Unha lingua, un tipo de ficheiro: dío o propio catálogo.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String catalogStatusWayIn(String wayIn) {
+    return '$wayIn · a orde do propio catálogo';
+  }
+
+  @override
+  String get catalogSwitcherTitle => 'Catálogos';
+
+  @override
+  String catalogTrailFrontPage(String source) {
+    return 'Páxina principal de $source';
+  }
+
+  @override
+  String get catalogTryAgain => 'Tentar de novo';
+
+  @override
+  String catalogVisitWebsite(String source) {
+    return 'Visitar $source';
+  }
+
+  @override
   String get collectionActionEdit => 'Editar detalles';
 
   @override
@@ -66,6 +290,9 @@ class CarinaLocalizationsGl extends CarinaLocalizations {
 
   @override
   String get collectionSortTooltip => 'Ordenar';
+
+  @override
+  String get commonCancel => 'Cancelar';
 
   @override
   String get commonDownloadFailedRetry =>

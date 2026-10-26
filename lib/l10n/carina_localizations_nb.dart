@@ -50,6 +50,230 @@ class CarinaLocalizationsNb extends CarinaLocalizations {
       'Noe gikk galt. Vennligst prøv igjen.';
 
   @override
+  String get catalogAddSourceAction => 'Legg til';
+
+  @override
+  String get catalogAddSourceHint => 'Adresse';
+
+  @override
+  String get catalogAddSourceTitle => 'Legg til katalog';
+
+  @override
+  String get catalogAddSourceUnreachable => 'Adressen svarte ikke.';
+
+  @override
+  String get catalogAxisAuthor => 'Forfatter';
+
+  @override
+  String get catalogAxisLanguage => 'Språk';
+
+  @override
+  String get catalogAxisSubject => 'Emne';
+
+  @override
+  String get catalogBackToFrontPage => 'Tilbake til forsiden';
+
+  @override
+  String get catalogCancelSearch => 'Avbryt søk';
+
+  @override
+  String get catalogClearSearch => 'Tøm søk';
+
+  @override
+  String get catalogDropKind => 'Fjern typen';
+
+  @override
+  String get catalogDropLanguage => 'Fjern språket';
+
+  @override
+  String catalogEmptyBothBody(String source, String kind, String language) {
+    return '$source har $kind, og den har elementer på $language. Men ingenting som er begge deler.';
+  }
+
+  @override
+  String catalogEmptyBothTitle(String kind, String language) {
+    return 'Ingen $kind på $language';
+  }
+
+  @override
+  String get catalogErrorNetwork => 'Sjekk tilkoblingen og prøv igjen.';
+
+  @override
+  String catalogFailBusy(String source) {
+    return '$source har det travelt akkurat nå.';
+  }
+
+  @override
+  String catalogFailGone(String source, String what) {
+    return '$source har ikke $what lenger.';
+  }
+
+  @override
+  String catalogFailRefused(String source, String what) {
+    return '$source ville ikke åpne $what.';
+  }
+
+  @override
+  String catalogFailSignIn(String source) {
+    return '$source ber om en innlogging denne appen ikke kan gi ennå.';
+  }
+
+  @override
+  String catalogFailUnreadable(String host) {
+    return '$host svarte med noe denne appen ikke kunne lese.';
+  }
+
+  @override
+  String get catalogFrontPage => 'forsiden';
+
+  @override
+  String get catalogGroupEverythingElse => 'Alt det andre';
+
+  @override
+  String catalogGroupedBy(int count, String axis) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count elementer på denne skjermen, etter $axis',
+      one: '$count element på denne skjermen, etter $axis',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogLevelEmpty(String crumb) {
+    return 'Det er ingenting i $crumb.';
+  }
+
+  @override
+  String get catalogMoreFromSource => 'Mer fra denne katalogen';
+
+  @override
+  String get catalogMoreInformation => 'Mer informasjon';
+
+  @override
+  String get catalogNothingToAcquire =>
+      'Ingen nedlastingsformater tilgjengelige';
+
+  @override
+  String catalogNothingToShow(String source) {
+    return '$source har ikke publisert noe å vise.';
+  }
+
+  @override
+  String get catalogOtherFormats => 'Andre formater';
+
+  @override
+  String get catalogPickerHeaderAppAnswers =>
+      'Denne appen snevrer inn elementene på denne skjermen. Resten av katalogen er uendret.';
+
+  @override
+  String catalogPickerHeaderSourceAnswers(String source) {
+    return '$source svarer på dette selv, så hele katalogen snevres inn.';
+  }
+
+  @override
+  String get catalogPillAnyKind => 'Alt';
+
+  @override
+  String get catalogPillAnyLanguage => 'Alle språk';
+
+  @override
+  String catalogPillKindAnswer(String kind) {
+    return 'Type · $kind';
+  }
+
+  @override
+  String catalogPillLanguageAnswer(String language) {
+    return 'Språk · $language';
+  }
+
+  @override
+  String get catalogRemoveSource => 'Fjern';
+
+  @override
+  String catalogResultsFor(String query) {
+    return 'Resultater for «$query»';
+  }
+
+  @override
+  String catalogRowNotAnswering(String host) {
+    return '$host · svarer ikke i dag';
+  }
+
+  @override
+  String get catalogSearchHint => 'Søk i denne katalogen';
+
+  @override
+  String catalogSearchNothingFound(String source, String query) {
+    return 'Ingenting i $source samsvarer med «$query».';
+  }
+
+  @override
+  String get catalogSearchTooltip => 'Søk';
+
+  @override
+  String catalogSourceAlreadySaved(String source) {
+    return '$source er allerede på listen din';
+  }
+
+  @override
+  String catalogStatusAppNarrowed(int n, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n av $total på denne skjermen',
+      one: '$n av $total på denne skjermen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogStatusCrumb(String crumb, String count) {
+    return '$crumb · $count';
+  }
+
+  @override
+  String catalogStatusSourceNarrowed(
+    String listKind,
+    String source,
+    String language,
+    String wayIn,
+    String crumb,
+    String kind,
+    String query,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(listKind, {
+      'wayIn': 'elementer på $language fra $source i $wayIn',
+      'crumb': '$crumb · bare på $language, ifølge katalogen',
+      'search': '$source søkte i sine $kind etter «$query»',
+      'other': 'Ett språk, én filtype: det sier katalogen selv.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String catalogStatusWayIn(String wayIn) {
+    return '$wayIn · katalogens egen rekkefølge';
+  }
+
+  @override
+  String get catalogSwitcherTitle => 'Kataloger';
+
+  @override
+  String catalogTrailFrontPage(String source) {
+    return '$source – forside';
+  }
+
+  @override
+  String get catalogTryAgain => 'Prøv igjen';
+
+  @override
+  String catalogVisitWebsite(String source) {
+    return 'Besøk $source';
+  }
+
+  @override
   String get collectionActionEdit => 'Rediger detaljer';
 
   @override
@@ -66,6 +290,9 @@ class CarinaLocalizationsNb extends CarinaLocalizations {
 
   @override
   String get collectionSortTooltip => 'Sorter';
+
+  @override
+  String get commonCancel => 'Avbryt';
 
   @override
   String get commonDownloadFailedRetry =>

@@ -50,6 +50,230 @@ class CarinaLocalizationsEu extends CarinaLocalizations {
       'Zerbait oker joan da. Mesedez saiatu berriro.';
 
   @override
+  String get catalogAddSourceAction => 'Gehitu';
+
+  @override
+  String get catalogAddSourceHint => 'Helbidea';
+
+  @override
+  String get catalogAddSourceTitle => 'Gehitu Katalogoa';
+
+  @override
+  String get catalogAddSourceUnreachable => 'Helbide horrek ez du erantzun.';
+
+  @override
+  String get catalogAxisAuthor => 'Egilea';
+
+  @override
+  String get catalogAxisLanguage => 'Hizkuntza';
+
+  @override
+  String get catalogAxisSubject => 'Gaia';
+
+  @override
+  String get catalogBackToFrontPage => 'Itzuli hasierako orrira';
+
+  @override
+  String get catalogCancelSearch => 'Utzi bilaketa';
+
+  @override
+  String get catalogClearSearch => 'Garbitu bilaketa';
+
+  @override
+  String get catalogDropKind => 'Kendu mota';
+
+  @override
+  String get catalogDropLanguage => 'Kendu hizkuntza';
+
+  @override
+  String catalogEmptyBothBody(String source, String kind, String language) {
+    return '$source katalogoak $kind ditu, eta $language hizkuntzako elementuak ere bai. Baina ez dago biak batera denik.';
+  }
+
+  @override
+  String catalogEmptyBothTitle(String kind, String language) {
+    return 'Ez dago $kind $language hizkuntzan';
+  }
+
+  @override
+  String get catalogErrorNetwork => 'Egiaztatu konexioa eta saiatu berriro.';
+
+  @override
+  String catalogFailBusy(String source) {
+    return '$source lanpetuta dago orain.';
+  }
+
+  @override
+  String catalogFailGone(String source, String what) {
+    return '$source(e)k ez du jada $what.';
+  }
+
+  @override
+  String catalogFailRefused(String source, String what) {
+    return '$source(e)k ez du ireki $what.';
+  }
+
+  @override
+  String catalogFailSignIn(String source) {
+    return '$source(e)k saio-hasiera eskatzen du, eta aplikazio honek ezin du oraindik eman.';
+  }
+
+  @override
+  String catalogFailUnreadable(String host) {
+    return '$host(e)k aplikazio honek irakurri ezin duen zerbait erantzun du.';
+  }
+
+  @override
+  String get catalogFrontPage => 'hasierako orria';
+
+  @override
+  String get catalogGroupEverythingElse => 'Gainerako guztia';
+
+  @override
+  String catalogGroupedBy(int count, String axis) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count elementu pantaila honetan. Multzokatzea: $axis',
+      one: 'Elementu $count pantaila honetan. Multzokatzea: $axis',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogLevelEmpty(String crumb) {
+    return '$crumb hutsik dago.';
+  }
+
+  @override
+  String get catalogMoreFromSource => 'Katalogo honetako gehiago';
+
+  @override
+  String get catalogMoreInformation => 'Informazio gehiago';
+
+  @override
+  String get catalogNothingToAcquire =>
+      'Ez dago deskarga formaturik erabilgarri';
+
+  @override
+  String catalogNothingToShow(String source) {
+    return '$source(e)k ez du ezer argitaratu erakusteko.';
+  }
+
+  @override
+  String get catalogOtherFormats => 'Beste formatu batzuk';
+
+  @override
+  String get catalogPickerHeaderAppAnswers =>
+      'Aplikazio honek pantaila honetako elementuak murrizten ditu. Gainerako katalogoa ez da aldatzen.';
+
+  @override
+  String catalogPickerHeaderSourceAnswers(String source) {
+    return '$source katalogoak berak erantzuten du hori, eta katalogo osoa murrizten da.';
+  }
+
+  @override
+  String get catalogPillAnyKind => 'Edozer';
+
+  @override
+  String get catalogPillAnyLanguage => 'Edozein hizkuntza';
+
+  @override
+  String catalogPillKindAnswer(String kind) {
+    return 'Mota · $kind';
+  }
+
+  @override
+  String catalogPillLanguageAnswer(String language) {
+    return 'Hizkuntza · $language';
+  }
+
+  @override
+  String get catalogRemoveSource => 'Kendu';
+
+  @override
+  String catalogResultsFor(String query) {
+    return 'Emaitzak «$query» bilaketarako';
+  }
+
+  @override
+  String catalogRowNotAnswering(String host) {
+    return '$host · gaur ez du erantzuten';
+  }
+
+  @override
+  String get catalogSearchHint => 'Bilatu katalogo honetan';
+
+  @override
+  String catalogSearchNothingFound(String source, String query) {
+    return '$source katalogoan ez dago «$query» bilaketarekin bat datorrenik.';
+  }
+
+  @override
+  String get catalogSearchTooltip => 'Bilatu';
+
+  @override
+  String catalogSourceAlreadySaved(String source) {
+    return '$source dagoeneko zure zerrendan dago';
+  }
+
+  @override
+  String catalogStatusAppNarrowed(int n, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$total(e)tik $n pantaila honetan',
+      one: '$total(e)tik $n pantaila honetan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogStatusCrumb(String crumb, String count) {
+    return '$crumb · $count';
+  }
+
+  @override
+  String catalogStatusSourceNarrowed(
+    String listKind,
+    String source,
+    String language,
+    String wayIn,
+    String crumb,
+    String kind,
+    String query,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(listKind, {
+      'wayIn': '$source katalogoko $language elementuak $wayIn atalean',
+      'crumb': '$crumb · $language hutsean, katalogoaren arabera',
+      'search': '$source(e)k «$query» bilatu du bere $kind artean',
+      'other': 'Hizkuntza bat, fitxategi mota bat: katalogoak berak dio.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String catalogStatusWayIn(String wayIn) {
+    return '$wayIn · katalogoaren beraren ordena';
+  }
+
+  @override
+  String get catalogSwitcherTitle => 'Katalogoak';
+
+  @override
+  String catalogTrailFrontPage(String source) {
+    return '$source hasierako orria';
+  }
+
+  @override
+  String get catalogTryAgain => 'Saiatu berriro';
+
+  @override
+  String catalogVisitWebsite(String source) {
+    return 'Bisitatu $source';
+  }
+
+  @override
   String get collectionActionEdit => 'Xehetasunak editatu';
 
   @override
@@ -66,6 +290,9 @@ class CarinaLocalizationsEu extends CarinaLocalizations {
 
   @override
   String get collectionSortTooltip => 'Ordenatu';
+
+  @override
+  String get commonCancel => 'Utzi';
 
   @override
   String get commonDownloadFailedRetry =>

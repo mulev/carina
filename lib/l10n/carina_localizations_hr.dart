@@ -50,6 +50,231 @@ class CarinaLocalizationsHr extends CarinaLocalizations {
       'Nešto je pošlo po krivu. Molimo pokušajte ponovno.';
 
   @override
+  String get catalogAddSourceAction => 'Dodaj';
+
+  @override
+  String get catalogAddSourceHint => 'Adresa';
+
+  @override
+  String get catalogAddSourceTitle => 'Dodaj katalog';
+
+  @override
+  String get catalogAddSourceUnreachable => 'Ta adresa nije odgovorila.';
+
+  @override
+  String get catalogAxisAuthor => 'Autor';
+
+  @override
+  String get catalogAxisLanguage => 'Jezik';
+
+  @override
+  String get catalogAxisSubject => 'Tema';
+
+  @override
+  String get catalogBackToFrontPage => 'Natrag na početnu stranicu';
+
+  @override
+  String get catalogCancelSearch => 'Otkaži pretragu';
+
+  @override
+  String get catalogClearSearch => 'Očisti pretragu';
+
+  @override
+  String get catalogDropKind => 'Ukloni vrstu';
+
+  @override
+  String get catalogDropLanguage => 'Ukloni jezik';
+
+  @override
+  String catalogEmptyBothBody(String source, String kind, String language) {
+    return '$source ima $kind, ima i stavke na jeziku $language. Ali ništa što je oboje.';
+  }
+
+  @override
+  String catalogEmptyBothTitle(String kind, String language) {
+    return 'Nema $kind na jeziku $language';
+  }
+
+  @override
+  String get catalogErrorNetwork => 'Provjerite vezu i pokušajte ponovno.';
+
+  @override
+  String catalogFailBusy(String source) {
+    return '$source je trenutačno zauzet.';
+  }
+
+  @override
+  String catalogFailGone(String source, String what) {
+    return '$source više ne nudi $what.';
+  }
+
+  @override
+  String catalogFailRefused(String source, String what) {
+    return '$source nije otvorio $what.';
+  }
+
+  @override
+  String catalogFailSignIn(String source) {
+    return '$source traži prijavu koju ova aplikacija još ne može dati.';
+  }
+
+  @override
+  String catalogFailUnreadable(String host) {
+    return '$host je odgovorio nečim što ova aplikacija nije mogla pročitati.';
+  }
+
+  @override
+  String get catalogFrontPage => 'početnu stranicu';
+
+  @override
+  String get catalogGroupEverythingElse => 'Sve ostalo';
+
+  @override
+  String catalogGroupedBy(int count, String axis) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stavki na ovom zaslonu. Grupiranje: $axis',
+      few: '$count stavke na ovom zaslonu. Grupiranje: $axis',
+      one: '$count stavka na ovom zaslonu. Grupiranje: $axis',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogLevelEmpty(String crumb) {
+    return 'U $crumb nema ničega.';
+  }
+
+  @override
+  String get catalogMoreFromSource => 'Još iz ovog kataloga';
+
+  @override
+  String get catalogMoreInformation => 'Više informacija';
+
+  @override
+  String get catalogNothingToAcquire => 'Nema dostupnih formata za preuzimanje';
+
+  @override
+  String catalogNothingToShow(String source) {
+    return '$source nije objavio ništa za prikaz.';
+  }
+
+  @override
+  String get catalogOtherFormats => 'Ostali formati';
+
+  @override
+  String get catalogPickerHeaderAppAnswers =>
+      'Ova aplikacija sužava stavke samo na ovom zaslonu. Ostatak kataloga ostaje isti.';
+
+  @override
+  String catalogPickerHeaderSourceAnswers(String source) {
+    return '$source na to odgovara sam, pa se sužava cijeli katalog.';
+  }
+
+  @override
+  String get catalogPillAnyKind => 'Sve';
+
+  @override
+  String get catalogPillAnyLanguage => 'Svi jezici';
+
+  @override
+  String catalogPillKindAnswer(String kind) {
+    return 'Vrsta · $kind';
+  }
+
+  @override
+  String catalogPillLanguageAnswer(String language) {
+    return 'Jezik · $language';
+  }
+
+  @override
+  String get catalogRemoveSource => 'Ukloni';
+
+  @override
+  String catalogResultsFor(String query) {
+    return 'Rezultati za „$query“';
+  }
+
+  @override
+  String catalogRowNotAnswering(String host) {
+    return '$host · danas ne odgovara';
+  }
+
+  @override
+  String get catalogSearchHint => 'Pretraži ovaj katalog';
+
+  @override
+  String catalogSearchNothingFound(String source, String query) {
+    return 'U katalogu $source ništa ne odgovara upitu „$query“.';
+  }
+
+  @override
+  String get catalogSearchTooltip => 'Pretraži';
+
+  @override
+  String catalogSourceAlreadySaved(String source) {
+    return '$source već je na vašem popisu';
+  }
+
+  @override
+  String catalogStatusAppNarrowed(int n, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n od $total na ovom zaslonu',
+      few: '$n od $total na ovom zaslonu',
+      one: '$n od $total na ovom zaslonu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogStatusCrumb(String crumb, String count) {
+    return '$crumb · $count';
+  }
+
+  @override
+  String catalogStatusSourceNarrowed(
+    String listKind,
+    String source,
+    String language,
+    String wayIn,
+    String crumb,
+    String kind,
+    String query,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(listKind, {
+      'wayIn': 'stavke na $language iz $source u $wayIn',
+      'crumb': '$crumb · samo na $language, prema katalogu',
+      'search': '$source je pretražio svoje $kind za „$query“',
+      'other': 'Jedan jezik, jedna vrsta datoteke: tako kaže sam katalog.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String catalogStatusWayIn(String wayIn) {
+    return '$wayIn · vlastiti redoslijed kataloga';
+  }
+
+  @override
+  String get catalogSwitcherTitle => 'Katalozi';
+
+  @override
+  String catalogTrailFrontPage(String source) {
+    return '$source – početna stranica';
+  }
+
+  @override
+  String get catalogTryAgain => 'Pokušaj ponovno';
+
+  @override
+  String catalogVisitWebsite(String source) {
+    return 'Posjeti $source';
+  }
+
+  @override
   String get collectionActionEdit => 'Uredi detalje';
 
   @override
@@ -66,6 +291,9 @@ class CarinaLocalizationsHr extends CarinaLocalizations {
 
   @override
   String get collectionSortTooltip => 'Sortiraj';
+
+  @override
+  String get commonCancel => 'Odustani';
 
   @override
   String get commonDownloadFailedRetry =>

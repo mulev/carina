@@ -50,6 +50,234 @@ class CarinaLocalizationsCs extends CarinaLocalizations {
       'Něco se pokazilo. Prosím zkuste to znovu.';
 
   @override
+  String get catalogAddSourceAction => 'Přidat';
+
+  @override
+  String get catalogAddSourceHint => 'Adresa';
+
+  @override
+  String get catalogAddSourceTitle => 'Přidat katalog';
+
+  @override
+  String get catalogAddSourceUnreachable => 'Tato adresa neodpověděla.';
+
+  @override
+  String get catalogAxisAuthor => 'Autor';
+
+  @override
+  String get catalogAxisLanguage => 'Jazyk';
+
+  @override
+  String get catalogAxisSubject => 'Téma';
+
+  @override
+  String get catalogBackToFrontPage => 'Zpět na úvodní stránku';
+
+  @override
+  String get catalogCancelSearch => 'Zrušit vyhledávání';
+
+  @override
+  String get catalogClearSearch => 'Vymazat dotaz';
+
+  @override
+  String get catalogDropKind => 'Zrušit typ';
+
+  @override
+  String get catalogDropLanguage => 'Zrušit jazyk';
+
+  @override
+  String catalogEmptyBothBody(String source, String kind, String language) {
+    return '$source má $kind a má položky v jazyce $language. Ale nic, co by bylo obojí.';
+  }
+
+  @override
+  String catalogEmptyBothTitle(String kind, String language) {
+    return 'Žádné $kind v jazyce $language';
+  }
+
+  @override
+  String get catalogErrorNetwork => 'Zkontrolujte připojení a zkuste to znovu.';
+
+  @override
+  String catalogFailBusy(String source) {
+    return '$source je právě zaneprázdněný.';
+  }
+
+  @override
+  String catalogFailGone(String source, String what) {
+    return '$source už nenabízí $what.';
+  }
+
+  @override
+  String catalogFailRefused(String source, String what) {
+    return '$source neotevřel $what.';
+  }
+
+  @override
+  String catalogFailSignIn(String source) {
+    return '$source chce přihlášení, které tato aplikace zatím neumí.';
+  }
+
+  @override
+  String catalogFailUnreadable(String host) {
+    return '$host odpověděl něčím, co tato aplikace nedokázala přečíst.';
+  }
+
+  @override
+  String get catalogFrontPage => 'úvodní stránku';
+
+  @override
+  String get catalogGroupEverythingElse => 'Vše ostatní';
+
+  @override
+  String catalogGroupedBy(int count, String axis) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count položek na této obrazovce. Seskupení: $axis',
+      many: '$count položky na této obrazovce. Seskupení: $axis',
+      few: '$count položky na této obrazovce. Seskupení: $axis',
+      one: '$count položka na této obrazovce. Seskupení: $axis',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogLevelEmpty(String crumb) {
+    return 'V $crumb nic není.';
+  }
+
+  @override
+  String get catalogMoreFromSource => 'Další z tohoto katalogu';
+
+  @override
+  String get catalogMoreInformation => 'Další informace';
+
+  @override
+  String get catalogNothingToAcquire =>
+      'Žádné formáty ke stažení nejsou dostupné';
+
+  @override
+  String catalogNothingToShow(String source) {
+    return '$source nezveřejnil nic k zobrazení.';
+  }
+
+  @override
+  String get catalogOtherFormats => 'Další formáty';
+
+  @override
+  String get catalogPickerHeaderAppAnswers =>
+      'Tato aplikace zúží položky jen na této obrazovce. Zbytek katalogu zůstává beze změny.';
+
+  @override
+  String catalogPickerHeaderSourceAnswers(String source) {
+    return '$source si na to odpoví sám, takže se zúží celý katalog.';
+  }
+
+  @override
+  String get catalogPillAnyKind => 'Cokoli';
+
+  @override
+  String get catalogPillAnyLanguage => 'Všechny jazyky';
+
+  @override
+  String catalogPillKindAnswer(String kind) {
+    return 'Druh · $kind';
+  }
+
+  @override
+  String catalogPillLanguageAnswer(String language) {
+    return 'Jazyk · $language';
+  }
+
+  @override
+  String get catalogRemoveSource => 'Odebrat';
+
+  @override
+  String catalogResultsFor(String query) {
+    return 'Výsledky pro „$query“';
+  }
+
+  @override
+  String catalogRowNotAnswering(String host) {
+    return '$host · dnes neodpovídá';
+  }
+
+  @override
+  String get catalogSearchHint => 'Hledat v tomto katalogu';
+
+  @override
+  String catalogSearchNothingFound(String source, String query) {
+    return 'V katalogu $source nic neodpovídá dotazu „$query“.';
+  }
+
+  @override
+  String get catalogSearchTooltip => 'Hledat';
+
+  @override
+  String catalogSourceAlreadySaved(String source) {
+    return '$source je již ve vašem seznamu';
+  }
+
+  @override
+  String catalogStatusAppNarrowed(int n, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n z $total na této obrazovce',
+      many: '$n z $total na této obrazovce',
+      few: '$n z $total na této obrazovce',
+      one: '$n z $total na této obrazovce',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogStatusCrumb(String crumb, String count) {
+    return '$crumb · $count';
+  }
+
+  @override
+  String catalogStatusSourceNarrowed(
+    String listKind,
+    String source,
+    String language,
+    String wayIn,
+    String crumb,
+    String kind,
+    String query,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(listKind, {
+      'wayIn': 'položky v jazyce $language z katalogu $source v sekci $wayIn',
+      'crumb': '$crumb · jen v jazyce $language, podle katalogu',
+      'search': '$source hledal „$query“ mezi svými $kind',
+      'other': 'Jeden jazyk, jeden typ souboru: říká to sám katalog.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String catalogStatusWayIn(String wayIn) {
+    return '$wayIn · vlastní pořadí katalogu';
+  }
+
+  @override
+  String get catalogSwitcherTitle => 'Katalogy';
+
+  @override
+  String catalogTrailFrontPage(String source) {
+    return 'Úvodní stránka – $source';
+  }
+
+  @override
+  String get catalogTryAgain => 'Zkusit znovu';
+
+  @override
+  String catalogVisitWebsite(String source) {
+    return 'Přejít na $source';
+  }
+
+  @override
   String get collectionActionEdit => 'Upravit detaily';
 
   @override
@@ -66,6 +294,9 @@ class CarinaLocalizationsCs extends CarinaLocalizations {
 
   @override
   String get collectionSortTooltip => 'Seřadit';
+
+  @override
+  String get commonCancel => 'Zrušit';
 
   @override
   String get commonDownloadFailedRetry =>

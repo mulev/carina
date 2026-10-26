@@ -50,6 +50,238 @@ class CarinaLocalizationsCy extends CarinaLocalizations {
       'Aeth rhywbeth o\'i le. Ceisiwch eto.';
 
   @override
+  String get catalogAddSourceAction => 'Ychwanegu';
+
+  @override
+  String get catalogAddSourceHint => 'Cyfeiriad';
+
+  @override
+  String get catalogAddSourceTitle => 'Ychwanegu Catalog';
+
+  @override
+  String get catalogAddSourceUnreachable => 'Ni atebodd y cyfeiriad hwnnw.';
+
+  @override
+  String get catalogAxisAuthor => 'Awdur';
+
+  @override
+  String get catalogAxisLanguage => 'Iaith';
+
+  @override
+  String get catalogAxisSubject => 'Pwnc';
+
+  @override
+  String get catalogBackToFrontPage => 'Yn ôl i\'r dudalen flaen';
+
+  @override
+  String get catalogCancelSearch => 'Canslo chwiliad';
+
+  @override
+  String get catalogClearSearch => 'Clirio Chwiliad';
+
+  @override
+  String get catalogDropKind => 'Tynnu’r math';
+
+  @override
+  String get catalogDropLanguage => 'Tynnu’r iaith';
+
+  @override
+  String catalogEmptyBothBody(String source, String kind, String language) {
+    return 'Mae gan $source $kind, ac mae ganddo eitemau yn $language. Ond dim byd sy’n y ddau.';
+  }
+
+  @override
+  String catalogEmptyBothTitle(String kind, String language) {
+    return 'Dim $kind yn $language';
+  }
+
+  @override
+  String get catalogErrorNetwork => 'Gwiriwch eich cysylltiad a cheisiwch eto.';
+
+  @override
+  String catalogFailBusy(String source) {
+    return 'Mae $source yn brysur ar hyn o bryd.';
+  }
+
+  @override
+  String catalogFailGone(String source, String what) {
+    return 'Nid oes gan $source $what mwyach.';
+  }
+
+  @override
+  String catalogFailRefused(String source, String what) {
+    return 'Wnaeth $source ddim agor $what.';
+  }
+
+  @override
+  String catalogFailSignIn(String source) {
+    return 'Mae $source yn gofyn am fewngofnodi na all yr ap hwn ei roi eto.';
+  }
+
+  @override
+  String catalogFailUnreadable(String host) {
+    return 'Atebodd $host â rhywbeth na allai yr ap hwn ei ddarllen.';
+  }
+
+  @override
+  String get catalogFrontPage => 'y dudalen flaen';
+
+  @override
+  String get catalogGroupEverythingElse => 'Popeth arall';
+
+  @override
+  String catalogGroupedBy(int count, String axis) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count eitem ar y sgrin hon. Grwpio yn ôl: $axis',
+      many: '$count eitem ar y sgrin hon. Grwpio yn ôl: $axis',
+      few: '$count eitem ar y sgrin hon. Grwpio yn ôl: $axis',
+      two: '$count eitem ar y sgrin hon. Grwpio yn ôl: $axis',
+      one: '$count eitem ar y sgrin hon. Grwpio yn ôl: $axis',
+      zero: 'Dim eitemau ar y sgrin hon. Grwpio yn ôl: $axis',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogLevelEmpty(String crumb) {
+    return 'Does dim byd yn $crumb.';
+  }
+
+  @override
+  String get catalogMoreFromSource => 'Rhagor o\'r catalog hwn';
+
+  @override
+  String get catalogMoreInformation => 'Rhagor o wybodaeth';
+
+  @override
+  String get catalogNothingToAcquire => 'Dim fformatau lawrlwytho ar gael';
+
+  @override
+  String catalogNothingToShow(String source) {
+    return 'Nid yw $source wedi cyhoeddi dim i\'w ddangos.';
+  }
+
+  @override
+  String get catalogOtherFormats => 'Fformatau eraill';
+
+  @override
+  String get catalogPickerHeaderAppAnswers =>
+      'Mae\'r ap hwn yn culhau\'r eitemau ar y sgrin hon. Mae gweddill y catalog heb ei newid.';
+
+  @override
+  String catalogPickerHeaderSourceAnswers(String source) {
+    return 'Mae $source yn ateb hyn ei hun, felly caiff y catalog cyfan ei gulhau.';
+  }
+
+  @override
+  String get catalogPillAnyKind => 'Unrhyw beth';
+
+  @override
+  String get catalogPillAnyLanguage => 'Unrhyw iaith';
+
+  @override
+  String catalogPillKindAnswer(String kind) {
+    return 'Math · $kind';
+  }
+
+  @override
+  String catalogPillLanguageAnswer(String language) {
+    return 'Iaith · $language';
+  }
+
+  @override
+  String get catalogRemoveSource => 'Tynnu';
+
+  @override
+  String catalogResultsFor(String query) {
+    return 'Canlyniadau am “$query”';
+  }
+
+  @override
+  String catalogRowNotAnswering(String host) {
+    return '$host · ddim yn ateb heddiw';
+  }
+
+  @override
+  String get catalogSearchHint => 'Chwilio\'r catalog hwn';
+
+  @override
+  String catalogSearchNothingFound(String source, String query) {
+    return 'Nid oes dim yn $source yn cyfateb i “$query”.';
+  }
+
+  @override
+  String get catalogSearchTooltip => 'Chwilio';
+
+  @override
+  String catalogSourceAlreadySaved(String source) {
+    return 'Mae $source eisoes yn eich rhestr';
+  }
+
+  @override
+  String catalogStatusAppNarrowed(int n, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n o\'r $total ar y sgrin hon',
+      many: '$n o\'r $total ar y sgrin hon',
+      few: '$n o\'r $total ar y sgrin hon',
+      two: '$n o\'r $total ar y sgrin hon',
+      one: '$n o\'r $total ar y sgrin hon',
+      zero: '$n o\'r $total ar y sgrin hon',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogStatusCrumb(String crumb, String count) {
+    return '$crumb · $count';
+  }
+
+  @override
+  String catalogStatusSourceNarrowed(
+    String listKind,
+    String source,
+    String language,
+    String wayIn,
+    String crumb,
+    String kind,
+    String query,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(listKind, {
+      'wayIn': 'eitemau yn $language gan $source yn $wayIn',
+      'crumb': '$crumb · yn $language yn unig, yn ôl y catalog',
+      'search': 'Chwiliodd $source ei $kind am “$query”',
+      'other':
+          'Un iaith, un math o ffeil: mae\'r catalog ei hun yn dweud hynny.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String catalogStatusWayIn(String wayIn) {
+    return '$wayIn · trefn y catalog ei hun';
+  }
+
+  @override
+  String get catalogSwitcherTitle => 'Catalogau';
+
+  @override
+  String catalogTrailFrontPage(String source) {
+    return 'Tudalen flaen $source';
+  }
+
+  @override
+  String get catalogTryAgain => 'Rhowch gynnig arall';
+
+  @override
+  String catalogVisitWebsite(String source) {
+    return 'Ymweld â $source';
+  }
+
+  @override
   String get collectionActionEdit => 'Golygu manylion';
 
   @override
@@ -66,6 +298,9 @@ class CarinaLocalizationsCy extends CarinaLocalizations {
 
   @override
   String get collectionSortTooltip => 'Trefnu';
+
+  @override
+  String get commonCancel => 'Canslo';
 
   @override
   String get commonDownloadFailedRetry =>

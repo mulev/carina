@@ -47,6 +47,227 @@ class CarinaLocalizationsJa extends CarinaLocalizations {
   String get bootstrapErrorSurfaceMessage => '問題が発生しました。もう一度お試しください。';
 
   @override
+  String get catalogAddSourceAction => '追加';
+
+  @override
+  String get catalogAddSourceHint => 'アドレス';
+
+  @override
+  String get catalogAddSourceTitle => 'カタログを追加';
+
+  @override
+  String get catalogAddSourceUnreachable => 'そのアドレスからの応答はありませんでした。';
+
+  @override
+  String get catalogAxisAuthor => '著者';
+
+  @override
+  String get catalogAxisLanguage => '言語';
+
+  @override
+  String get catalogAxisSubject => '主題';
+
+  @override
+  String get catalogBackToFrontPage => 'トップページに戻る';
+
+  @override
+  String get catalogCancelSearch => '検索をキャンセル';
+
+  @override
+  String get catalogClearSearch => '検索をクリア';
+
+  @override
+  String get catalogDropKind => '種類を解除';
+
+  @override
+  String get catalogDropLanguage => '言語を解除';
+
+  @override
+  String catalogEmptyBothBody(String source, String kind, String language) {
+    return '$sourceには$kindがあり、$languageのアイテムもあります。ただし、その両方にあてはまるものはありません。';
+  }
+
+  @override
+  String catalogEmptyBothTitle(String kind, String language) {
+    return '$languageの$kindはありません';
+  }
+
+  @override
+  String get catalogErrorNetwork => '接続を確認してもう一度お試しください。';
+
+  @override
+  String catalogFailBusy(String source) {
+    return '$source は今混み合っています。';
+  }
+
+  @override
+  String catalogFailGone(String source, String what) {
+    return '$source に $what はもうありません。';
+  }
+
+  @override
+  String catalogFailRefused(String source, String what) {
+    return '$source は $what を開きませんでした。';
+  }
+
+  @override
+  String catalogFailSignIn(String source) {
+    return '$source はサインインを求めていますが、このアプリはまだ対応できません。';
+  }
+
+  @override
+  String catalogFailUnreadable(String host) {
+    return '$host の応答は このアプリが読めない形式でした。';
+  }
+
+  @override
+  String get catalogFrontPage => 'トップページ';
+
+  @override
+  String get catalogGroupEverythingElse => 'その他';
+
+  @override
+  String catalogGroupedBy(int count, String axis) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'この画面の$count件、$axis別',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogLevelEmpty(String crumb) {
+    return '$crumbには何もありません。';
+  }
+
+  @override
+  String get catalogMoreFromSource => 'このカタログの関連項目';
+
+  @override
+  String get catalogMoreInformation => '詳細情報';
+
+  @override
+  String get catalogNothingToAcquire => 'ダウンロード可能なフォーマットがありません';
+
+  @override
+  String catalogNothingToShow(String source) {
+    return '$sourceは表示できるものを公開していません。';
+  }
+
+  @override
+  String get catalogOtherFormats => 'ほかの形式';
+
+  @override
+  String get catalogPickerHeaderAppAnswers =>
+      'このアプリはこの画面のアイテムだけを絞り込みます。カタログの他の部分は変わりません。';
+
+  @override
+  String catalogPickerHeaderSourceAnswers(String source) {
+    return '$source 自身が絞り込むため、カタログ全体が対象になります。';
+  }
+
+  @override
+  String get catalogPillAnyKind => 'すべて';
+
+  @override
+  String get catalogPillAnyLanguage => 'すべての言語';
+
+  @override
+  String catalogPillKindAnswer(String kind) {
+    return '種類 · $kind';
+  }
+
+  @override
+  String catalogPillLanguageAnswer(String language) {
+    return '言語 · $language';
+  }
+
+  @override
+  String get catalogRemoveSource => '削除';
+
+  @override
+  String catalogResultsFor(String query) {
+    return '「$query」の検索結果';
+  }
+
+  @override
+  String catalogRowNotAnswering(String host) {
+    return '$host · 今日は応答がありません';
+  }
+
+  @override
+  String get catalogSearchHint => 'このカタログを検索';
+
+  @override
+  String catalogSearchNothingFound(String source, String query) {
+    return '$sourceに「$query」に一致するものはありません。';
+  }
+
+  @override
+  String get catalogSearchTooltip => '検索';
+
+  @override
+  String catalogSourceAlreadySaved(String source) {
+    return '$source はすでにリストにあります';
+  }
+
+  @override
+  String catalogStatusAppNarrowed(int n, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'この画面に$total件中$n件',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogStatusCrumb(String crumb, String count) {
+    return '$crumb・$count';
+  }
+
+  @override
+  String catalogStatusSourceNarrowed(
+    String listKind,
+    String source,
+    String language,
+    String wayIn,
+    String crumb,
+    String kind,
+    String query,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(listKind, {
+      'wayIn': '$sourceの$languageのアイテム（$wayIn）',
+      'crumb': '$crumb・カタログによると$languageのみ',
+      'search': '$sourceが$kindから「$query」を検索しました',
+      'other': '言語もファイル形式も1種類だけ——カタログ自身がそう伝えています。',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String catalogStatusWayIn(String wayIn) {
+    return '$wayIn・カタログ自身の並び順';
+  }
+
+  @override
+  String get catalogSwitcherTitle => 'カタログ';
+
+  @override
+  String catalogTrailFrontPage(String source) {
+    return '$source のトップページ';
+  }
+
+  @override
+  String get catalogTryAgain => '再試行';
+
+  @override
+  String catalogVisitWebsite(String source) {
+    return '$source を開く';
+  }
+
+  @override
   String get collectionActionEdit => '詳細を編集';
 
   @override
@@ -63,6 +284,9 @@ class CarinaLocalizationsJa extends CarinaLocalizations {
 
   @override
   String get collectionSortTooltip => '並べ替え';
+
+  @override
+  String get commonCancel => 'キャンセル';
 
   @override
   String get commonDownloadFailedRetry => 'ダウンロードに失敗しました。ダブルタップで再試行します。';

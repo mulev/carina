@@ -50,6 +50,236 @@ class CarinaLocalizationsMt extends CarinaLocalizations {
       'Xi ħaġa marret ħażin. Jekk jogħġbok erġa\' pprova.';
 
   @override
+  String get catalogAddSourceAction => 'Żid';
+
+  @override
+  String get catalogAddSourceHint => 'Indirizz';
+
+  @override
+  String get catalogAddSourceTitle => 'Żid katalgu';
+
+  @override
+  String get catalogAddSourceUnreachable => 'Dan l-indirizz ma weġibx.';
+
+  @override
+  String get catalogAxisAuthor => 'Awtur';
+
+  @override
+  String get catalogAxisLanguage => 'Lingwa';
+
+  @override
+  String get catalogAxisSubject => 'Suġġett';
+
+  @override
+  String get catalogBackToFrontPage => 'Lura għall-paġna ewlenija';
+
+  @override
+  String get catalogCancelSearch => 'Ikkanċella t-tfittxija';
+
+  @override
+  String get catalogClearSearch => 'Ħassar it-tfittxija';
+
+  @override
+  String get catalogDropKind => 'Neħħi t-tip';
+
+  @override
+  String get catalogDropLanguage => 'Neħħi l-ilsien';
+
+  @override
+  String catalogEmptyBothBody(String source, String kind, String language) {
+    return '$source għandu $kind, u għandu oġġetti bl-ilsien $language. Imma xejn li hu t-tnejn.';
+  }
+
+  @override
+  String catalogEmptyBothTitle(String kind, String language) {
+    return 'L-ebda $kind bl-ilsien $language';
+  }
+
+  @override
+  String get catalogErrorNetwork =>
+      'Iċċekkja l-konnessjoni tiegħek u erġa\' pprova.';
+
+  @override
+  String catalogFailBusy(String source) {
+    return '$source bħalissa huwa okkupat.';
+  }
+
+  @override
+  String catalogFailGone(String source, String what) {
+    return '$source m\'għadux joffri $what.';
+  }
+
+  @override
+  String catalogFailRefused(String source, String what) {
+    return '$source ma fetaħx $what.';
+  }
+
+  @override
+  String catalogFailSignIn(String source) {
+    return '$source jitlob login li din l-app għadu ma jistax jagħti.';
+  }
+
+  @override
+  String catalogFailUnreadable(String host) {
+    return '$host wieġeb b\'xi ħaġa li din l-app ma setgħetx taqra.';
+  }
+
+  @override
+  String get catalogFrontPage => 'il-paġna ewlenija';
+
+  @override
+  String get catalogGroupEverythingElse => 'Il-bqija';
+
+  @override
+  String catalogGroupedBy(int count, String axis) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count oġġett fuq dan l-iskrin. Raggruppament: $axis',
+      many: '$count oġġett fuq dan l-iskrin. Raggruppament: $axis',
+      few: '$count oġġetti fuq dan l-iskrin. Raggruppament: $axis',
+      one: '$count oġġett fuq dan l-iskrin. Raggruppament: $axis',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogLevelEmpty(String crumb) {
+    return 'M\'hemm xejn f\'$crumb.';
+  }
+
+  @override
+  String get catalogMoreFromSource => 'Aktar minn dan il-katalgu';
+
+  @override
+  String get catalogMoreInformation => 'Aktar informazzjoni';
+
+  @override
+  String get catalogNothingToAcquire => 'L-ebda format tan-niżżil disponibbli';
+
+  @override
+  String catalogNothingToShow(String source) {
+    return '$source ma ppubblika xejn x\'juri.';
+  }
+
+  @override
+  String get catalogOtherFormats => 'Formati oħra';
+
+  @override
+  String get catalogPickerHeaderAppAnswers =>
+      'Din l-app iddejjaq l-oġġetti f\'dan l-iskrin biss. Il-bqija tal-katalgu tibqa\' l-istess.';
+
+  @override
+  String catalogPickerHeaderSourceAnswers(String source) {
+    return '$source iwieġeb dan hu stess, għalhekk jidjieq il-katalgu kollu.';
+  }
+
+  @override
+  String get catalogPillAnyKind => 'Kollox';
+
+  @override
+  String get catalogPillAnyLanguage => 'Kwalunkwe lingwa';
+
+  @override
+  String catalogPillKindAnswer(String kind) {
+    return 'Tip · $kind';
+  }
+
+  @override
+  String catalogPillLanguageAnswer(String language) {
+    return 'Lingwa · $language';
+  }
+
+  @override
+  String get catalogRemoveSource => 'Neħħi';
+
+  @override
+  String catalogResultsFor(String query) {
+    return 'Riżultati għal “$query”';
+  }
+
+  @override
+  String catalogRowNotAnswering(String host) {
+    return '$host · ma jweġibx illum';
+  }
+
+  @override
+  String get catalogSearchHint => 'Fittex f\'dan il-katalgu';
+
+  @override
+  String catalogSearchNothingFound(String source, String query) {
+    return 'M\'hemm xejn f\'$source li jaqbel ma\' “$query”.';
+  }
+
+  @override
+  String get catalogSearchTooltip => 'Fittex';
+
+  @override
+  String catalogSourceAlreadySaved(String source) {
+    return '$source diġà fil-lista tiegħek';
+  }
+
+  @override
+  String catalogStatusAppNarrowed(int n, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n minn $total f\'din l-iskrin',
+      many: '$n minn $total f\'din l-iskrin',
+      few: '$n minn $total f\'din l-iskrin',
+      two: '$n minn $total f\'din l-iskrin',
+      one: '$n minn $total f\'din l-iskrin',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogStatusCrumb(String crumb, String count) {
+    return '$crumb · $count';
+  }
+
+  @override
+  String catalogStatusSourceNarrowed(
+    String listKind,
+    String source,
+    String language,
+    String wayIn,
+    String crumb,
+    String kind,
+    String query,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(listKind, {
+      'wayIn': 'oġġetti bil-$language minn $source f\'$wayIn',
+      'crumb': '$crumb · bil-$language biss, skont il-katalgu',
+      'search': '$source fittex “$query” fil-$kind tiegħu',
+      'other':
+          'Lingwa waħda, tip ta\' fajl wieħed: il-katalgu nnifsu jgħid hekk.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String catalogStatusWayIn(String wayIn) {
+    return '$wayIn · l-ordni tal-katalgu nnifsu';
+  }
+
+  @override
+  String get catalogSwitcherTitle => 'Katalgi';
+
+  @override
+  String catalogTrailFrontPage(String source) {
+    return 'Paġna ewlenija ta\' $source';
+  }
+
+  @override
+  String get catalogTryAgain => 'Erġa\' pprova';
+
+  @override
+  String catalogVisitWebsite(String source) {
+    return 'Żur $source';
+  }
+
+  @override
   String get collectionActionEdit => 'Editja d-dettalji';
 
   @override
@@ -66,6 +296,9 @@ class CarinaLocalizationsMt extends CarinaLocalizations {
 
   @override
   String get collectionSortTooltip => 'Issortja';
+
+  @override
+  String get commonCancel => 'Ikkanċella';
 
   @override
   String get commonDownloadFailedRetry =>

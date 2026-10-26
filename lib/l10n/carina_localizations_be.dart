@@ -50,6 +50,233 @@ class CarinaLocalizationsBe extends CarinaLocalizations {
       'Нешта пайшло не так. Калі ласка, паўтарыце спробу.';
 
   @override
+  String get catalogAddSourceAction => 'Дадаць';
+
+  @override
+  String get catalogAddSourceHint => 'Адрас';
+
+  @override
+  String get catalogAddSourceTitle => 'Дадаць каталог';
+
+  @override
+  String get catalogAddSourceUnreachable => 'Гэты адрас не адказаў.';
+
+  @override
+  String get catalogAxisAuthor => 'Аўтар';
+
+  @override
+  String get catalogAxisLanguage => 'Мова';
+
+  @override
+  String get catalogAxisSubject => 'Тэма';
+
+  @override
+  String get catalogBackToFrontPage => 'Да галоўнай старонкі';
+
+  @override
+  String get catalogCancelSearch => 'Адмяніць пошук';
+
+  @override
+  String get catalogClearSearch => 'Ачысціць пошук';
+
+  @override
+  String get catalogDropKind => 'Прыбраць тып';
+
+  @override
+  String get catalogDropLanguage => 'Прыбраць мову';
+
+  @override
+  String catalogEmptyBothBody(String source, String kind, String language) {
+    return 'У $source ёсць $kind, ёсць і элементы на мове $language. Але нічога, што адразу і тое, і другое.';
+  }
+
+  @override
+  String catalogEmptyBothTitle(String kind, String language) {
+    return 'Няма $kind на мове $language';
+  }
+
+  @override
+  String get catalogErrorNetwork => 'Праверце падключэнне і паспрабуйце зноў.';
+
+  @override
+  String catalogFailBusy(String source) {
+    return '$source зараз заняты.';
+  }
+
+  @override
+  String catalogFailGone(String source, String what) {
+    return '$source больш не прапануе $what.';
+  }
+
+  @override
+  String catalogFailRefused(String source, String what) {
+    return '$source не адкрыў $what.';
+  }
+
+  @override
+  String catalogFailSignIn(String source) {
+    return '$source патрабуе ўваход, які гэта праграма пакуль не можа даць.';
+  }
+
+  @override
+  String catalogFailUnreadable(String host) {
+    return '$host адказаў нечым, што гэта праграма не змог прачытаць.';
+  }
+
+  @override
+  String get catalogFrontPage => 'галоўную старонку';
+
+  @override
+  String get catalogGroupEverythingElse => 'Усё астатняе';
+
+  @override
+  String catalogGroupedBy(int count, String axis) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count элементы на гэтым экране. Групоўка: $axis',
+      many: '$count элементаў на гэтым экране. Групоўка: $axis',
+      few: '$count элементы на гэтым экране. Групоўка: $axis',
+      one: '$count элемент на гэтым экране. Групоўка: $axis',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogLevelEmpty(String crumb) {
+    return 'У $crumb нічога няма.';
+  }
+
+  @override
+  String get catalogMoreFromSource => 'Яшчэ з гэтага каталога';
+
+  @override
+  String get catalogMoreInformation => 'Больш звестак';
+
+  @override
+  String get catalogNothingToAcquire => 'Няма даступных фарматаў для спампоўкі';
+
+  @override
+  String catalogNothingToShow(String source) {
+    return '$source не апублікаваў нічога для паказу.';
+  }
+
+  @override
+  String get catalogOtherFormats => 'Іншыя фарматы';
+
+  @override
+  String get catalogPickerHeaderAppAnswers =>
+      'Гэта праграма звужае элементы толькі на гэтым экране. Астатні каталог не мяняецца.';
+
+  @override
+  String catalogPickerHeaderSourceAnswers(String source) {
+    return '$source адказвае на гэта сам, таму звужаецца ўвесь каталог.';
+  }
+
+  @override
+  String get catalogPillAnyKind => 'Усё';
+
+  @override
+  String get catalogPillAnyLanguage => 'Любая мова';
+
+  @override
+  String catalogPillKindAnswer(String kind) {
+    return 'Тып · $kind';
+  }
+
+  @override
+  String catalogPillLanguageAnswer(String language) {
+    return 'Мова · $language';
+  }
+
+  @override
+  String get catalogRemoveSource => 'Выдаліць';
+
+  @override
+  String catalogResultsFor(String query) {
+    return 'Вынікі для «$query»';
+  }
+
+  @override
+  String catalogRowNotAnswering(String host) {
+    return '$host · сёння не адказвае';
+  }
+
+  @override
+  String get catalogSearchHint => 'Шукаць у гэтым каталогу';
+
+  @override
+  String catalogSearchNothingFound(String source, String query) {
+    return 'У $source нічога не адпавядае запыту «$query».';
+  }
+
+  @override
+  String get catalogSearchTooltip => 'Пошук';
+
+  @override
+  String catalogSourceAlreadySaved(String source) {
+    return '$source ужо ёсць у вашым спісе';
+  }
+
+  @override
+  String catalogStatusAppNarrowed(int n, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n з $total на гэтым экране',
+      many: '$n з $total на гэтым экране',
+      few: '$n з $total на гэтым экране',
+      one: '$n з $total на гэтым экране',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogStatusCrumb(String crumb, String count) {
+    return '$crumb · $count';
+  }
+
+  @override
+  String catalogStatusSourceNarrowed(
+    String listKind,
+    String source,
+    String language,
+    String wayIn,
+    String crumb,
+    String kind,
+    String query,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(listKind, {
+      'wayIn': 'элементы на $language з $source у раздзеле $wayIn',
+      'crumb': '$crumb · толькі на $language, паводле каталога',
+      'search': '$source шукаў «$query» сярод сваіх $kind',
+      'other': 'Адна мова, адзін тып файла: так кажа сам каталог.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String catalogStatusWayIn(String wayIn) {
+    return '$wayIn · уласны парадак каталога';
+  }
+
+  @override
+  String get catalogSwitcherTitle => 'Каталогі';
+
+  @override
+  String catalogTrailFrontPage(String source) {
+    return 'Галоўная старонка $source';
+  }
+
+  @override
+  String get catalogTryAgain => 'Паўтарыць';
+
+  @override
+  String catalogVisitWebsite(String source) {
+    return 'Наведаць $source';
+  }
+
+  @override
   String get collectionActionEdit => 'Змяніць дэталі';
 
   @override
@@ -66,6 +293,9 @@ class CarinaLocalizationsBe extends CarinaLocalizations {
 
   @override
   String get collectionSortTooltip => 'Сартаванне';
+
+  @override
+  String get commonCancel => 'Адмяніць';
 
   @override
   String get commonDownloadFailedRetry =>

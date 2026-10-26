@@ -50,6 +50,228 @@ class CarinaLocalizationsId extends CarinaLocalizations {
       'Ada yang salah. Silakan coba lagi.';
 
   @override
+  String get catalogAddSourceAction => 'Tambah';
+
+  @override
+  String get catalogAddSourceHint => 'Alamat';
+
+  @override
+  String get catalogAddSourceTitle => 'Tambah katalog';
+
+  @override
+  String get catalogAddSourceUnreachable => 'Alamat itu tidak menjawab.';
+
+  @override
+  String get catalogAxisAuthor => 'Penulis';
+
+  @override
+  String get catalogAxisLanguage => 'Bahasa';
+
+  @override
+  String get catalogAxisSubject => 'Subjek';
+
+  @override
+  String get catalogBackToFrontPage => 'Kembali ke halaman depan';
+
+  @override
+  String get catalogCancelSearch => 'Batalkan pencarian';
+
+  @override
+  String get catalogClearSearch => 'Hapus pencarian';
+
+  @override
+  String get catalogDropKind => 'Hapus jenis';
+
+  @override
+  String get catalogDropLanguage => 'Hapus bahasa';
+
+  @override
+  String catalogEmptyBothBody(String source, String kind, String language) {
+    return '$source punya $kind, dan punya item dalam bahasa $language. Tapi tidak ada yang keduanya sekaligus.';
+  }
+
+  @override
+  String catalogEmptyBothTitle(String kind, String language) {
+    return 'Tidak ada $kind dalam bahasa $language';
+  }
+
+  @override
+  String get catalogErrorNetwork => 'Periksa koneksi Anda dan coba lagi.';
+
+  @override
+  String catalogFailBusy(String source) {
+    return '$source sedang sibuk.';
+  }
+
+  @override
+  String catalogFailGone(String source, String what) {
+    return '$source tidak lagi memiliki $what.';
+  }
+
+  @override
+  String catalogFailRefused(String source, String what) {
+    return '$source tidak membuka $what.';
+  }
+
+  @override
+  String catalogFailSignIn(String source) {
+    return '$source meminta masuk yang belum bisa diberikan aplikasi ini.';
+  }
+
+  @override
+  String catalogFailUnreadable(String host) {
+    return '$host menjawab dengan sesuatu yang tidak bisa dibaca aplikasi ini.';
+  }
+
+  @override
+  String get catalogFrontPage => 'halaman depan';
+
+  @override
+  String get catalogGroupEverythingElse => 'Selebihnya';
+
+  @override
+  String catalogGroupedBy(int count, String axis) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count item di layar ini, menurut $axis',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogLevelEmpty(String crumb) {
+    return '$crumb kosong.';
+  }
+
+  @override
+  String get catalogMoreFromSource => 'Lainnya dari katalog ini';
+
+  @override
+  String get catalogMoreInformation => 'Informasi lainnya';
+
+  @override
+  String get catalogNothingToAcquire => 'Tidak ada format unduhan tersedia';
+
+  @override
+  String catalogNothingToShow(String source) {
+    return '$source tidak menerbitkan apa pun untuk ditampilkan.';
+  }
+
+  @override
+  String get catalogOtherFormats => 'Format lain';
+
+  @override
+  String get catalogPickerHeaderAppAnswers =>
+      'Aplikasi ini mempersempit item di layar ini saja. Sisa katalog tidak berubah.';
+
+  @override
+  String catalogPickerHeaderSourceAnswers(String source) {
+    return '$source menjawabnya sendiri, jadi seluruh katalog ikut dipersempit.';
+  }
+
+  @override
+  String get catalogPillAnyKind => 'Apa saja';
+
+  @override
+  String get catalogPillAnyLanguage => 'Semua bahasa';
+
+  @override
+  String catalogPillKindAnswer(String kind) {
+    return 'Jenis · $kind';
+  }
+
+  @override
+  String catalogPillLanguageAnswer(String language) {
+    return 'Bahasa · $language';
+  }
+
+  @override
+  String get catalogRemoveSource => 'Hapus';
+
+  @override
+  String catalogResultsFor(String query) {
+    return 'Hasil untuk “$query”';
+  }
+
+  @override
+  String catalogRowNotAnswering(String host) {
+    return '$host · tidak merespons hari ini';
+  }
+
+  @override
+  String get catalogSearchHint => 'Cari di katalog ini';
+
+  @override
+  String catalogSearchNothingFound(String source, String query) {
+    return 'Tidak ada di $source yang cocok dengan “$query”.';
+  }
+
+  @override
+  String get catalogSearchTooltip => 'Cari';
+
+  @override
+  String catalogSourceAlreadySaved(String source) {
+    return '$source sudah ada di daftar Anda';
+  }
+
+  @override
+  String catalogStatusAppNarrowed(int n, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n dari $total di layar ini',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogStatusCrumb(String crumb, String count) {
+    return '$crumb · $count';
+  }
+
+  @override
+  String catalogStatusSourceNarrowed(
+    String listKind,
+    String source,
+    String language,
+    String wayIn,
+    String crumb,
+    String kind,
+    String query,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(listKind, {
+      'wayIn': 'item berbahasa $language dari $source di $wayIn',
+      'crumb': '$crumb · hanya berbahasa $language, menurut katalog',
+      'search': '$source mencari “$query” di $kind miliknya',
+      'other':
+          'Satu bahasa, satu jenis berkas: katalognya sendiri yang mengatakannya.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String catalogStatusWayIn(String wayIn) {
+    return '$wayIn · urutan katalog itu sendiri';
+  }
+
+  @override
+  String get catalogSwitcherTitle => 'Katalog';
+
+  @override
+  String catalogTrailFrontPage(String source) {
+    return 'Halaman depan $source';
+  }
+
+  @override
+  String get catalogTryAgain => 'Coba lagi';
+
+  @override
+  String catalogVisitWebsite(String source) {
+    return 'Kunjungi $source';
+  }
+
+  @override
   String get collectionActionEdit => 'Edit Detail';
 
   @override
@@ -66,6 +288,9 @@ class CarinaLocalizationsId extends CarinaLocalizations {
 
   @override
   String get collectionSortTooltip => 'Urutkan';
+
+  @override
+  String get commonCancel => 'Batal';
 
   @override
   String get commonDownloadFailedRetry =>

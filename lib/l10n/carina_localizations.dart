@@ -256,6 +256,314 @@ abstract class CarinaLocalizations {
   /// **'Something went wrong. Please try again.'**
   String get bootstrapErrorSurfaceMessage;
 
+  /// Button that saves the address typed into the add-source dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get catalogAddSourceAction;
+
+  /// Placeholder of the field a new source's address is typed into
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get catalogAddSourceHint;
+
+  /// Title of the dialog that saves a new source
+  ///
+  /// In en, this message translates to:
+  /// **'Add Catalog'**
+  String get catalogAddSourceTitle;
+
+  /// Shown in the add-source dialog when the address typed in answered nothing a source implementation could read
+  ///
+  /// In en, this message translates to:
+  /// **'That address did not answer.'**
+  String get catalogAddSourceUnreachable;
+
+  /// Chip naming the author grouping axis
+  ///
+  /// In en, this message translates to:
+  /// **'Author'**
+  String get catalogAxisAuthor;
+
+  /// Chip naming the language grouping axis
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get catalogAxisLanguage;
+
+  /// Chip naming the subject grouping axis
+  ///
+  /// In en, this message translates to:
+  /// **'Subject'**
+  String get catalogAxisSubject;
+
+  /// Button on an ending only a different address could clear
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the front page'**
+  String get catalogBackToFrontPage;
+
+  /// Tooltip of the control that leaves the header's search field
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel search'**
+  String get catalogCancelSearch;
+
+  /// Button that leaves a search
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Search'**
+  String get catalogClearSearch;
+
+  /// Button that clears the kind answer on the screen where both answers emptied the list
+  ///
+  /// In en, this message translates to:
+  /// **'Drop the kind'**
+  String get catalogDropKind;
+
+  /// Button that clears the language answer on the screen where both answers emptied the list
+  ///
+  /// In en, this message translates to:
+  /// **'Drop the language'**
+  String get catalogDropLanguage;
+
+  /// Body of the screen a source gives when both filter answers together empty the list
+  ///
+  /// In en, this message translates to:
+  /// **'{source} has {kind}, and it has {language} items. It has none that are both.'**
+  String catalogEmptyBothBody(String source, String kind, String language);
+
+  /// Title of the screen a source gives when it holds each of the two things asked for and nothing that is both
+  ///
+  /// In en, this message translates to:
+  /// **'No {kind} in {language}'**
+  String catalogEmptyBothTitle(String kind, String language);
+
+  /// Ending for a request that never reached the source
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get catalogErrorNetwork;
+
+  /// Ending for a request the source refused because it is overloaded
+  ///
+  /// In en, this message translates to:
+  /// **'{source} is busy right now.'**
+  String catalogFailBusy(String source);
+
+  /// Ending for a request whose address the source no longer serves
+  ///
+  /// In en, this message translates to:
+  /// **'{source} no longer has {what}.'**
+  String catalogFailGone(String source, String what);
+
+  /// Ending for a request the source refused outright
+  ///
+  /// In en, this message translates to:
+  /// **'{source} would not open {what}.'**
+  String catalogFailRefused(String source, String what);
+
+  /// Ending for a request the source answered with an authentication demand
+  ///
+  /// In en, this message translates to:
+  /// **'{source} asks for a sign-in this app cannot give yet.'**
+  String catalogFailSignIn(String source);
+
+  /// Ending for a response whose body the app's own source implementation could not parse
+  ///
+  /// In en, this message translates to:
+  /// **'{host} answered with something this app could not read.'**
+  String catalogFailUnreadable(String host);
+
+  /// What a failure sentence calls the level that failed when the source's own front page is the one that would not open
+  ///
+  /// In en, this message translates to:
+  /// **'the front page'**
+  String get catalogFrontPage;
+
+  /// Heading of the group holding the rows that carry no value for the chosen axis
+  ///
+  /// In en, this message translates to:
+  /// **'Everything else'**
+  String get catalogGroupEverythingElse;
+
+  /// Line above a flat list the app grouped itself, naming how many rows and which axis
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{The item on this screen, by {axis}} other{The {count} items on this screen, by {axis}}}'**
+  String catalogGroupedBy(int count, String axis);
+
+  /// Shown when a level the source served holds no rows at all
+  ///
+  /// In en, this message translates to:
+  /// **'{crumb} is empty.'**
+  String catalogLevelEmpty(String crumb);
+
+  /// Heading of the item page section holding the related links the source published
+  ///
+  /// In en, this message translates to:
+  /// **'More from this catalog'**
+  String get catalogMoreFromSource;
+
+  /// Heading of the item page section holding what the source filed around its summary
+  ///
+  /// In en, this message translates to:
+  /// **'More information'**
+  String get catalogMoreInformation;
+
+  /// Shown on an item page the source published no acquisition link for
+  ///
+  /// In en, this message translates to:
+  /// **'No download formats available'**
+  String get catalogNothingToAcquire;
+
+  /// Shown when a source's front page carries neither ways in nor rows
+  ///
+  /// In en, this message translates to:
+  /// **'{source} published nothing to show.'**
+  String catalogNothingToShow(String source);
+
+  /// Heading of the item page section holding the acquisition links the primary button does not take
+  ///
+  /// In en, this message translates to:
+  /// **'Other formats'**
+  String get catalogOtherFormats;
+
+  /// First line of a filter picker whose question the source cannot answer, so the app narrows the rows on screen
+  ///
+  /// In en, this message translates to:
+  /// **'This app narrows the items on this screen. The rest of the catalog is unchanged.'**
+  String get catalogPickerHeaderAppAnswers;
+
+  /// First line of a filter picker whose question the source answers through its own query token
+  ///
+  /// In en, this message translates to:
+  /// **'{source} answers this itself, so the whole catalog is narrowed.'**
+  String catalogPickerHeaderSourceAnswers(String source);
+
+  /// The kind pill while the question is unanswered, and the label of the tap that drops the answer
+  ///
+  /// In en, this message translates to:
+  /// **'Anything'**
+  String get catalogPillAnyKind;
+
+  /// The language pill while the question is unanswered, and the label of the tap that drops the answer
+  ///
+  /// In en, this message translates to:
+  /// **'Any language'**
+  String get catalogPillAnyLanguage;
+
+  /// The kind pill carrying its answer, which is the app's own word for that kind
+  ///
+  /// In en, this message translates to:
+  /// **'Kind · {kind}'**
+  String catalogPillKindAnswer(String kind);
+
+  /// The language pill carrying its answer
+  ///
+  /// In en, this message translates to:
+  /// **'Language · {language}'**
+  String catalogPillLanguageAnswer(String language);
+
+  /// Label of the control that takes a saved source off the list
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get catalogRemoveSource;
+
+  /// Line above the answer to a search the reader typed
+  ///
+  /// In en, this message translates to:
+  /// **'Results for “{query}”'**
+  String catalogResultsFor(String query);
+
+  /// Subtitle of a saved source that did not answer when it was probed
+  ///
+  /// In en, this message translates to:
+  /// **'{host} · not answering today'**
+  String catalogRowNotAnswering(String host);
+
+  /// Placeholder of the search field drawn where a source published a search service
+  ///
+  /// In en, this message translates to:
+  /// **'Search this catalog'**
+  String get catalogSearchHint;
+
+  /// Shown when a search the source answered returned no rows
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in {source} matches “{query}”.'**
+  String catalogSearchNothingFound(String source, String query);
+
+  /// Tooltip of the header control that opens the search field
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get catalogSearchTooltip;
+
+  /// Shown in the add-source dialog when the address typed in is one the list already holds
+  ///
+  /// In en, this message translates to:
+  /// **'{source} is already in your list'**
+  String catalogSourceAlreadySaved(String source);
+
+  /// Half-line appended when the app, not the source, narrowed what is on screen
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} of the {total} on this screen} other{{n} of the {total} on this screen}}'**
+  String catalogStatusAppNarrowed(int n, int total);
+
+  /// Line above a level deeper than a way in: the level's own title and the count the source itself wrote
+  ///
+  /// In en, this message translates to:
+  /// **'{crumb} · {count}'**
+  String catalogStatusCrumb(String crumb, String count);
+
+  /// Line above a list the source itself narrowed, by the kind of list it is; the 'other' branch is the line for a source that can narrow nothing
+  ///
+  /// In en, this message translates to:
+  /// **'{listKind, select, wayIn{{source}\'s {language} items in {wayIn}} crumb{{crumb} · {language} only, from the catalog} search{{source} searched its {kind} for “{query}”} other{One language, one kind: this catalog says so itself.}}'**
+  String catalogStatusSourceNarrowed(
+    String listKind,
+    String source,
+    String language,
+    String wayIn,
+    String crumb,
+    String kind,
+    String query,
+  );
+
+  /// Line above a way in's list, naming the way in and saying the rows are in the order the source published them
+  ///
+  /// In en, this message translates to:
+  /// **'{wayIn} · the catalog\'s own order'**
+  String catalogStatusWayIn(String wayIn);
+
+  /// Title of the list of saved sources, and the action the source's name announces
+  ///
+  /// In en, this message translates to:
+  /// **'Catalogs'**
+  String get catalogSwitcherTitle;
+
+  /// Announced for the trail's first crumb, which is a glyph on screen
+  ///
+  /// In en, this message translates to:
+  /// **'{source} front page'**
+  String catalogTrailFrontPage(String source);
+
+  /// Button on an ending that repeating the same request could clear
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get catalogTryAgain;
+
+  /// Row at the foot of an item page opening the page the source published for that item
+  ///
+  /// In en, this message translates to:
+  /// **'Visit {source}'**
+  String catalogVisitWebsite(String source);
+
   /// Label of the collection context-menu row that opens an item's details for editing
   ///
   /// In en, this message translates to:
@@ -291,6 +599,12 @@ abstract class CarinaLocalizations {
   /// In en, this message translates to:
   /// **'Sort'**
   String get collectionSortTooltip;
+
+  /// Label of a dialog action that abandons what it opened
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get commonCancel;
 
   /// Screen-reader label on a failed download's retry affordance
   ///
