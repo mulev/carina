@@ -1,0 +1,59 @@
+import 'package:carina/help.dart';
+import 'package:carina_example/collection_screen.dart';
+import 'package:carina_example/help_content.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+
+import 'app_boot.dart';
+
+void main() {
+  IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+
+  // Phase 26 wrote this flow as a widget test and deferred the device-level
+  // port to the reference app, which is the first runnable host carina has.
+  testWidgets('full flow: open, FAQ, search, expand, back, act, dismiss', (
+    tester,
+  ) async {
+    await bootToCollection(tester);
+
+    await tester.tap(find.byKey(PlantCollectionScreen.helpButtonKey));
+    await tester.pumpAndSettle();
+    expect(find.byKey(HelpSheet.hubKey), findsOneWidget);
+
+    await tester.tap(find.byKey(HelpHubView.faqRowKey));
+    await tester.pumpAndSettle();
+    expect(find.byKey(HelpSheet.faqKey), findsOneWidget);
+
+    // A query only the repotting answer carries.
+    await tester.enterText(find.byKey(HelpFaqView.searchFieldKey), 'drainage');
+    await tester.pumpAndSettle();
+    expect(find.byType(ExpansionTile), findsOneWidget);
+
+    await tester.tap(find.byType(ExpansionTile));
+    await tester.pumpAndSettle();
+    expect(find.text(gardenFaqRepotAnswer), findsOneWidget);
+
+    await tester.tap(find.text(gardenFaqRepotLinkLabel));
+    await tester.pumpAndSettle();
+    expect(find.text(gardenWateringGuide), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.arrow_back_ios_new));
+    await tester.pumpAndSettle();
+    expect(find.byKey(HelpSheet.hubKey), findsOneWidget);
+
+    // The app's own hub row, and the page it opens.
+    await tester.tap(find.text(gardenLicencesRowLabel));
+    await tester.pumpAndSettle();
+    expect(find.byType(LicensePage), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    await tester.drag(find.byKey(HelpSheet.hubKey), const Offset(0, 800));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(HelpSheet.hubKey), findsNothing);
+    expect(find.byType(PlantCollectionScreen), findsOneWidget);
+  });
+}

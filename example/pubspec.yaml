@@ -1,0 +1,54 @@
+name: carina_example
+description: "Reference app for the carina framework: a garden, not a bookshelf."
+publish_to: none
+version: 0.1.0+1
+repository: https://github.com/mulev/carina
+
+environment:
+  sdk: ^3.10.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  # The framework this app is built on: bootstrap, design system, layout,
+  # collection and the facets below.
+  carina: 
+    path: ..
+  # ICU message formatting behind the generated AppLocalizations. `any` matches
+  # the constraint the Flutter SDK already pins.
+  intl: any
+  # The SQLite plugin carina's item store opens through. Carina depends on
+  # sqflite_common only, so the native library is linked by the app that wants
+  # a store and by nothing else.
+  sqflite: ^2.3.0
+  # Path joins for the database file.
+  path: ^1.9.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  integration_test:
+    sdk: flutter
+  # The store-asset capture rig: the harness
+  # integration_test/store_assets_test.dart drives, and the driver half
+  # test_driver/store_assets_driver.dart runs on the host. A dev_dependency,
+  # never a dependency — it pulls in flutter_test.
+  carina_shots: 
+    path: ../carina_shots
+  flutter_driver:
+    sdk: flutter
+
+flutter:
+  # Runs gen-l10n from l10n.yaml on every build and test.
+  generate: true
+  uses-material-design: true
+  assets:
+    # Integration-test fixtures, excluded from every build that does not name
+    # the `fixtures` flavor.
+    - path: integration_test/fixtures/sample_plant.json
+      flavors:
+        - fixtures
+
