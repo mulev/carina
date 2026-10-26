@@ -58,7 +58,7 @@ parallel cannot invent two import paths for the same subsystem.
 | `lib/viewer.dart` | [Viewer chrome with an app-supplied renderer](viewer.md) | Phase 23 |
 | `lib/monetization.dart` | [Entitlement predicate and paywall surfaces](monetization.md) | Phase 24 |
 | `lib/guidance.dart` | Guidance engine and its renderers | Phase 25 |
-| `lib/help.dart` | Help and FAQ hub | Phase 26 |
+| `lib/help.dart` | [Help hub and FAQ, with app-supplied content](help.md) | Phase 26 |
 
 Three notes a later phase needs:
 
