@@ -51,27 +51,23 @@ void main() {
   });
 
   group('ItemImportDuplicate', () {
-    test('holds existingItem, pendingData and copiedFilePath', () {
+    test('holds existingItem and copiedFilePath', () {
       final existing = testItem(id: '5', title: 'Existing Item');
-      const pending = {'title': 'New Copy', 'filePath': 'items/copy.epub'};
       const copied = 'items/copy.epub';
 
       final result = ItemImportDuplicate(
         existingItem: existing,
-        pendingData: pending,
         copiedFilePath: copied,
       );
 
       expect(result.existingItem.id, '5');
       expect(result.existingItem.title, 'Existing Item');
-      expect(result.pendingData, pending);
       expect(result.copiedFilePath, copied);
     });
 
     test('is an ItemImportResult', () {
       final result = ItemImportDuplicate(
         existingItem: testItem(),
-        pendingData: const {},
         copiedFilePath: 'items/x.epub',
       );
 
@@ -81,7 +77,6 @@ void main() {
     test('is neither a success nor a failure', () {
       final result = ItemImportDuplicate(
         existingItem: testItem(),
-        pendingData: const {},
         copiedFilePath: 'items/x.epub',
       );
 
@@ -92,7 +87,6 @@ void main() {
     test('defaults confidence to DuplicateConfidence.definitive', () {
       final result = ItemImportDuplicate(
         existingItem: testItem(),
-        pendingData: const {},
         copiedFilePath: 'items/x.epub',
       );
 
@@ -102,13 +96,11 @@ void main() {
     test('accepts explicit confidence values', () {
       final high = ItemImportDuplicate(
         existingItem: testItem(),
-        pendingData: const {},
         copiedFilePath: 'items/x.epub',
         confidence: DuplicateConfidence.high,
       );
       final low = ItemImportDuplicate(
         existingItem: testItem(),
-        pendingData: const {},
         copiedFilePath: 'items/x.epub',
         confidence: DuplicateConfidence.low,
       );
@@ -131,6 +123,30 @@ void main() {
 
       expect(failure, isNot(isA<ItemImportSuccess<TestItem>>()));
       expect(failure, isNot(isA<ItemImportDuplicate<TestItem>>()));
+    });
+
+    test('carries the error when the caller has one', () {
+      const failure = ItemImportFailure<TestItem>(error: 'disk full');
+
+      expect(failure.error, 'disk full');
+    });
+
+    test('carries no error by default', () {
+      expect(const ItemImportFailure<TestItem>().error, isNull);
+    });
+  });
+
+  group('ItemImportRefused', () {
+    test('carries the app reason and is a failure', () {
+      const refused = ItemImportRefused<TestItem>('Offline right now');
+
+      expect(refused.reason, 'Offline right now');
+      expect(refused, isA<ItemImportFailure<TestItem>>());
+      expect(refused, isA<ItemImportResult<TestItem>>());
+    });
+
+    test('accepts a refusal with no reason given', () {
+      expect(const ItemImportRefused<TestItem>().reason, isNull);
     });
   });
 
@@ -173,10 +189,10 @@ void main() {
         ItemImportSuccess(testItem(id: '1')),
         ItemImportDuplicate(
           existingItem: testItem(),
-          pendingData: const {},
           copiedFilePath: 'items/x.epub',
         ),
         const ItemImportFailure(),
+        const ItemImportRefused('Offline right now'),
         const ItemImportLimitReached(currentCount: 5, limit: 5),
       ];
 
@@ -185,13 +201,20 @@ void main() {
             (result) => switch (result) {
               ItemImportSuccess() => 'success',
               ItemImportDuplicate() => 'duplicate',
+              ItemImportRefused() => 'refused',
               ItemImportLimitReached() => 'limit',
               ItemImportFailure() => 'failure',
             },
           )
           .toList();
 
-      expect(labels, <String>['success', 'duplicate', 'failure', 'limit']);
+      expect(labels, <String>[
+        'success',
+        'duplicate',
+        'failure',
+        'refused',
+        'limit',
+      ]);
     });
   });
 

@@ -42,7 +42,6 @@ final class ItemImportDuplicate<T extends CarinaItem>
   /// anyway or to clean up.
   const ItemImportDuplicate({
     required this.existingItem,
-    required this.pendingData,
     required this.copiedFilePath,
     this.confidence = DuplicateConfidence.definitive,
   });
@@ -50,11 +49,11 @@ final class ItemImportDuplicate<T extends CarinaItem>
   /// The item already in the collection.
   final T existingItem;
 
-  /// The built-but-uninserted row, ready if the user chooses "add anyway".
-  /// Stays a map on purpose: pre-insertion data has no identity yet.
-  final Map<String, dynamic> pendingData;
-
-  /// Where the incoming file was already copied, for cleanup on cancel.
+  /// Where the incoming file was already copied.
+  ///
+  /// Relative to the documents root, and the handle the pipeline that
+  /// produced this result takes back: `finalizePending` adds the item anyway,
+  /// `cancelPending` deletes the copy.
   final String copiedFilePath;
 
   /// How sure the duplicate check is.
@@ -63,8 +62,26 @@ final class ItemImportDuplicate<T extends CarinaItem>
 
 /// The add failed.
 base class ItemImportFailure<T extends CarinaItem> extends ItemImportResult<T> {
-  /// Reports a failure the caller has nothing more to say about.
-  const ItemImportFailure();
+  /// Reports a failure, with [error] when there is something to say about it.
+  const ItemImportFailure({this.error});
+
+  /// What went wrong, already rendered as text. Null when the caller has
+  /// nothing to add.
+  final String? error;
+}
+
+/// The add was refused before any work started.
+///
+/// Carina never decides this. An app's admission check does — an offline
+/// rule, a storage quota, a subscription — and [reason] is the sentence it
+/// supplied, already localized.
+final class ItemImportRefused<T extends CarinaItem>
+    extends ItemImportFailure<T> {
+  /// Reports the refusal and the app's own [reason] for it.
+  const ItemImportRefused([this.reason]);
+
+  /// Why the app said no, or null when it gave no reason.
+  final String? reason;
 }
 
 /// The add failed because the collection is at its limit.
