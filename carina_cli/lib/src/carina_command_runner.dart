@@ -2,6 +2,7 @@ import 'package:args/command_runner.dart';
 
 import 'doctor/doctor_command.dart';
 import 'generate/generate_command.dart';
+import 'new/new_command.dart';
 import 'sync/sync_command.dart';
 
 /// Registers carina's subcommands on one runner.
@@ -20,6 +21,7 @@ class CarinaCommandRunner extends CommandRunner<int> {
     this
       ..addCommand(GenerateCommand())
       ..addCommand(DoctorCommand())
+      ..addCommand(NewCommand())
       ..addCommand(SyncCommand());
   }
 }

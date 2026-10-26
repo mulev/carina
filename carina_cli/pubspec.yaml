@@ -26,6 +26,7 @@ dependencies:
   # BSD-3-Clause, Dart project authors.
   crypto: ^3.0.7
   # Path joins in TargetApp. BSD-3-Clause, Dart project authors.
+  mason: ^0.1.3
   path: ^1.9.1
   # Reading carina.yaml and the consuming app's pubspec.yaml. MIT, Dart project
   # authors.

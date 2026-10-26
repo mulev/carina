@@ -1,0 +1,216 @@
+import 'dart:io';
+
+import 'package:test/test.dart';
+
+import '../helpers/render_brick.dart';
+
+const _unconditional = {
+  '.gitignore',
+  'CHANGELOG.md',
+  'LICENSE',
+  'Makefile',
+  'README.md',
+  'analysis_options.yaml',
+  'carina.yaml',
+  'l10n.yaml',
+  'pubspec.yaml',
+  'validate',
+  'validators.conf',
+  'lib/collection_screen.dart',
+  'lib/item.dart',
+  'lib/l10n/app_en.arb',
+  'lib/main.dart',
+  'scripts/build_number.sh',
+  'scripts/run_all_tests.sh',
+  'test/collection_screen_test.dart',
+};
+
+/// The marker each subsystem flag is supposed to write, and the file that
+/// holds it. `store` is marked by the class it constructs, not by an import:
+/// `package:carina/items.dart` carries `CarinaItem`, which the app's own item
+/// model implements whether or not anything is persisted.
+const _facetImport = {
+  'monetization': ('lib/main.dart', 'package:carina/monetization.dart'),
+  'guidance': ('lib/guidance_lessons.dart', 'package:carina/guidance.dart'),
+  'catalog': ('lib/catalog_screen.dart', 'package:carina/catalog.dart'),
+  'viewer': ('lib/viewer_screen.dart', 'package:carina/viewer.dart'),
+  'store': ('lib/item_store.dart', 'SqfliteItemStore'),
+  'debug_overlay': ('lib/main.dart', 'package:carina/debug.dart'),
+};
+
+void main() {
+  test('default generation writes exactly the unconditional tree', () async {
+    final app = await renderBrick(['demo_app']);
+
+    expect(filesIn(app).toSet(), _unconditional);
+  });
+
+  test('no rendered file carries an unsubstituted mustache tag', () async {
+    for (final argv in [
+      ['demo_app'],
+      ['demo_app', '--all', '--integration-tests', '--platforms', 'ios,web'],
+    ]) {
+      final app = await renderBrick(argv);
+      for (final relative in filesIn(app)) {
+        expect(
+          File('${app.path}/$relative').readAsStringSync(),
+          isNot(contains('{{')),
+          reason: '$relative in ${argv.join(' ')}',
+        );
+      }
+    }
+  });
+
+  group('one subsystem at a time', () {
+    for (final entry in _facetImport.entries) {
+      final flag = entry.key.replaceAll('_', '-');
+      test('--$flag wires only its own facet', () async {
+        final app = await renderBrick(['demo_app', '--$flag']);
+        final (host, marker) = entry.value;
+        final sources = filesIn(app)
+            .where((file) => file.endsWith('.dart'))
+            .map((file) => File('${app.path}/$file').readAsStringSync())
+            .join('\n');
+
+        expect(File('${app.path}/$host').existsSync(), isTrue);
+        expect(sources, contains(marker));
+        for (final other in _facetImport.entries) {
+          if (other.key == entry.key) continue;
+          expect(
+            sources,
+            isNot(contains(other.value.$2)),
+            reason: '${entry.key} must not pull in ${other.key}',
+          );
+        }
+        expect(
+          File('${app.path}/carina.yaml').readAsStringSync(),
+          contains('${subsystemName(entry.key)}: true'),
+        );
+      });
+    }
+  });
+
+  test('--all compiles every facet into one config', () async {
+    final app = await renderBrick(['demo_app', '--all']);
+    final main = File('${app.path}/lib/main.dart').readAsStringSync();
+    final carinaYaml = File('${app.path}/carina.yaml').readAsStringSync();
+
+    expect('services:'.allMatches(main).length, 1);
+    for (final flag in _facetImport.keys) {
+      expect(carinaYaml, contains('${subsystemName(flag)}: true'));
+    }
+    expect(carinaYaml, contains('collection: true'));
+  });
+
+  group('guidance renderer', () {
+    test('inline note is the default', () async {
+      final app = await renderBrick(['demo_app', '--guidance']);
+      final lessons = File(
+        '${app.path}/lib/guidance_lessons.dart',
+      ).readAsStringSync();
+
+      expect(lessons, contains('InlineNotePresenter'));
+      expect(lessons, isNot(contains('SpotlightPresenter')));
+    });
+
+    test('spotlight replaces it', () async {
+      final app = await renderBrick([
+        'demo_app',
+        '--guidance',
+        '--guidance-renderer',
+        'spotlight',
+      ]);
+      final lessons = File(
+        '${app.path}/lib/guidance_lessons.dart',
+      ).readAsStringSync();
+
+      expect(lessons, contains('SpotlightPresenter'));
+      expect(lessons, isNot(contains('InlineNotePresenter')));
+    });
+
+    test('neither renderer resurrects the onboarding subsystem', () async {
+      for (final argv in [
+        ['demo_app', '--guidance'],
+        ['demo_app', '--guidance', '--guidance-renderer', 'spotlight'],
+      ]) {
+        final app = await renderBrick(argv);
+        for (final relative in filesIn(app)) {
+          expect(
+            File('${app.path}/$relative').readAsStringSync().toLowerCase(),
+            isNot(contains('onboarding')),
+            reason: relative,
+          );
+        }
+      }
+    });
+  });
+
+  test('the store brings its own module, and only with --store', () async {
+    expect(
+      filesIn(await renderBrick(['demo_app', '--store'])),
+      contains('lib/item_store.dart'),
+    );
+    expect(
+      filesIn(await renderBrick(['demo_app'])),
+      isNot(contains('lib/item_store.dart')),
+    );
+  });
+
+  test('the LICENSE carries the body the SPDX id names', () async {
+    final bsd = await renderBrick(['demo_app']);
+    final mit = await renderBrick(['demo_app', '--licence', 'MIT']);
+
+    expect(
+      File('${bsd.path}/LICENSE').readAsStringSync(),
+      allOf(
+        contains('Redistribution and use in source and binary forms'),
+        isNot(contains('Permission is hereby granted')),
+      ),
+    );
+    expect(
+      File('${mit.path}/LICENSE').readAsStringSync(),
+      allOf(
+        contains('Permission is hereby granted'),
+        isNot(contains('Neither the name of the copyright holder')),
+      ),
+    );
+  });
+
+  test('--integration-tests brings the whole rig', () async {
+    final app = await renderBrick(['demo_app', '--integration-tests']);
+
+    expect(
+      filesIn(app),
+      containsAll([
+        'integration_test/all_tests.dart',
+        'integration_test/collection_smoke_test.dart',
+        'integration_test/fixtures/sample_item.json',
+        'scripts/run_integration_tests.sh',
+        'scripts/selftest_integration_runner.sh',
+      ]),
+    );
+    expect(
+      File('${app.path}/pubspec.yaml').readAsStringSync(),
+      contains('flavors:\n        - fixtures'),
+    );
+    expect(
+      File('${app.path}/validators.conf').readAsStringSync(),
+      contains('run_all_tests.sh --skip-integration'),
+    );
+  });
+
+  test('every declared brick variable is wired into a template', () {
+    final declared = declaredBrickVariables();
+    final templates = Directory(
+      '${brickDirectory.path}/__brick__',
+    ).listSync(recursive: true).whereType<File>();
+    final body = [
+      for (final file in templates) file.path,
+      for (final file in templates) file.readAsStringSync(),
+    ].join('\n');
+
+    for (final variable in declared) {
+      expect(body, contains(variable), reason: '$variable is declared, unused');
+    }
+  });
+}
