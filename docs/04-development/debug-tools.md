@@ -1,0 +1,176 @@
+# Debug Tools
+
+Carina ships a draggable DEV badge that opens a sheet of debug actions. The
+badge is an affordance; the actions are mostly the app's. Carina contributes
+two that have no domain in them, and an app appends the rest.
+
+```dart
+import 'package:carina/debug.dart';
+```
+
+## Mounting it
+
+Carina never decides when the overlay exists. Mount it under `kDebugMode` so
+the Dart compiler drops the whole branch — overlay, panels and triggers — out
+of release builds.
+
+```dart
+Widget home = MyHome();
+if (kDebugMode) {
+  home = CarinaDebugOverlay(
+    actions: [...CarinaDebugActions.builtIn, ...myAppDebugActions],
+    triggers: [
+      EventChannel('dev.example.myapp/shake')
+          .receiveBroadcastStream()
+          .cast<void>(),
+    ],
+    child: home,
+  );
+}
+```
+
+`CarinaDebugOverlay` is a plain widget, so it works anywhere in the tree below
+a `MaterialApp`. It draws its badge in a `Stack` over `child` and adds nothing
+else to the layout — no safe-area contract, no height to publish, nothing for
+a toast or a bottom dock to avoid.
+
+## The DEV badge
+
+The badge starts above the bottom-right corner and is dragged anywhere inside
+the window. Its position lives in widget state, so it survives hiding and
+restoring but resets on relaunch.
+
+| Gesture | Effect |
+|---|---|
+| Tap | Open the dev-tools sheet |
+| Drag | Move the badge, clamped to the window |
+| Long-press | Hide the badge — the app then looks like an ordinary session |
+| A `triggers` event | Toggle the badge, debounced 500 ms across all sources |
+| `Ctrl+\` | Toggle the badge; needs no trigger at all |
+
+Hiding is how a developer takes a clean screenshot. The trigger and the
+keyboard shortcut are how the badge comes back.
+
+## Triggers
+
+`triggers` is a `List<Stream<void>>`. Every event on any of them toggles the
+badge, and one 500 ms debounce is shared across the whole list — two sources
+firing on the same physical shake count as one toggle.
+
+Carina supplies no trigger, and deliberately no sensor dependency. A federated
+sensor plugin is registered at build time, so it would land in the binary of
+every app that depends on carina whether or not that app ever mounts the
+overlay. The app owns the sensor; carina owns the threshold and the debounce.
+
+For an accelerometer, adapt the app's own plugin stream and hand it to
+`carinaShakeTrigger`:
+
+```dart
+CarinaDebugOverlay(
+  triggers: [
+    carinaShakeTrigger(
+      accelerometerEventStream().map((e) => (x: e.x, y: e.y, z: e.z)),
+    ),
+  ],
+  // ...
+)
+```
+
+`carinaShakeTrigger` emits once per reading whose **largest absolute axis**
+reaches `kCarinaShakeThreshold` (15 m/s²) — a peak axis, not a vector sum, so
+a device resting flat at 9.8 never trips it. Pass `threshold:` to tune it.
+
+On the iOS simulator the reliable path is the native one: a `UIWindow`
+subclass that intercepts `sendEvent` and publishes on an `EventChannel`, wired
+in `AppDelegate.swift`. Those files live in the app's Xcode project — a Dart
+package has none — so the app owns that half too and passes the channel stream
+in as a trigger. **Device > Shake** (`Cmd+Ctrl+Z`) then toggles the badge.
+
+## The dev-tools sheet
+
+Tapping the badge opens a `CarinaBottomSheet` titled "Dev Tools" listing every
+action in order, then a divider, then **Hide overlay**. Tapping an action
+closes that sheet and opens a second one titled with the action's label,
+holding whatever its `panelBuilder` returns.
+
+A `CarinaDebugAction` is a label and a builder:
+
+```dart
+const CarinaDebugAction({required String label, required WidgetBuilder panelBuilder});
+```
+
+## The two built-in actions
+
+| Action | What it opens |
+|---|---|
+| Fire toasts | A 1–5 stepper that fires that many toasts, for checking stacking and safe-area behaviour on a device |
+| Locale override | Every locale `CarinaLocalizations` supports; tapping one switches the running app to it |
+
+`CarinaDebugActions.builtIn` is a `const` list in that order. The locale panel
+writes to `LocaleNotifier` from the `services` facet, so the override only
+reaches the screen when the app's `MaterialApp` reads
+`LocaleNotifier.instance.locale` and rebuilds on its notifications:
+
+```dart
+ListenableBuilder(
+  listenable: LocaleNotifier.instance,
+  builder: (_, _) => MaterialApp(
+    locale: LocaleNotifier.instance.locale,
+    // ...
+  ),
+)
+```
+
+Nothing is persisted: the override lasts until the app restarts, which is what
+a debug picker wants.
+
+## Adding an app action
+
+Append to the built-ins. There is no register/unregister API — a list literal
+already composes, and no app has ever needed to mutate its action list after
+construction.
+
+```dart
+CarinaDebugOverlay(
+  actions: [
+    ...CarinaDebugActions.builtIn,
+    CarinaDebugAction(
+      label: 'Reset onboarding',
+      panelBuilder: (_) => const ResetOnboardingPanel(),
+    ),
+  ],
+  child: home,
+)
+```
+
+Panels are ordinary widgets. Three chrome primitives keep them looking alike:
+
+| Widget | Renders |
+|---|---|
+| `CarinaDebugButtonRow` | A row of equal-width buttons from `CarinaDebugButtonSpec` records |
+| `CarinaDebugSectionHeader` | An uppercase section label |
+| `CarinaDebugMetricRow` | A label opposite a value |
+
+A panel that wants to close its own sheet calls `Navigator.pop(context)`, as
+the fire-toasts panel does before firing.
+
+## What stays app-owned
+
+Carina takes the affordance and leaves the content. An action that reads or
+writes a business rule — unlock state, deduplication thresholds, a catalog
+error simulator, anything that touches a repository — belongs in the app's own
+action list, because carina has no such rule to debug. The iOS shake wiring
+(`ShakeWindow.swift`, the `AppDelegate.swift` `EventChannel`) is app-owned for
+the same reason: it lives in a project carina does not have.
+
+## Mounting contract
+
+Two `CarinaConfig` fields carry the per-app half of the mount:
+
+| Field | Type | Default | Why |
+|---|---|---|---|
+| `debugShakeChannel` | `String?` | `null` | The native `EventChannel` name the app's `ShakeWindow` publishes on. The name contains the app's bundle id, so carina can never hold it; `null` means no native trigger, which is correct on Android, on desktop and in tests. |
+| `debugActions` | `List<CarinaDebugAction>` | `const []` | The app's own action list, concatenated after `CarinaDebugActions.builtIn`. |
+
+Both land with the bootstrap facet, which is also the only place `kDebugMode`
+is read.
