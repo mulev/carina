@@ -120,6 +120,8 @@ One widget, three constructors, one toolbar of height in all of them.
   are the override seam described above
 - `CarinaAppBar.action(...)` — action: `leadingAction`, optional
   `centerWidget` and `trailingAction`, spread with `spaceBetween`
+- `searchButtonKey` keys the search toggle on `CarinaAppBar.withSearch`, so a
+  guidance spotlight anchors that one button rather than the whole bar
 
 ```dart
 Scaffold(
@@ -396,6 +398,16 @@ itself, non-interactive), enabled.
 The button does not lift itself off a toast. That stays the screen's job: wrap
 it in the same `AnimatedPadding` on `CarinaToastController.instance` that
 `CarinaToastBody` applies to the body.
+
+`mainFabKey` keys the main button alone, so a guidance spotlight lights the
+collapsed circle rather than the 220pt overlay the expanded form reserves, and
+`CarinaFabAction.actionKey` keys one action row. `forceExpanded` shows the rows
+whatever the button's own open state: a guided step presents the menu with no
+user tap, and while it is true neither a tap on the main button nor one outside
+can collapse it. Those taps still flip the button's own state, so clearing the
+flag leaves whatever the user last chose. `CarinaFab.simple` carries no
+`mainFabKey` — it renders nothing but the main button, so the widget's own
+`key` already bounds it.
 
 ```dart
 CarinaFab.expandable(

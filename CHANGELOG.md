@@ -20,6 +20,12 @@
   the locale set stay in the app. Apps take `carina_shots` as a
   `dev_dependency`, so nothing of it reaches a release build;
   `docs/04-development/store-assets.md` documents it.
+- Added the design system's guidance anchors, so a spotlight can point at a
+  control carina builds for itself: `CarinaFab.mainFabKey`,
+  `CarinaFabAction.actionKey` and `CarinaAppBar.searchButtonKey` key the
+  individual control rather than the subtree around it, and
+  `CarinaFab.forceExpanded` shows the action rows with no user tap. All four
+  are optional; every existing call site behaves as before.
 
 ## 0.0.1
 
