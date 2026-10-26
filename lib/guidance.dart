@@ -23,3 +23,6 @@ export 'src/guidance/guidance_progress_tracker.dart';
 export 'src/guidance/guidance_surface.dart';
 export 'src/guidance/note/guidance_note.dart';
 export 'src/guidance/note/inline_note_presenter.dart';
+export 'src/guidance/spotlight/guidance_spotlight.dart';
+export 'src/guidance/spotlight/spotlight_presenter.dart';
+export 'src/guidance/spotlight/spotlight_step.dart';
