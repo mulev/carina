@@ -69,9 +69,7 @@ void main() {
   late String documentsPath;
   final runners = <ItemProcessingRunner>[];
 
-  ItemProcessingRunner runnerWith(
-    Map<ItemKind, KindProcessors> processors,
-  ) {
+  ItemProcessingRunner runnerWith(Map<ItemKind, KindProcessors> processors) {
     final runner = ItemProcessingRunner(
       registry: ItemProcessorRegistry(processors),
       documentsPath: documentsPath,
@@ -101,19 +99,25 @@ void main() {
     tempDir.deleteSync(recursive: true);
   });
 
-  test('copies the incoming file into the store and leaves the original', () async {
-    final source = writeSource('book.epub', 'Frankenstein');
-    final runner = runnerWith({
-      _epub: (background: titleFromFileProcessor, rootIsolate: null),
-    });
+  test(
+    'copies the incoming file into the store and leaves the original',
+    () async {
+      final source = writeSource('book.epub', 'Frankenstein');
+      final runner = runnerWith({
+        _epub: (background: titleFromFileProcessor, rootIsolate: null),
+      });
 
-    final processed = await runner.process('1', source, _epub);
+      final processed = await runner.process('1', source, _epub);
 
-    expect(processed.storedPath, startsWith('items/'));
-    expect(processed.storedPath, endsWith('_book.epub'));
-    expect(File('$documentsPath/${processed.storedPath}').existsSync(), isTrue);
-    expect(File(source).existsSync(), isTrue);
-  });
+      expect(processed.storedPath, startsWith('items/'));
+      expect(processed.storedPath, endsWith('_book.epub'));
+      expect(
+        File('$documentsPath/${processed.storedPath}').existsSync(),
+        isTrue,
+      );
+      expect(File(source).existsSync(), isTrue);
+    },
+  );
 
   test('the stored copy is hashed with SHA-256', () async {
     final source = writeSource('book.epub', 'Frankenstein');
@@ -206,24 +210,27 @@ void main() {
     expect(File('$documentsPath/${processed.storedPath}').existsSync(), isTrue);
   });
 
-  test('with no continuation the hand-back surfaces with its partial', () async {
-    final source = writeSource('book.epub', 'Frankenstein');
-    final runner = runnerWith({
-      _epub: (background: rootBoundProcessor, rootIsolate: null),
-    });
+  test(
+    'with no continuation the hand-back surfaces with its partial',
+    () async {
+      final source = writeSource('book.epub', 'Frankenstein');
+      final runner = runnerWith({
+        _epub: (background: rootBoundProcessor, rootIsolate: null),
+      });
 
-    final processed = await runner.process('1', source, _epub);
+      final processed = await runner.process('1', source, _epub);
 
-    expect(
-      processed.outcome,
-      isA<NeedsRootIsolate>().having(
-        (o) => o.partial?.title,
-        'partial title',
-        'partial title',
-      ),
-    );
-    expect(processed.storedPath, isNotNull);
-  });
+      expect(
+        processed.outcome,
+        isA<NeedsRootIsolate>().having(
+          (o) => o.partial?.title,
+          'partial title',
+          'partial title',
+        ),
+      );
+      expect(processed.storedPath, isNotNull);
+    },
+  );
 
   test('the note the worker could not log reaches the sink', () async {
     final sink = _RecordingSink();

@@ -144,6 +144,7 @@ class ItemProcessingRunner {
       // file in one millisecond would otherwise write the same name twice and
       // the second copy would overwrite the first.
       final storedName = '${DateTime.now().microsecondsSinceEpoch}_$fileName';
+      final storedPath = p.join(storeDirName, storedName);
       absoluteCopy = p.join(storeDir.path, storedName);
       await File(sourcePath).copy(absoluteCopy);
 
@@ -151,7 +152,7 @@ class ItemProcessingRunner {
       final outcome = await _process(
         kind,
         ProcessingRequest(
-          storedPath: p.join(storeDirName, storedName),
+          storedPath: storedPath,
           documentsPath: documentsPath,
           fileName: fileName,
           extension: p.extension(fileName).toLowerCase(),
@@ -165,7 +166,7 @@ class ItemProcessingRunner {
       }
       return (
         outcome: outcome,
-        storedPath: p.join(storeDirName, storedName),
+        storedPath: storedPath,
         contentHash: contentHash,
       );
     } on Object catch (error) {
@@ -191,9 +192,10 @@ class ItemProcessingRunner {
     if (processors == null) return const ProcessedMetadata();
 
     final pool = await (_pool ??= _startPool());
-    final outcome = await pool
-        .submit((processor: processors.background, request: request))
-        .first;
+    final outcome = await pool.submit((
+      processor: processors.background,
+      request: request,
+    )).first;
     if (outcome is! NeedsRootIsolate) return outcome;
 
     final note = outcome.note;

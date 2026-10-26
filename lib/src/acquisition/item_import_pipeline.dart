@@ -118,8 +118,11 @@ class ItemImportPipeline<T extends CarinaItem> {
     ItemKind kind, {
     String? id,
   }) async {
-    final refusal = await _refusal();
-    if (refusal != null) return refusal;
+    final check = admission;
+    if (check != null) {
+      final verdict = await check(1);
+      if (!verdict.admitted) return ItemImportRefused<T>(verdict.reason);
+    }
 
     final processed = await runner.process(
       id ?? DateTime.now().microsecondsSinceEpoch.toString(),
@@ -220,9 +223,7 @@ class ItemImportPipeline<T extends CarinaItem> {
   Future<void> cancelPending(ItemImportDuplicate<T> duplicate) async {
     _pending.remove(duplicate.copiedFilePath);
     try {
-      final file = File(
-        p.join(runner.documentsPath, duplicate.copiedFilePath),
-      );
+      final file = File(p.join(runner.documentsPath, duplicate.copiedFilePath));
       if (file.existsSync()) await file.delete();
     } on Object catch (error) {
       CarinaLogger.warning(
@@ -231,12 +232,5 @@ class ItemImportPipeline<T extends CarinaItem> {
         error: error,
       );
     }
-  }
-
-  Future<ItemImportResult<T>?> _refusal() async {
-    final check = admission;
-    if (check == null) return null;
-    final verdict = await check(1);
-    return verdict.admitted ? null : ItemImportRefused<T>(verdict.reason);
   }
 }

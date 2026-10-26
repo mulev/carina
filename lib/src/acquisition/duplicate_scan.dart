@@ -114,13 +114,13 @@ final class DuplicateScan<T extends CarinaItem> {
     // needs `title >= (t - 0.4) / 0.6`, and an edit distance is never below
     // the length gap. Derived rather than a literal because the threshold is a
     // mutable static the debug tools move at runtime.
-    final limit = _lengthGapLimit;
+    final widestGap = _widestLengthGap;
     T? best;
     var bestScore = 0.0;
     for (final item in existing) {
       final theirs = StringSimilarity.normalizeTitle(item.title);
       final longest = ours.length > theirs.length ? ours.length : theirs.length;
-      if ((ours.length - theirs.length).abs() > longest * limit) continue;
+      if ((ours.length - theirs.length).abs() > longest * widestGap) continue;
 
       final score = StringSimilarity.combined(
         title,
@@ -137,7 +137,7 @@ final class DuplicateScan<T extends CarinaItem> {
     return best == null ? null : (item: best, score: bestScore);
   }
 
-  static double get _lengthGapLimit {
+  static double get _widestLengthGap {
     final neededTitleScore =
         (StringSimilarityConfig.lowConfidenceThreshold - 0.4) / 0.6;
     if (neededTitleScore <= 0) return 1.0;

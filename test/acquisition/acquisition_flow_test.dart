@@ -104,9 +104,7 @@ void main() {
     expect(stored.subtitle, 'Mary Shelley');
     expect(stored.fileHash, isNotNull);
     expect(await store.count(), 1);
-    expect(
-      Directory('$documentsPath/items').listSync(), hasLength(1),
-    );
+    expect(Directory('$documentsPath/items').listSync(), hasLength(1));
   });
 
   test('the same file again is a duplicate the store never sees', () async {
