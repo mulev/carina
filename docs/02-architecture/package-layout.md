@@ -55,7 +55,7 @@ parallel cannot invent two import paths for the same subsystem.
 | `lib/acquisition.dart` | [The processor seam and the import pipeline](acquisition.md), plus the download runner | Phase 19 |
 | `lib/catalog.dart` | Remote catalog contract, state and chrome | Phase 21 |
 | `lib/opds.dart` | OPDS dialect of the catalog contract | Phase 22 |
-| `lib/viewer.dart` | Content viewer scaffold | Phase 23 |
+| `lib/viewer.dart` | [Viewer chrome with an app-supplied renderer](viewer.md) | Phase 23 |
 | `lib/monetization.dart` | Entitlement predicate and paywall surfaces | Phase 24 |
 | `lib/guidance.dart` | Guidance engine and its renderers | Phase 25 |
 | `lib/help.dart` | Help and FAQ hub | Phase 26 |
