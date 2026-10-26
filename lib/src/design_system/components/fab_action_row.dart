@@ -42,6 +42,7 @@ class CarinaFabActionRow extends StatelessWidget {
         : (disabled ? colors.tertiaryLabel : colors.label);
 
     return Opacity(
+      key: action.actionKey,
       opacity: disabled ? 0.5 : 1.0,
       child: Row(
         mainAxisSize: MainAxisSize.min,

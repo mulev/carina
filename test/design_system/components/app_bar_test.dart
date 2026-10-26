@@ -213,6 +213,38 @@ void main() {
         );
       });
 
+      testWidgets('searchButtonKey bounds the toggle, not the bar', (
+        tester,
+      ) async {
+        final anchor = GlobalKey();
+        await tester.pumpWidget(
+          wrap(
+            CarinaAppBar.withSearch(
+              onSearchChanged: (_) {},
+              onSearchToggle: () {},
+              isSearchActive: false,
+              searchButtonKey: anchor,
+            ),
+          ),
+        );
+
+        expect(find.byKey(anchor), findsOneWidget);
+        expect(
+          find.descendant(
+            of: find.byKey(anchor),
+            matching: find.byIcon(Icons.search),
+          ),
+          findsOneWidget,
+        );
+        expect(
+          tester.getSize(find.byKey(anchor)),
+          const Size(
+            CarinaSpacing.minTouchTarget,
+            CarinaSpacing.minTouchTarget,
+          ),
+        );
+      });
+
       testWidgets('searchHint reaches the field', (tester) async {
         await tester.pumpWidget(
           wrap(

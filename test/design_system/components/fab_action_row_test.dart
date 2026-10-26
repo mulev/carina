@@ -227,5 +227,31 @@ void main() {
         CarinaColorScheme.light.warning.withValues(alpha: 0.15),
       );
     });
+
+    testWidgets('actionKey bounds the row, not the screen', (tester) async {
+      final anchor = GlobalKey();
+      await pumpRow(
+        tester,
+        CarinaFabAction(
+          icon: Icons.folder_open,
+          label: 'Open File',
+          onPressed: () {},
+          actionKey: anchor,
+        ),
+      );
+
+      final rect = tester.getRect(find.byKey(anchor));
+
+      expect(find.byKey(anchor), findsOneWidget);
+      expect(rect.contains(tester.getCenter(find.text('Open File'))), isTrue);
+      expect(
+        rect.contains(tester.getCenter(find.byIcon(Icons.folder_open))),
+        isTrue,
+      );
+      expect(
+        rect.width,
+        lessThan(tester.getSize(find.byType(MaterialApp)).width),
+      );
+    });
   });
 }

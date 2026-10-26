@@ -12,12 +12,14 @@ class CarinaFabAction {
     required this.label,
     required this.onPressed,
     this.isWarning = false,
+    this.actionKey,
   });
 
   /// Creates a non-interactive warning row — offline mode, say.
   const CarinaFabAction.warning({
     required this.label,
     this.icon = Icons.warning_amber,
+    this.actionKey,
   }) : onPressed = null,
        isWarning = true;
 
@@ -32,6 +34,10 @@ class CarinaFabAction {
 
   /// Whether the row renders in the warning colour and refuses taps.
   final bool isWarning;
+
+  /// Key applied to this action's row, so a guidance spotlight can light one
+  /// action rather than the whole expanded menu.
+  final GlobalKey? actionKey;
 }
 
 /// Floating action button, optionally expanding into a column of actions.
@@ -51,24 +57,33 @@ class CarinaFab extends StatefulWidget {
     this.icon = Icons.add,
     this.actions,
     this.semanticLabel,
+    this.mainFabKey,
+    this.forceExpanded = false,
   }) : assert(
          onPressed != null || actions != null,
          'Either onPressed or actions must be provided',
        );
 
   /// Creates a single-action button.
+  ///
+  /// Carries no [mainFabKey]: this form renders nothing but the main button,
+  /// so the widget's own `key` already bounds it.
   const CarinaFab.simple({
     required VoidCallback this.onPressed,
     super.key,
     this.icon = Icons.add,
     this.semanticLabel,
-  }) : actions = null;
+  }) : actions = null,
+       mainFabKey = null,
+       forceExpanded = false;
 
   /// Creates a button that expands into [actions].
   const CarinaFab.expandable({
     required List<CarinaFabAction> this.actions,
     super.key,
     this.semanticLabel,
+    this.mainFabKey,
+    this.forceExpanded = false,
   }) : onPressed = null,
        icon = Icons.add;
 
@@ -84,6 +99,18 @@ class CarinaFab extends StatefulWidget {
   /// Accessibility label for the main button. The caller's to supply — carina
   /// ships no wording of its own.
   final String? semanticLabel;
+
+  /// Key applied to the main button alone, so a guidance spotlight anchors the
+  /// collapsed circle rather than the overlay the expanded form reserves.
+  final GlobalKey? mainFabKey;
+
+  /// Shows the action rows whatever the button's own open state.
+  ///
+  /// A guided step uses this to present the menu with no user tap. While it is
+  /// true the rows stay up: neither a tap on the main button nor one outside
+  /// can collapse them. Those taps still flip the button's own state, so
+  /// clearing the flag leaves whatever the user last chose.
+  final bool forceExpanded;
 
   /// Vertical pitch between two expanded action rows.
   static const double _actionSpacing = 56;
@@ -119,10 +146,21 @@ class _CarinaFabState extends State<CarinaFab>
       curve: Curves.easeOutCubic,
       reverseCurve: Curves.easeInCubic,
     );
+    if (widget.forceExpanded) _controller.value = 1;
+  }
+
+  @override
+  void didUpdateWidget(CarinaFab oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.forceExpanded != oldWidget.forceExpanded) _drive();
   }
 
   bool get _isExpandable =>
       widget.actions != null && widget.actions!.isNotEmpty;
+
+  /// Whether the action rows are on screen, by the caller's pin or the user's
+  /// own tap.
+  bool get _isExpanded => widget.forceExpanded || _isOpen;
 
   @override
   void dispose() {
@@ -130,23 +168,22 @@ class _CarinaFabState extends State<CarinaFab>
     super.dispose();
   }
 
-  void _toggle() {
-    setState(() {
-      _isOpen = !_isOpen;
-      if (_isOpen) {
-        _controller.forward();
-      } else {
-        _controller.reverse();
-      }
-    });
+  void _toggle() => _setOpen(!_isOpen);
+
+  void _close() => _setOpen(false);
+
+  void _setOpen(bool open) {
+    if (_isOpen == open) return;
+    setState(() => _isOpen = open);
+    _drive();
   }
 
-  void _close() {
-    if (!_isOpen) return;
-    setState(() {
-      _isOpen = false;
+  void _drive() {
+    if (_isExpanded) {
+      _controller.forward();
+    } else {
       _controller.reverse();
-    });
+    }
   }
 
   @override
@@ -204,6 +241,7 @@ class _CarinaFabState extends State<CarinaFab>
   Widget _mainButton(BuildContext context) {
     final colors = context.colors;
     return DecoratedBox(
+      key: widget.mainFabKey,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         boxShadow: context.shadows.elevated,
@@ -212,7 +250,7 @@ class _CarinaFabState extends State<CarinaFab>
         button: true,
         enabled: true,
         label: widget.semanticLabel,
-        toggled: _isExpandable ? _isOpen : null,
+        toggled: _isExpandable ? _isExpanded : null,
         child: Material(
           color: colors.primary,
           shape: const CircleBorder(),
@@ -227,7 +265,7 @@ class _CarinaFabState extends State<CarinaFab>
               child: AnimatedRotation(
                 duration: const Duration(milliseconds: 200),
                 curve: Curves.easeOutCubic,
-                turns: _isOpen ? 0.125 : 0, // 45 degrees
+                turns: _isExpanded ? 0.125 : 0, // 45 degrees
                 child: ExcludeSemantics(
                   child: Icon(widget.icon, color: Colors.white, size: 24),
                 ),
