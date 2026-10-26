@@ -104,5 +104,9 @@
   "monetizationPaywallStoreRetry": "Skúsiť znova",
   "guidanceNextStep": "Ďalej",
   "guidancePreviousStep": "Späť",
-  "guidanceSkip": "Preskočiť"
+  "guidanceSkip": "Preskočiť",
+  "helpTitle": "Pomocník",
+  "helpFaq": "Časté otázky",
+  "helpFaqSearchHint": "Hľadať otázky...",
+  "helpFaqNoResults": "Nenašli sa žiadne zodpovedajúce otázky."
 }

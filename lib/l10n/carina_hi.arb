@@ -104,5 +104,9 @@
   "monetizationPaywallStoreRetry": "फिर कोशिश करें",
   "guidanceNextStep": "अगला",
   "guidancePreviousStep": "पीछे",
-  "guidanceSkip": "छोड़ें"
+  "guidanceSkip": "छोड़ें",
+  "helpTitle": "सहायता",
+  "helpFaq": "सामान्य प्रश्न",
+  "helpFaqSearchHint": "प्रश्न खोजें...",
+  "helpFaqNoResults": "कोई मिलता-जुलता प्रश्न नहीं मिला।"
 }

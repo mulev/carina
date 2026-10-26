@@ -104,5 +104,9 @@
   "monetizationPaywallStoreRetry": "לנסות שוב",
   "guidanceNextStep": "הבא",
   "guidancePreviousStep": "חזרה",
-  "guidanceSkip": "דלג"
+  "guidanceSkip": "דלג",
+  "helpTitle": "עזרה",
+  "helpFaq": "שאלות נפוצות",
+  "helpFaqSearchHint": "חיפוש שאלות...",
+  "helpFaqNoResults": "לא נמצאו שאלות תואמות."
 }

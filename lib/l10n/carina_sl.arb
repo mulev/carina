@@ -104,5 +104,9 @@
   "monetizationPaywallStoreRetry": "Poskusi znova",
   "guidanceNextStep": "Naprej",
   "guidancePreviousStep": "Nazaj",
-  "guidanceSkip": "Preskoči"
+  "guidanceSkip": "Preskoči",
+  "helpTitle": "Pomoč",
+  "helpFaq": "Pogosta vprašanja",
+  "helpFaqSearchHint": "Iskanje vprašanj...",
+  "helpFaqNoResults": "Ustreznih vprašanj ni bilo mogoče najti."
 }

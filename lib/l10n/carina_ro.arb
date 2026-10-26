@@ -104,5 +104,9 @@
   "monetizationPaywallStoreRetry": "Încearcă din nou",
   "guidanceNextStep": "Înainte",
   "guidancePreviousStep": "Înapoi",
-  "guidanceSkip": "Omite"
+  "guidanceSkip": "Omite",
+  "helpTitle": "Ajutor",
+  "helpFaq": "Întrebări frecvente",
+  "helpFaqSearchHint": "Caută întrebări...",
+  "helpFaqNoResults": "Nu s-au găsit întrebări potrivite."
 }

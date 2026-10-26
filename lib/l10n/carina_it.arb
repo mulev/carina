@@ -104,5 +104,9 @@
   "monetizationPaywallStoreRetry": "Riprova",
   "guidanceNextStep": "Avanti",
   "guidancePreviousStep": "Indietro",
-  "guidanceSkip": "Salta"
+  "guidanceSkip": "Salta",
+  "helpTitle": "Aiuto",
+  "helpFaq": "Domande frequenti",
+  "helpFaqSearchHint": "Cerca domande...",
+  "helpFaqNoResults": "Nessuna domanda corrispondente trovata."
 }

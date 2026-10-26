@@ -325,6 +325,18 @@ class CarinaLocalizationsPt extends CarinaLocalizations {
   String get guidanceSkip => 'Saltar';
 
   @override
+  String get helpFaq => 'Perguntas frequentes';
+
+  @override
+  String get helpFaqNoResults => 'Nenhuma pergunta correspondente encontrada.';
+
+  @override
+  String get helpFaqSearchHint => 'Pesquisar perguntas...';
+
+  @override
+  String get helpTitle => 'Ajuda';
+
+  @override
   String get monetizationPaywallError => 'Algo correu mal. Tenta novamente.';
 
   @override
@@ -734,6 +746,18 @@ class CarinaLocalizationsPtBr extends CarinaLocalizationsPt {
 
   @override
   String get guidanceSkip => 'Pular';
+
+  @override
+  String get helpFaq => 'Perguntas frequentes';
+
+  @override
+  String get helpFaqNoResults => 'Nenhuma pergunta correspondente encontrada.';
+
+  @override
+  String get helpFaqSearchHint => 'Pesquisar perguntas...';
+
+  @override
+  String get helpTitle => 'Ajuda';
 
   @override
   String get monetizationPaywallError => 'Algo deu errado. Tente novamente.';

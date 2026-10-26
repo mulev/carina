@@ -326,6 +326,18 @@ class CarinaLocalizationsRo extends CarinaLocalizations {
   String get guidanceSkip => 'Omite';
 
   @override
+  String get helpFaq => 'Întrebări frecvente';
+
+  @override
+  String get helpFaqNoResults => 'Nu s-au găsit întrebări potrivite.';
+
+  @override
+  String get helpFaqSearchHint => 'Caută întrebări...';
+
+  @override
+  String get helpTitle => 'Ajutor';
+
+  @override
   String get monetizationPaywallError =>
       'Ceva a mers prost. Te rog încearcă din nou.';
 

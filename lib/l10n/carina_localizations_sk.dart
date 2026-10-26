@@ -328,6 +328,18 @@ class CarinaLocalizationsSk extends CarinaLocalizations {
   String get guidanceSkip => 'Preskočiť';
 
   @override
+  String get helpFaq => 'Časté otázky';
+
+  @override
+  String get helpFaqNoResults => 'Nenašli sa žiadne zodpovedajúce otázky.';
+
+  @override
+  String get helpFaqSearchHint => 'Hľadať otázky...';
+
+  @override
+  String get helpTitle => 'Pomocník';
+
+  @override
   String get monetizationPaywallError =>
       'Niečo sa pokazilo. Skúste to prosím znova.';
 

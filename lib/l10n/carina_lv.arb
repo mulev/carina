@@ -104,5 +104,9 @@
   "monetizationPaywallStoreRetry": "Mēģināt vēlreiz",
   "guidanceNextStep": "Tālāk",
   "guidancePreviousStep": "Atpakaļ",
-  "guidanceSkip": "Izlaist"
+  "guidanceSkip": "Izlaist",
+  "helpTitle": "Palīdzība",
+  "helpFaq": "Biežie jautājumi",
+  "helpFaqSearchHint": "Meklēt jautājumus...",
+  "helpFaqNoResults": "Nav atrasts neviens atbilstošs jautājums."
 }

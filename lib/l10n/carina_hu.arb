@@ -104,5 +104,9 @@
   "monetizationPaywallStoreRetry": "Újra",
   "guidanceNextStep": "Tovább",
   "guidancePreviousStep": "Vissza",
-  "guidanceSkip": "Kihagyás"
+  "guidanceSkip": "Kihagyás",
+  "helpTitle": "Súgó",
+  "helpFaq": "Gyakori kérdések",
+  "helpFaqSearchHint": "Kérdések keresése...",
+  "helpFaqNoResults": "Nem található egyező kérdés."
 }

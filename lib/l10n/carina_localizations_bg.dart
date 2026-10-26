@@ -322,6 +322,18 @@ class CarinaLocalizationsBg extends CarinaLocalizations {
   String get guidanceSkip => 'Пропусни';
 
   @override
+  String get helpFaq => 'Чести въпроси';
+
+  @override
+  String get helpFaqNoResults => 'Не са намерени съвпадащи въпроси.';
+
+  @override
+  String get helpFaqSearchHint => 'Търсене на въпроси...';
+
+  @override
+  String get helpTitle => 'Помощ';
+
+  @override
   String get monetizationPaywallError =>
       'Нещо се обърка. Моля, опитайте отново.';
 

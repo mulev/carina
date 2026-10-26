@@ -323,6 +323,18 @@ class CarinaLocalizationsNb extends CarinaLocalizations {
   String get guidanceSkip => 'Hopp over';
 
   @override
+  String get helpFaq => 'Vanlige spørsmål';
+
+  @override
+  String get helpFaqNoResults => 'Ingen matchende spørsmål funnet.';
+
+  @override
+  String get helpFaqSearchHint => 'Søk i spørsmål...';
+
+  @override
+  String get helpTitle => 'Hjelp';
+
+  @override
   String get monetizationPaywallError => 'Noe gikk galt. Vennligst prøv igjen.';
 
   @override

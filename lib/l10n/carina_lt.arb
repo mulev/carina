@@ -104,5 +104,9 @@
   "monetizationPaywallStoreRetry": "Bandyti dar kartą",
   "guidanceNextStep": "Toliau",
   "guidancePreviousStep": "Atgal",
-  "guidanceSkip": "Praleisti"
+  "guidanceSkip": "Praleisti",
+  "helpTitle": "Pagalba",
+  "helpFaq": "DUK",
+  "helpFaqSearchHint": "Ieškoti klausimų...",
+  "helpFaqNoResults": "Nerasta atitinkančių klausimų."
 }

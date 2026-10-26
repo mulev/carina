@@ -104,5 +104,9 @@
   "monetizationPaywallStoreRetry": "أعد المحاولة",
   "guidanceNextStep": "التالي",
   "guidancePreviousStep": "السابق",
-  "guidanceSkip": "تخطي"
+  "guidanceSkip": "تخطي",
+  "helpTitle": "مساعدة",
+  "helpFaq": "الأسئلة الشائعة",
+  "helpFaqSearchHint": "ابحث في الأسئلة...",
+  "helpFaqNoResults": "لم يتم العثور على أسئلة مطابقة."
 }

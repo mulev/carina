@@ -104,5 +104,9 @@
   "monetizationPaywallStoreRetry": "Повторить",
   "guidanceNextStep": "Далее",
   "guidancePreviousStep": "Назад",
-  "guidanceSkip": "Пропустить"
+  "guidanceSkip": "Пропустить",
+  "helpTitle": "Справка",
+  "helpFaq": "Частые вопросы",
+  "helpFaqSearchHint": "Поиск вопросов...",
+  "helpFaqNoResults": "Подходящих вопросов не найдено."
 }

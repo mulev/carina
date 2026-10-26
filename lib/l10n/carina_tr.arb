@@ -104,5 +104,9 @@
   "monetizationPaywallStoreRetry": "Yeniden dene",
   "guidanceNextStep": "İleri",
   "guidancePreviousStep": "Geri",
-  "guidanceSkip": "Atla"
+  "guidanceSkip": "Atla",
+  "helpTitle": "Yardım",
+  "helpFaq": "Sık sorulan sorular",
+  "helpFaqSearchHint": "Soru ara...",
+  "helpFaqNoResults": "Eşleşen soru bulunamadı."
 }

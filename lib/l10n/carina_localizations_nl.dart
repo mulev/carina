@@ -323,6 +323,18 @@ class CarinaLocalizationsNl extends CarinaLocalizations {
   String get guidanceSkip => 'Overslaan';
 
   @override
+  String get helpFaq => 'Veelgestelde vragen';
+
+  @override
+  String get helpFaqNoResults => 'Geen overeenkomende vragen gevonden.';
+
+  @override
+  String get helpFaqSearchHint => 'Zoek vragen...';
+
+  @override
+  String get helpTitle => 'Help';
+
+  @override
   String get monetizationPaywallError =>
       'Er is iets misgegaan. Probeer het opnieuw.';
 

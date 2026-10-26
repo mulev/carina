@@ -322,6 +322,18 @@ class CarinaLocalizationsSv extends CarinaLocalizations {
   String get guidanceSkip => 'Hoppa över';
 
   @override
+  String get helpFaq => 'Vanliga frågor';
+
+  @override
+  String get helpFaqNoResults => 'Inga matchande frågor hittades.';
+
+  @override
+  String get helpFaqSearchHint => 'Sök frågor...';
+
+  @override
+  String get helpTitle => 'Hjälp';
+
+  @override
   String get monetizationPaywallError =>
       'Något gick fel. Vänligen försök igen.';
 

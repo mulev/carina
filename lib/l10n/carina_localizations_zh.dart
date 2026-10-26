@@ -311,6 +311,18 @@ class CarinaLocalizationsZh extends CarinaLocalizations {
   String get guidanceSkip => '跳过';
 
   @override
+  String get helpFaq => '常见问题';
+
+  @override
+  String get helpFaqNoResults => '未找到匹配的问题。';
+
+  @override
+  String get helpFaqSearchHint => '搜索问题...';
+
+  @override
+  String get helpTitle => '帮助';
+
+  @override
   String get monetizationPaywallError => '出现了问题，请重试。';
 
   @override
@@ -705,6 +717,18 @@ class CarinaLocalizationsZhTw extends CarinaLocalizationsZh {
 
   @override
   String get guidanceSkip => '略過';
+
+  @override
+  String get helpFaq => '常見問題';
+
+  @override
+  String get helpFaqNoResults => '未找到符合的問題。';
+
+  @override
+  String get helpFaqSearchHint => '搜尋問題...';
+
+  @override
+  String get helpTitle => '說明';
 
   @override
   String get monetizationPaywallError => '發生了問題，請重試。';

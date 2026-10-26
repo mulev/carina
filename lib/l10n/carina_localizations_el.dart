@@ -323,6 +323,18 @@ class CarinaLocalizationsEl extends CarinaLocalizations {
   String get guidanceSkip => 'Παράλειψη';
 
   @override
+  String get helpFaq => 'Συχνές ερωτήσεις';
+
+  @override
+  String get helpFaqNoResults => 'Δεν βρέθηκαν σχετικές ερωτήσεις.';
+
+  @override
+  String get helpFaqSearchHint => 'Αναζήτηση ερωτήσεων...';
+
+  @override
+  String get helpTitle => 'Βοήθεια';
+
+  @override
   String get monetizationPaywallError =>
       'Κάτι πήγε στραβά. Παρακαλώ δοκιμάστε ξανά.';
 

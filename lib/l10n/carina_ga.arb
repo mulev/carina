@@ -104,5 +104,9 @@
   "monetizationPaywallStoreRetry": "Bain triail eile as",
   "guidanceNextStep": "Ar aghaidh",
   "guidancePreviousStep": "Ar ais",
-  "guidanceSkip": "Scipeáil"
+  "guidanceSkip": "Scipeáil",
+  "helpTitle": "Cabhair",
+  "helpFaq": "Ceisteanna coitianta",
+  "helpFaqSearchHint": "Cuardaigh ceisteanna...",
+  "helpFaqNoResults": "Níor aimsíodh aon cheist chomhoiriúnach."
 }

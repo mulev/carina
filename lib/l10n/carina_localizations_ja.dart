@@ -316,6 +316,18 @@ class CarinaLocalizationsJa extends CarinaLocalizations {
   String get guidanceSkip => 'スキップ';
 
   @override
+  String get helpFaq => 'よくある質問';
+
+  @override
+  String get helpFaqNoResults => '一致する質問が見つかりません。';
+
+  @override
+  String get helpFaqSearchHint => '質問を検索...';
+
+  @override
+  String get helpTitle => 'ヘルプ';
+
+  @override
   String get monetizationPaywallError => '問題が発生しました。もう一度お試しください。';
 
   @override

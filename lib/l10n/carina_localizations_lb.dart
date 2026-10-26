@@ -323,6 +323,18 @@ class CarinaLocalizationsLb extends CarinaLocalizations {
   String get guidanceSkip => 'Iwwersprangen';
 
   @override
+  String get helpFaq => 'Dacks gestallte Froen';
+
+  @override
+  String get helpFaqNoResults => 'Keng passend Froe fonnt.';
+
+  @override
+  String get helpFaqSearchHint => 'Froen sichen...';
+
+  @override
+  String get helpTitle => 'Hëllef';
+
+  @override
   String get monetizationPaywallError =>
       'Eppes ass schief gaangen. Wann ech glift nees probéieren.';
 

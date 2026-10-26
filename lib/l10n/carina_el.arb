@@ -104,5 +104,9 @@
   "monetizationPaywallStoreRetry": "Δοκιμάστε ξανά",
   "guidanceNextStep": "Επόμενο",
   "guidancePreviousStep": "Πίσω",
-  "guidanceSkip": "Παράλειψη"
+  "guidanceSkip": "Παράλειψη",
+  "helpTitle": "Βοήθεια",
+  "helpFaq": "Συχνές ερωτήσεις",
+  "helpFaqSearchHint": "Αναζήτηση ερωτήσεων...",
+  "helpFaqNoResults": "Δεν βρέθηκαν σχετικές ερωτήσεις."
 }

@@ -323,6 +323,18 @@ class CarinaLocalizationsTr extends CarinaLocalizations {
   String get guidanceSkip => 'Atla';
 
   @override
+  String get helpFaq => 'Sık sorulan sorular';
+
+  @override
+  String get helpFaqNoResults => 'Eşleşen soru bulunamadı.';
+
+  @override
+  String get helpFaqSearchHint => 'Soru ara...';
+
+  @override
+  String get helpTitle => 'Yardım';
+
+  @override
   String get monetizationPaywallError =>
       'Bir şeyler ters gitti. Lütfen tekrar deneyin.';
 

@@ -326,6 +326,18 @@ class CarinaLocalizationsBe extends CarinaLocalizations {
   String get guidanceSkip => 'Прапусціць';
 
   @override
+  String get helpFaq => 'Частыя пытанні';
+
+  @override
+  String get helpFaqNoResults => 'Адпаведных пытанняў не знойдзена.';
+
+  @override
+  String get helpFaqSearchHint => 'Пошук пытанняў...';
+
+  @override
+  String get helpTitle => 'Даведка';
+
+  @override
   String get monetizationPaywallError =>
       'Нешта пайшло не так. Калі ласка, паўтарыце спробу.';
 

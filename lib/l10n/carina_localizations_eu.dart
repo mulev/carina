@@ -323,6 +323,18 @@ class CarinaLocalizationsEu extends CarinaLocalizations {
   String get guidanceSkip => 'Saltatu';
 
   @override
+  String get helpFaq => 'Ohiko galderak';
+
+  @override
+  String get helpFaqNoResults => 'Ez da galdera bat datorrik aurkitu.';
+
+  @override
+  String get helpFaqSearchHint => 'Bilatu galderak...';
+
+  @override
+  String get helpTitle => 'Laguntza';
+
+  @override
   String get monetizationPaywallError =>
       'Zerbait oker joan da. Mesedez saiatu berriro.';
 

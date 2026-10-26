@@ -104,5 +104,9 @@
   "monetizationPaywallStoreRetry": "Паўтарыць",
   "guidanceNextStep": "Далей",
   "guidancePreviousStep": "Назад",
-  "guidanceSkip": "Прапусціць"
+  "guidanceSkip": "Прапусціць",
+  "helpTitle": "Даведка",
+  "helpFaq": "Частыя пытанні",
+  "helpFaqSearchHint": "Пошук пытанняў...",
+  "helpFaqNoResults": "Адпаведных пытанняў не знойдзена."
 }

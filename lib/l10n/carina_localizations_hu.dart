@@ -323,6 +323,18 @@ class CarinaLocalizationsHu extends CarinaLocalizations {
   String get guidanceSkip => 'Kihagyás';
 
   @override
+  String get helpFaq => 'Gyakori kérdések';
+
+  @override
+  String get helpFaqNoResults => 'Nem található egyező kérdés.';
+
+  @override
+  String get helpFaqSearchHint => 'Kérdések keresése...';
+
+  @override
+  String get helpTitle => 'Súgó';
+
+  @override
   String get monetizationPaywallError =>
       'Valami hiba történt. Kérjük, próbáld újra.';
 

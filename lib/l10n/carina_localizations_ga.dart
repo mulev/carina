@@ -330,6 +330,18 @@ class CarinaLocalizationsGa extends CarinaLocalizations {
   String get guidanceSkip => 'Scipeáil';
 
   @override
+  String get helpFaq => 'Ceisteanna coitianta';
+
+  @override
+  String get helpFaqNoResults => 'Níor aimsíodh aon cheist chomhoiriúnach.';
+
+  @override
+  String get helpFaqSearchHint => 'Cuardaigh ceisteanna...';
+
+  @override
+  String get helpTitle => 'Cabhair';
+
+  @override
   String get monetizationPaywallError =>
       'Chuaigh rud éigin mícheart. Bain triail as arís.';
 

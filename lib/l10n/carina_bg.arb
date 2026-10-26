@@ -104,5 +104,9 @@
   "monetizationPaywallStoreRetry": "Опитай отново",
   "guidanceNextStep": "Напред",
   "guidancePreviousStep": "Назад",
-  "guidanceSkip": "Пропусни"
+  "guidanceSkip": "Пропусни",
+  "helpTitle": "Помощ",
+  "helpFaq": "Чести въпроси",
+  "helpFaqSearchHint": "Търсене на въпроси...",
+  "helpFaqNoResults": "Не са намерени съвпадащи въпроси."
 }

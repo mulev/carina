@@ -104,5 +104,9 @@
   "monetizationPaywallStoreRetry": "دوبارہ کوشش کریں",
   "guidanceNextStep": "آگے",
   "guidancePreviousStep": "پیچھے",
-  "guidanceSkip": "چھوڑیں"
+  "guidanceSkip": "چھوڑیں",
+  "helpTitle": "مدد",
+  "helpFaq": "عام سوالات",
+  "helpFaqSearchHint": "سوالات تلاش کریں...",
+  "helpFaqNoResults": "کوئی مماثل سوال نہیں ملا۔"
 }

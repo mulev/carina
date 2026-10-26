@@ -104,5 +104,9 @@
   "monetizationPaywallStoreRetry": "Повторити",
   "guidanceNextStep": "Далі",
   "guidancePreviousStep": "Назад",
-  "guidanceSkip": "Пропустити"
+  "guidanceSkip": "Пропустити",
+  "helpTitle": "Довідка",
+  "helpFaq": "Часті запитання",
+  "helpFaqSearchHint": "Пошук запитань...",
+  "helpFaqNoResults": "Відповідних запитань не знайдено."
 }

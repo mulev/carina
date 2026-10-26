@@ -321,6 +321,18 @@ class CarinaLocalizationsIs extends CarinaLocalizations {
   String get guidanceSkip => 'Sleppa';
 
   @override
+  String get helpFaq => 'Algengar spurningar';
+
+  @override
+  String get helpFaqNoResults => 'Engar samsvarandi spurningar fundust.';
+
+  @override
+  String get helpFaqSearchHint => 'Leita að spurningum...';
+
+  @override
+  String get helpTitle => 'Hjálp';
+
+  @override
   String get monetizationPaywallError =>
       'Eitthvað fór úrskeiðis. Reyndu aftur.';
 

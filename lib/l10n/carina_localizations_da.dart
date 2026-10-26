@@ -322,6 +322,18 @@ class CarinaLocalizationsDa extends CarinaLocalizations {
   String get guidanceSkip => 'Spring over';
 
   @override
+  String get helpFaq => 'Ofte stillede spørgsmål';
+
+  @override
+  String get helpFaqNoResults => 'Ingen matchende spørgsmål fundet.';
+
+  @override
+  String get helpFaqSearchHint => 'Søg i spørgsmål...';
+
+  @override
+  String get helpTitle => 'Hjælp';
+
+  @override
   String get monetizationPaywallError => 'Noget gik galt. Prøv venligst igen.';
 
   @override

@@ -660,6 +660,30 @@ abstract class CarinaLocalizations {
   /// **'Skip'**
   String get guidanceSkip;
 
+  /// Title of the FAQ view, and the default label of the hub row that opens it
+  ///
+  /// In en, this message translates to:
+  /// **'FAQ'**
+  String get helpFaq;
+
+  /// Shown in place of the FAQ list when the search query matches no question
+  ///
+  /// In en, this message translates to:
+  /// **'No matching questions found.'**
+  String get helpFaqNoResults;
+
+  /// Placeholder in the FAQ view's search field
+  ///
+  /// In en, this message translates to:
+  /// **'Search questions...'**
+  String get helpFaqSearchHint;
+
+  /// Title of the help sheet while the hub is showing
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get helpTitle;
+
   /// Line shown on the paywall when the last purchase or restore failed
   ///
   /// In en, this message translates to:

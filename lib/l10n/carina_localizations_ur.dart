@@ -323,6 +323,18 @@ class CarinaLocalizationsUr extends CarinaLocalizations {
   String get guidanceSkip => 'چھوڑیں';
 
   @override
+  String get helpFaq => 'عام سوالات';
+
+  @override
+  String get helpFaqNoResults => 'کوئی مماثل سوال نہیں ملا۔';
+
+  @override
+  String get helpFaqSearchHint => 'سوالات تلاش کریں...';
+
+  @override
+  String get helpTitle => 'مدد';
+
+  @override
   String get monetizationPaywallError =>
       'کچھ غلط ہو گیا۔ براہ کرم دوبارہ کوشش کریں۔';
 

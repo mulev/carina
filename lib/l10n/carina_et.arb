@@ -104,5 +104,9 @@
   "monetizationPaywallStoreRetry": "Proovi uuesti",
   "guidanceNextStep": "Järgmine",
   "guidancePreviousStep": "Tagasi",
-  "guidanceSkip": "Jäta vahele"
+  "guidanceSkip": "Jäta vahele",
+  "helpTitle": "Abi",
+  "helpFaq": "KKK",
+  "helpFaqSearchHint": "Otsi küsimusi...",
+  "helpFaqNoResults": "Sobivaid küsimusi ei leitud."
 }

@@ -104,5 +104,9 @@
   "monetizationPaywallStoreRetry": "ลองอีกครั้ง",
   "guidanceNextStep": "ถัดไป",
   "guidancePreviousStep": "ย้อนกลับ",
-  "guidanceSkip": "ข้าม"
+  "guidanceSkip": "ข้าม",
+  "helpTitle": "ช่วยเหลือ",
+  "helpFaq": "คำถามที่พบบ่อย",
+  "helpFaqSearchHint": "ค้นหาคำถาม...",
+  "helpFaqNoResults": "ไม่พบคำถามที่ตรงกัน"
 }

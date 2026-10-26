@@ -323,6 +323,18 @@ class CarinaLocalizationsIt extends CarinaLocalizations {
   String get guidanceSkip => 'Salta';
 
   @override
+  String get helpFaq => 'Domande frequenti';
+
+  @override
+  String get helpFaqNoResults => 'Nessuna domanda corrispondente trovata.';
+
+  @override
+  String get helpFaqSearchHint => 'Cerca domande...';
+
+  @override
+  String get helpTitle => 'Aiuto';
+
+  @override
   String get monetizationPaywallError => 'Qualcosa è andato storto. Riprova.';
 
   @override

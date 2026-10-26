@@ -330,6 +330,18 @@ class CarinaLocalizationsAr extends CarinaLocalizations {
   String get guidanceSkip => 'تخطي';
 
   @override
+  String get helpFaq => 'الأسئلة الشائعة';
+
+  @override
+  String get helpFaqNoResults => 'لم يتم العثور على أسئلة مطابقة.';
+
+  @override
+  String get helpFaqSearchHint => 'ابحث في الأسئلة...';
+
+  @override
+  String get helpTitle => 'مساعدة';
+
+  @override
   String get monetizationPaywallError => 'حدث خطأ ما. يرجى المحاولة مجددًا.';
 
   @override

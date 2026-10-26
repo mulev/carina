@@ -104,5 +104,9 @@
   "monetizationPaywallStoreRetry": "Rhowch gynnig arall",
   "guidanceNextStep": "Nesaf",
   "guidancePreviousStep": "Yn ôl",
-  "guidanceSkip": "Hepgor"
+  "guidanceSkip": "Hepgor",
+  "helpTitle": "Cymorth",
+  "helpFaq": "Cwestiynau cyffredin",
+  "helpFaqSearchHint": "Chwilio cwestiynau...",
+  "helpFaqNoResults": "Ni ddaethpwyd o hyd i gwestiynau cyfatebol."
 }

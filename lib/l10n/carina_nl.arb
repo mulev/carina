@@ -104,5 +104,9 @@
   "monetizationPaywallStoreRetry": "Opnieuw proberen",
   "guidanceNextStep": "Volgende",
   "guidancePreviousStep": "Terug",
-  "guidanceSkip": "Overslaan"
+  "guidanceSkip": "Overslaan",
+  "helpTitle": "Help",
+  "helpFaq": "Veelgestelde vragen",
+  "helpFaqSearchHint": "Zoek vragen...",
+  "helpFaqNoResults": "Geen overeenkomende vragen gevonden."
 }

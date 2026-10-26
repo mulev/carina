@@ -331,6 +331,18 @@ class CarinaLocalizationsCy extends CarinaLocalizations {
   String get guidanceSkip => 'Hepgor';
 
   @override
+  String get helpFaq => 'Cwestiynau cyffredin';
+
+  @override
+  String get helpFaqNoResults => 'Ni ddaethpwyd o hyd i gwestiynau cyfatebol.';
+
+  @override
+  String get helpFaqSearchHint => 'Chwilio cwestiynau...';
+
+  @override
+  String get helpTitle => 'Cymorth';
+
+  @override
   String get monetizationPaywallError => 'Aeth rhywbeth o\'i le. Ceisiwch eto.';
 
   @override

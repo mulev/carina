@@ -323,6 +323,18 @@ class CarinaLocalizationsSq extends CarinaLocalizations {
   String get guidanceSkip => 'Kalo';
 
   @override
+  String get helpFaq => 'Pyetjet e shpeshta';
+
+  @override
+  String get helpFaqNoResults => 'Nuk u gjetën pyetje përputhuese.';
+
+  @override
+  String get helpFaqSearchHint => 'Kërko pyetje...';
+
+  @override
+  String get helpTitle => 'Ndihmë';
+
+  @override
   String get monetizationPaywallError =>
       'Diçka shkoi keq. Ju lutem provoni përsëri.';
 

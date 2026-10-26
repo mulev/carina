@@ -319,6 +319,18 @@ class CarinaLocalizationsVi extends CarinaLocalizations {
   String get guidanceSkip => 'Bỏ qua';
 
   @override
+  String get helpFaq => 'Câu hỏi thường gặp';
+
+  @override
+  String get helpFaqNoResults => 'Không tìm thấy câu hỏi phù hợp.';
+
+  @override
+  String get helpFaqSearchHint => 'Tìm câu hỏi...';
+
+  @override
+  String get helpTitle => 'Trợ giúp';
+
+  @override
   String get monetizationPaywallError => 'Đã xảy ra lỗi. Vui lòng thử lại.';
 
   @override

@@ -324,6 +324,18 @@ class CarinaLocalizationsHe extends CarinaLocalizations {
   String get guidanceSkip => 'דלג';
 
   @override
+  String get helpFaq => 'שאלות נפוצות';
+
+  @override
+  String get helpFaqNoResults => 'לא נמצאו שאלות תואמות.';
+
+  @override
+  String get helpFaqSearchHint => 'חיפוש שאלות...';
+
+  @override
+  String get helpTitle => 'עזרה';
+
+  @override
   String get monetizationPaywallError => 'משהו השתבש. אנא נסה שוב.';
 
   @override

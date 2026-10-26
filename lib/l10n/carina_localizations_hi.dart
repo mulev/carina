@@ -322,6 +322,18 @@ class CarinaLocalizationsHi extends CarinaLocalizations {
   String get guidanceSkip => 'छोड़ें';
 
   @override
+  String get helpFaq => 'सामान्य प्रश्न';
+
+  @override
+  String get helpFaqNoResults => 'कोई मिलता-जुलता प्रश्न नहीं मिला।';
+
+  @override
+  String get helpFaqSearchHint => 'प्रश्न खोजें...';
+
+  @override
+  String get helpTitle => 'सहायता';
+
+  @override
   String get monetizationPaywallError =>
       'कुछ गलत हो गया। कृपया फिर से प्रयास करें।';
 

@@ -319,6 +319,18 @@ class CarinaLocalizationsTh extends CarinaLocalizations {
   String get guidanceSkip => 'ข้าม';
 
   @override
+  String get helpFaq => 'คำถามที่พบบ่อย';
+
+  @override
+  String get helpFaqNoResults => 'ไม่พบคำถามที่ตรงกัน';
+
+  @override
+  String get helpFaqSearchHint => 'ค้นหาคำถาม...';
+
+  @override
+  String get helpTitle => 'ช่วยเหลือ';
+
+  @override
   String get monetizationPaywallError => 'เกิดข้อผิดพลาด โปรดลองใหม่อีกครั้ง';
 
   @override

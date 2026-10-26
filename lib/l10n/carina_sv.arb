@@ -104,5 +104,9 @@
   "monetizationPaywallStoreRetry": "Försök igen",
   "guidanceNextStep": "Nästa",
   "guidancePreviousStep": "Tillbaka",
-  "guidanceSkip": "Hoppa över"
+  "guidanceSkip": "Hoppa över",
+  "helpTitle": "Hjälp",
+  "helpFaq": "Vanliga frågor",
+  "helpFaqSearchHint": "Sök frågor...",
+  "helpFaqNoResults": "Inga matchande frågor hittades."
 }

@@ -324,6 +324,18 @@ class CarinaLocalizationsCa extends CarinaLocalizations {
   String get guidanceSkip => 'Omet';
 
   @override
+  String get helpFaq => 'Preguntes freqüents';
+
+  @override
+  String get helpFaqNoResults => 'No s\'han trobat preguntes coincidents.';
+
+  @override
+  String get helpFaqSearchHint => 'Cerca preguntes...';
+
+  @override
+  String get helpTitle => 'Ajuda';
+
+  @override
   String get monetizationPaywallError =>
       'Alguna cosa ha anat malament. Torna-ho a intentar.';
 

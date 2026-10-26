@@ -104,5 +104,9 @@
   "monetizationPaywallStoreRetry": "Yritä uudelleen",
   "guidanceNextStep": "Seuraava",
   "guidancePreviousStep": "Takaisin",
-  "guidanceSkip": "Ohita"
+  "guidanceSkip": "Ohita",
+  "helpTitle": "Ohje",
+  "helpFaq": "Usein kysyttyä",
+  "helpFaqSearchHint": "Hae kysymyksiä...",
+  "helpFaqNoResults": "Vastaavia kysymyksiä ei löytynyt."
 }

@@ -315,6 +315,18 @@ class CarinaLocalizationsKo extends CarinaLocalizations {
   String get guidanceSkip => '건너뛰기';
 
   @override
+  String get helpFaq => '자주 묻는 질문';
+
+  @override
+  String get helpFaqNoResults => '일치하는 질문을 찾을 수 없습니다.';
+
+  @override
+  String get helpFaqSearchHint => '질문 검색...';
+
+  @override
+  String get helpTitle => '도움말';
+
+  @override
   String get monetizationPaywallError => '문제가 발생했습니다. 다시 시도해 주세요.';
 
   @override

@@ -329,6 +329,18 @@ class CarinaLocalizationsMt extends CarinaLocalizations {
   String get guidanceSkip => 'Aqbeż';
 
   @override
+  String get helpFaq => 'Mistoqsijiet frekwenti';
+
+  @override
+  String get helpFaqNoResults => 'Ma nstab l-ebda mistoqsija li taqbel.';
+
+  @override
+  String get helpFaqSearchHint => 'Fittex mistoqsijiet...';
+
+  @override
+  String get helpTitle => 'Għajnuna';
+
+  @override
   String get monetizationPaywallError =>
       'Xi ħaġa marret ħażin. Jekk jogħġbok erġa\' pprova.';
 

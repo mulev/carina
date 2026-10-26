@@ -104,5 +104,9 @@
   "monetizationPaywallStoreRetry": "다시 시도",
   "guidanceNextStep": "다음",
   "guidancePreviousStep": "뒤로",
-  "guidanceSkip": "건너뛰기"
+  "guidanceSkip": "건너뛰기",
+  "helpTitle": "도움말",
+  "helpFaq": "자주 묻는 질문",
+  "helpFaqSearchHint": "질문 검색...",
+  "helpFaqNoResults": "일치하는 질문을 찾을 수 없습니다."
 }

@@ -325,6 +325,18 @@ class CarinaLocalizationsLt extends CarinaLocalizations {
   String get guidanceSkip => 'Praleisti';
 
   @override
+  String get helpFaq => 'DUK';
+
+  @override
+  String get helpFaqNoResults => 'Nerasta atitinkančių klausimų.';
+
+  @override
+  String get helpFaqSearchHint => 'Ieškoti klausimų...';
+
+  @override
+  String get helpTitle => 'Pagalba';
+
+  @override
   String get monetizationPaywallError =>
       'Kažkas nutiko. Prašome bandyti dar kartą.';
 

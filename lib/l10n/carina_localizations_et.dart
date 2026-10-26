@@ -322,6 +322,18 @@ class CarinaLocalizationsEt extends CarinaLocalizations {
   String get guidanceSkip => 'Jäta vahele';
 
   @override
+  String get helpFaq => 'KKK';
+
+  @override
+  String get helpFaqNoResults => 'Sobivaid küsimusi ei leitud.';
+
+  @override
+  String get helpFaqSearchHint => 'Otsi küsimusi...';
+
+  @override
+  String get helpTitle => 'Abi';
+
+  @override
   String get monetizationPaywallError =>
       'Midagi läks valesti. Palun proovige uuesti.';
 

@@ -104,5 +104,9 @@
   "monetizationPaywallStoreRetry": "重試",
   "guidanceNextStep": "下一步",
   "guidancePreviousStep": "返回",
-  "guidanceSkip": "略過"
+  "guidanceSkip": "略過",
+  "helpTitle": "說明",
+  "helpFaq": "常見問題",
+  "helpFaqSearchHint": "搜尋問題...",
+  "helpFaqNoResults": "未找到符合的問題。"
 }

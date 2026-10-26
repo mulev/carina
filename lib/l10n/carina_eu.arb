@@ -104,5 +104,9 @@
   "monetizationPaywallStoreRetry": "Saiatu berriro",
   "guidanceNextStep": "Hurrengoa",
   "guidancePreviousStep": "Atzera",
-  "guidanceSkip": "Saltatu"
+  "guidanceSkip": "Saltatu",
+  "helpTitle": "Laguntza",
+  "helpFaq": "Ohiko galderak",
+  "helpFaqSearchHint": "Bilatu galderak...",
+  "helpFaqNoResults": "Ez da galdera bat datorrik aurkitu."
 }

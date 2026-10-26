@@ -104,5 +104,9 @@
   "monetizationPaywallStoreRetry": "Erġa' pprova",
   "guidanceNextStep": "Li jmiss",
   "guidancePreviousStep": "Lura",
-  "guidanceSkip": "Aqbeż"
+  "guidanceSkip": "Aqbeż",
+  "helpTitle": "Għajnuna",
+  "helpFaq": "Mistoqsijiet frekwenti",
+  "helpFaqSearchHint": "Fittex mistoqsijiet...",
+  "helpFaqNoResults": "Ma nstab l-ebda mistoqsija li taqbel."
 }

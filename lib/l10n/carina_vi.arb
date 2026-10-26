@@ -104,5 +104,9 @@
   "monetizationPaywallStoreRetry": "Thử lại",
   "guidanceNextStep": "Tiếp",
   "guidancePreviousStep": "Quay lại",
-  "guidanceSkip": "Bỏ qua"
+  "guidanceSkip": "Bỏ qua",
+  "helpTitle": "Trợ giúp",
+  "helpFaq": "Câu hỏi thường gặp",
+  "helpFaqSearchHint": "Tìm câu hỏi...",
+  "helpFaqNoResults": "Không tìm thấy câu hỏi phù hợp."
 }

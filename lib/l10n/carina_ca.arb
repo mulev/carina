@@ -104,5 +104,9 @@
   "monetizationPaywallStoreRetry": "Torna-ho a provar",
   "guidanceNextStep": "Següent",
   "guidancePreviousStep": "Enrere",
-  "guidanceSkip": "Omet"
+  "guidanceSkip": "Omet",
+  "helpTitle": "Ajuda",
+  "helpFaq": "Preguntes freqüents",
+  "helpFaqSearchHint": "Cerca preguntes...",
+  "helpFaqNoResults": "No s'han trobat preguntes coincidents."
 }

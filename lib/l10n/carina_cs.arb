@@ -104,5 +104,9 @@
   "monetizationPaywallStoreRetry": "Zkusit znovu",
   "guidanceNextStep": "Další",
   "guidancePreviousStep": "Zpět",
-  "guidanceSkip": "Přeskočit"
+  "guidanceSkip": "Přeskočit",
+  "helpTitle": "Nápověda",
+  "helpFaq": "Časté dotazy",
+  "helpFaqSearchHint": "Hledat otázky...",
+  "helpFaqNoResults": "Nebyly nalezeny žádné odpovídající otázky."
 }

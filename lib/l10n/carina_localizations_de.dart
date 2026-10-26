@@ -324,6 +324,18 @@ class CarinaLocalizationsDe extends CarinaLocalizations {
   String get guidanceSkip => 'Überspringen';
 
   @override
+  String get helpFaq => 'Häufige Fragen';
+
+  @override
+  String get helpFaqNoResults => 'Keine passenden Fragen gefunden.';
+
+  @override
+  String get helpFaqSearchHint => 'Fragen durchsuchen...';
+
+  @override
+  String get helpTitle => 'Hilfe';
+
+  @override
   String get monetizationPaywallError =>
       'Etwas ist schiefgelaufen. Bitte versuche es erneut.';
 

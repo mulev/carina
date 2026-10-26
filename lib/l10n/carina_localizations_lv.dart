@@ -325,6 +325,18 @@ class CarinaLocalizationsLv extends CarinaLocalizations {
   String get guidanceSkip => 'Izlaist';
 
   @override
+  String get helpFaq => 'Biežie jautājumi';
+
+  @override
+  String get helpFaqNoResults => 'Nav atrasts neviens atbilstošs jautājums.';
+
+  @override
+  String get helpFaqSearchHint => 'Meklēt jautājumus...';
+
+  @override
+  String get helpTitle => 'Palīdzība';
+
+  @override
   String get monetizationPaywallError =>
       'Kaut kas nogāja greizi. Lūdzu, mēģiniet vēlreiz.';
 

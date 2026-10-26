@@ -324,6 +324,18 @@ class CarinaLocalizationsSr extends CarinaLocalizations {
   String get guidanceSkip => 'Прескочи';
 
   @override
+  String get helpFaq => 'Честа питања';
+
+  @override
+  String get helpFaqNoResults => 'Нису пронађена одговарајућа питања.';
+
+  @override
+  String get helpFaqSearchHint => 'Претражи питања...';
+
+  @override
+  String get helpTitle => 'Помоћ';
+
+  @override
   String get monetizationPaywallError =>
       'Нешто је пошло наопако. Молимо покушајте поново.';
 

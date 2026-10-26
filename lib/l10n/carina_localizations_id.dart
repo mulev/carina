@@ -321,6 +321,18 @@ class CarinaLocalizationsId extends CarinaLocalizations {
   String get guidanceSkip => 'Lewati';
 
   @override
+  String get helpFaq => 'Pertanyaan umum';
+
+  @override
+  String get helpFaqNoResults => 'Tidak ditemukan pertanyaan yang cocok.';
+
+  @override
+  String get helpFaqSearchHint => 'Cari pertanyaan...';
+
+  @override
+  String get helpTitle => 'Bantuan';
+
+  @override
   String get monetizationPaywallError => 'Ada yang salah. Silakan coba lagi.';
 
   @override

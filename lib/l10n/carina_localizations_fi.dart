@@ -321,6 +321,18 @@ class CarinaLocalizationsFi extends CarinaLocalizations {
   String get guidanceSkip => 'Ohita';
 
   @override
+  String get helpFaq => 'Usein kysyttyä';
+
+  @override
+  String get helpFaqNoResults => 'Vastaavia kysymyksiä ei löytynyt.';
+
+  @override
+  String get helpFaqSearchHint => 'Hae kysymyksiä...';
+
+  @override
+  String get helpTitle => 'Ohje';
+
+  @override
   String get monetizationPaywallError =>
       'Jotain meni pieleen. Yritä uudelleen.';
 

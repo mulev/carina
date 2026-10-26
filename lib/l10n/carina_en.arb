@@ -469,6 +469,22 @@
   "@guidanceSkip": {
     "description": "Leaves a spotlight sequence without finishing it. Shown as the spotlight’s only text control"
   },
+  "helpFaq": "FAQ",
+  "@helpFaq": {
+    "description": "Title of the FAQ view, and the default label of the hub row that opens it"
+  },
+  "helpFaqNoResults": "No matching questions found.",
+  "@helpFaqNoResults": {
+    "description": "Shown in place of the FAQ list when the search query matches no question"
+  },
+  "helpFaqSearchHint": "Search questions...",
+  "@helpFaqSearchHint": {
+    "description": "Placeholder in the FAQ view's search field"
+  },
+  "helpTitle": "Help",
+  "@helpTitle": {
+    "description": "Title of the help sheet while the hub is showing"
+  },
   "monetizationPaywallError": "Something went wrong. Please try again.",
   "@monetizationPaywallError": {
     "description": "Line shown on the paywall when the last purchase or restore failed"

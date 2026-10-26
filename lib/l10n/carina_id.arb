@@ -104,5 +104,9 @@
   "monetizationPaywallStoreRetry": "Coba lagi",
   "guidanceNextStep": "Berikutnya",
   "guidancePreviousStep": "Kembali",
-  "guidanceSkip": "Lewati"
+  "guidanceSkip": "Lewati",
+  "helpTitle": "Bantuan",
+  "helpFaq": "Pertanyaan umum",
+  "helpFaqSearchHint": "Cari pertanyaan...",
+  "helpFaqNoResults": "Tidak ditemukan pertanyaan yang cocok."
 }

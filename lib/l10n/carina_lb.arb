@@ -104,5 +104,9 @@
   "monetizationPaywallStoreRetry": "Nach eng Kéier probéieren",
   "guidanceNextStep": "Weider",
   "guidancePreviousStep": "Zréck",
-  "guidanceSkip": "Iwwersprangen"
+  "guidanceSkip": "Iwwersprangen",
+  "helpTitle": "Hëllef",
+  "helpFaq": "Dacks gestallte Froen",
+  "helpFaqSearchHint": "Froen sichen...",
+  "helpFaqNoResults": "Keng passend Froe fonnt."
 }

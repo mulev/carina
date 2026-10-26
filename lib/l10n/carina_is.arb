@@ -104,5 +104,9 @@
   "monetizationPaywallStoreRetry": "Reyna aftur",
   "guidanceNextStep": "Áfram",
   "guidancePreviousStep": "Til baka",
-  "guidanceSkip": "Sleppa"
+  "guidanceSkip": "Sleppa",
+  "helpTitle": "Hjálp",
+  "helpFaq": "Algengar spurningar",
+  "helpFaqSearchHint": "Leita að spurningum...",
+  "helpFaqNoResults": "Engar samsvarandi spurningar fundust."
 }

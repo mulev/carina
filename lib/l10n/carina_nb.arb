@@ -104,5 +104,9 @@
   "monetizationPaywallStoreRetry": "Prøv igjen",
   "guidanceNextStep": "Neste",
   "guidancePreviousStep": "Tilbake",
-  "guidanceSkip": "Hopp over"
+  "guidanceSkip": "Hopp over",
+  "helpTitle": "Hjelp",
+  "helpFaq": "Vanlige spørsmål",
+  "helpFaqSearchHint": "Søk i spørsmål...",
+  "helpFaqNoResults": "Ingen matchende spørsmål funnet."
 }

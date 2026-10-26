@@ -104,5 +104,9 @@
   "monetizationPaywallStoreRetry": "Provo sërish",
   "guidanceNextStep": "Tjetër",
   "guidancePreviousStep": "Prapa",
-  "guidanceSkip": "Kalo"
+  "guidanceSkip": "Kalo",
+  "helpTitle": "Ndihmë",
+  "helpFaq": "Pyetjet e shpeshta",
+  "helpFaqSearchHint": "Kërko pyetje...",
+  "helpFaqNoResults": "Nuk u gjetën pyetje përputhuese."
 }

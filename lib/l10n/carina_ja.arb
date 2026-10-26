@@ -104,5 +104,9 @@
   "monetizationPaywallStoreRetry": "再試行",
   "guidanceNextStep": "次へ",
   "guidancePreviousStep": "戻る",
-  "guidanceSkip": "スキップ"
+  "guidanceSkip": "スキップ",
+  "helpTitle": "ヘルプ",
+  "helpFaq": "よくある質問",
+  "helpFaqSearchHint": "質問を検索...",
+  "helpFaqNoResults": "一致する質問が見つかりません。"
 }
