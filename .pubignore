@@ -10,9 +10,25 @@ validate
 validators.conf
 ledger
 
-# The companion command-line package: published on its own, from its own
-# directory, so it has no business inside this archive.
+# The reference app: `example/lib/`, its pubspec, its carina.yaml and its
+# README stay in the archive, because pub.dev's Example tab reads
+# `example/lib/main.dart` and an empty tab costs the package 10 points. Its
+# native projects do not: `carina sync` regenerates them, and shipping them
+# would put a Gradle wrapper and an Xcode project into every download.
+example/android/
+example/ios/
+example/build/
+example/.dart_tool/
+example/test_logs/
+example/ledger
+
+# The sibling packages. Each is published on its own, from its own directory,
+# so neither has any business inside this archive. Publishing one of them from
+# this checkout needs an export — `dart pub publish` applies this file to a
+# subdirectory too, which is exactly what the line below does to it. See
+# test/package/publishable_test.dart, which checks both from a `git archive`.
 carina_cli/
+carina_shots/
 
 # Issue tracker and agent instructions — repo-only
 .beads/

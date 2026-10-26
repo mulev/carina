@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.0
 
 - First release. `carina generate` writes an app's `lib/carina.g.dart` from its
   `carina.yaml`, and `carina doctor` reports where the app's native projects,

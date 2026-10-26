@@ -1,0 +1,9 @@
+# Tags for suites that are real tests but need more than a Dart VM.
+#
+# `skip` keeps the `tests` validator row fast: a default `flutter test` reports
+# the tagged suite as skipped instead of shelling out to pub.dev and pana. Run
+# it explicitly:
+#   flutter test --run-skipped --tags publish
+tags:
+  publish:
+    skip: "drives dart pub and pana; run with --run-skipped --tags publish"

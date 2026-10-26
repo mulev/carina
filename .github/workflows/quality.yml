@@ -47,6 +47,7 @@ jobs:
           cache: true
       - run: dart pub global activate pana
       - run: flutter pub get
-      # Threshold 20 = the 10 points lost for having no example/ plus the 10 for
-      # dartdoc coverage on a package that exports nothing yet. Phase 31 tightens.
-      - run: pana --no-warning --exit-code-threshold 20
+      # Threshold 10: the example/ and dartdoc points Phase 1 budgeted away
+      # are both back, so the only slack left is dependency freshness, which
+      # decays with the calendar rather than with carina's code.
+      - run: pana --no-warning --exit-code-threshold 10

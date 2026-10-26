@@ -24,10 +24,11 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   # Date, number and ICU message formatting behind the generated
-  # CarinaLocalizations. `any` matches the constraint the Flutter SDK already
-  # pins, so a consumer never has to resolve two of them.
+  # CarinaLocalizations. The floor is the version flutter_localizations pins
+  # today, so a consumer still resolves one intl rather than two; `any` read
+  # better here and pub refuses to publish a library that declares it.
   # BSD-3-Clause, Dart project authors.
-  intl: any
+  intl: ^0.20.2
   # Language names in the reader's own language, behind
   # localizedLanguageName. MIT.
   flutter_localized_locales: ^2.0.5
@@ -113,6 +114,13 @@ dev_dependencies:
   # Test-only: the FFI database factory every items suite opens its in-memory
   # and temp-file databases through. BSD-2-Clause.
   sqflite_common_ffi: ^2.4.0
+  # Test-only: the three platform interfaces mockito's generated `.mocks.dart`
+  # files import directly. They arrive transitively with the Firebase packages
+  # above, but a package that imports one has to declare it — `dart pub
+  # publish` refuses otherwise. BSD-3-Clause, Google.
+  firebase_analytics_platform_interface: ^4.4.3
+  firebase_performance_platform_interface: ^0.1.5+10
+  firebase_remote_config_platform_interface: ^2.0.0
 
 flutter:
   # Runs gen-l10n from l10n.yaml on every build and test. Off, and
