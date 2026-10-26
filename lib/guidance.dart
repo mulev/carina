@@ -1,5 +1,23 @@
-/// Carina's guidance engine: staged user guidance and the renderers that
-/// present each step.
+/// Teaching a user how an app works: one engine that decides when, and the
+/// renderers that decide how.
 ///
-/// Filled by Phase 25. Exports nothing yet.
+/// Carina owns the affordance — when a lesson fires, that it fires once, and
+/// what it costs the budget. The app owns the content: every sentence is
+/// resolved through `GuidanceLesson.copy` from the app's own localizations,
+/// and no surface, feature or inhibitor is named here.
+///
+/// Nothing in `carina.dart` exports this facet. An app that never imports
+/// `package:carina/guidance.dart` pays nothing for it.
+///
+/// See `docs/02-architecture/guidance.md`.
 library;
+
+export 'src/guidance/guidance_context.dart';
+export 'src/guidance/guidance_engine.dart';
+export 'src/guidance/guidance_host.dart';
+export 'src/guidance/guidance_ledger.dart';
+export 'src/guidance/guidance_lesson.dart';
+export 'src/guidance/guidance_presenter.dart';
+export 'src/guidance/guidance_progress.dart';
+export 'src/guidance/guidance_progress_tracker.dart';
+export 'src/guidance/guidance_surface.dart';

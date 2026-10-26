@@ -1,0 +1,470 @@
+import 'dart:async';
+import 'dart:math' as math;
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+
+import '../design_system/components/toast_offsets.dart';
+import '../utils/carina_logger.dart';
+import 'guidance_context.dart';
+import 'guidance_engine.dart';
+import 'guidance_lesson.dart';
+import 'guidance_presenter.dart';
+import 'guidance_surface.dart';
+
+/// Renders whichever lesson [GuidanceHost.engine] allows on
+/// [GuidanceHost.surface], or nothing at all.
+///
+/// Drop it into a screen's [Stack]. It asks once, on mount, counts the offer
+/// only after the presentation has been given a frame — so a refusal costs
+/// nothing — and banks the lesson itself on either banking exit: the user
+/// closing it on purpose, or using the control it points at while it stands.
+///
+/// It paints only what the presenter returns: the rest of the box stays
+/// transparent to hit testing, so a lesson explains a screen without taking
+/// it over.
+///
+/// **The caller passes what it knows; the host measures what it was given.**
+/// [GuidanceHost.obstructions] carries what the call site can see and this
+/// widget cannot — the system insets. The host takes the larger of that, its
+/// own measured gap to the window per edge, and `CarinaBottomDock` on the
+/// bottom edge. **Never their sum:** the dock's value is measured from the
+/// window's bottom and already spans any system inset the docked surface
+/// paints through, so adding them double-counts the inset and leaves a
+/// nav-bar-sized gap. Taking the max per edge also means the caller's value
+/// is a floor rather than a ceiling, so a dock the host cannot see stays
+/// reserved. Mount it at the root of a [Stack] and not inside a [SafeArea]:
+/// the target's coordinates come from `localToGlobal`, and a host whose
+/// origin is not the window's origin is still a mis-mount — the measurement
+/// closes the size gap, not an offset one.
+class GuidanceHost extends StatefulWidget {
+  /// A host binding [surface] to [engine], drawing through [presenter].
+  const GuidanceHost({
+    required this.engine,
+    required this.surface,
+    required this.presenter,
+    super.key,
+    this.anchorFor,
+    this.onShown,
+    this.guidanceContext = const GuidanceContext(),
+    this.obstructions = EdgeInsets.zero,
+    this.reofferOn,
+    this.onCleared,
+    this.anchorVisible,
+  });
+
+  /// Who decides whether there is anything to teach here.
+  final GuidanceEngine engine;
+
+  /// The surface this host speaks for.
+  final GuidanceSurface surface;
+
+  /// How a lesson is drawn.
+  final GuidancePresenter presenter;
+
+  /// The widget the presentation points at, per lesson.
+  ///
+  /// A surface that hosts more than one lesson points at a different control
+  /// for each. A null return is a wiring defect: nothing is shown and no
+  /// offer is counted.
+  final GlobalKey? Function(GuidanceLesson lesson)? anchorFor;
+
+  /// Called once a lesson is on screen.
+  ///
+  /// A screen that hides its own chrome on a timer holds it here, so the
+  /// control a lesson points at stays put for as long as the lesson stands.
+  final void Function(GuidanceLesson lesson)? onShown;
+
+  /// What the call site knows that the app root cannot.
+  final GuidanceContext guidanceContext;
+
+  /// Space the presentation may not render into: the system insets, and
+  /// nothing else — the host measures docked content itself.
+  final EdgeInsets obstructions;
+
+  /// Ticks when the behaviour an earned lesson waits for has moved.
+  ///
+  /// Without it a lesson earned mid-session would wait for the next open of
+  /// this screen: the host asks the engine once, on mount.
+  final Listenable? reofferOn;
+
+  /// Called whenever a presentation leaves the screen, whichever exit took
+  /// it down — dismissed, completed, withdrawn by a re-arm, or the host
+  /// disposed.
+  ///
+  /// It fires from [State.dispose] too, so a consumer may not call back into
+  /// this host — read it as "there is nothing on screen any more", nothing
+  /// else.
+  final VoidCallback? onCleared;
+
+  /// Whether the surface carrying the target is on screen.
+  ///
+  /// While a presentation stands and this turns false, the user has put that
+  /// surface away themselves — which is the lesson landing, not an
+  /// interruption — so it takes the dismissed exit and comes down. Nothing
+  /// happens when it turns true: revealing a surface is not an answer.
+  ///
+  /// **Pass the same notifier to [reofferOn].** With nothing standing, the
+  /// host refuses to ask at all while this is false and schedules no retry of
+  /// its own, so the ask that follows the surface coming back has to arrive
+  /// as a [reofferOn] tick.
+  final ValueListenable<bool>? anchorVisible;
+
+  @override
+  State<GuidanceHost> createState() => _GuidanceHostState();
+}
+
+class _GuidanceHostState extends State<GuidanceHost>
+    with WidgetsBindingObserver {
+  GuidanceLesson? _lesson;
+  Rect? _target;
+
+  /// What the presentation may not enter — [GuidanceHost.obstructions]
+  /// widened by whatever this host's own box does not cover, and by the
+  /// dock. Measured, never assumed.
+  EdgeInsets _obstructions = EdgeInsets.zero;
+
+  /// Whether what is on screen has already banked its lesson, so a second
+  /// banking exit reaching it does not write the row twice.
+  bool _taught = false;
+
+  /// True while an ask is in flight, so a second tick cannot start another.
+  bool _offering = false;
+
+  /// Whether the engine kept the record for what is on screen. A re-arm that
+  /// raced the confirm withdrew it, and banking a lesson the ledger never
+  /// counted as offered would close one nobody read.
+  bool _recorded = false;
+
+  /// Bumped by every re-arm. An ask that started under an older epoch was
+  /// answered against a ledger that no longer exists.
+  int _epoch = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    widget.reofferOn?.addListener(_reoffer);
+    widget.anchorVisible?.addListener(_onAnchorVisibilityChanged);
+    widget.engine.rearmed.addListener(_rearm);
+    widget.engine.tracker.featureUsed.addListener(_featureUsed);
+    CarinaBottomDock.instance.addListener(_remeasure);
+    unawaited(_offer());
+  }
+
+  @override
+  void didUpdateWidget(GuidanceHost oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.engine != widget.engine) {
+      oldWidget.engine.rearmed.removeListener(_rearm);
+      widget.engine.rearmed.addListener(_rearm);
+      oldWidget.engine.tracker.featureUsed.removeListener(_featureUsed);
+      widget.engine.tracker.featureUsed.addListener(_featureUsed);
+    }
+    if (oldWidget.reofferOn != widget.reofferOn) {
+      oldWidget.reofferOn?.removeListener(_reoffer);
+      widget.reofferOn?.addListener(_reoffer);
+    }
+    if (oldWidget.anchorVisible != widget.anchorVisible) {
+      oldWidget.anchorVisible?.removeListener(_onAnchorVisibilityChanged);
+      widget.anchorVisible?.addListener(_onAnchorVisibilityChanged);
+    }
+  }
+
+  @override
+  void dispose() {
+    widget.reofferOn?.removeListener(_reoffer);
+    widget.anchorVisible?.removeListener(_onAnchorVisibilityChanged);
+    widget.engine.rearmed.removeListener(_rearm);
+    widget.engine.tracker.featureUsed.removeListener(_featureUsed);
+    CarinaBottomDock.instance.removeListener(_remeasure);
+    // Interrupted: the lesson goes with the screen. Nothing is banked and
+    // nothing is reported — the offer counted at paint is the whole record —
+    // and the second offer the cap allows is reachable on the next open of
+    // this screen.
+    //
+    // `onCleared` still fires. It is this host's promise that everything
+    // which reaches the screen produces exactly one clear.
+    if (_lesson != null) widget.onCleared?.call();
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  /// The window itself moved: a rotation or a resize. Without this the
+  /// presentation would keep pointing at where its target used to be, inside
+  /// bounds that have since moved.
+  @override
+  void didChangeMetrics() => _remeasure();
+
+  @override
+  Widget build(BuildContext context) {
+    final lesson = _lesson;
+    final target = _target;
+    // Expanded rather than shrunk: [_obstructionsNow] measures this widget's
+    // own box, and it runs while there is nothing to render. A host that
+    // collapsed to nothing first would report the whole window as a gap.
+    // Empty and childless, so it still absorbs no hit test.
+    if (lesson == null || target == null) return const SizedBox.expand();
+
+    // A host may sit beside a Scaffold rather than in it. Outside a Material,
+    // text inherits WidgetsApp's yellow double-underline fallback style.
+    return Material(
+      type: MaterialType.transparency,
+      child: widget.presenter.build(
+        context,
+        GuidancePresentation(
+          lesson: lesson,
+          target: target,
+          obstructions: _obstructions,
+          onDismiss: () => _dismissDeliberately(lesson),
+          onCompleted: () => _complete(lesson),
+        ),
+      ),
+    );
+  }
+
+  /// Asks again, now that a counter has moved.
+  ///
+  /// A presentation already on screen keeps its place: replacing one the user
+  /// is reading is its own rudeness, and one host per surface is what
+  /// guarantees that.
+  ///
+  /// Asked after the frame, not on the tick. A tick and the screen fact it
+  /// changed arrive in that order — the notifier fires from the setter, the
+  /// rebuild carrying the new [GuidanceHost.guidanceContext] lands with the
+  /// next frame — so asking on the tick answers against the previous frame's
+  /// screen.
+  void _reoffer() {
+    if (_lesson != null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || _lesson != null) return;
+      unawaited(_offer());
+    });
+    // A tick that changes no pixels schedules no frame, and the callback
+    // above would then wait for an unrelated one.
+    WidgetsBinding.instance.ensureVisualUpdate();
+  }
+
+  /// Starts over after a re-arm. Whatever is on screen was chosen against a
+  /// ledger that no longer exists, and the engine now has an answer it did
+  /// not have a moment ago.
+  ///
+  /// It comes down without banking the lesson: the product withdrew it, the
+  /// user did not.
+  void _rearm() {
+    _epoch++;
+    _clear();
+    unawaited(_offer());
+  }
+
+  /// Re-aims the presentation and re-measures this host's box after the
+  /// bounds move.
+  ///
+  /// Two things move them, and only one of them is a window event. A rotation
+  /// or a resize arrives as [didChangeMetrics]; docked app content mounting
+  /// or unmounting beneath this host is an app-layout change that fires no
+  /// metrics callback at all, and [CarinaBottomDock] is the only signal for
+  /// it.
+  void _remeasure() {
+    final lesson = _lesson;
+    if (lesson == null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || _lesson != lesson) return;
+      // A target that stopped resolving mid-lesson leaves the presentation
+      // where it is: the user is reading it, and the anchor coming back is
+      // one frame away.
+      final target = _resolveTarget(lesson) ?? _target;
+      final obstructions = _obstructionsNow();
+      if (target == _target && obstructions == _obstructions) return;
+      setState(() {
+        _target = target;
+        _obstructions = obstructions;
+      });
+    });
+    // Same reason `_reoffer` does this: a tick that changes no pixels
+    // schedules no frame.
+    WidgetsBinding.instance.ensureVisualUpdate();
+  }
+
+  /// Asks the engine, at most one ask in flight.
+  ///
+  /// The guard is load-bearing once [GuidanceHost.reofferOn] exists: two
+  /// counters ticking inside one store round-trip would otherwise both find
+  /// the lesson eligible and both report it shown.
+  Future<void> _offer() async {
+    // The surface carrying the target is away, so every answer the engine
+    // could give is a refusal, and one that got through would point at
+    // controls the user cannot see.
+    //
+    // Before `_offering` is claimed: a skipped ask must not be able to turn
+    // away the real one that follows the surface coming back.
+    if (widget.anchorVisible?.value == false) return;
+    if (_offering) return;
+    _offering = true;
+    final epoch = _epoch;
+    try {
+      final lesson = await widget.engine.candidateFor(
+        widget.surface,
+        context: widget.guidanceContext,
+      );
+      // A re-arm landed while the engine was answering: this answer was
+      // decided against a ledger the reset has since erased, so showing it
+      // would put up something the re-arm is about to withdraw.
+      if (epoch != _epoch) return;
+      if (lesson == null || !mounted) return;
+      if (!_show(lesson)) return;
+      // After it is on screen, which is what the offer row claims.
+      _recorded = await widget.engine.markShown(lesson);
+    } on Object catch (error, stackTrace) {
+      // A lesson is never worth taking a screen down for.
+      CarinaLogger.error(
+        'Could not offer a lesson on ${widget.surface.id}',
+        channel: 'Guidance',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    } finally {
+      _offering = false;
+      // The re-arm's own ask was turned away by the guard above while this
+      // one was in flight. Run it now that the flight is over.
+      if (epoch != _epoch && mounted) unawaited(_offer());
+    }
+  }
+
+  /// Puts [lesson] on screen, or reports that it could not.
+  bool _show(GuidanceLesson lesson) {
+    final target = _resolveTarget(lesson);
+    if (target == null) {
+      // Every lesson points at one control on the surface it belongs to, so
+      // this is a catalog or anchor-wiring defect rather than a state a user
+      // can reach.
+      assert(
+        false,
+        'Lesson ${lesson.id} declares no anchor on ${widget.surface.id}',
+      );
+      // Unreachable while asserts are live, which is every test run: the line
+      // above throws first. It is here for a release build, where the assert
+      // is stripped and this warning is the only trace a lesson went missing.
+      // coverage:ignore-start
+      CarinaLogger.warning(
+        '${lesson.id} has no resolvable anchor on ${widget.surface.id}; '
+        'nothing was shown',
+        channel: 'Guidance',
+      );
+      // coverage:ignore-end
+      return false;
+    }
+    // Cleared before the confirm comes back: a tap in that gap belongs to
+    // this lesson, not to whatever the last one was recorded as.
+    _recorded = false;
+    _taught = false;
+    setState(() {
+      _lesson = lesson;
+      // Resolved before the setState: the engine's answer arrives after a
+      // frame has been laid out, so the anchor's box is in its final place,
+      // which it is not while a build is still running.
+      _target = target;
+      _obstructions = _obstructionsNow();
+    });
+    widget.onShown?.call(lesson);
+    return true;
+  }
+
+  /// Banks the lesson through [bank] — `markTaught` for a dismissal,
+  /// `markCompleted` for a completion.
+  ///
+  /// Guarded by [_recorded]: one whose confirm a re-arm withdrew was never
+  /// counted as shown, and teaching it would close a lesson the product just
+  /// took off the screen.
+  void _bank(
+    GuidanceLesson lesson,
+    Future<void> Function(GuidanceLesson) bank,
+  ) {
+    if (_taught || !_recorded) return;
+    _taught = true;
+    unawaited(bank(lesson));
+  }
+
+  /// Completed: the control the lesson points at was used while it stood.
+  ///
+  /// The null check is the notifier's own empty state — the tracker clears it
+  /// on a reset, and nobody ever used null.
+  void _featureUsed() {
+    final lesson = _lesson;
+    final used = widget.engine.tracker.featureUsed.value;
+    if (lesson == null || used == null || used != lesson.teaches) return;
+    _complete(lesson);
+  }
+
+  /// The user did the thing the lesson explained.
+  void _complete(GuidanceLesson lesson) {
+    _bank(lesson, widget.engine.markCompleted);
+    _clear();
+  }
+
+  /// The user closed it themselves.
+  void _dismissDeliberately(GuidanceLesson lesson) {
+    _bank(lesson, widget.engine.markTaught);
+    _clear();
+  }
+
+  /// Takes the presentation off the screen and reports nothing. Every exit
+  /// short of dispose ends here, which is what makes
+  /// [GuidanceHost.onCleared] fire exactly once.
+  void _clear() {
+    if (_lesson == null) return;
+    setState(() => _lesson = null);
+    widget.onCleared?.call();
+  }
+
+  /// The surface carrying the target was put away while the presentation
+  /// stood. The user answered by hiding the thing it pointed at, so this
+  /// banks the lesson instead of erasing it.
+  void _onAnchorVisibilityChanged() {
+    if (widget.anchorVisible?.value ?? true) return;
+    final lesson = _lesson;
+    if (lesson == null) return;
+    _dismissDeliberately(lesson);
+  }
+
+  /// Screen rect of the thing being explained, or null when the lesson
+  /// declares no anchor or its anchor is not laid out.
+  Rect? _resolveTarget(GuidanceLesson lesson) {
+    final key = widget.anchorFor?.call(lesson);
+    final anchor = key?.currentContext?.findRenderObject();
+    if (anchor is RenderBox && anchor.hasSize) {
+      return anchor.localToGlobal(Offset.zero) & anchor.size;
+    }
+    return null;
+  }
+
+  /// What the caller declared, widened edge by edge by the gap between this
+  /// host's own box and the window, and on the bottom edge by the dock.
+  ///
+  /// A renderer clamps against `MediaQuery.sizeOf`, which is the window
+  /// wherever the host sits. Handing it the gap converts that
+  /// window-relative clamp into a box-relative one exactly: a grid that owns
+  /// the window minus a mini-player gets a `bottom` gap of the player's
+  /// height, which puts the clamp on the grid's own bottom edge.
+  ///
+  /// The three bottom claims are maxed, never summed — see the class doc.
+  EdgeInsets _obstructionsNow() {
+    final declared = widget.obstructions;
+    final dock = CarinaBottomDock.instance.value;
+    final box = context.findRenderObject();
+    if (box is! RenderBox || !box.hasSize) {
+      return declared.copyWith(bottom: math.max(declared.bottom, dock));
+    }
+    final window = MediaQuery.sizeOf(context);
+    final origin = box.localToGlobal(Offset.zero);
+    return EdgeInsets.fromLTRB(
+      math.max(declared.left, origin.dx),
+      math.max(declared.top, origin.dy),
+      math.max(declared.right, window.width - origin.dx - box.size.width),
+      math.max(
+        math.max(declared.bottom, window.height - origin.dy - box.size.height),
+        dock,
+      ),
+    );
+  }
+}
