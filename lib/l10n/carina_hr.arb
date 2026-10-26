@@ -6,5 +6,6 @@
   "commonLoading": "Učitavanje...",
   "commonRetry": "Pokušaj ponovo",
   "commonUnknown": "Nepoznato",
-  "bootstrapErrorSurfaceMessage": "Nešto je pošlo po krivu. Molimo pokušajte ponovno."
+  "bootstrapErrorSurfaceMessage": "Nešto je pošlo po krivu. Molimo pokušajte ponovno.",
+  "collectionActionEdit": "Uredi detalje"
 }

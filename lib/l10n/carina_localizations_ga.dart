@@ -15,6 +15,9 @@ class CarinaLocalizationsGa extends CarinaLocalizations {
       'Chuaigh rud éigin mícheart. Bain triail as arís.';
 
   @override
+  String get collectionActionEdit => 'Cuir in eagar sonraí';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Theip ar an íoslódáil. Tapáil faoi dhó chun triail eile a bhaint as.';
 

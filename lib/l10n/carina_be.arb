@@ -6,5 +6,6 @@
   "commonLoading": "Загрузка...",
   "commonRetry": "Паспрабаваць зноў",
   "commonUnknown": "Невядома",
-  "bootstrapErrorSurfaceMessage": "Нешта пайшло не так. Калі ласка, паўтарыце спробу."
+  "bootstrapErrorSurfaceMessage": "Нешта пайшло не так. Калі ласка, паўтарыце спробу.",
+  "collectionActionEdit": "Змяніць дэталі"
 }

@@ -15,6 +15,9 @@ class CarinaLocalizationsDe extends CarinaLocalizations {
       'Etwas ist schiefgelaufen. Bitte versuche es erneut.';
 
   @override
+  String get collectionActionEdit => 'Details bearbeiten';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Download fehlgeschlagen. Zum Wiederholen doppeltippen.';
 

@@ -14,6 +14,9 @@ class CarinaLocalizationsZh extends CarinaLocalizations {
   String get bootstrapErrorSurfaceMessage => '出现了问题，请重试。';
 
   @override
+  String get collectionActionEdit => '编辑详情';
+
+  @override
   String get commonDownloadFailedRetry => '下载失败。双击以重试。';
 
   @override
@@ -38,6 +41,9 @@ class CarinaLocalizationsZhTw extends CarinaLocalizationsZh {
 
   @override
   String get bootstrapErrorSurfaceMessage => '發生了問題，請重試。';
+
+  @override
+  String get collectionActionEdit => '編輯詳情';
 
   @override
   String get commonDownloadFailedRetry => '下載失敗。點兩下以重試。';

@@ -6,5 +6,6 @@
   "commonLoading": "Ładowanie...",
   "commonRetry": "Spróbuj ponownie",
   "commonUnknown": "Nieznany",
-  "bootstrapErrorSurfaceMessage": "Coś poszło nie tak. Spróbuj ponownie."
+  "bootstrapErrorSurfaceMessage": "Coś poszło nie tak. Spróbuj ponownie.",
+  "collectionActionEdit": "Edytuj szczegóły"
 }

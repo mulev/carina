@@ -6,5 +6,6 @@
   "commonLoading": "Chargement...",
   "commonRetry": "Réessayer",
   "commonUnknown": "Inconnu",
-  "bootstrapErrorSurfaceMessage": "Une erreur s'est produite. Veuillez réessayer."
+  "bootstrapErrorSurfaceMessage": "Une erreur s'est produite. Veuillez réessayer.",
+  "collectionActionEdit": "Modifier les détails"
 }

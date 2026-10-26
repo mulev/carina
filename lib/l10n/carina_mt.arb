@@ -6,5 +6,6 @@
   "commonLoading": "Qed jillodja...",
   "commonRetry": "Erġa' pprova",
   "commonUnknown": "Mhux magħruf",
-  "bootstrapErrorSurfaceMessage": "Xi ħaġa marret ħażin. Jekk jogħġbok erġa' pprova."
+  "bootstrapErrorSurfaceMessage": "Xi ħaġa marret ħażin. Jekk jogħġbok erġa' pprova.",
+  "collectionActionEdit": "Editja d-dettalji"
 }

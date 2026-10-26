@@ -15,6 +15,9 @@ class CarinaLocalizationsIs extends CarinaLocalizations {
       'Eitthvað fór úrskeiðis. Reyndu aftur.';
 
   @override
+  String get collectionActionEdit => 'Breyta upplýsingum';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Niðurhal mistókst. Ýttu tvisvar til að reyna aftur.';
 

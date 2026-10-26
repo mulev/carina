@@ -6,5 +6,6 @@
   "commonLoading": "Yükleniyor...",
   "commonRetry": "Tekrar Dene",
   "commonUnknown": "Bilinmiyor",
-  "bootstrapErrorSurfaceMessage": "Bir şeyler ters gitti. Lütfen tekrar deneyin."
+  "bootstrapErrorSurfaceMessage": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
+  "collectionActionEdit": "Ayrıntıları düzenle"
 }

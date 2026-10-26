@@ -6,5 +6,6 @@
   "commonLoading": "Ladataan...",
   "commonRetry": "Yritä uudelleen",
   "commonUnknown": "Tuntematon",
-  "bootstrapErrorSurfaceMessage": "Jotain meni pieleen. Yritä uudelleen."
+  "bootstrapErrorSurfaceMessage": "Jotain meni pieleen. Yritä uudelleen.",
+  "collectionActionEdit": "Muokkaa tietoja"
 }

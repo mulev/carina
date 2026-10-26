@@ -6,5 +6,6 @@
   "commonLoading": "Hleður...",
   "commonRetry": "Reyna aftur",
   "commonUnknown": "Óþekkt",
-  "bootstrapErrorSurfaceMessage": "Eitthvað fór úrskeiðis. Reyndu aftur."
+  "bootstrapErrorSurfaceMessage": "Eitthvað fór úrskeiðis. Reyndu aftur.",
+  "collectionActionEdit": "Breyta upplýsingum"
 }

@@ -15,6 +15,9 @@ class CarinaLocalizationsTr extends CarinaLocalizations {
       'Bir şeyler ters gitti. Lütfen tekrar deneyin.';
 
   @override
+  String get collectionActionEdit => 'Ayrıntıları düzenle';
+
+  @override
   String get commonDownloadFailedRetry =>
       'İndirme başarısız oldu. Yeniden denemek için iki kez dokunun.';
 

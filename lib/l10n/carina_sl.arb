@@ -6,5 +6,6 @@
   "commonLoading": "Nalaganje...",
   "commonRetry": "Poskusi znova",
   "commonUnknown": "Neznano",
-  "bootstrapErrorSurfaceMessage": "Nekaj je šlo narobe. Prosimo poskusite znova."
+  "bootstrapErrorSurfaceMessage": "Nekaj je šlo narobe. Prosimo poskusite znova.",
+  "collectionActionEdit": "Uredi podrobnosti"
 }

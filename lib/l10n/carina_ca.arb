@@ -6,5 +6,6 @@
   "commonLoading": "Carregant...",
   "commonRetry": "Torna-ho a intentar",
   "commonUnknown": "Desconegut",
-  "bootstrapErrorSurfaceMessage": "Alguna cosa ha anat malament. Torna-ho a intentar."
+  "bootstrapErrorSurfaceMessage": "Alguna cosa ha anat malament. Torna-ho a intentar.",
+  "collectionActionEdit": "Editar detalls"
 }

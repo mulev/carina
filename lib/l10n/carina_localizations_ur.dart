@@ -15,6 +15,9 @@ class CarinaLocalizationsUr extends CarinaLocalizations {
       'کچھ غلط ہو گیا۔ براہ کرم دوبارہ کوشش کریں۔';
 
   @override
+  String get collectionActionEdit => 'تفصیلات ترمیم کریں';
+
+  @override
   String get commonDownloadFailedRetry =>
       'ڈاؤن لوڈ ناکام۔ دوبارہ کوشش کے لیے دو بار تھپتھپائیں۔';
 

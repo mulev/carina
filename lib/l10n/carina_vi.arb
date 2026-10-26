@@ -6,5 +6,6 @@
   "commonLoading": "Đang tải...",
   "commonRetry": "Thử lại",
   "commonUnknown": "Không rõ",
-  "bootstrapErrorSurfaceMessage": "Đã xảy ra lỗi. Vui lòng thử lại."
+  "bootstrapErrorSurfaceMessage": "Đã xảy ra lỗi. Vui lòng thử lại.",
+  "collectionActionEdit": "Chỉnh sửa chi tiết"
 }

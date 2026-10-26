@@ -15,6 +15,9 @@ class CarinaLocalizationsSk extends CarinaLocalizations {
       'Niečo sa pokazilo. Skúste to prosím znova.';
 
   @override
+  String get collectionActionEdit => 'Upraviť podrobnosti';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Sťahovanie zlyhalo. Dvojitým ťuknutím to skúste znova.';
 

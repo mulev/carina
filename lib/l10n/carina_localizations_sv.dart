@@ -15,6 +15,9 @@ class CarinaLocalizationsSv extends CarinaLocalizations {
       'Något gick fel. Vänligen försök igen.';
 
   @override
+  String get collectionActionEdit => 'Redigera detaljer';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Nedladdningen misslyckades. Tryck två gånger för att försöka igen.';
 

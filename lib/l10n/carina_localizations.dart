@@ -202,6 +202,12 @@ abstract class CarinaLocalizations {
   /// **'Something went wrong. Please try again.'**
   String get bootstrapErrorSurfaceMessage;
 
+  /// Label of the collection context-menu row that opens an item's details for editing
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Details'**
+  String get collectionActionEdit;
+
   /// Screen-reader label on a failed download's retry affordance
   ///
   /// In en, this message translates to:

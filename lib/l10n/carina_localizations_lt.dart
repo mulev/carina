@@ -15,6 +15,9 @@ class CarinaLocalizationsLt extends CarinaLocalizations {
       'Kažkas nutiko. Prašome bandyti dar kartą.';
 
   @override
+  String get collectionActionEdit => 'Redaguoti informaciją';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Nepavyko atsisiųsti. Bakstelėkite dukart, kad bandytumėte dar kartą.';
 

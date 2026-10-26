@@ -6,5 +6,6 @@
   "commonLoading": "로드 중...",
   "commonRetry": "다시 시도",
   "commonUnknown": "알 수 없음",
-  "bootstrapErrorSurfaceMessage": "문제가 발생했습니다. 다시 시도해 주세요."
+  "bootstrapErrorSurfaceMessage": "문제가 발생했습니다. 다시 시도해 주세요.",
+  "collectionActionEdit": "세부 정보 편집"
 }

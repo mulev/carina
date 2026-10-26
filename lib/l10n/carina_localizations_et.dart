@@ -15,6 +15,9 @@ class CarinaLocalizationsEt extends CarinaLocalizations {
       'Midagi läks valesti. Palun proovige uuesti.';
 
   @override
+  String get collectionActionEdit => 'Muuda üksikasju';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Allalaadimine ebaõnnestus. Uuesti proovimiseks tehke topeltpuudutus.';
 

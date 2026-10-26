@@ -6,5 +6,6 @@
   "commonLoading": "טוען...",
   "commonRetry": "נסה שוב",
   "commonUnknown": "לא ידוע",
-  "bootstrapErrorSurfaceMessage": "משהו השתבש. אנא נסה שוב."
+  "bootstrapErrorSurfaceMessage": "משהו השתבש. אנא נסה שוב.",
+  "collectionActionEdit": "ערוך פרטים"
 }

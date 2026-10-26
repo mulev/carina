@@ -15,6 +15,9 @@ class CarinaLocalizationsId extends CarinaLocalizations {
       'Ada yang salah. Silakan coba lagi.';
 
   @override
+  String get collectionActionEdit => 'Edit Detail';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Pengunduhan gagal. Ketuk dua kali untuk mencoba lagi.';
 

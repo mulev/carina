@@ -15,6 +15,9 @@ class CarinaLocalizationsUk extends CarinaLocalizations {
       'Щось пішло не так. Будь ласка, спробуйте ще раз.';
 
   @override
+  String get collectionActionEdit => 'Редагувати деталі';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Не вдалося завантажити. Двічі торкніться, щоб повторити.';
 

@@ -6,5 +6,6 @@
   "commonLoading": "Betöltés...",
   "commonRetry": "Újrapróbálás",
   "commonUnknown": "Ismeretlen",
-  "bootstrapErrorSurfaceMessage": "Valami hiba történt. Kérjük, próbáld újra."
+  "bootstrapErrorSurfaceMessage": "Valami hiba történt. Kérjük, próbáld újra.",
+  "collectionActionEdit": "Részletek szerkesztése"
 }

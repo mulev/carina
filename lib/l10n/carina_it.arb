@@ -6,5 +6,6 @@
   "commonLoading": "Caricamento...",
   "commonRetry": "Riprova",
   "commonUnknown": "Sconosciuto",
-  "bootstrapErrorSurfaceMessage": "Qualcosa è andato storto. Riprova."
+  "bootstrapErrorSurfaceMessage": "Qualcosa è andato storto. Riprova.",
+  "collectionActionEdit": "Modifica dettagli"
 }

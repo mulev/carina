@@ -6,5 +6,6 @@
   "commonLoading": "Yn llwytho...",
   "commonRetry": "Ceisio eto",
   "commonUnknown": "Anhysbys",
-  "bootstrapErrorSurfaceMessage": "Aeth rhywbeth o'i le. Ceisiwch eto."
+  "bootstrapErrorSurfaceMessage": "Aeth rhywbeth o'i le. Ceisiwch eto.",
+  "collectionActionEdit": "Golygu manylion"
 }

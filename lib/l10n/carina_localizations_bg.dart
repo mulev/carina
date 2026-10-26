@@ -15,6 +15,9 @@ class CarinaLocalizationsBg extends CarinaLocalizations {
       'Нещо се обърка. Моля, опитайте отново.';
 
   @override
+  String get collectionActionEdit => 'Редактиране на детайли';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Изтеглянето е неуспешно. Докоснете двукратно за нов опит.';
 

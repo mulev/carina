@@ -6,5 +6,6 @@
   "commonLoading": "กำลังโหลด...",
   "commonRetry": "ลองใหม่",
   "commonUnknown": "ไม่ทราบ",
-  "bootstrapErrorSurfaceMessage": "เกิดข้อผิดพลาด โปรดลองใหม่อีกครั้ง"
+  "bootstrapErrorSurfaceMessage": "เกิดข้อผิดพลาด โปรดลองใหม่อีกครั้ง",
+  "collectionActionEdit": "แก้ไขรายละเอียด"
 }

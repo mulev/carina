@@ -6,5 +6,6 @@
   "commonLoading": "Se încarcă...",
   "commonRetry": "Reîncearcă",
   "commonUnknown": "Necunoscut",
-  "bootstrapErrorSurfaceMessage": "Ceva a mers prost. Te rog încearcă din nou."
+  "bootstrapErrorSurfaceMessage": "Ceva a mers prost. Te rog încearcă din nou.",
+  "collectionActionEdit": "Editează detalii"
 }

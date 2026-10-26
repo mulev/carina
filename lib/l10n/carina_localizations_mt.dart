@@ -15,6 +15,9 @@ class CarinaLocalizationsMt extends CarinaLocalizations {
       'Xi ħaġa marret ħażin. Jekk jogħġbok erġa\' pprova.';
 
   @override
+  String get collectionActionEdit => 'Editja d-dettalji';
+
+  @override
   String get commonDownloadFailedRetry =>
       'It-tniżżil falla. Ittaptap darbtejn biex terġa\' tipprova.';
 

@@ -15,6 +15,9 @@ class CarinaLocalizationsMk extends CarinaLocalizations {
       'Нешто тргна наопаку. Ве молиме обидете се повторно.';
 
   @override
+  String get collectionActionEdit => 'Измени детали';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Преземањето не успеа. Допрете двапати за да се обидете повторно.';
 

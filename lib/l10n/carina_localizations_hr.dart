@@ -15,6 +15,9 @@ class CarinaLocalizationsHr extends CarinaLocalizations {
       'Nešto je pošlo po krivu. Molimo pokušajte ponovno.';
 
   @override
+  String get collectionActionEdit => 'Uredi detalje';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Preuzimanje nije uspjelo. Dvaput dodirnite za ponovni pokušaj.';
 

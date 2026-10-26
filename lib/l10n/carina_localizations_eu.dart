@@ -15,6 +15,9 @@ class CarinaLocalizationsEu extends CarinaLocalizations {
       'Zerbait oker joan da. Mesedez saiatu berriro.';
 
   @override
+  String get collectionActionEdit => 'Xehetasunak editatu';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Deskargak huts egin du. Sakatu bi aldiz berriro saiatzeko.';
 

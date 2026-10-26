@@ -6,5 +6,6 @@
   "commonLoading": "Ag lódáil...",
   "commonRetry": "Athiarracht",
   "commonUnknown": "Anaithnid",
-  "bootstrapErrorSurfaceMessage": "Chuaigh rud éigin mícheart. Bain triail as arís."
+  "bootstrapErrorSurfaceMessage": "Chuaigh rud éigin mícheart. Bain triail as arís.",
+  "collectionActionEdit": "Cuir in eagar sonraí"
 }

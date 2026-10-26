@@ -15,6 +15,9 @@ class CarinaLocalizationsRo extends CarinaLocalizations {
       'Ceva a mers prost. Te rog încearcă din nou.';
 
   @override
+  String get collectionActionEdit => 'Editează detalii';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Descărcarea a eșuat. Atinge de două ori pentru a reîncerca.';
 

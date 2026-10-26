@@ -15,6 +15,9 @@ class CarinaLocalizationsHu extends CarinaLocalizations {
       'Valami hiba történt. Kérjük, próbáld újra.';
 
   @override
+  String get collectionActionEdit => 'Részletek szerkesztése';
+
+  @override
   String get commonDownloadFailedRetry =>
       'A letöltés nem sikerült. Koppintson duplán az újrapróbálkozáshoz.';
 

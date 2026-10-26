@@ -6,5 +6,6 @@
   "commonLoading": "Загрузка...",
   "commonRetry": "Повторить",
   "commonUnknown": "Неизвестно",
-  "bootstrapErrorSurfaceMessage": "Что-то пошло не так. Повторите попытку."
+  "bootstrapErrorSurfaceMessage": "Что-то пошло не так. Повторите попытку.",
+  "collectionActionEdit": "Редактировать детали"
 }

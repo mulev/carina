@@ -6,5 +6,6 @@
   "commonLoading": "Зареждане...",
   "commonRetry": "Опитай отново",
   "commonUnknown": "Неизвестно",
-  "bootstrapErrorSurfaceMessage": "Нещо се обърка. Моля, опитайте отново."
+  "bootstrapErrorSurfaceMessage": "Нещо се обърка. Моля, опитайте отново.",
+  "collectionActionEdit": "Редактиране на детайли"
 }

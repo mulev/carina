@@ -15,6 +15,9 @@ class CarinaLocalizationsFi extends CarinaLocalizations {
       'Jotain meni pieleen. Yritä uudelleen.';
 
   @override
+  String get collectionActionEdit => 'Muokkaa tietoja';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Lataus epäonnistui. Yritä uudelleen kaksoisnapauttamalla.';
 

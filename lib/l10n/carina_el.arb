@@ -6,5 +6,6 @@
   "commonLoading": "Φόρτωση...",
   "commonRetry": "Επανάληψη",
   "commonUnknown": "Άγνωστο",
-  "bootstrapErrorSurfaceMessage": "Κάτι πήγε στραβά. Παρακαλώ δοκιμάστε ξανά."
+  "bootstrapErrorSurfaceMessage": "Κάτι πήγε στραβά. Παρακαλώ δοκιμάστε ξανά.",
+  "collectionActionEdit": "Επεξεργασία λεπτομερειών"
 }

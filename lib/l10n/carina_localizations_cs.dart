@@ -15,6 +15,9 @@ class CarinaLocalizationsCs extends CarinaLocalizations {
       'Něco se pokazilo. Prosím zkuste to znovu.';
 
   @override
+  String get collectionActionEdit => 'Upravit detaily';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Stažení se nezdařilo. Dvojitým klepnutím to zkuste znovu.';
 

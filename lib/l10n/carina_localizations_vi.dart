@@ -14,6 +14,9 @@ class CarinaLocalizationsVi extends CarinaLocalizations {
   String get bootstrapErrorSurfaceMessage => 'Đã xảy ra lỗi. Vui lòng thử lại.';
 
   @override
+  String get collectionActionEdit => 'Chỉnh sửa chi tiết';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Tải xuống không thành công. Nhấn đúp để thử lại.';
 

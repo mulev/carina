@@ -15,6 +15,9 @@ class CarinaLocalizationsDa extends CarinaLocalizations {
       'Noget gik galt. Prøv venligst igen.';
 
   @override
+  String get collectionActionEdit => 'Rediger detaljer';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Download mislykkedes. Tryk to gange for at prøve igen.';
 

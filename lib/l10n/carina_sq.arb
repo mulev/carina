@@ -6,5 +6,6 @@
   "commonLoading": "Po ngarkohet...",
   "commonRetry": "Provo përsëri",
   "commonUnknown": "I panjohur",
-  "bootstrapErrorSurfaceMessage": "Diçka shkoi keq. Ju lutem provoni përsëri."
+  "bootstrapErrorSurfaceMessage": "Diçka shkoi keq. Ju lutem provoni përsëri.",
+  "collectionActionEdit": "Ndrysho detajet"
 }

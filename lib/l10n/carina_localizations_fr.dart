@@ -15,6 +15,9 @@ class CarinaLocalizationsFr extends CarinaLocalizations {
       'Une erreur s\'est produite. Veuillez réessayer.';
 
   @override
+  String get collectionActionEdit => 'Modifier les détails';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Échec du téléchargement. Touchez deux fois pour réessayer.';
 

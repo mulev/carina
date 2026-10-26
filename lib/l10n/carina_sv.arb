@@ -6,5 +6,6 @@
   "commonLoading": "Laddar...",
   "commonRetry": "Försök igen",
   "commonUnknown": "Okänd",
-  "bootstrapErrorSurfaceMessage": "Något gick fel. Vänligen försök igen."
+  "bootstrapErrorSurfaceMessage": "Något gick fel. Vänligen försök igen.",
+  "collectionActionEdit": "Redigera detaljer"
 }

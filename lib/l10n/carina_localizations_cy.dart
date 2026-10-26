@@ -15,6 +15,9 @@ class CarinaLocalizationsCy extends CarinaLocalizations {
       'Aeth rhywbeth o\'i le. Ceisiwch eto.';
 
   @override
+  String get collectionActionEdit => 'Golygu manylion';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Methodd y llwytho i lawr. Tapiwch ddwywaith i ailgeisio.';
 

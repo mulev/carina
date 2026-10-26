@@ -15,6 +15,9 @@ class CarinaLocalizationsEn extends CarinaLocalizations {
       'Something went wrong. Please try again.';
 
   @override
+  String get collectionActionEdit => 'Edit Details';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Download failed. Double tap to retry.';
 

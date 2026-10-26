@@ -15,6 +15,9 @@ class CarinaLocalizationsLb extends CarinaLocalizations {
       'Eppes ass schief gaangen. Wann ech glift nees probéieren.';
 
   @override
+  String get collectionActionEdit => 'Detailer änneren';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Download feelgeschloen. Zweemol tippen fir et nach eng Kéier ze probéieren.';
 

@@ -15,6 +15,9 @@ class CarinaLocalizationsPl extends CarinaLocalizations {
       'Coś poszło nie tak. Spróbuj ponownie.';
 
   @override
+  String get collectionActionEdit => 'Edytuj szczegóły';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Pobieranie nie powiodło się. Dotknij dwukrotnie, aby spróbować ponownie.';
 

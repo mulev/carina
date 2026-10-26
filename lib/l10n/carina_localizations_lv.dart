@@ -15,6 +15,9 @@ class CarinaLocalizationsLv extends CarinaLocalizations {
       'Kaut kas nogāja greizi. Lūdzu, mēģiniet vēlreiz.';
 
   @override
+  String get collectionActionEdit => 'Rediģēt detaļas';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Lejupielāde neizdevās. Divreiz pieskarieties, lai mēģinātu vēlreiz.';
 

@@ -6,5 +6,6 @@
   "commonLoading": "載入中...",
   "commonRetry": "重試",
   "commonUnknown": "未知",
-  "bootstrapErrorSurfaceMessage": "發生了問題，請重試。"
+  "bootstrapErrorSurfaceMessage": "發生了問題，請重試。",
+  "collectionActionEdit": "編輯詳情"
 }

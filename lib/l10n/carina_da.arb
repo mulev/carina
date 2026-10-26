@@ -6,5 +6,6 @@
   "commonLoading": "Indlæser...",
   "commonRetry": "Prøv igen",
   "commonUnknown": "Ukendt",
-  "bootstrapErrorSurfaceMessage": "Noget gik galt. Prøv venligst igen."
+  "bootstrapErrorSurfaceMessage": "Noget gik galt. Prøv venligst igen.",
+  "collectionActionEdit": "Rediger detaljer"
 }

@@ -6,5 +6,6 @@
   "commonLoading": "Cargando...",
   "commonRetry": "Reintentar",
   "commonUnknown": "Descoñecido",
-  "bootstrapErrorSurfaceMessage": "Algo foi mal. Por favor, téntao de novo."
+  "bootstrapErrorSurfaceMessage": "Algo foi mal. Por favor, téntao de novo.",
+  "collectionActionEdit": "Editar detalles"
 }

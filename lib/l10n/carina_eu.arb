@@ -6,5 +6,6 @@
   "commonLoading": "Kargatzen...",
   "commonRetry": "Saiatu berriro",
   "commonUnknown": "Ezezaguna",
-  "bootstrapErrorSurfaceMessage": "Zerbait oker joan da. Mesedez saiatu berriro."
+  "bootstrapErrorSurfaceMessage": "Zerbait oker joan da. Mesedez saiatu berriro.",
+  "collectionActionEdit": "Xehetasunak editatu"
 }

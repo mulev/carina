@@ -14,6 +14,9 @@ class CarinaLocalizationsKo extends CarinaLocalizations {
   String get bootstrapErrorSurfaceMessage => '문제가 발생했습니다. 다시 시도해 주세요.';
 
   @override
+  String get collectionActionEdit => '세부 정보 편집';
+
+  @override
   String get commonDownloadFailedRetry => '다운로드에 실패했습니다. 다시 시도하려면 두 번 탭하세요.';
 
   @override

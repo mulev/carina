@@ -15,6 +15,9 @@ class CarinaLocalizationsAr extends CarinaLocalizations {
       'حدث خطأ ما. يرجى المحاولة مجددًا.';
 
   @override
+  String get collectionActionEdit => 'تعديل التفاصيل';
+
+  @override
   String get commonDownloadFailedRetry =>
       'فشل التنزيل. انقر نقرًا مزدوجًا لإعادة المحاولة.';
 

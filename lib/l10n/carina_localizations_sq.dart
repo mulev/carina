@@ -15,6 +15,9 @@ class CarinaLocalizationsSq extends CarinaLocalizations {
       'Diçka shkoi keq. Ju lutem provoni përsëri.';
 
   @override
+  String get collectionActionEdit => 'Ndrysho detajet';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Shkarkimi dështoi. Trokitni dy herë për të riprovuar.';
 

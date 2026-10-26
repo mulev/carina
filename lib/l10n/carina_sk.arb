@@ -6,5 +6,6 @@
   "commonLoading": "Načítavanie...",
   "commonRetry": "Skúsiť znova",
   "commonUnknown": "Neznámy",
-  "bootstrapErrorSurfaceMessage": "Niečo sa pokazilo. Skúste to prosím znova."
+  "bootstrapErrorSurfaceMessage": "Niečo sa pokazilo. Skúste to prosím znova.",
+  "collectionActionEdit": "Upraviť podrobnosti"
 }

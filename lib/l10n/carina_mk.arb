@@ -6,5 +6,6 @@
   "commonLoading": "Вчитување...",
   "commonRetry": "Обиди се повторно",
   "commonUnknown": "Непознато",
-  "bootstrapErrorSurfaceMessage": "Нешто тргна наопаку. Ве молиме обидете се повторно."
+  "bootstrapErrorSurfaceMessage": "Нешто тргна наопаку. Ве молиме обидете се повторно.",
+  "collectionActionEdit": "Измени детали"
 }

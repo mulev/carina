@@ -15,6 +15,9 @@ class CarinaLocalizationsRu extends CarinaLocalizations {
       'Что-то пошло не так. Повторите попытку.';
 
   @override
+  String get collectionActionEdit => 'Редактировать детали';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Не удалось загрузить. Коснитесь дважды, чтобы повторить.';
 

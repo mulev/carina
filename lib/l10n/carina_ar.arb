@@ -6,5 +6,6 @@
   "commonLoading": "جارٍ التحميل...",
   "commonRetry": "إعادة المحاولة",
   "commonUnknown": "غير معروف",
-  "bootstrapErrorSurfaceMessage": "حدث خطأ ما. يرجى المحاولة مجددًا."
+  "bootstrapErrorSurfaceMessage": "حدث خطأ ما. يرجى المحاولة مجددًا.",
+  "collectionActionEdit": "تعديل التفاصيل"
 }

@@ -6,5 +6,6 @@
   "commonLoading": "लोड हो रहा है...",
   "commonRetry": "पुनः प्रयास करें",
   "commonUnknown": "अज्ञात",
-  "bootstrapErrorSurfaceMessage": "कुछ गलत हो गया। कृपया फिर से प्रयास करें।"
+  "bootstrapErrorSurfaceMessage": "कुछ गलत हो गया। कृपया फिर से प्रयास करें।",
+  "collectionActionEdit": "विवरण संपादित करें"
 }

@@ -6,5 +6,6 @@
   "commonLoading": "Завантаження...",
   "commonRetry": "Повторити",
   "commonUnknown": "Невідомо",
-  "bootstrapErrorSurfaceMessage": "Щось пішло не так. Будь ласка, спробуйте ще раз."
+  "bootstrapErrorSurfaceMessage": "Щось пішло не так. Будь ласка, спробуйте ще раз.",
+  "collectionActionEdit": "Редагувати деталі"
 }

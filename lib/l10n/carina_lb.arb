@@ -6,5 +6,6 @@
   "commonLoading": "Lueden...",
   "commonRetry": "Nach eng Kéier probéieren",
   "commonUnknown": "Onbekannt",
-  "bootstrapErrorSurfaceMessage": "Eppes ass schief gaangen. Wann ech glift nees probéieren."
+  "bootstrapErrorSurfaceMessage": "Eppes ass schief gaangen. Wann ech glift nees probéieren.",
+  "collectionActionEdit": "Detailer änneren"
 }

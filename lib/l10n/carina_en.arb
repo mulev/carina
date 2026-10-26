@@ -4,6 +4,10 @@
   "@bootstrapErrorSurfaceMessage": {
     "description": "The release-build error surface carina's shell renders in place of a widget that failed to build"
   },
+  "collectionActionEdit": "Edit Details",
+  "@collectionActionEdit": {
+    "description": "Label of the collection context-menu row that opens an item's details for editing"
+  },
   "commonDownloadFailedRetry": "Download failed. Double tap to retry.",
   "@commonDownloadFailedRetry": {
     "description": "Screen-reader label on a failed download's retry affordance"

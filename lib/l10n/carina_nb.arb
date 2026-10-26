@@ -6,5 +6,6 @@
   "commonLoading": "Laster...",
   "commonRetry": "Prøv igjen",
   "commonUnknown": "Ukjent",
-  "bootstrapErrorSurfaceMessage": "Noe gikk galt. Vennligst prøv igjen."
+  "bootstrapErrorSurfaceMessage": "Noe gikk galt. Vennligst prøv igjen.",
+  "collectionActionEdit": "Rediger detaljer"
 }

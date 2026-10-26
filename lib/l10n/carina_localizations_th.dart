@@ -15,6 +15,9 @@ class CarinaLocalizationsTh extends CarinaLocalizations {
       'เกิดข้อผิดพลาด โปรดลองใหม่อีกครั้ง';
 
   @override
+  String get collectionActionEdit => 'แก้ไขรายละเอียด';
+
+  @override
   String get commonDownloadFailedRetry =>
       'ดาวน์โหลดไม่สำเร็จ แตะสองครั้งเพื่อลองใหม่';
 

@@ -6,5 +6,6 @@
   "commonLoading": "Laden...",
   "commonRetry": "Opnieuw proberen",
   "commonUnknown": "Onbekend",
-  "bootstrapErrorSurfaceMessage": "Er is iets misgegaan. Probeer het opnieuw."
+  "bootstrapErrorSurfaceMessage": "Er is iets misgegaan. Probeer het opnieuw.",
+  "collectionActionEdit": "Details bewerken"
 }

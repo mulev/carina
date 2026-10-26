@@ -15,6 +15,9 @@ class CarinaLocalizationsEl extends CarinaLocalizations {
       'Κάτι πήγε στραβά. Παρακαλώ δοκιμάστε ξανά.';
 
   @override
+  String get collectionActionEdit => 'Επεξεργασία λεπτομερειών';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Η λήψη απέτυχε. Πατήστε δύο φορές για επανάληψη.';
 

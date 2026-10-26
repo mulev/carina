@@ -6,5 +6,6 @@
   "commonLoading": "Ielādē...",
   "commonRetry": "Mēģināt vēlreiz",
   "commonUnknown": "Nezināms",
-  "bootstrapErrorSurfaceMessage": "Kaut kas nogāja greizi. Lūdzu, mēģiniet vēlreiz."
+  "bootstrapErrorSurfaceMessage": "Kaut kas nogāja greizi. Lūdzu, mēģiniet vēlreiz.",
+  "collectionActionEdit": "Rediģēt detaļas"
 }

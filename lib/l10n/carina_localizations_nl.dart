@@ -15,6 +15,9 @@ class CarinaLocalizationsNl extends CarinaLocalizations {
       'Er is iets misgegaan. Probeer het opnieuw.';
 
   @override
+  String get collectionActionEdit => 'Details bewerken';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Downloaden mislukt. Dubbeltik om het opnieuw te proberen.';
 

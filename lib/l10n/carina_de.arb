@@ -6,5 +6,6 @@
   "commonLoading": "Wird geladen…",
   "commonRetry": "Erneut versuchen",
   "commonUnknown": "Unbekannt",
-  "bootstrapErrorSurfaceMessage": "Etwas ist schiefgelaufen. Bitte versuche es erneut."
+  "bootstrapErrorSurfaceMessage": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+  "collectionActionEdit": "Details bearbeiten"
 }

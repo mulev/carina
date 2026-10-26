@@ -15,6 +15,9 @@ class CarinaLocalizationsPt extends CarinaLocalizations {
       'Algo correu mal. Tenta novamente.';
 
   @override
+  String get collectionActionEdit => 'Editar detalhes';
+
+  @override
   String get commonDownloadFailedRetry =>
       'Falha na transferência. Toque duas vezes para tentar novamente.';
 
@@ -41,6 +44,9 @@ class CarinaLocalizationsPtBr extends CarinaLocalizationsPt {
   @override
   String get bootstrapErrorSurfaceMessage =>
       'Algo deu errado. Tente novamente.';
+
+  @override
+  String get collectionActionEdit => 'Editar detalhes';
 
   @override
   String get commonDownloadFailedRetry =>
