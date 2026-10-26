@@ -1,0 +1,108 @@
+import 'package:flutter/foundation.dart';
+
+import 'catalog_capabilities.dart';
+
+/// A source's own search service, as its record describes it.
+///
+/// [template] always carries a literal `{searchTerms}` and always points at
+/// the source's own origin — reconciling a description document that names
+/// another host is the dialect's job, done before the record is written.
+@immutable
+class CatalogSearchService {
+  /// Holds one source's search service.
+  const CatalogSearchService({required this.template, required this.examples});
+
+  /// The address with `{searchTerms}` left in it.
+  final String template;
+
+  /// The queries the source publishes as examples, in its own words and its
+  /// own order. Empty where it published none.
+  final List<String> examples;
+
+  /// The service [capabilities] documents, or null where the source documents
+  /// no search at all — which is what hides every search affordance.
+  static CatalogSearchService? of(CatalogCapabilities capabilities) {
+    final template = capabilities.searchTemplate;
+    if (template == null) return null;
+    return CatalogSearchService(
+      template: template,
+      examples: capabilities.searchExamples,
+    );
+  }
+}
+
+/// One browsing session's search field state.
+///
+/// Holds no text controller: a text field belongs to the chrome that drew it,
+/// and this object outlives several of them as the pills and the field move
+/// between the front page and the row above a narrowed list.
+class CatalogSearchController extends ChangeNotifier {
+  bool _isSearchActive = false;
+  String? _currentSearchQuery;
+  CatalogSearchService? _service;
+
+  /// Whether the search field is open.
+  bool get isSearchActive => _isSearchActive;
+
+  /// The query currently being shown, or null when none is.
+  String? get currentSearchQuery => _currentSearchQuery;
+
+  /// Whether a search is currently being displayed.
+  bool get hasActiveSearch => _currentSearchQuery != null;
+
+  /// The source's own search service, or null where it advertises none.
+  CatalogSearchService? get service => _service;
+
+  set service(CatalogSearchService? service) {
+    _service = service;
+    notifyListeners();
+  }
+
+  /// Whether this source can be searched at all. The one gate on every search
+  /// affordance: a field that cannot search is worse than no field.
+  bool get hasSearchService => _service != null;
+
+  /// Whether this screen is the source's own example queries: the field is
+  /// open, nothing has been asked yet, and the source published something to
+  /// suggest. One condition, two readers — the body draws them and the front
+  /// page stands its chrome down for them.
+  bool get showsSearchExamples =>
+      _isSearchActive &&
+      !hasActiveSearch &&
+      (_service?.examples.isNotEmpty ?? false);
+
+  /// Opens the search field.
+  void activateSearch() {
+    _isSearchActive = true;
+    notifyListeners();
+  }
+
+  /// Substitutes [query] into the source's own template and returns the
+  /// address to ask for.
+  ///
+  /// Returns null when the query is blank or the source advertises no search
+  /// service. There is no fallback: appending a query parameter is one
+  /// source's convention, and sending it to every source both guesses wrong
+  /// and overwrites the tokens already in the address.
+  String? performSearch(String query) {
+    final trimmed = query.trim();
+    final service = _service;
+    if (trimmed.isEmpty || service == null) return null;
+
+    final searchUrl = service.template.replaceAll(
+      RegExp(r'\{searchTerms\}', caseSensitive: false),
+      Uri.encodeComponent(trimmed),
+    );
+
+    _currentSearchQuery = trimmed;
+    notifyListeners();
+    return searchUrl;
+  }
+
+  /// Closes the field and drops the query it was showing.
+  void clearSearch() {
+    _isSearchActive = false;
+    _currentSearchQuery = null;
+    notifyListeners();
+  }
+}
