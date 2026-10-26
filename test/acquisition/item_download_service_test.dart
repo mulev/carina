@@ -5,6 +5,9 @@
 // donor's magic-byte group asserted raw byte comparisons inline; in carina
 // those bytes are the app's, so each case drives the injected
 // `DownloadAcceptance.validateBytes` instead.
+import 'dart:io';
+
+import 'package:carina/acquisition.dart';
 import 'package:carina/utils.dart';
 import 'package:flutter_test/flutter_test.dart';
 

@@ -2,6 +2,9 @@
 // all 8 cases. The four format cases assert against the injected
 // `DownloadAcceptance` fixture instead of the donor's app-owned
 // `SupportedFormat` table.
+import 'dart:async';
+import 'dart:io';
+
 import 'package:carina/utils.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -71,8 +74,11 @@ void main() {
   });
 
   test('accepts a MIME type the app declared', () async {
-    h.headAnswers(headers: const {'content-type': 'application/audiobook+zip'});
-    h.getAnswers(epubBody(padding: 500));
+    h
+      ..headAnswers(
+        headers: const {'content-type': 'application/audiobook+zip'},
+      )
+      ..getAnswers(epubBody(padding: 500));
 
     final result = await h.service.download(
       'https://example.com/story.audiobook',
@@ -102,8 +108,9 @@ void main() {
   });
 
   test('takes the extension from the URL path when no type is sent', () async {
-    h.headAnswers(headers: const {'content-length': '104'});
-    h.getAnswers(epubBody());
+    h
+      ..headAnswers(headers: const {'content-length': '104'})
+      ..getAnswers(epubBody());
 
     final result = await h.service.download('https://example.com/my-item.epub');
 

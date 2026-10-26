@@ -1,6 +1,9 @@
 // Ported from fablum's `book_download_service_mock_test.dart`, all 8 cases.
 // The magic-byte fixtures moved into the injected `validateBytes`, which is
 // where an app's format knowledge lives now.
+import 'dart:io';
+
+import 'package:carina/services.dart';
 import 'package:carina/utils.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -41,8 +44,9 @@ void main() {
   });
 
   test('fails when the streamed GET is not 200', () async {
-    h.headAnswers(headers: const {'content-type': 'application/epub+zip'});
-    h.getAnswers(const [], status: 403);
+    h
+      ..headAnswers(headers: const {'content-type': 'application/epub+zip'})
+      ..getAnswers(const [], status: 403);
 
     final result = await h.service.download('https://example.com/item.epub');
 
@@ -62,13 +66,14 @@ void main() {
 
   test('downloads an accepted file and reports progress', () async {
     final body = epubBody(padding: 500);
-    h.headAnswers(
-      headers: {
-        'content-type': 'application/epub+zip',
-        'content-length': body.length.toString(),
-      },
-    );
-    h.getAnswers(body);
+    h
+      ..headAnswers(
+        headers: {
+          'content-type': 'application/epub+zip',
+          'content-length': body.length.toString(),
+        },
+      )
+      ..getAnswers(body);
 
     final progress = <DownloadProgress>[];
     final result = await h.service.download(
@@ -85,13 +90,14 @@ void main() {
 
   test('downloads a second accepted format', () async {
     final body = pdfBody(padding: 500);
-    h.headAnswers(
-      headers: {
-        'content-type': 'application/pdf',
-        'content-length': body.length.toString(),
-      },
-    );
-    h.getAnswers(body);
+    h
+      ..headAnswers(
+        headers: {
+          'content-type': 'application/pdf',
+          'content-length': body.length.toString(),
+        },
+      )
+      ..getAnswers(body);
 
     final result = await h.service.download('https://example.com/item.pdf');
 
@@ -100,8 +106,9 @@ void main() {
   });
 
   test('fails and deletes a file the byte check rejects', () async {
-    h.headAnswers(headers: const {'content-type': 'application/epub+zip'});
-    h.getAnswers(invalidBody(padding: 500));
+    h
+      ..headAnswers(headers: const {'content-type': 'application/epub+zip'})
+      ..getAnswers(invalidBody(padding: 500));
 
     final result = await h.service.download('https://example.com/item.epub');
 
@@ -111,8 +118,9 @@ void main() {
   });
 
   test('fails and deletes an empty download', () async {
-    h.headAnswers(headers: const {'content-type': 'application/epub+zip'});
-    h.getAnswers(const []);
+    h
+      ..headAnswers(headers: const {'content-type': 'application/epub+zip'})
+      ..getAnswers(const []);
 
     final result = await h.service.download('https://example.com/item.epub');
 

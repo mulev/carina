@@ -12,7 +12,6 @@ import 'dart:io';
 
 import 'package:carina/acquisition.dart';
 import 'package:carina/items.dart';
-import 'package:carina/services.dart';
 import 'package:carina/utils.dart';
 import 'package:flutter_test/flutter_test.dart';
 

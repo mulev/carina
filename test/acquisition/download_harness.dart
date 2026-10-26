@@ -9,12 +9,9 @@ import 'package:carina/acquisition.dart';
 import 'package:carina/services.dart';
 import 'package:http/http.dart' as http;
 
-export 'dart:async' show TimeoutException;
-export 'dart:io' show Directory, File, SocketException;
-export 'dart:typed_data' show Uint8List;
-
-export 'package:carina/acquisition.dart';
-export 'package:carina/services.dart' show DownloadProgress, HttpService;
+// Only the http types a suite would otherwise import for a scripted response.
+// Everything else each suite imports itself, so an import still says where a
+// symbol comes from.
 export 'package:http/http.dart' show ClientException, StreamedResponse;
 
 /// Answers whatever the suite scripted, per HTTP method.
