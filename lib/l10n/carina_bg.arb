@@ -1,0 +1,9 @@
+{
+  "@@locale": "bg",
+  "commonDownloadFailedRetry": "Изтеглянето е неуспешно. Докоснете двукратно за нов опит.",
+  "commonError": "Грешка",
+  "commonGotIt": "Ясно",
+  "commonLoading": "Зареждане...",
+  "commonRetry": "Опитай отново",
+  "commonUnknown": "Неизвестно"
+}

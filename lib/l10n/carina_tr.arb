@@ -1,0 +1,9 @@
+{
+  "@@locale": "tr",
+  "commonDownloadFailedRetry": "İndirme başarısız oldu. Yeniden denemek için iki kez dokunun.",
+  "commonError": "Hata",
+  "commonGotIt": "Anladım",
+  "commonLoading": "Yükleniyor...",
+  "commonRetry": "Tekrar Dene",
+  "commonUnknown": "Bilinmiyor"
+}

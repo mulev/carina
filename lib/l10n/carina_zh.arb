@@ -1,0 +1,9 @@
+{
+  "@@locale": "zh",
+  "commonDownloadFailedRetry": "下载失败。双击以重试。",
+  "commonError": "错误",
+  "commonGotIt": "知道了",
+  "commonLoading": "加载中...",
+  "commonRetry": "重试",
+  "commonUnknown": "未知"
+}

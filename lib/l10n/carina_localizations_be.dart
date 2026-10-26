@@ -1,0 +1,31 @@
+// coverage:ignore-file
+
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'carina_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Belarusian (`be`).
+class CarinaLocalizationsBe extends CarinaLocalizations {
+  CarinaLocalizationsBe([String locale = 'be']) : super(locale);
+
+  @override
+  String get commonDownloadFailedRetry =>
+      'Не ўдалося спампаваць. Націсніце двойчы, каб паўтарыць.';
+
+  @override
+  String get commonError => 'Памылка';
+
+  @override
+  String get commonGotIt => 'Зразумела';
+
+  @override
+  String get commonLoading => 'Загрузка...';
+
+  @override
+  String get commonRetry => 'Паспрабаваць зноў';
+
+  @override
+  String get commonUnknown => 'Невядома';
+}

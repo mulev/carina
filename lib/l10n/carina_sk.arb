@@ -1,0 +1,9 @@
+{
+  "@@locale": "sk",
+  "commonDownloadFailedRetry": "Sťahovanie zlyhalo. Dvojitým ťuknutím to skúste znova.",
+  "commonError": "Chyba",
+  "commonGotIt": "Rozumiem",
+  "commonLoading": "Načítavanie...",
+  "commonRetry": "Skúsiť znova",
+  "commonUnknown": "Neznámy"
+}

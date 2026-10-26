@@ -1,0 +1,9 @@
+{
+  "@@locale": "fr",
+  "commonDownloadFailedRetry": "Échec du téléchargement. Touchez deux fois pour réessayer.",
+  "commonError": "Erreur",
+  "commonGotIt": "Compris",
+  "commonLoading": "Chargement...",
+  "commonRetry": "Réessayer",
+  "commonUnknown": "Inconnu"
+}

@@ -1,0 +1,9 @@
+{
+  "@@locale": "ca",
+  "commonDownloadFailedRetry": "S'ha produït un error en la baixada. Toqueu dues vegades per tornar-ho a provar.",
+  "commonError": "Error",
+  "commonGotIt": "D'acord",
+  "commonLoading": "Carregant...",
+  "commonRetry": "Torna-ho a intentar",
+  "commonUnknown": "Desconegut"
+}

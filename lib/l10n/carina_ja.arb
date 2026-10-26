@@ -1,0 +1,9 @@
+{
+  "@@locale": "ja",
+  "commonDownloadFailedRetry": "ダウンロードに失敗しました。ダブルタップで再試行します。",
+  "commonError": "エラー",
+  "commonGotIt": "了解",
+  "commonLoading": "読み込み中...",
+  "commonRetry": "再試行",
+  "commonUnknown": "不明"
+}

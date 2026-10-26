@@ -1,0 +1,9 @@
+{
+  "@@locale": "nb",
+  "commonDownloadFailedRetry": "Nedlastingen mislyktes. Dobbelttrykk for å prøve igjen.",
+  "commonError": "Feil",
+  "commonGotIt": "Forstått",
+  "commonLoading": "Laster...",
+  "commonRetry": "Prøv igjen",
+  "commonUnknown": "Ukjent"
+}

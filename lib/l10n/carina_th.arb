@@ -1,0 +1,9 @@
+{
+  "@@locale": "th",
+  "commonDownloadFailedRetry": "ดาวน์โหลดไม่สำเร็จ แตะสองครั้งเพื่อลองใหม่",
+  "commonError": "ข้อผิดพลาด",
+  "commonGotIt": "เข้าใจแล้ว",
+  "commonLoading": "กำลังโหลด...",
+  "commonRetry": "ลองใหม่",
+  "commonUnknown": "ไม่ทราบ"
+}

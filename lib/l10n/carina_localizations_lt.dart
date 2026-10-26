@@ -1,0 +1,31 @@
+// coverage:ignore-file
+
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'carina_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Lithuanian (`lt`).
+class CarinaLocalizationsLt extends CarinaLocalizations {
+  CarinaLocalizationsLt([String locale = 'lt']) : super(locale);
+
+  @override
+  String get commonDownloadFailedRetry =>
+      'Nepavyko atsisiųsti. Bakstelėkite dukart, kad bandytumėte dar kartą.';
+
+  @override
+  String get commonError => 'Klaida';
+
+  @override
+  String get commonGotIt => 'Supratau';
+
+  @override
+  String get commonLoading => 'Kraunama...';
+
+  @override
+  String get commonRetry => 'Bandyti dar kartą';
+
+  @override
+  String get commonUnknown => 'Nežinoma';
+}

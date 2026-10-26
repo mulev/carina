@@ -1,0 +1,9 @@
+{
+  "@@locale": "hi",
+  "commonDownloadFailedRetry": "डाउनलोड विफल रहा. पुनः प्रयास के लिए दो बार टैप करें.",
+  "commonError": "त्रुटि",
+  "commonGotIt": "समझ गया",
+  "commonLoading": "लोड हो रहा है...",
+  "commonRetry": "पुनः प्रयास करें",
+  "commonUnknown": "अज्ञात"
+}

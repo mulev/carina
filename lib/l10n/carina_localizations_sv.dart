@@ -1,0 +1,31 @@
+// coverage:ignore-file
+
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'carina_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Swedish (`sv`).
+class CarinaLocalizationsSv extends CarinaLocalizations {
+  CarinaLocalizationsSv([String locale = 'sv']) : super(locale);
+
+  @override
+  String get commonDownloadFailedRetry =>
+      'Nedladdningen misslyckades. Tryck två gånger för att försöka igen.';
+
+  @override
+  String get commonError => 'Fel';
+
+  @override
+  String get commonGotIt => 'Uppfattat';
+
+  @override
+  String get commonLoading => 'Laddar...';
+
+  @override
+  String get commonRetry => 'Försök igen';
+
+  @override
+  String get commonUnknown => 'Okänd';
+}

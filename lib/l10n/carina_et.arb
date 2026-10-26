@@ -1,0 +1,9 @@
+{
+  "@@locale": "et",
+  "commonDownloadFailedRetry": "Allalaadimine ebaõnnestus. Uuesti proovimiseks tehke topeltpuudutus.",
+  "commonError": "Viga",
+  "commonGotIt": "Selge",
+  "commonLoading": "Laadimine...",
+  "commonRetry": "Proovi uuesti",
+  "commonUnknown": "Tundmatu"
+}

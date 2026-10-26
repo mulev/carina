@@ -1,0 +1,9 @@
+{
+  "@@locale": "sr",
+  "commonDownloadFailedRetry": "Преузимање није успело. Двапут додирните да покушате поново.",
+  "commonError": "Грешка",
+  "commonGotIt": "Разумем",
+  "commonLoading": "Учитавање...",
+  "commonRetry": "Покушај поново",
+  "commonUnknown": "Непознато"
+}

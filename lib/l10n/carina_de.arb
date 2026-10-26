@@ -1,0 +1,9 @@
+{
+  "@@locale": "de",
+  "commonDownloadFailedRetry": "Download fehlgeschlagen. Zum Wiederholen doppeltippen.",
+  "commonError": "Fehler",
+  "commonGotIt": "Verstanden",
+  "commonLoading": "Wird geladen…",
+  "commonRetry": "Erneut versuchen",
+  "commonUnknown": "Unbekannt"
+}

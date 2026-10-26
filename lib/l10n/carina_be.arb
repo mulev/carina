@@ -1,0 +1,9 @@
+{
+  "@@locale": "be",
+  "commonDownloadFailedRetry": "Не ўдалося спампаваць. Націсніце двойчы, каб паўтарыць.",
+  "commonError": "Памылка",
+  "commonGotIt": "Зразумела",
+  "commonLoading": "Загрузка...",
+  "commonRetry": "Паспрабаваць зноў",
+  "commonUnknown": "Невядома"
+}

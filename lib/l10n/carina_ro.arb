@@ -1,0 +1,9 @@
+{
+  "@@locale": "ro",
+  "commonDownloadFailedRetry": "Descărcarea a eșuat. Atinge de două ori pentru a reîncerca.",
+  "commonError": "Eroare",
+  "commonGotIt": "Am înțeles",
+  "commonLoading": "Se încarcă...",
+  "commonRetry": "Reîncearcă",
+  "commonUnknown": "Necunoscut"
+}

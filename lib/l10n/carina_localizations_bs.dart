@@ -1,0 +1,31 @@
+// coverage:ignore-file
+
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'carina_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Bosnian (`bs`).
+class CarinaLocalizationsBs extends CarinaLocalizations {
+  CarinaLocalizationsBs([String locale = 'bs']) : super(locale);
+
+  @override
+  String get commonDownloadFailedRetry =>
+      'Preuzimanje nije uspjelo. Dvaput dodirnite za ponovni pokušaj.';
+
+  @override
+  String get commonError => 'Greška';
+
+  @override
+  String get commonGotIt => 'U redu';
+
+  @override
+  String get commonLoading => 'Učitavanje...';
+
+  @override
+  String get commonRetry => 'Pokušaj ponovo';
+
+  @override
+  String get commonUnknown => 'Nepoznato';
+}

@@ -1,0 +1,9 @@
+{
+  "@@locale": "he",
+  "commonDownloadFailedRetry": "ההורדה נכשלה. הקישו הקשה כפולה כדי לנסות שוב.",
+  "commonError": "שגיאה",
+  "commonGotIt": "הבנתי",
+  "commonLoading": "טוען...",
+  "commonRetry": "נסה שוב",
+  "commonUnknown": "לא ידוע"
+}

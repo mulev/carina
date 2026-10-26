@@ -1,0 +1,9 @@
+{
+  "@@locale": "cs",
+  "commonDownloadFailedRetry": "Stažení se nezdařilo. Dvojitým klepnutím to zkuste znovu.",
+  "commonError": "Chyba",
+  "commonGotIt": "Rozumím",
+  "commonLoading": "Načítání...",
+  "commonRetry": "Zkusit znovu",
+  "commonUnknown": "Neznámý"
+}

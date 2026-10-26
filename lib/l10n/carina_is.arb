@@ -1,0 +1,9 @@
+{
+  "@@locale": "is",
+  "commonDownloadFailedRetry": "Niðurhal mistókst. Ýttu tvisvar til að reyna aftur.",
+  "commonError": "Villa",
+  "commonGotIt": "Í lagi",
+  "commonLoading": "Hleður...",
+  "commonRetry": "Reyna aftur",
+  "commonUnknown": "Óþekkt"
+}

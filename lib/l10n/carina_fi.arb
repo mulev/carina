@@ -1,0 +1,9 @@
+{
+  "@@locale": "fi",
+  "commonDownloadFailedRetry": "Lataus epäonnistui. Yritä uudelleen kaksoisnapauttamalla.",
+  "commonError": "Virhe",
+  "commonGotIt": "Selvä",
+  "commonLoading": "Ladataan...",
+  "commonRetry": "Yritä uudelleen",
+  "commonUnknown": "Tuntematon"
+}

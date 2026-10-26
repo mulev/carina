@@ -1,0 +1,9 @@
+{
+  "@@locale": "hu",
+  "commonDownloadFailedRetry": "A letöltés nem sikerült. Koppintson duplán az újrapróbálkozáshoz.",
+  "commonError": "Hiba",
+  "commonGotIt": "Értem",
+  "commonLoading": "Betöltés...",
+  "commonRetry": "Újrapróbálás",
+  "commonUnknown": "Ismeretlen"
+}

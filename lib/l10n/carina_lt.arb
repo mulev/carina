@@ -1,0 +1,9 @@
+{
+  "@@locale": "lt",
+  "commonDownloadFailedRetry": "Nepavyko atsisiųsti. Bakstelėkite dukart, kad bandytumėte dar kartą.",
+  "commonError": "Klaida",
+  "commonGotIt": "Supratau",
+  "commonLoading": "Kraunama...",
+  "commonRetry": "Bandyti dar kartą",
+  "commonUnknown": "Nežinoma"
+}

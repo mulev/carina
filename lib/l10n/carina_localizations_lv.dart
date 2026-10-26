@@ -1,0 +1,31 @@
+// coverage:ignore-file
+
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'carina_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Latvian (`lv`).
+class CarinaLocalizationsLv extends CarinaLocalizations {
+  CarinaLocalizationsLv([String locale = 'lv']) : super(locale);
+
+  @override
+  String get commonDownloadFailedRetry =>
+      'Lejupielāde neizdevās. Divreiz pieskarieties, lai mēģinātu vēlreiz.';
+
+  @override
+  String get commonError => 'Kļūda';
+
+  @override
+  String get commonGotIt => 'Sapratu';
+
+  @override
+  String get commonLoading => 'Ielādē...';
+
+  @override
+  String get commonRetry => 'Mēģināt vēlreiz';
+
+  @override
+  String get commonUnknown => 'Nezināms';
+}

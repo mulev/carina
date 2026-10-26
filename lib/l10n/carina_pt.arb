@@ -1,0 +1,9 @@
+{
+  "@@locale": "pt",
+  "commonDownloadFailedRetry": "Falha na transferência. Toque duas vezes para tentar novamente.",
+  "commonError": "Erro",
+  "commonGotIt": "Entendi",
+  "commonLoading": "A carregar...",
+  "commonRetry": "Tentar novamente",
+  "commonUnknown": "Desconhecido"
+}

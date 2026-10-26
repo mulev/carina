@@ -1,0 +1,9 @@
+{
+  "@@locale": "uk",
+  "commonDownloadFailedRetry": "Не вдалося завантажити. Двічі торкніться, щоб повторити.",
+  "commonError": "Помилка",
+  "commonGotIt": "Зрозуміло",
+  "commonLoading": "Завантаження...",
+  "commonRetry": "Повторити",
+  "commonUnknown": "Невідомо"
+}

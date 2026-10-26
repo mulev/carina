@@ -1,0 +1,9 @@
+{
+  "@@locale": "ar",
+  "commonDownloadFailedRetry": "فشل التنزيل. انقر نقرًا مزدوجًا لإعادة المحاولة.",
+  "commonError": "خطأ",
+  "commonGotIt": "حسنًا",
+  "commonLoading": "جارٍ التحميل...",
+  "commonRetry": "إعادة المحاولة",
+  "commonUnknown": "غير معروف"
+}

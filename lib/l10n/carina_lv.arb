@@ -1,0 +1,9 @@
+{
+  "@@locale": "lv",
+  "commonDownloadFailedRetry": "Lejupielāde neizdevās. Divreiz pieskarieties, lai mēģinātu vēlreiz.",
+  "commonError": "Kļūda",
+  "commonGotIt": "Sapratu",
+  "commonLoading": "Ielādē...",
+  "commonRetry": "Mēģināt vēlreiz",
+  "commonUnknown": "Nezināms"
+}

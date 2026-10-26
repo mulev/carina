@@ -1,0 +1,9 @@
+{
+  "@@locale": "nl",
+  "commonDownloadFailedRetry": "Downloaden mislukt. Dubbeltik om het opnieuw te proberen.",
+  "commonError": "Fout",
+  "commonGotIt": "Begrepen",
+  "commonLoading": "Laden...",
+  "commonRetry": "Opnieuw proberen",
+  "commonUnknown": "Onbekend"
+}

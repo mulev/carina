@@ -1,0 +1,9 @@
+{
+  "@@locale": "da",
+  "commonDownloadFailedRetry": "Download mislykkedes. Tryk to gange for at prøve igen.",
+  "commonError": "Fejl",
+  "commonGotIt": "Forstået",
+  "commonLoading": "Indlæser...",
+  "commonRetry": "Prøv igen",
+  "commonUnknown": "Ukendt"
+}

@@ -1,0 +1,9 @@
+{
+  "@@locale": "sv",
+  "commonDownloadFailedRetry": "Nedladdningen misslyckades. Tryck två gånger för att försöka igen.",
+  "commonError": "Fel",
+  "commonGotIt": "Uppfattat",
+  "commonLoading": "Laddar...",
+  "commonRetry": "Försök igen",
+  "commonUnknown": "Okänd"
+}

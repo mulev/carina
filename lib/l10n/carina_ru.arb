@@ -1,0 +1,9 @@
+{
+  "@@locale": "ru",
+  "commonDownloadFailedRetry": "Не удалось загрузить. Коснитесь дважды, чтобы повторить.",
+  "commonError": "Ошибка",
+  "commonGotIt": "Понятно",
+  "commonLoading": "Загрузка...",
+  "commonRetry": "Повторить",
+  "commonUnknown": "Неизвестно"
+}

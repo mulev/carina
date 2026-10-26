@@ -1,0 +1,9 @@
+{
+  "@@locale": "sl",
+  "commonDownloadFailedRetry": "Prenos ni uspel. Dvakrat tapnite za vnovičen poskus.",
+  "commonError": "Napaka",
+  "commonGotIt": "Razumem",
+  "commonLoading": "Nalaganje...",
+  "commonRetry": "Poskusi znova",
+  "commonUnknown": "Neznano"
+}

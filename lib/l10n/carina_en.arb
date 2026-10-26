@@ -1,0 +1,27 @@
+{
+  "@@locale": "en",
+  "commonDownloadFailedRetry": "Download failed. Double tap to retry.",
+  "@commonDownloadFailedRetry": {
+    "description": "Screen-reader label on a failed download's retry affordance"
+  },
+  "commonError": "Error",
+  "@commonError": {
+    "description": "Title of a generic error surface"
+  },
+  "commonGotIt": "Got it",
+  "@commonGotIt": {
+    "description": "Label of the single dismiss action on a tip or guidance note"
+  },
+  "commonLoading": "Loading...",
+  "@commonLoading": {
+    "description": "Accessibility label on a loading placeholder"
+  },
+  "commonRetry": "Retry",
+  "@commonRetry": {
+    "description": "Label of the action that retries a failed operation"
+  },
+  "commonUnknown": "Unknown",
+  "@commonUnknown": {
+    "description": "Stand-in for an item title or subtitle that is missing"
+  }
+}

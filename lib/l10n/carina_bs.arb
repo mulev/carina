@@ -1,0 +1,9 @@
+{
+  "@@locale": "bs",
+  "commonDownloadFailedRetry": "Preuzimanje nije uspjelo. Dvaput dodirnite za ponovni pokušaj.",
+  "commonError": "Greška",
+  "commonGotIt": "U redu",
+  "commonLoading": "Učitavanje...",
+  "commonRetry": "Pokušaj ponovo",
+  "commonUnknown": "Nepoznato"
+}

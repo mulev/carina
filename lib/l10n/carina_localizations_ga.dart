@@ -1,0 +1,31 @@
+// coverage:ignore-file
+
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'carina_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Irish (`ga`).
+class CarinaLocalizationsGa extends CarinaLocalizations {
+  CarinaLocalizationsGa([String locale = 'ga']) : super(locale);
+
+  @override
+  String get commonDownloadFailedRetry =>
+      'Theip ar an íoslódáil. Tapáil faoi dhó chun triail eile a bhaint as.';
+
+  @override
+  String get commonError => 'Earráid';
+
+  @override
+  String get commonGotIt => 'Tuigim';
+
+  @override
+  String get commonLoading => 'Ag lódáil...';
+
+  @override
+  String get commonRetry => 'Athiarracht';
+
+  @override
+  String get commonUnknown => 'Anaithnid';
+}

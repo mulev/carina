@@ -1,0 +1,30 @@
+// coverage:ignore-file
+
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'carina_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Japanese (`ja`).
+class CarinaLocalizationsJa extends CarinaLocalizations {
+  CarinaLocalizationsJa([String locale = 'ja']) : super(locale);
+
+  @override
+  String get commonDownloadFailedRetry => 'ダウンロードに失敗しました。ダブルタップで再試行します。';
+
+  @override
+  String get commonError => 'エラー';
+
+  @override
+  String get commonGotIt => '了解';
+
+  @override
+  String get commonLoading => '読み込み中...';
+
+  @override
+  String get commonRetry => '再試行';
+
+  @override
+  String get commonUnknown => '不明';
+}

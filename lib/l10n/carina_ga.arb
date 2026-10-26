@@ -1,0 +1,9 @@
+{
+  "@@locale": "ga",
+  "commonDownloadFailedRetry": "Theip ar an íoslódáil. Tapáil faoi dhó chun triail eile a bhaint as.",
+  "commonError": "Earráid",
+  "commonGotIt": "Tuigim",
+  "commonLoading": "Ag lódáil...",
+  "commonRetry": "Athiarracht",
+  "commonUnknown": "Anaithnid"
+}

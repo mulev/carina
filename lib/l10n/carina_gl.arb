@@ -1,0 +1,9 @@
+{
+  "@@locale": "gl",
+  "commonDownloadFailedRetry": "Produciuse un erro na descarga. Toca dúas veces para tentar de novo.",
+  "commonError": "Erro",
+  "commonGotIt": "Entendido",
+  "commonLoading": "Cargando...",
+  "commonRetry": "Reintentar",
+  "commonUnknown": "Descoñecido"
+}

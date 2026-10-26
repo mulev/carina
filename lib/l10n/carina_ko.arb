@@ -1,0 +1,9 @@
+{
+  "@@locale": "ko",
+  "commonDownloadFailedRetry": "다운로드에 실패했습니다. 다시 시도하려면 두 번 탭하세요.",
+  "commonError": "오류",
+  "commonGotIt": "확인",
+  "commonLoading": "로드 중...",
+  "commonRetry": "다시 시도",
+  "commonUnknown": "알 수 없음"
+}
