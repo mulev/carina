@@ -36,6 +36,7 @@ already translated.
 | `commonGotIt` | Got it | the dismiss action on a guidance note or help tip |
 | `commonDownloadFailedRetry` | Download failed. Double tap to retry. | screen-reader label on a failed download |
 | `bootstrapErrorSurfaceMessage` | Something went wrong. Please try again. | the release-build error surface the shell renders for a widget that failed to build |
+| `collectionActionEdit` | Edit Details | the edit row in a collection item's long-press menu |
 
 Everything else is the app's. Product names, onboarding copy, anything that
 says what *your* app is — carina has no opinion on those and no key for them.
