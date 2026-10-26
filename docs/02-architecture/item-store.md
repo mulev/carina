@@ -41,6 +41,20 @@ and nothing else in carina stores an item.
 Carina writes the string and reads it back; it never parses either. That is
 what keeps `CoverSource`'s variants and your kind ids out of the framework.
 
+One other table can appear beside `items`, and only if you ask for it:
+
+```sql
+CREATE TABLE carina_item_progress (
+  itemId      TEXT PRIMARY KEY REFERENCES items(id) ON DELETE CASCADE,
+  fraction    REAL NOT NULL DEFAULT 0.0,
+  resumeToken TEXT
+)
+```
+
+It exists only when you pass `ItemProgressStore.migration` in `migrations:`,
+and the cascade means deleting an item deletes the position stored against it.
+[Progress tracking](progress-tracking.md) covers the rest.
+
 ## Your own columns
 
 Declare them, and the baseline migration emits them in the same `CREATE TABLE`:
