@@ -83,6 +83,10 @@ dependencies:
   # The Atom documents the opds facet reads. Opt-in at the import level:
   # nothing reachable from `carina.dart` names it. MIT, Lukas Renggli.
   xml: ^6.3.0
+  # The store transaction CarinaPurchaseService runs behind the PurchaseStore
+  # seam, in `monetization.dart` only. Opt-in at the import level: nothing
+  # reachable from `carina.dart` names it. BSD-3-Clause, The Flutter Authors.
+  in_app_purchase: ^3.3.0
 
 dev_dependencies:
   flutter_test:
