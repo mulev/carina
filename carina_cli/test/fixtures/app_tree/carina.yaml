@@ -1,0 +1,68 @@
+# carina.yaml — the identity this tree declares before any rename.
+# The suites copy the tree, rewrite this file, and run `carina sync` over it.
+app:
+  name: fablum
+  description: "Fablum - Epub, PDF & Audiobook Reader"
+  version: 3.1.0
+  display_name: Fablum
+  display_names:
+    de: Fablum
+    fr: Fablum
+    ja: Fablum
+    ar: Fablum
+  bundle_id: dev.madbunnies.fablum
+  application_id: dev.madbunnies.fablum
+  channel_prefix: dev.madbunnies.fablum
+  user_agent: "Fablum/3.1.0 (+https://madbunnies.dev/apps/fablum/; support@madbunnies.dev)"
+  support_email: support@madbunnies.dev
+  homepage: https://madbunnies.dev/apps/fablum/
+  organization: Mad Bunnies
+  previous_names: [epist]
+
+platforms: [ios, android, macos, windows, linux, web]
+
+icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/logo_icon_app.png"
+  remove_alpha_ios: true
+  min_sdk_android: 21
+  adaptive_icon_foreground: "assets/logo_icon_adaptive.png"
+  adaptive_icon_background: "#E8F0FE"
+  web:
+    generate: true
+    image_path: "assets/logo_icon_app.png"
+  windows:
+    generate: true
+    image_path: "assets/logo_icon_app.png"
+  macos:
+    generate: true
+    image_path: "assets/logo_icon_app.png"
+
+splash:
+  color: "#FFFFFF"
+  image: assets/logo.png
+  color_dark: "#000000"
+  image_dark: assets/logo.png
+  android_12:
+    color: "#FFFFFF"
+    color_dark: "#000000"
+    image: assets/logo_icon.png
+    image_dark: assets/logo_icon.png
+  web: false
+
+subsystems:
+  items: true
+  images: true
+  services: true
+  observability: true
+  l10n: true
+  debug: true
+  collection: true
+  acquisition: true
+  monetization: true
+  catalog: true
+  opds: true
+  viewer: true
+  guidance: true
+  help: true
