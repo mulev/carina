@@ -17,3 +17,8 @@ AGENTS.md
 # Documentation source: available in the repo, not in the package archive
 docs/
 CONTRIBUTING.md
+
+# Locale pipeline: operated in the repo, not from a consumer's pub cache. An
+# app migrating to carina runs add_ios_lproj.py from a checkout, the same way
+# it reads docs/04-development/localization.md.
+scripts/
