@@ -126,6 +126,11 @@ failing id comes back in `CarinaBootResult.failedRegistration`. A subsystem is
 not worth a launch failure, and half of one — "crash reporting is live, the
 performance monitor is silently a no-op" — is worse to debug than none.
 
+`rollback` is optional. A subsystem with nothing to take back down — a
+registration that only reads a file, or one whose teardown is the process
+exiting — omits it, and the undo pass skips it. Inventing an empty closure to
+satisfy the type says "this was torn down" when nothing was.
+
 This is a list of closures, not a container: there is no injector, no service
 locator, and nothing to resolve at runtime.
 
@@ -249,7 +254,28 @@ The shell mounts the overlay only in a debug build and only when
 `debugActions` is non-null, so the whole branch is dropped from a release
 binary. It subscribes to the native shake channel named by `shakeChannel`,
 which defaults to `<appId>/shake` — the name both donor apps register — and
-can be set with `shakeChannelName`. Other triggers are described in
+can be set with `shakeChannelName`.
+
+`debugTriggers` adds the app's own trigger streams to that one. It is a
+builder, like `debugActions`, so the sensor plugin behind it is touched only
+in the debug build that mounts the overlay:
+
+```dart
+CarinaConfig(
+  …,
+  debugActions: (context) => CarinaDebugActions.builtIn,
+  debugTriggers: () => [
+    carinaShakeTrigger(
+      accelerometerEventStream().map((e) => (x: e.x, y: e.y, z: e.z)),
+    ),
+  ],
+);
+```
+
+Every source shares one 500 ms debounce, so a physical shake that reaches both
+the sensor stream and the native channel counts as one toggle. Passing
+triggers without `debugActions` mounts nothing — there is no overlay to
+toggle. Trigger sources are described in
 [debug-tools.md](../04-development/debug-tools.md).
 
 ## A complete `main.dart`

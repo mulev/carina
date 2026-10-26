@@ -26,6 +26,15 @@
   individual control rather than the subtree around it, and
   `CarinaFab.forceExpanded` shows the action rows with no user tap. All four
   are optional; every existing call site behaves as before.
+- Added `CarinaConfig.debugTriggers`, so an app that boots through
+  `runCarina` wires its own debug-overlay triggers — `carinaShakeTrigger`,
+  for one — into the overlay the shell hosts, instead of mounting an overlay
+  inside a screen and losing it on every route that screen does not cover.
+  The shell still subscribes to the native shake channel; the builder's
+  streams are added to it and share the 500 ms debounce.
+- `CarinaRegistration.rollback` is now optional. A subsystem with no teardown
+  registers without one, and the undo pass skips it instead of forcing an
+  empty closure. Existing registrations are unaffected.
 
 ## 0.0.1
 

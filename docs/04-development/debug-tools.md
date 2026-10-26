@@ -34,6 +34,19 @@ a `MaterialApp`. It draws its badge in a `Stack` over `child` and adds nothing
 else to the layout — no safe-area contract, no height to publish, nothing for
 a toast or a bottom dock to avoid.
 
+An app that boots through `runCarina` mounts nothing itself: it names
+`debugActions` in its `CarinaConfig` and the shell hosts the overlay above
+every route, splash included. Mounting it inside one screen covers only that
+screen — the splash, and anything pushed over it, loses the badge.
+
+```dart
+CarinaConfig(
+  …,
+  debugActions: (context) => CarinaDebugActions.builtIn,
+  debugTriggers: () => [myShakeStream],
+);
+```
+
 ## The DEV badge
 
 The badge starts above the bottom-right corner and is dragged anywhere inside
@@ -75,6 +88,11 @@ CarinaDebugOverlay(
   // ...
 )
 ```
+
+Through `CarinaConfig`, the same list goes to `debugTriggers`, a builder so
+the sensor plugin behind it is touched only in the debug build that mounts the
+overlay. The shell adds the native shake channel named by `shakeChannel` to
+whatever the builder returns, and the debounce is shared across all of them.
 
 `carinaShakeTrigger` emits once per reading whose **largest absolute axis**
 reaches `kCarinaShakeThreshold` (15 m/s²) — a peak axis, not a vector sum, so
