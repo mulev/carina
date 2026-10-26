@@ -1,0 +1,136 @@
+@Timeout(Duration(minutes: 20))
+library;
+
+import 'dart:io';
+
+import 'package:path/path.dart' as p;
+import 'package:test/test.dart';
+
+import '../helpers/sample_app.dart';
+
+/// The carina checkout this suite runs in, which generated apps depend on by
+/// path — a scenario resolving carina from pub.dev would prove the published
+/// version compiles, not this one.
+final String _carinaRoot = Directory.current.parent.path;
+
+Directory _workspace(String name) {
+  final directory = Directory.systemTemp.createTempSync('carina_new_$name');
+  addTearDown(() {
+    if (directory.existsSync()) directory.deleteSync(recursive: true);
+  });
+  return directory;
+}
+
+/// Runs [command] in [directory] and returns its result, failing the test with
+/// the tool's own output when it did not succeed.
+ProcessResult _run(
+  String executable,
+  List<String> arguments,
+  String directory, {
+  bool expectSuccess = true,
+}) {
+  final result = Process.runSync(
+    executable,
+    arguments,
+    workingDirectory: directory,
+  );
+  if (expectSuccess && result.exitCode != 0) {
+    fail(
+      '$executable ${arguments.join(' ')} exited ${result.exitCode}\n'
+      '${result.stdout}\n${result.stderr}',
+    );
+  }
+  return result;
+}
+
+/// Commits the generated tree, because `./validate` stamps the commit it ran
+/// at and measures staleness from it.
+void _commit(String appRoot) {
+  _run('git', ['init', '--quiet'], appRoot);
+  _run('git', ['config', 'user.email', 'suite@example.com'], appRoot);
+  _run('git', ['config', 'user.name', 'carina new suite'], appRoot);
+  _run('git', ['add', '-A'], appRoot);
+  _run('git', ['commit', '--quiet', '-m', 'scaffold'], appRoot);
+}
+
+/// Runs the generated app's own phase-exit stage and returns its ledger.
+String _validate(String appRoot) {
+  final run = _run('./validate', ['run', 'phase-exit'], appRoot);
+  final ledger = File(p.join(appRoot, 'ledger')).readAsStringSync();
+  expect(run.exitCode, 0, reason: '$ledger\n${run.stdout}\n${run.stderr}');
+  return ledger;
+}
+
+void main() {
+  test('carina --help lists every subcommand', () async {
+    final help = await runCarina(['--help']);
+
+    expect(help.out, contains('new'));
+    expect(help.out, contains('doctor'));
+    expect(help.out, contains('sync'));
+    expect(help.out, contains('generate'));
+  });
+
+  test('a default app validates itself', () async {
+    final workspace = _workspace('plain');
+
+    final generated = await runCarina([
+      '--root',
+      workspace.path,
+      'new',
+      'demo_app',
+      '--org',
+      'com.example',
+      '--carina-path',
+      _carinaRoot,
+    ]);
+    expect(generated.code, 0, reason: generated.out);
+
+    final appRoot = p.join(workspace.path, 'demo_app');
+    _commit(appRoot);
+    final ledger = _validate(appRoot);
+
+    expect(ledger, contains('stage=phase-exit'));
+    expect(ledger, contains('static\tPASS'));
+    expect(ledger, contains('suites\tPASS'));
+    expect(_run('./validate', ['verify', 'phase-exit'], appRoot).exitCode, 0);
+  });
+
+  test('an app with every subsystem on validates itself', () async {
+    final workspace = _workspace('full');
+
+    final generated = await runCarina([
+      '--root',
+      workspace.path,
+      'new',
+      'demo_full',
+      '--org',
+      'com.example',
+      '--all',
+      '--integration-tests',
+      '--guidance',
+      '--guidance-renderer',
+      'spotlight',
+      '--platforms',
+      'ios,android,macos',
+      '--licence',
+      'MIT',
+      '--repository',
+      'https://github.com/example/demo_full',
+      '--carina-path',
+      _carinaRoot,
+    ]);
+    expect(generated.code, 0, reason: generated.out);
+
+    final appRoot = p.join(workspace.path, 'demo_full');
+    _commit(appRoot);
+    final ledger = _validate(appRoot);
+
+    expect(ledger, contains('static\tPASS'));
+    expect(ledger, contains('suites\tPASS'));
+    // The integration rig ships with its own contract check, which runs
+    // without a device: stubbed flutter, no network, no app.
+    _run('./scripts/selftest_integration_runner.sh', [], appRoot);
+    expect(_run('./validate', ['verify', 'phase-exit'], appRoot).exitCode, 0);
+  });
+}
