@@ -78,7 +78,7 @@ it is the first thing sync fixes.
 | `windows/CMakeLists.txt` | `project(<name> LANGUAGES CXX)` | `app.name` |
 | `windows/CMakeLists.txt` | `set(BINARY_NAME …)` | `app.name` |
 | `windows/runner/Runner.rc` | `CompanyName` | `app.organization` |
-| `windows/runner/Runner.rc` | `FileDescription` | `app.description` |
+| `windows/runner/Runner.rc` | `FileDescription` | `app.display_name` |
 | `windows/runner/Runner.rc` | `InternalName` | `app.name` |
 | `windows/runner/Runner.rc` | `LegalCopyright` | `app.organization`, year kept |
 | `windows/runner/Runner.rc` | `OriginalFilename` | `app.name` + `.exe` |
