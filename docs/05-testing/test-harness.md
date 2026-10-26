@@ -24,6 +24,7 @@ path.
 | [`test_item.dart`](../../test/helpers/test_item.dart) | `TestItem`, `testItem`, `testItemKind` | A `CarinaItem` with no domain of its own, every field defaulted. |
 | [`donor_item_kinds.dart`](../../test/helpers/donor_item_kinds.dart) | `fablumKinds`, `komiroKinds`, `gardenKinds` and the kinds behind them | The two donor apps' real kind lists, and a non-file app's, in one place. |
 | [`stored_item.dart`](../../test/helpers/stored_item.dart) | `StoredItem`, `storedItem`, `StoredItemCodec`, `storedItemSchema`, `encodeCover`, `decodeCover` | A `TestItem` with two app columns, the codec that persists it, and the schema that declares them — what every store suite stores. |
+| [`filter_flavours.dart`](../../test/helpers/filter_flavours.dart) | `Flavour`, `flavourLabel` | An app-declared filter dimension's 22 values and a locale-aware label for them, standing in for fablum's `BookGenre`. |
 
 Three things worth knowing before you reach for one:
 
