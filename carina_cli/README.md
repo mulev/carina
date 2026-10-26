@@ -14,13 +14,16 @@ that never renders a widget.
 
 | Command | Does |
 |---|---|
+| `carina new` | Scaffolds a runnable carina app, with the subsystems named on the command line. |
 | `carina generate` | Writes the app's `lib/carina.g.dart` from its `carina.yaml`. |
+| `carina sync` | Writes `carina.yaml`'s identity into `pubspec.yaml` and every native project. |
 | `carina doctor` | Reports where the app's native projects, dependencies and wiring disagree with `carina.yaml`. |
 
-Both take `--root`, the app directory to operate on; it defaults to the current
-directory.
+Every command takes `--root`, the app directory to operate on; it defaults to
+the current directory. `carina new` creates its app inside that directory.
 
 ```sh
+carina new my_app
 cd my_app
 carina generate
 carina doctor

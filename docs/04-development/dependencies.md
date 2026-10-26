@@ -96,6 +96,7 @@ licence rule is the repo's, not the package's.
 | `path` | `^1.9.1` | 1.9.1 | BSD-3-Clause | the path joins in `TargetApp` |
 | `yaml` | `^3.1.3` | 3.1.4 | MIT | reading `carina.yaml` and the app's `pubspec.yaml` |
 | `yaml_edit` | `^2.2.2` | 2.2.4 | BSD-3-Clause | the surgical `pubspec.yaml` edits `carina sync` makes — CLI-only |
+| `mason` | `^0.1.3` | 0.1.3 | MIT | the `carina_app` brick `carina new` renders — CLI-only |
 | `test` | `^1.31.1` | 1.31.1 | BSD-3-Clause | the CLI suites — CLI-only, dev |
 | `lints` | `^6.1.0` | 6.1.0 | BSD-3-Clause | the base of `carina_cli/analysis_options.yaml` — CLI-only, dev |
 
@@ -103,6 +104,13 @@ licence rule is the repo's, not the package's.
 whose pubspec says `flutter: sdk: flutter` would make `dart pub get` inside it
 require the Flutter SDK, which is the guarantee the separate package exists to
 keep. See [cli.md](cli.md).
+
+`mason` is the only entry here with a graph of its own: `mason_logger`,
+`archive` and `posix` are MIT; `mustache_template`, `checked_yaml`,
+`json_annotation`, `win32` and `ffi_leak_tracker` are BSD-3-Clause. Each was
+read from that package's own `LICENSE`; none is copyleft, and none is pulled
+into an app — the brick is rendered at generation time and nothing in it ships
+with the framework.
 
 ## Constraints worth knowing
 

@@ -1,12 +1,13 @@
 # The carina command line
 
-`carina_cli` is the tooling an app built on carina runs beside it: one file
-declares the app's identity, one command turns it into Dart, one command
-writes it into the native projects, one command reports where the project
-disagrees with it.
+`carina_cli` is the tooling an app built on carina runs beside it: one command
+scaffolds the app, one file declares its identity, one command turns that into
+Dart, one command writes it into the native projects, one command reports
+where the project disagrees with it.
 
 ```sh
 dart pub global activate carina_cli
+carina new my_app
 cd my_app
 carina generate
 carina sync
@@ -302,6 +303,22 @@ native projects, then reports the leftovers it cannot fix. Running it twice
 changes nothing the second time, and `--dry-run` exits 1 when a tree has
 drifted, which is what CI gates on. The full key map, the idempotency rule and
 the three stale detectors are in [sync.md](sync.md).
+
+## `carina new`
+
+```
+$ carina new reading_room --org dev.example --store --viewer
+Created reading_room: 20 files from the carina_app brick, on top of flutter create.
+  cd reading_room && ./validate run phase-exit
+```
+
+Scaffolds an app that boots, with the subsystems named on the command line
+and no import of the ones that were not. It shells out to `flutter create`
+for the platform projects, renders the `carina_app` brick over them, syncs the
+identity it just wrote, and leaves the tree resolved and formatted — so the
+generated app passes its own `./validate run phase-exit` as its first act.
+The full option surface, the brick's variables and the list of what it
+deliberately does not do are in [new.md](new.md).
 
 ## Working on carina_cli
 
