@@ -93,24 +93,27 @@ Future<SizeReport> buildAndAnalyse({required String target}) async {
   final inner = outer == null
       ? null
       : _child(outer, (name) => name == 'package:carina');
+  // The report flattens a single-child chain into one node named with the
+  // whole path, so `src/help` holding one file arrives as
+  // `help/help_sheet.dart`. Keying on the first segment is what keeps a facet
+  // that survived into the minimal build from hiding behind a longer name.
   final facets = <String, int>{};
-  if (inner != null) {
-    for (final child in (inner['children'] as List<Object?>? ?? const [])) {
-      final map = child! as Map<String, Object?>;
-      final name = map['n']! as String;
-      if (name == 'src') {
-        for (final facet in (map['children'] as List<Object?>? ?? const [])) {
-          final node = facet! as Map<String, Object?>;
-          final facetName = node['n']! as String;
-          facets[facetName] = (facets[facetName] ?? 0) + _total(node);
-        }
-      } else {
-        // The generated localizations sit beside `src`, under the same facet
-        // name. Accumulating rather than assigning is why: assigning lost
-        // whichever of the two the report happened to list first.
-        final facet = name.split('/').first;
-        facets[facet] = (facets[facet] ?? 0) + _total(map);
-      }
+  void add(String path, Map<String, Object?> node) {
+    final facet = path.split('/').first;
+    facets[facet] = (facets[facet] ?? 0) + _total(node);
+  }
+
+  for (final child in (inner?['children'] as List<Object?>? ?? const [])) {
+    final map = child! as Map<String, Object?>;
+    final name = map['n']! as String;
+    if (name != 'src') {
+      // The generated localizations sit beside `src`, under the same name.
+      add(name, map);
+      continue;
+    }
+    for (final facet in (map['children'] as List<Object?>? ?? const [])) {
+      final node = facet! as Map<String, Object?>;
+      add(node['n']! as String, node);
     }
   }
 
