@@ -313,6 +313,15 @@ class CarinaLocalizationsSv extends CarinaLocalizations {
   String get commonUnknown => 'Okänd';
 
   @override
+  String get guidanceNextStep => 'Nästa';
+
+  @override
+  String get guidancePreviousStep => 'Tillbaka';
+
+  @override
+  String get guidanceSkip => 'Hoppa över';
+
+  @override
   String get monetizationPaywallError =>
       'Något gick fel. Vänligen försök igen.';
 

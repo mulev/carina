@@ -101,5 +101,8 @@
   "monetizationUnlockNudgeTitle": "Huet et Iech gefalen?",
   "monetizationUnlockNudgeDismiss": "Net elo",
   "monetizationPaywallError": "Eppes ass schief gaangen. Wann ech glift nees probéieren.",
-  "monetizationPaywallStoreRetry": "Nach eng Kéier probéieren"
+  "monetizationPaywallStoreRetry": "Nach eng Kéier probéieren",
+  "guidanceNextStep": "Weider",
+  "guidancePreviousStep": "Zréck",
+  "guidanceSkip": "Iwwersprangen"
 }

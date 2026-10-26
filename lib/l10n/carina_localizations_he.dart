@@ -315,6 +315,15 @@ class CarinaLocalizationsHe extends CarinaLocalizations {
   String get commonUnknown => 'לא ידוע';
 
   @override
+  String get guidanceNextStep => 'הבא';
+
+  @override
+  String get guidancePreviousStep => 'חזרה';
+
+  @override
+  String get guidanceSkip => 'דלג';
+
+  @override
   String get monetizationPaywallError => 'משהו השתבש. אנא נסה שוב.';
 
   @override

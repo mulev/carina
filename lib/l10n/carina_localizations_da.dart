@@ -313,6 +313,15 @@ class CarinaLocalizationsDa extends CarinaLocalizations {
   String get commonUnknown => 'Ukendt';
 
   @override
+  String get guidanceNextStep => 'Næste';
+
+  @override
+  String get guidancePreviousStep => 'Tilbage';
+
+  @override
+  String get guidanceSkip => 'Spring over';
+
+  @override
   String get monetizationPaywallError => 'Noget gik galt. Prøv venligst igen.';
 
   @override

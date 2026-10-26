@@ -313,6 +313,15 @@ class CarinaLocalizationsHi extends CarinaLocalizations {
   String get commonUnknown => 'अज्ञात';
 
   @override
+  String get guidanceNextStep => 'अगला';
+
+  @override
+  String get guidancePreviousStep => 'पीछे';
+
+  @override
+  String get guidanceSkip => 'छोड़ें';
+
+  @override
   String get monetizationPaywallError =>
       'कुछ गलत हो गया। कृपया फिर से प्रयास करें।';
 

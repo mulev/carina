@@ -101,5 +101,8 @@
   "monetizationUnlockNudgeTitle": "पसंद आया?",
   "monetizationUnlockNudgeDismiss": "अभी नहीं",
   "monetizationPaywallError": "कुछ गलत हो गया। कृपया फिर से प्रयास करें।",
-  "monetizationPaywallStoreRetry": "फिर कोशिश करें"
+  "monetizationPaywallStoreRetry": "फिर कोशिश करें",
+  "guidanceNextStep": "अगला",
+  "guidancePreviousStep": "पीछे",
+  "guidanceSkip": "छोड़ें"
 }

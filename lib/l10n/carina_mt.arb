@@ -101,5 +101,8 @@
   "monetizationUnlockNudgeTitle": "Gawdejtu?",
   "monetizationUnlockNudgeDismiss": "Mhux issa",
   "monetizationPaywallError": "Xi ħaġa marret ħażin. Jekk jogħġbok erġa' pprova.",
-  "monetizationPaywallStoreRetry": "Erġa' pprova"
+  "monetizationPaywallStoreRetry": "Erġa' pprova",
+  "guidanceNextStep": "Li jmiss",
+  "guidancePreviousStep": "Lura",
+  "guidanceSkip": "Aqbeż"
 }

@@ -312,6 +312,15 @@ class CarinaLocalizationsFi extends CarinaLocalizations {
   String get commonUnknown => 'Tuntematon';
 
   @override
+  String get guidanceNextStep => 'Seuraava';
+
+  @override
+  String get guidancePreviousStep => 'Takaisin';
+
+  @override
+  String get guidanceSkip => 'Ohita';
+
+  @override
   String get monetizationPaywallError =>
       'Jotain meni pieleen. Yritä uudelleen.';
 

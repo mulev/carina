@@ -317,6 +317,15 @@ class CarinaLocalizationsRu extends CarinaLocalizations {
   String get commonUnknown => 'Неизвестно';
 
   @override
+  String get guidanceNextStep => 'Далее';
+
+  @override
+  String get guidancePreviousStep => 'Назад';
+
+  @override
+  String get guidanceSkip => 'Пропустить';
+
+  @override
   String get monetizationPaywallError =>
       'Что-то пошло не так. Повторите попытку.';
 

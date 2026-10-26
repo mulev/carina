@@ -101,5 +101,8 @@
   "monetizationUnlockNudgeTitle": "Tu as aimé ?",
   "monetizationUnlockNudgeDismiss": "Pas maintenant",
   "monetizationPaywallError": "Une erreur s'est produite. Veuillez réessayer.",
-  "monetizationPaywallStoreRetry": "Réessayer"
+  "monetizationPaywallStoreRetry": "Réessayer",
+  "guidanceNextStep": "Suivant",
+  "guidancePreviousStep": "Retour",
+  "guidanceSkip": "Passer"
 }

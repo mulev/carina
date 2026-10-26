@@ -101,5 +101,8 @@
   "monetizationUnlockNudgeTitle": "Хареса ли ти?",
   "monetizationUnlockNudgeDismiss": "Не сега",
   "monetizationPaywallError": "Нещо се обърка. Моля, опитайте отново.",
-  "monetizationPaywallStoreRetry": "Опитай отново"
+  "monetizationPaywallStoreRetry": "Опитай отново",
+  "guidanceNextStep": "Напред",
+  "guidancePreviousStep": "Назад",
+  "guidanceSkip": "Пропусни"
 }

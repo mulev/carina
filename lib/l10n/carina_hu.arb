@@ -101,5 +101,8 @@
   "monetizationUnlockNudgeTitle": "Tetszett?",
   "monetizationUnlockNudgeDismiss": "Most nem",
   "monetizationPaywallError": "Valami hiba történt. Kérjük, próbáld újra.",
-  "monetizationPaywallStoreRetry": "Újra"
+  "monetizationPaywallStoreRetry": "Újra",
+  "guidanceNextStep": "Tovább",
+  "guidancePreviousStep": "Vissza",
+  "guidanceSkip": "Kihagyás"
 }

@@ -101,5 +101,8 @@
   "monetizationUnlockNudgeTitle": "Líkaði þér við það?",
   "monetizationUnlockNudgeDismiss": "Ekki núna",
   "monetizationPaywallError": "Eitthvað fór úrskeiðis. Reyndu aftur.",
-  "monetizationPaywallStoreRetry": "Reyna aftur"
+  "monetizationPaywallStoreRetry": "Reyna aftur",
+  "guidanceNextStep": "Áfram",
+  "guidancePreviousStep": "Til baka",
+  "guidanceSkip": "Sleppa"
 }

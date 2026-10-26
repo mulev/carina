@@ -312,6 +312,15 @@ class CarinaLocalizationsId extends CarinaLocalizations {
   String get commonUnknown => 'Tidak diketahui';
 
   @override
+  String get guidanceNextStep => 'Berikutnya';
+
+  @override
+  String get guidancePreviousStep => 'Kembali';
+
+  @override
+  String get guidanceSkip => 'Lewati';
+
+  @override
   String get monetizationPaywallError => 'Ada yang salah. Silakan coba lagi.';
 
   @override

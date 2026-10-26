@@ -316,6 +316,15 @@ class CarinaLocalizationsPt extends CarinaLocalizations {
   String get commonUnknown => 'Desconhecido';
 
   @override
+  String get guidanceNextStep => 'Seguinte';
+
+  @override
+  String get guidancePreviousStep => 'Voltar';
+
+  @override
+  String get guidanceSkip => 'Saltar';
+
+  @override
   String get monetizationPaywallError => 'Algo correu mal. Tenta novamente.';
 
   @override
@@ -716,6 +725,15 @@ class CarinaLocalizationsPtBr extends CarinaLocalizationsPt {
 
   @override
   String get commonUnknown => 'Desconhecido';
+
+  @override
+  String get guidanceNextStep => 'Próximo';
+
+  @override
+  String get guidancePreviousStep => 'Voltar';
+
+  @override
+  String get guidanceSkip => 'Pular';
 
   @override
   String get monetizationPaywallError => 'Algo deu errado. Tente novamente.';

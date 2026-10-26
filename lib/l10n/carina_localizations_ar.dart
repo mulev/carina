@@ -321,6 +321,15 @@ class CarinaLocalizationsAr extends CarinaLocalizations {
   String get commonUnknown => 'غير معروف';
 
   @override
+  String get guidanceNextStep => 'التالي';
+
+  @override
+  String get guidancePreviousStep => 'السابق';
+
+  @override
+  String get guidanceSkip => 'تخطي';
+
+  @override
   String get monetizationPaywallError => 'حدث خطأ ما. يرجى المحاولة مجددًا.';
 
   @override

@@ -101,5 +101,8 @@
   "monetizationUnlockNudgeTitle": "Wnaethoch chi fwynhau?",
   "monetizationUnlockNudgeDismiss": "Nid nawr",
   "monetizationPaywallError": "Aeth rhywbeth o'i le. Ceisiwch eto.",
-  "monetizationPaywallStoreRetry": "Rhowch gynnig arall"
+  "monetizationPaywallStoreRetry": "Rhowch gynnig arall",
+  "guidanceNextStep": "Nesaf",
+  "guidancePreviousStep": "Yn ôl",
+  "guidanceSkip": "Hepgor"
 }

@@ -101,5 +101,8 @@
   "monetizationUnlockNudgeTitle": "ชอบไหม?",
   "monetizationUnlockNudgeDismiss": "ไม่ใช่ตอนนี้",
   "monetizationPaywallError": "เกิดข้อผิดพลาด โปรดลองใหม่อีกครั้ง",
-  "monetizationPaywallStoreRetry": "ลองอีกครั้ง"
+  "monetizationPaywallStoreRetry": "ลองอีกครั้ง",
+  "guidanceNextStep": "ถัดไป",
+  "guidancePreviousStep": "ย้อนกลับ",
+  "guidanceSkip": "ข้าม"
 }

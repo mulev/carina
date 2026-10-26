@@ -318,6 +318,15 @@ class CarinaLocalizationsCs extends CarinaLocalizations {
   String get commonUnknown => 'Neznámý';
 
   @override
+  String get guidanceNextStep => 'Další';
+
+  @override
+  String get guidancePreviousStep => 'Zpět';
+
+  @override
+  String get guidanceSkip => 'Přeskočit';
+
+  @override
   String get monetizationPaywallError =>
       'Něco se pokazilo. Prosím zkuste to znovu.';
 

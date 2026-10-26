@@ -101,5 +101,8 @@
   "monetizationUnlockNudgeTitle": "Ți-a plăcut?",
   "monetizationUnlockNudgeDismiss": "Nu acum",
   "monetizationPaywallError": "Ceva a mers prost. Te rog încearcă din nou.",
-  "monetizationPaywallStoreRetry": "Încearcă din nou"
+  "monetizationPaywallStoreRetry": "Încearcă din nou",
+  "guidanceNextStep": "Înainte",
+  "guidancePreviousStep": "Înapoi",
+  "guidanceSkip": "Omite"
 }

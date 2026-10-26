@@ -322,6 +322,15 @@ class CarinaLocalizationsCy extends CarinaLocalizations {
   String get commonUnknown => 'Anhysbys';
 
   @override
+  String get guidanceNextStep => 'Nesaf';
+
+  @override
+  String get guidancePreviousStep => 'Yn ôl';
+
+  @override
+  String get guidanceSkip => 'Hepgor';
+
+  @override
   String get monetizationPaywallError => 'Aeth rhywbeth o\'i le. Ceisiwch eto.';
 
   @override

@@ -101,5 +101,8 @@
   "monetizationUnlockNudgeTitle": "Gustatu al zaizu?",
   "monetizationUnlockNudgeDismiss": "Orain ez",
   "monetizationPaywallError": "Zerbait oker joan da. Mesedez saiatu berriro.",
-  "monetizationPaywallStoreRetry": "Saiatu berriro"
+  "monetizationPaywallStoreRetry": "Saiatu berriro",
+  "guidanceNextStep": "Hurrengoa",
+  "guidancePreviousStep": "Atzera",
+  "guidanceSkip": "Saltatu"
 }

@@ -101,5 +101,8 @@
   "monetizationUnlockNudgeTitle": "Спадабалася?",
   "monetizationUnlockNudgeDismiss": "Не зараз",
   "monetizationPaywallError": "Нешта пайшло не так. Калі ласка, паўтарыце спробу.",
-  "monetizationPaywallStoreRetry": "Паўтарыць"
+  "monetizationPaywallStoreRetry": "Паўтарыць",
+  "guidanceNextStep": "Далей",
+  "guidancePreviousStep": "Назад",
+  "guidanceSkip": "Прапусціць"
 }

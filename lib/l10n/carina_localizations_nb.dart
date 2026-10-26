@@ -314,6 +314,15 @@ class CarinaLocalizationsNb extends CarinaLocalizations {
   String get commonUnknown => 'Ukjent';
 
   @override
+  String get guidanceNextStep => 'Neste';
+
+  @override
+  String get guidancePreviousStep => 'Tilbake';
+
+  @override
+  String get guidanceSkip => 'Hopp over';
+
+  @override
   String get monetizationPaywallError => 'Noe gikk galt. Vennligst prøv igjen.';
 
   @override

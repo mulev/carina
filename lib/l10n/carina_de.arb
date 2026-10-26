@@ -101,5 +101,8 @@
   "monetizationUnlockNudgeTitle": "Hat es dir gefallen?",
   "monetizationUnlockNudgeDismiss": "Nicht jetzt",
   "monetizationPaywallError": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
-  "monetizationPaywallStoreRetry": "Erneut versuchen"
+  "monetizationPaywallStoreRetry": "Erneut versuchen",
+  "guidanceNextStep": "Weiter",
+  "guidancePreviousStep": "Zurück",
+  "guidanceSkip": "Überspringen"
 }

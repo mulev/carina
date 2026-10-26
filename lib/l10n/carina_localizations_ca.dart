@@ -315,6 +315,15 @@ class CarinaLocalizationsCa extends CarinaLocalizations {
   String get commonUnknown => 'Desconegut';
 
   @override
+  String get guidanceNextStep => 'Següent';
+
+  @override
+  String get guidancePreviousStep => 'Enrere';
+
+  @override
+  String get guidanceSkip => 'Omet';
+
+  @override
   String get monetizationPaywallError =>
       'Alguna cosa ha anat malament. Torna-ho a intentar.';
 

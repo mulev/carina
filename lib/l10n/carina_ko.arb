@@ -101,5 +101,8 @@
   "monetizationUnlockNudgeTitle": "즐거우셨나요?",
   "monetizationUnlockNudgeDismiss": "나중에",
   "monetizationPaywallError": "문제가 발생했습니다. 다시 시도해 주세요.",
-  "monetizationPaywallStoreRetry": "다시 시도"
+  "monetizationPaywallStoreRetry": "다시 시도",
+  "guidanceNextStep": "다음",
+  "guidancePreviousStep": "뒤로",
+  "guidanceSkip": "건너뛰기"
 }

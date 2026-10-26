@@ -101,5 +101,8 @@
   "monetizationUnlockNudgeTitle": "Menikmatinya?",
   "monetizationUnlockNudgeDismiss": "Bukan sekarang",
   "monetizationPaywallError": "Ada yang salah. Silakan coba lagi.",
-  "monetizationPaywallStoreRetry": "Coba lagi"
+  "monetizationPaywallStoreRetry": "Coba lagi",
+  "guidanceNextStep": "Berikutnya",
+  "guidancePreviousStep": "Kembali",
+  "guidanceSkip": "Lewati"
 }

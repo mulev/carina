@@ -314,6 +314,15 @@ class CarinaLocalizationsLb extends CarinaLocalizations {
   String get commonUnknown => 'Onbekannt';
 
   @override
+  String get guidanceNextStep => 'Weider';
+
+  @override
+  String get guidancePreviousStep => 'Zréck';
+
+  @override
+  String get guidanceSkip => 'Iwwersprangen';
+
+  @override
   String get monetizationPaywallError =>
       'Eppes ass schief gaangen. Wann ech glift nees probéieren.';
 

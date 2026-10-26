@@ -314,6 +314,15 @@ class CarinaLocalizationsTr extends CarinaLocalizations {
   String get commonUnknown => 'Bilinmiyor';
 
   @override
+  String get guidanceNextStep => 'İleri';
+
+  @override
+  String get guidancePreviousStep => 'Geri';
+
+  @override
+  String get guidanceSkip => 'Atla';
+
+  @override
   String get monetizationPaywallError =>
       'Bir şeyler ters gitti. Lütfen tekrar deneyin.';
 

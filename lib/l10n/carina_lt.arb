@@ -101,5 +101,8 @@
   "monetizationUnlockNudgeTitle": "Patiko?",
   "monetizationUnlockNudgeDismiss": "Ne dabar",
   "monetizationPaywallError": "Kažkas nutiko. Prašome bandyti dar kartą.",
-  "monetizationPaywallStoreRetry": "Bandyti dar kartą"
+  "monetizationPaywallStoreRetry": "Bandyti dar kartą",
+  "guidanceNextStep": "Toliau",
+  "guidancePreviousStep": "Atgal",
+  "guidanceSkip": "Praleisti"
 }

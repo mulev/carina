@@ -314,6 +314,15 @@ class CarinaLocalizationsEl extends CarinaLocalizations {
   String get commonUnknown => 'Άγνωστο';
 
   @override
+  String get guidanceNextStep => 'Επόμενο';
+
+  @override
+  String get guidancePreviousStep => 'Πίσω';
+
+  @override
+  String get guidanceSkip => 'Παράλειψη';
+
+  @override
   String get monetizationPaywallError =>
       'Κάτι πήγε στραβά. Παρακαλώ δοκιμάστε ξανά.';
 

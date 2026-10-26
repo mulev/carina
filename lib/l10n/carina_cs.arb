@@ -101,5 +101,8 @@
   "monetizationUnlockNudgeTitle": "Líbilo se ti?",
   "monetizationUnlockNudgeDismiss": "Teď ne",
   "monetizationPaywallError": "Něco se pokazilo. Prosím zkuste to znovu.",
-  "monetizationPaywallStoreRetry": "Zkusit znovu"
+  "monetizationPaywallStoreRetry": "Zkusit znovu",
+  "guidanceNextStep": "Další",
+  "guidancePreviousStep": "Zpět",
+  "guidanceSkip": "Přeskočit"
 }

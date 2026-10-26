@@ -101,5 +101,8 @@
   "monetizationUnlockNudgeTitle": "Bạn có thích không?",
   "monetizationUnlockNudgeDismiss": "Không phải bây giờ",
   "monetizationPaywallError": "Đã xảy ra lỗi. Vui lòng thử lại.",
-  "monetizationPaywallStoreRetry": "Thử lại"
+  "monetizationPaywallStoreRetry": "Thử lại",
+  "guidanceNextStep": "Tiếp",
+  "guidancePreviousStep": "Quay lại",
+  "guidanceSkip": "Bỏ qua"
 }

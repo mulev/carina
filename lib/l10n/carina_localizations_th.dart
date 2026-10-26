@@ -310,6 +310,15 @@ class CarinaLocalizationsTh extends CarinaLocalizations {
   String get commonUnknown => 'ไม่ทราบ';
 
   @override
+  String get guidanceNextStep => 'ถัดไป';
+
+  @override
+  String get guidancePreviousStep => 'ย้อนกลับ';
+
+  @override
+  String get guidanceSkip => 'ข้าม';
+
+  @override
   String get monetizationPaywallError => 'เกิดข้อผิดพลาด โปรดลองใหม่อีกครั้ง';
 
   @override

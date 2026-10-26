@@ -101,5 +101,8 @@
   "monetizationUnlockNudgeTitle": "Beviel het je?",
   "monetizationUnlockNudgeDismiss": "Niet nu",
   "monetizationPaywallError": "Er is iets misgegaan. Probeer het opnieuw.",
-  "monetizationPaywallStoreRetry": "Opnieuw proberen"
+  "monetizationPaywallStoreRetry": "Opnieuw proberen",
+  "guidanceNextStep": "Volgende",
+  "guidancePreviousStep": "Terug",
+  "guidanceSkip": "Overslaan"
 }

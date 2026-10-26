@@ -314,6 +314,15 @@ class CarinaLocalizationsHu extends CarinaLocalizations {
   String get commonUnknown => 'Ismeretlen';
 
   @override
+  String get guidanceNextStep => 'Tovább';
+
+  @override
+  String get guidancePreviousStep => 'Vissza';
+
+  @override
+  String get guidanceSkip => 'Kihagyás';
+
+  @override
   String get monetizationPaywallError =>
       'Valami hiba történt. Kérjük, próbáld újra.';
 

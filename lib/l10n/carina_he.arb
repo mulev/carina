@@ -101,5 +101,8 @@
   "monetizationUnlockNudgeTitle": "נהנית?",
   "monetizationUnlockNudgeDismiss": "לא עכשיו",
   "monetizationPaywallError": "משהו השתבש. אנא נסה שוב.",
-  "monetizationPaywallStoreRetry": "לנסות שוב"
+  "monetizationPaywallStoreRetry": "לנסות שוב",
+  "guidanceNextStep": "הבא",
+  "guidancePreviousStep": "חזרה",
+  "guidanceSkip": "דלג"
 }

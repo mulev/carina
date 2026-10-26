@@ -314,6 +314,15 @@ class CarinaLocalizationsUr extends CarinaLocalizations {
   String get commonUnknown => 'نامعلوم';
 
   @override
+  String get guidanceNextStep => 'آگے';
+
+  @override
+  String get guidancePreviousStep => 'پیچھے';
+
+  @override
+  String get guidanceSkip => 'چھوڑیں';
+
+  @override
   String get monetizationPaywallError =>
       'کچھ غلط ہو گیا۔ براہ کرم دوبارہ کوشش کریں۔';
 

@@ -101,5 +101,8 @@
   "monetizationUnlockNudgeTitle": "Piditkö siitä?",
   "monetizationUnlockNudgeDismiss": "Ei nyt",
   "monetizationPaywallError": "Jotain meni pieleen. Yritä uudelleen.",
-  "monetizationPaywallStoreRetry": "Yritä uudelleen"
+  "monetizationPaywallStoreRetry": "Yritä uudelleen",
+  "guidanceNextStep": "Seuraava",
+  "guidancePreviousStep": "Takaisin",
+  "guidanceSkip": "Ohita"
 }

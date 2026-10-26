@@ -101,5 +101,8 @@
   "monetizationUnlockNudgeTitle": "هل أعجبك؟",
   "monetizationUnlockNudgeDismiss": "ليس الآن",
   "monetizationPaywallError": "حدث خطأ ما. يرجى المحاولة مجددًا.",
-  "monetizationPaywallStoreRetry": "أعد المحاولة"
+  "monetizationPaywallStoreRetry": "أعد المحاولة",
+  "guidanceNextStep": "التالي",
+  "guidancePreviousStep": "السابق",
+  "guidanceSkip": "تخطي"
 }

@@ -314,6 +314,15 @@ class CarinaLocalizationsFr extends CarinaLocalizations {
   String get commonUnknown => 'Inconnu';
 
   @override
+  String get guidanceNextStep => 'Suivant';
+
+  @override
+  String get guidancePreviousStep => 'Retour';
+
+  @override
+  String get guidanceSkip => 'Passer';
+
+  @override
   String get monetizationPaywallError =>
       'Une erreur s\'est produite. Veuillez réessayer.';
 

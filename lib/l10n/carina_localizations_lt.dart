@@ -316,6 +316,15 @@ class CarinaLocalizationsLt extends CarinaLocalizations {
   String get commonUnknown => 'Nežinoma';
 
   @override
+  String get guidanceNextStep => 'Toliau';
+
+  @override
+  String get guidancePreviousStep => 'Atgal';
+
+  @override
+  String get guidanceSkip => 'Praleisti';
+
+  @override
   String get monetizationPaywallError =>
       'Kažkas nutiko. Prašome bandyti dar kartą.';
 

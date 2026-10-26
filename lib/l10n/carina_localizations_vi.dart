@@ -310,6 +310,15 @@ class CarinaLocalizationsVi extends CarinaLocalizations {
   String get commonUnknown => 'Không rõ';
 
   @override
+  String get guidanceNextStep => 'Tiếp';
+
+  @override
+  String get guidancePreviousStep => 'Quay lại';
+
+  @override
+  String get guidanceSkip => 'Bỏ qua';
+
+  @override
   String get monetizationPaywallError => 'Đã xảy ra lỗi. Vui lòng thử lại.';
 
   @override

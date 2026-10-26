@@ -457,6 +457,18 @@
   "@commonUnknown": {
     "description": "Stand-in for an item title or subtitle that is missing"
   },
+  "guidanceNextStep": "Next",
+  "@guidanceNextStep": {
+    "description": "Screen-reader label of the spotlight's forward affordance, which moves to the next step of a sequence"
+  },
+  "guidancePreviousStep": "Back",
+  "@guidancePreviousStep": {
+    "description": "Screen-reader label of the spotlight's back affordance, which returns to the previous step of a sequence"
+  },
+  "guidanceSkip": "Skip",
+  "@guidanceSkip": {
+    "description": "Leaves a spotlight sequence without finishing it. Shown as the spotlight’s only text control"
+  },
   "monetizationPaywallError": "Something went wrong. Please try again.",
   "@monetizationPaywallError": {
     "description": "Line shown on the paywall when the last purchase or restore failed"

@@ -101,5 +101,8 @@
   "monetizationUnlockNudgeTitle": "T'ha agradat?",
   "monetizationUnlockNudgeDismiss": "Ara no",
   "monetizationPaywallError": "Alguna cosa ha anat malament. Torna-ho a intentar.",
-  "monetizationPaywallStoreRetry": "Torna-ho a provar"
+  "monetizationPaywallStoreRetry": "Torna-ho a provar",
+  "guidanceNextStep": "Següent",
+  "guidancePreviousStep": "Enrere",
+  "guidanceSkip": "Omet"
 }

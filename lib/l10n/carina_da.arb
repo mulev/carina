@@ -101,5 +101,8 @@
   "monetizationUnlockNudgeTitle": "Kunne du lide den?",
   "monetizationUnlockNudgeDismiss": "Ikke nu",
   "monetizationPaywallError": "Noget gik galt. Prøv venligst igen.",
-  "monetizationPaywallStoreRetry": "Prøv igen"
+  "monetizationPaywallStoreRetry": "Prøv igen",
+  "guidanceNextStep": "Næste",
+  "guidancePreviousStep": "Tilbage",
+  "guidanceSkip": "Spring over"
 }

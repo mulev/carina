@@ -313,6 +313,15 @@ class CarinaLocalizationsBg extends CarinaLocalizations {
   String get commonUnknown => 'Неизвестно';
 
   @override
+  String get guidanceNextStep => 'Напред';
+
+  @override
+  String get guidancePreviousStep => 'Назад';
+
+  @override
+  String get guidanceSkip => 'Пропусни';
+
+  @override
   String get monetizationPaywallError =>
       'Нещо се обърка. Моля, опитайте отново.';
 

@@ -321,6 +321,15 @@ class CarinaLocalizationsGa extends CarinaLocalizations {
   String get commonUnknown => 'Anaithnid';
 
   @override
+  String get guidanceNextStep => 'Ar aghaidh';
+
+  @override
+  String get guidancePreviousStep => 'Ar ais';
+
+  @override
+  String get guidanceSkip => 'Scipeáil';
+
+  @override
   String get monetizationPaywallError =>
       'Chuaigh rud éigin mícheart. Bain triail as arís.';
 

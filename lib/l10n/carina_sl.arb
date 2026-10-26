@@ -101,5 +101,8 @@
   "monetizationUnlockNudgeTitle": "Ste uživali?",
   "monetizationUnlockNudgeDismiss": "Ne zdaj",
   "monetizationPaywallError": "Nekaj je šlo narobe. Prosimo poskusite znova.",
-  "monetizationPaywallStoreRetry": "Poskusi znova"
+  "monetizationPaywallStoreRetry": "Poskusi znova",
+  "guidanceNextStep": "Naprej",
+  "guidancePreviousStep": "Nazaj",
+  "guidanceSkip": "Preskoči"
 }

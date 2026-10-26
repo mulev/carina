@@ -101,5 +101,8 @@
   "monetizationUnlockNudgeTitle": "楽しめましたか？",
   "monetizationUnlockNudgeDismiss": "今は不要",
   "monetizationPaywallError": "問題が発生しました。もう一度お試しください。",
-  "monetizationPaywallStoreRetry": "再試行"
+  "monetizationPaywallStoreRetry": "再試行",
+  "guidanceNextStep": "次へ",
+  "guidancePreviousStep": "戻る",
+  "guidanceSkip": "スキップ"
 }

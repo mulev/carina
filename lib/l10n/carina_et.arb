@@ -101,5 +101,8 @@
   "monetizationUnlockNudgeTitle": "Meeldis?",
   "monetizationUnlockNudgeDismiss": "Mitte praegu",
   "monetizationPaywallError": "Midagi läks valesti. Palun proovige uuesti.",
-  "monetizationPaywallStoreRetry": "Proovi uuesti"
+  "monetizationPaywallStoreRetry": "Proovi uuesti",
+  "guidanceNextStep": "Järgmine",
+  "guidancePreviousStep": "Tagasi",
+  "guidanceSkip": "Jäta vahele"
 }

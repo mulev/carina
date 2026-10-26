@@ -312,6 +312,15 @@ class CarinaLocalizationsIs extends CarinaLocalizations {
   String get commonUnknown => 'Óþekkt';
 
   @override
+  String get guidanceNextStep => 'Áfram';
+
+  @override
+  String get guidancePreviousStep => 'Til baka';
+
+  @override
+  String get guidanceSkip => 'Sleppa';
+
+  @override
   String get monetizationPaywallError =>
       'Eitthvað fór úrskeiðis. Reyndu aftur.';
 

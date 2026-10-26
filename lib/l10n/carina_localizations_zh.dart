@@ -302,6 +302,15 @@ class CarinaLocalizationsZh extends CarinaLocalizations {
   String get commonUnknown => '未知';
 
   @override
+  String get guidanceNextStep => '下一步';
+
+  @override
+  String get guidancePreviousStep => '返回';
+
+  @override
+  String get guidanceSkip => '跳过';
+
+  @override
   String get monetizationPaywallError => '出现了问题，请重试。';
 
   @override
@@ -687,6 +696,15 @@ class CarinaLocalizationsZhTw extends CarinaLocalizationsZh {
 
   @override
   String get commonUnknown => '未知';
+
+  @override
+  String get guidanceNextStep => '下一步';
+
+  @override
+  String get guidancePreviousStep => '返回';
+
+  @override
+  String get guidanceSkip => '略過';
 
   @override
   String get monetizationPaywallError => '發生了問題，請重試。';

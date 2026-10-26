@@ -642,6 +642,24 @@ abstract class CarinaLocalizations {
   /// **'Unknown'**
   String get commonUnknown;
 
+  /// Screen-reader label of the spotlight's forward affordance, which moves to the next step of a sequence
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get guidanceNextStep;
+
+  /// Screen-reader label of the spotlight's back affordance, which returns to the previous step of a sequence
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get guidancePreviousStep;
+
+  /// Leaves a spotlight sequence without finishing it. Shown as the spotlight’s only text control
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get guidanceSkip;
+
   /// Line shown on the paywall when the last purchase or restore failed
   ///
   /// In en, this message translates to:

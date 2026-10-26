@@ -314,6 +314,15 @@ class CarinaLocalizationsNl extends CarinaLocalizations {
   String get commonUnknown => 'Onbekend';
 
   @override
+  String get guidanceNextStep => 'Volgende';
+
+  @override
+  String get guidancePreviousStep => 'Terug';
+
+  @override
+  String get guidanceSkip => 'Overslaan';
+
+  @override
   String get monetizationPaywallError =>
       'Er is iets misgegaan. Probeer het opnieuw.';
 

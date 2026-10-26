@@ -313,6 +313,15 @@ class CarinaLocalizationsEt extends CarinaLocalizations {
   String get commonUnknown => 'Tundmatu';
 
   @override
+  String get guidanceNextStep => 'Järgmine';
+
+  @override
+  String get guidancePreviousStep => 'Tagasi';
+
+  @override
+  String get guidanceSkip => 'Jäta vahele';
+
+  @override
   String get monetizationPaywallError =>
       'Midagi läks valesti. Palun proovige uuesti.';
 

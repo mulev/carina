@@ -306,6 +306,15 @@ class CarinaLocalizationsKo extends CarinaLocalizations {
   String get commonUnknown => '알 수 없음';
 
   @override
+  String get guidanceNextStep => '다음';
+
+  @override
+  String get guidancePreviousStep => '뒤로';
+
+  @override
+  String get guidanceSkip => '건너뛰기';
+
+  @override
   String get monetizationPaywallError => '문제가 발생했습니다. 다시 시도해 주세요.';
 
   @override

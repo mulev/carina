@@ -101,5 +101,8 @@
   "monetizationUnlockNudgeTitle": "Beğendiniz mi?",
   "monetizationUnlockNudgeDismiss": "Şimdi değil",
   "monetizationPaywallError": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
-  "monetizationPaywallStoreRetry": "Yeniden dene"
+  "monetizationPaywallStoreRetry": "Yeniden dene",
+  "guidanceNextStep": "İleri",
+  "guidancePreviousStep": "Geri",
+  "guidanceSkip": "Atla"
 }

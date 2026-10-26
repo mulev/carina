@@ -314,6 +314,15 @@ class CarinaLocalizationsEu extends CarinaLocalizations {
   String get commonUnknown => 'Ezezaguna';
 
   @override
+  String get guidanceNextStep => 'Hurrengoa';
+
+  @override
+  String get guidancePreviousStep => 'Atzera';
+
+  @override
+  String get guidanceSkip => 'Saltatu';
+
+  @override
   String get monetizationPaywallError =>
       'Zerbait oker joan da. Mesedez saiatu berriro.';
 

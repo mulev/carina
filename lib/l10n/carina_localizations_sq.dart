@@ -314,6 +314,15 @@ class CarinaLocalizationsSq extends CarinaLocalizations {
   String get commonUnknown => 'I panjohur';
 
   @override
+  String get guidanceNextStep => 'Tjetër';
+
+  @override
+  String get guidancePreviousStep => 'Prapa';
+
+  @override
+  String get guidanceSkip => 'Kalo';
+
+  @override
   String get monetizationPaywallError =>
       'Diçka shkoi keq. Ju lutem provoni përsëri.';
 

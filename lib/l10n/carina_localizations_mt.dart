@@ -320,6 +320,15 @@ class CarinaLocalizationsMt extends CarinaLocalizations {
   String get commonUnknown => 'Mhux magħruf';
 
   @override
+  String get guidanceNextStep => 'Li jmiss';
+
+  @override
+  String get guidancePreviousStep => 'Lura';
+
+  @override
+  String get guidanceSkip => 'Aqbeż';
+
+  @override
   String get monetizationPaywallError =>
       'Xi ħaġa marret ħażin. Jekk jogħġbok erġa\' pprova.';
 

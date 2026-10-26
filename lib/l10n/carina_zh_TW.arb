@@ -101,5 +101,8 @@
   "monetizationUnlockNudgeTitle": "喜歡嗎？",
   "monetizationUnlockNudgeDismiss": "暫不",
   "monetizationPaywallError": "發生了問題，請重試。",
-  "monetizationPaywallStoreRetry": "重試"
+  "monetizationPaywallStoreRetry": "重試",
+  "guidanceNextStep": "下一步",
+  "guidancePreviousStep": "返回",
+  "guidanceSkip": "略過"
 }

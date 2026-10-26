@@ -101,5 +101,8 @@
   "monetizationUnlockNudgeTitle": "Patika?",
   "monetizationUnlockNudgeDismiss": "Ne tagad",
   "monetizationPaywallError": "Kaut kas nogāja greizi. Lūdzu, mēģiniet vēlreiz.",
-  "monetizationPaywallStoreRetry": "Mēģināt vēlreiz"
+  "monetizationPaywallStoreRetry": "Mēģināt vēlreiz",
+  "guidanceNextStep": "Tālāk",
+  "guidancePreviousStep": "Atpakaļ",
+  "guidanceSkip": "Izlaist"
 }

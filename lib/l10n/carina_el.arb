@@ -101,5 +101,8 @@
   "monetizationUnlockNudgeTitle": "Σου άρεσε;",
   "monetizationUnlockNudgeDismiss": "Όχι τώρα",
   "monetizationPaywallError": "Κάτι πήγε στραβά. Παρακαλώ δοκιμάστε ξανά.",
-  "monetizationPaywallStoreRetry": "Δοκιμάστε ξανά"
+  "monetizationPaywallStoreRetry": "Δοκιμάστε ξανά",
+  "guidanceNextStep": "Επόμενο",
+  "guidancePreviousStep": "Πίσω",
+  "guidanceSkip": "Παράλειψη"
 }

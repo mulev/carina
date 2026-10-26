@@ -307,6 +307,15 @@ class CarinaLocalizationsJa extends CarinaLocalizations {
   String get commonUnknown => '不明';
 
   @override
+  String get guidanceNextStep => '次へ';
+
+  @override
+  String get guidancePreviousStep => '戻る';
+
+  @override
+  String get guidanceSkip => 'スキップ';
+
+  @override
   String get monetizationPaywallError => '問題が発生しました。もう一度お試しください。';
 
   @override

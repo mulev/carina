@@ -101,5 +101,8 @@
   "monetizationUnlockNudgeTitle": "E keni shijuar?",
   "monetizationUnlockNudgeDismiss": "Jo tani",
   "monetizationPaywallError": "Diçka shkoi keq. Ju lutem provoni përsëri.",
-  "monetizationPaywallStoreRetry": "Provo sërish"
+  "monetizationPaywallStoreRetry": "Provo sërish",
+  "guidanceNextStep": "Tjetër",
+  "guidancePreviousStep": "Prapa",
+  "guidanceSkip": "Kalo"
 }
