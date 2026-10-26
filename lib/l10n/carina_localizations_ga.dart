@@ -321,6 +321,70 @@ class CarinaLocalizationsGa extends CarinaLocalizations {
   String get commonUnknown => 'Anaithnid';
 
   @override
+  String get monetizationPaywallError =>
+      'Chuaigh rud éigin mícheart. Bain triail as arís.';
+
+  @override
+  String get monetizationPaywallPurchaseButton => 'Díghlasáil';
+
+  @override
+  String get monetizationPaywallRestoreButton => 'Athchóirigh an ceannach';
+
+  @override
+  String get monetizationPaywallRestoredOnPurchaseToast =>
+      'Fáilte ar ais. Tá gach rud díghlasáilte arís.';
+
+  @override
+  String get monetizationPaywallStoreRetry => 'Bain triail eile as';
+
+  @override
+  String get monetizationPaywallStoreUnavailable =>
+      'Níorbh fhéidir roghanna ceannaigh a luchtú. Déan iarracht arís.';
+
+  @override
+  String get monetizationPaywallSubscribeButton => 'Liostáil';
+
+  @override
+  String get monetizationPaywallSubtitle => 'Ceannach amháin, leat go deo';
+
+  @override
+  String get monetizationPaywallTitle => 'Díghlasáil gach rud';
+
+  @override
+  String get monetizationRestoreNotFoundToast => 'Níor aimsíodh ceannachán';
+
+  @override
+  String get monetizationRestorePurchasesAction => 'Athchóirigh ceannacháin';
+
+  @override
+  String get monetizationRestoreSuccessToast => 'Ceannachán athchóirithe';
+
+  @override
+  String get monetizationSectionTitle => 'Préimiam';
+
+  @override
+  String get monetizationStatusFree => 'Saor in aisce';
+
+  @override
+  String get monetizationStatusLabel => 'Stádas';
+
+  @override
+  String get monetizationStatusUnlocked => 'Díghlasáilte';
+
+  @override
+  String get monetizationUnlockNudgeBody =>
+      'Díghlasáil gach rud le ceannach aon uaire.';
+
+  @override
+  String get monetizationUnlockNudgeCta => 'Díghlasáil';
+
+  @override
+  String get monetizationUnlockNudgeDismiss => 'Ní anois';
+
+  @override
+  String get monetizationUnlockNudgeTitle => 'Ar bhain tú taitneamh as?';
+
+  @override
   String get viewerCloseTooltip => 'Dún';
 
   @override

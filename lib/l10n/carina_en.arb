@@ -457,6 +457,86 @@
   "@commonUnknown": {
     "description": "Stand-in for an item title or subtitle that is missing"
   },
+  "monetizationPaywallError": "Something went wrong. Please try again.",
+  "@monetizationPaywallError": {
+    "description": "Line shown on the paywall when the last purchase or restore failed"
+  },
+  "monetizationPaywallPurchaseButton": "Unlock",
+  "@monetizationPaywallPurchaseButton": {
+    "description": "Label of the paywall's buy button; the price is appended when the store supplied one"
+  },
+  "monetizationPaywallRestoreButton": "Restore purchase",
+  "@monetizationPaywallRestoreButton": {
+    "description": "Label of the paywall's restore button, which the app stores require to be always present"
+  },
+  "monetizationPaywallRestoredOnPurchaseToast": "Welcome back. Everything is unlocked again.",
+  "@monetizationPaywallRestoredOnPurchaseToast": {
+    "description": "Toast shown when a purchase the user started resolved into a restore of one they already owned"
+  },
+  "monetizationPaywallStoreRetry": "Try again",
+  "@monetizationPaywallStoreRetry": {
+    "description": "Label of the paywall's retry button, shown when the store did not load"
+  },
+  "monetizationPaywallStoreUnavailable": "Unable to load purchase options. Please try again.",
+  "@monetizationPaywallStoreUnavailable": {
+    "description": "Notice shown on the paywall when the store is unreachable"
+  },
+  "monetizationPaywallSubscribeButton": "Subscribe",
+  "@monetizationPaywallSubscribeButton": {
+    "description": "Label of the paywall's buy button under the subscription strategy; the price is appended when the store supplied one"
+  },
+  "monetizationPaywallSubtitle": "One purchase, yours for good",
+  "@monetizationPaywallSubtitle": {
+    "description": "Caption under the paywall title"
+  },
+  "monetizationPaywallTitle": "Unlock everything",
+  "@monetizationPaywallTitle": {
+    "description": "Title of the paywall sheet"
+  },
+  "monetizationRestoreNotFoundToast": "No purchase found",
+  "@monetizationRestoreNotFoundToast": {
+    "description": "Toast shown when a restore found nothing to restore"
+  },
+  "monetizationRestorePurchasesAction": "Restore purchases",
+  "@monetizationRestorePurchasesAction": {
+    "description": "Label of the restore action in the monetization settings section"
+  },
+  "monetizationRestoreSuccessToast": "Purchase restored",
+  "@monetizationRestoreSuccessToast": {
+    "description": "Toast shown when a restore returned an owned purchase"
+  },
+  "monetizationSectionTitle": "Premium",
+  "@monetizationSectionTitle": {
+    "description": "Title of the monetization section of settings"
+  },
+  "monetizationStatusFree": "Free",
+  "@monetizationStatusFree": {
+    "description": "Status shown to a user who has not paid"
+  },
+  "monetizationStatusLabel": "Status",
+  "@monetizationStatusLabel": {
+    "description": "Label of the status row in the monetization settings section"
+  },
+  "monetizationStatusUnlocked": "Unlocked",
+  "@monetizationStatusUnlocked": {
+    "description": "Status shown to a user who has paid"
+  },
+  "monetizationUnlockNudgeBody": "Unlock everything with a one-time purchase.",
+  "@monetizationUnlockNudgeBody": {
+    "description": "Body of the dialog that offers the unlock after the user finished something"
+  },
+  "monetizationUnlockNudgeCta": "Unlock",
+  "@monetizationUnlockNudgeCta": {
+    "description": "Call to action of the unlock nudge, which opens the paywall"
+  },
+  "monetizationUnlockNudgeDismiss": "Not now",
+  "@monetizationUnlockNudgeDismiss": {
+    "description": "Dismiss action of the unlock nudge"
+  },
+  "monetizationUnlockNudgeTitle": "Enjoyed that?",
+  "@monetizationUnlockNudgeTitle": {
+    "description": "Title of the dialog that offers the unlock after the user finished something"
+  },
   "viewerCloseTooltip": "Close",
   "@viewerCloseTooltip": {
     "description": "Tooltip and screen-reader label of the viewer top bar's close button"

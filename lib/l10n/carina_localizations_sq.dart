@@ -314,6 +314,70 @@ class CarinaLocalizationsSq extends CarinaLocalizations {
   String get commonUnknown => 'I panjohur';
 
   @override
+  String get monetizationPaywallError =>
+      'Diçka shkoi keq. Ju lutem provoni përsëri.';
+
+  @override
+  String get monetizationPaywallPurchaseButton => 'Zhblloko';
+
+  @override
+  String get monetizationPaywallRestoreButton => 'Rivendos blerjen';
+
+  @override
+  String get monetizationPaywallRestoredOnPurchaseToast =>
+      'Mirë se u ktheve. Gjithçka është e zhbllokuar sërish.';
+
+  @override
+  String get monetizationPaywallStoreRetry => 'Provo sërish';
+
+  @override
+  String get monetizationPaywallStoreUnavailable =>
+      'Nuk mund të ngarkohen opsionet e blerjes. Ju lutemi provoni përsëri.';
+
+  @override
+  String get monetizationPaywallSubscribeButton => 'Abonohu';
+
+  @override
+  String get monetizationPaywallSubtitle => 'Një blerje, e jotja përgjithmonë';
+
+  @override
+  String get monetizationPaywallTitle => 'Zhblloko gjithçka';
+
+  @override
+  String get monetizationRestoreNotFoundToast => 'Asnjë blerje nuk u gjet';
+
+  @override
+  String get monetizationRestorePurchasesAction => 'Rivendos blerjet';
+
+  @override
+  String get monetizationRestoreSuccessToast => 'Blerja u rivendos';
+
+  @override
+  String get monetizationSectionTitle => 'Premium';
+
+  @override
+  String get monetizationStatusFree => 'Falas';
+
+  @override
+  String get monetizationStatusLabel => 'Statusi';
+
+  @override
+  String get monetizationStatusUnlocked => 'Shkyçur';
+
+  @override
+  String get monetizationUnlockNudgeBody =>
+      'Zhblloko gjithçka me një blerje të vetme.';
+
+  @override
+  String get monetizationUnlockNudgeCta => 'Zhblloko';
+
+  @override
+  String get monetizationUnlockNudgeDismiss => 'Jo tani';
+
+  @override
+  String get monetizationUnlockNudgeTitle => 'E keni shijuar?';
+
+  @override
   String get viewerCloseTooltip => 'Mbyll';
 
   @override

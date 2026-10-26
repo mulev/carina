@@ -318,6 +318,69 @@ class CarinaLocalizationsCs extends CarinaLocalizations {
   String get commonUnknown => 'Neznámý';
 
   @override
+  String get monetizationPaywallError =>
+      'Něco se pokazilo. Prosím zkuste to znovu.';
+
+  @override
+  String get monetizationPaywallPurchaseButton => 'Odemknout';
+
+  @override
+  String get monetizationPaywallRestoreButton => 'Obnovit nákup';
+
+  @override
+  String get monetizationPaywallRestoredOnPurchaseToast =>
+      'Vítejte zpět. Vše je zase odemčené.';
+
+  @override
+  String get monetizationPaywallStoreRetry => 'Zkusit znovu';
+
+  @override
+  String get monetizationPaywallStoreUnavailable =>
+      'Možnosti nákupu nelze načíst. Zkuste to prosím znovu.';
+
+  @override
+  String get monetizationPaywallSubscribeButton => 'Předplatit';
+
+  @override
+  String get monetizationPaywallSubtitle => 'Jeden nákup, navždy váš';
+
+  @override
+  String get monetizationPaywallTitle => 'Odemkněte vše';
+
+  @override
+  String get monetizationRestoreNotFoundToast => 'Žádný nákup nenalezen';
+
+  @override
+  String get monetizationRestorePurchasesAction => 'Obnovit nákupy';
+
+  @override
+  String get monetizationRestoreSuccessToast => 'Nákup obnoven';
+
+  @override
+  String get monetizationSectionTitle => 'Premium';
+
+  @override
+  String get monetizationStatusFree => 'Zdarma';
+
+  @override
+  String get monetizationStatusLabel => 'Stav';
+
+  @override
+  String get monetizationStatusUnlocked => 'Odemčeno';
+
+  @override
+  String get monetizationUnlockNudgeBody => 'Odemkněte vše jediným nákupem.';
+
+  @override
+  String get monetizationUnlockNudgeCta => 'Odemknout';
+
+  @override
+  String get monetizationUnlockNudgeDismiss => 'Teď ne';
+
+  @override
+  String get monetizationUnlockNudgeTitle => 'Líbilo se ti?';
+
+  @override
   String get viewerCloseTooltip => 'Zavřít';
 
   @override

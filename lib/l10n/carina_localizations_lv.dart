@@ -316,6 +316,71 @@ class CarinaLocalizationsLv extends CarinaLocalizations {
   String get commonUnknown => 'Nezināms';
 
   @override
+  String get monetizationPaywallError =>
+      'Kaut kas nogāja greizi. Lūdzu, mēģiniet vēlreiz.';
+
+  @override
+  String get monetizationPaywallPurchaseButton => 'Atbloķēt';
+
+  @override
+  String get monetizationPaywallRestoreButton => 'Atjaunot pirkumu';
+
+  @override
+  String get monetizationPaywallRestoredOnPurchaseToast =>
+      'Laipni lūdzam atpakaļ. Viss atkal ir atbloķēts.';
+
+  @override
+  String get monetizationPaywallStoreRetry => 'Mēģināt vēlreiz';
+
+  @override
+  String get monetizationPaywallStoreUnavailable =>
+      'Nevarēja ielādēt pirkuma opcijas. Lūdzu, mēģiniet vēlreiz.';
+
+  @override
+  String get monetizationPaywallSubscribeButton => 'Abonēt';
+
+  @override
+  String get monetizationPaywallSubtitle =>
+      'Viens pirkums — jūsu uz visiem laikiem';
+
+  @override
+  String get monetizationPaywallTitle => 'Atbloķējiet visu';
+
+  @override
+  String get monetizationRestoreNotFoundToast => 'Pirkums nav atrasts';
+
+  @override
+  String get monetizationRestorePurchasesAction => 'Atjaunot pirkumus';
+
+  @override
+  String get monetizationRestoreSuccessToast => 'Pirkums atjaunots';
+
+  @override
+  String get monetizationSectionTitle => 'Premium';
+
+  @override
+  String get monetizationStatusFree => 'Bezmaksas';
+
+  @override
+  String get monetizationStatusLabel => 'Statuss';
+
+  @override
+  String get monetizationStatusUnlocked => 'Atbloķēts';
+
+  @override
+  String get monetizationUnlockNudgeBody =>
+      'Atbloķējiet visu ar vienreizēju pirkumu.';
+
+  @override
+  String get monetizationUnlockNudgeCta => 'Atbloķēt';
+
+  @override
+  String get monetizationUnlockNudgeDismiss => 'Ne tagad';
+
+  @override
+  String get monetizationUnlockNudgeTitle => 'Patika?';
+
+  @override
   String get viewerCloseTooltip => 'Aizvērt';
 
   @override

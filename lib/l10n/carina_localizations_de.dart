@@ -315,6 +315,70 @@ class CarinaLocalizationsDe extends CarinaLocalizations {
   String get commonUnknown => 'Unbekannt';
 
   @override
+  String get monetizationPaywallError =>
+      'Etwas ist schiefgelaufen. Bitte versuche es erneut.';
+
+  @override
+  String get monetizationPaywallPurchaseButton => 'Freischalten';
+
+  @override
+  String get monetizationPaywallRestoreButton => 'Kauf wiederherstellen';
+
+  @override
+  String get monetizationPaywallRestoredOnPurchaseToast =>
+      'Willkommen zurück. Alles ist wieder freigeschaltet.';
+
+  @override
+  String get monetizationPaywallStoreRetry => 'Erneut versuchen';
+
+  @override
+  String get monetizationPaywallStoreUnavailable =>
+      'Kaufoptionen konnten nicht geladen werden. Bitte versuche es erneut.';
+
+  @override
+  String get monetizationPaywallSubscribeButton => 'Abonnieren';
+
+  @override
+  String get monetizationPaywallSubtitle => 'Einmal kaufen, für immer behalten';
+
+  @override
+  String get monetizationPaywallTitle => 'Alles freischalten';
+
+  @override
+  String get monetizationRestoreNotFoundToast => 'Kein Kauf gefunden';
+
+  @override
+  String get monetizationRestorePurchasesAction => 'Käufe wiederherstellen';
+
+  @override
+  String get monetizationRestoreSuccessToast => 'Kauf wiederhergestellt';
+
+  @override
+  String get monetizationSectionTitle => 'Premium';
+
+  @override
+  String get monetizationStatusFree => 'Kostenlos';
+
+  @override
+  String get monetizationStatusLabel => 'Status';
+
+  @override
+  String get monetizationStatusUnlocked => 'Freigeschaltet';
+
+  @override
+  String get monetizationUnlockNudgeBody =>
+      'Schalte alles mit einem einmaligen Kauf frei.';
+
+  @override
+  String get monetizationUnlockNudgeCta => 'Freischalten';
+
+  @override
+  String get monetizationUnlockNudgeDismiss => 'Nicht jetzt';
+
+  @override
+  String get monetizationUnlockNudgeTitle => 'Hat es dir gefallen?';
+
+  @override
   String get viewerCloseTooltip => 'Schließen';
 
   @override

@@ -642,6 +642,126 @@ abstract class CarinaLocalizations {
   /// **'Unknown'**
   String get commonUnknown;
 
+  /// Line shown on the paywall when the last purchase or restore failed
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get monetizationPaywallError;
+
+  /// Label of the paywall's buy button; the price is appended when the store supplied one
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock'**
+  String get monetizationPaywallPurchaseButton;
+
+  /// Label of the paywall's restore button, which the app stores require to be always present
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchase'**
+  String get monetizationPaywallRestoreButton;
+
+  /// Toast shown when a purchase the user started resolved into a restore of one they already owned
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back. Everything is unlocked again.'**
+  String get monetizationPaywallRestoredOnPurchaseToast;
+
+  /// Label of the paywall's retry button, shown when the store did not load
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get monetizationPaywallStoreRetry;
+
+  /// Notice shown on the paywall when the store is unreachable
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load purchase options. Please try again.'**
+  String get monetizationPaywallStoreUnavailable;
+
+  /// Label of the paywall's buy button under the subscription strategy; the price is appended when the store supplied one
+  ///
+  /// In en, this message translates to:
+  /// **'Subscribe'**
+  String get monetizationPaywallSubscribeButton;
+
+  /// Caption under the paywall title
+  ///
+  /// In en, this message translates to:
+  /// **'One purchase, yours for good'**
+  String get monetizationPaywallSubtitle;
+
+  /// Title of the paywall sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock everything'**
+  String get monetizationPaywallTitle;
+
+  /// Toast shown when a restore found nothing to restore
+  ///
+  /// In en, this message translates to:
+  /// **'No purchase found'**
+  String get monetizationRestoreNotFoundToast;
+
+  /// Label of the restore action in the monetization settings section
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchases'**
+  String get monetizationRestorePurchasesAction;
+
+  /// Toast shown when a restore returned an owned purchase
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase restored'**
+  String get monetizationRestoreSuccessToast;
+
+  /// Title of the monetization section of settings
+  ///
+  /// In en, this message translates to:
+  /// **'Premium'**
+  String get monetizationSectionTitle;
+
+  /// Status shown to a user who has not paid
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get monetizationStatusFree;
+
+  /// Label of the status row in the monetization settings section
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get monetizationStatusLabel;
+
+  /// Status shown to a user who has paid
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocked'**
+  String get monetizationStatusUnlocked;
+
+  /// Body of the dialog that offers the unlock after the user finished something
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock everything with a one-time purchase.'**
+  String get monetizationUnlockNudgeBody;
+
+  /// Call to action of the unlock nudge, which opens the paywall
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock'**
+  String get monetizationUnlockNudgeCta;
+
+  /// Dismiss action of the unlock nudge
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get monetizationUnlockNudgeDismiss;
+
+  /// Title of the dialog that offers the unlock after the user finished something
+  ///
+  /// In en, this message translates to:
+  /// **'Enjoyed that?'**
+  String get monetizationUnlockNudgeTitle;
+
   /// Tooltip and screen-reader label of the viewer top bar's close button
   ///
   /// In en, this message translates to:

@@ -317,6 +317,71 @@ class CarinaLocalizationsRo extends CarinaLocalizations {
   String get commonUnknown => 'Necunoscut';
 
   @override
+  String get monetizationPaywallError =>
+      'Ceva a mers prost. Te rog încearcă din nou.';
+
+  @override
+  String get monetizationPaywallPurchaseButton => 'Deblochează';
+
+  @override
+  String get monetizationPaywallRestoreButton => 'Restaurează achiziția';
+
+  @override
+  String get monetizationPaywallRestoredOnPurchaseToast =>
+      'Bun revenit. Totul este deblocat din nou.';
+
+  @override
+  String get monetizationPaywallStoreRetry => 'Încearcă din nou';
+
+  @override
+  String get monetizationPaywallStoreUnavailable =>
+      'Opțiunile de cumpărare nu au putut fi încărcate. Vă rugăm încercați din nou.';
+
+  @override
+  String get monetizationPaywallSubscribeButton => 'Abonează-te';
+
+  @override
+  String get monetizationPaywallSubtitle =>
+      'O singură achiziție, a ta pentru totdeauna';
+
+  @override
+  String get monetizationPaywallTitle => 'Deblochează tot';
+
+  @override
+  String get monetizationRestoreNotFoundToast => 'Nu s-a găsit nicio achiziție';
+
+  @override
+  String get monetizationRestorePurchasesAction => 'Restaurează achizițiile';
+
+  @override
+  String get monetizationRestoreSuccessToast => 'Achiziție restaurată';
+
+  @override
+  String get monetizationSectionTitle => 'Premium';
+
+  @override
+  String get monetizationStatusFree => 'Gratuit';
+
+  @override
+  String get monetizationStatusLabel => 'Stare';
+
+  @override
+  String get monetizationStatusUnlocked => 'Deblocat';
+
+  @override
+  String get monetizationUnlockNudgeBody =>
+      'Deblochează tot cu o achiziție unică.';
+
+  @override
+  String get monetizationUnlockNudgeCta => 'Deblochează';
+
+  @override
+  String get monetizationUnlockNudgeDismiss => 'Nu acum';
+
+  @override
+  String get monetizationUnlockNudgeTitle => 'Ți-a plăcut?';
+
+  @override
   String get viewerCloseTooltip => 'Închide';
 
   @override

@@ -317,6 +317,69 @@ class CarinaLocalizationsRu extends CarinaLocalizations {
   String get commonUnknown => 'Неизвестно';
 
   @override
+  String get monetizationPaywallError =>
+      'Что-то пошло не так. Повторите попытку.';
+
+  @override
+  String get monetizationPaywallPurchaseButton => 'Открыть';
+
+  @override
+  String get monetizationPaywallRestoreButton => 'Восстановить покупку';
+
+  @override
+  String get monetizationPaywallRestoredOnPurchaseToast =>
+      'С возвращением. Всё снова открыто.';
+
+  @override
+  String get monetizationPaywallStoreRetry => 'Повторить';
+
+  @override
+  String get monetizationPaywallStoreUnavailable =>
+      'Не удалось загрузить варианты покупки. Пожалуйста, попробуйте снова.';
+
+  @override
+  String get monetizationPaywallSubscribeButton => 'Оформить подписку';
+
+  @override
+  String get monetizationPaywallSubtitle => 'Одна покупка — навсегда ваша';
+
+  @override
+  String get monetizationPaywallTitle => 'Откройте всё';
+
+  @override
+  String get monetizationRestoreNotFoundToast => 'Покупок не найдено';
+
+  @override
+  String get monetizationRestorePurchasesAction => 'Восстановить покупки';
+
+  @override
+  String get monetizationRestoreSuccessToast => 'Покупка восстановлена';
+
+  @override
+  String get monetizationSectionTitle => 'Премиум';
+
+  @override
+  String get monetizationStatusFree => 'Бесплатно';
+
+  @override
+  String get monetizationStatusLabel => 'Статус';
+
+  @override
+  String get monetizationStatusUnlocked => 'Разблокировано';
+
+  @override
+  String get monetizationUnlockNudgeBody => 'Откройте всё за одну покупку.';
+
+  @override
+  String get monetizationUnlockNudgeCta => 'Открыть';
+
+  @override
+  String get monetizationUnlockNudgeDismiss => 'Не сейчас';
+
+  @override
+  String get monetizationUnlockNudgeTitle => 'Понравилось?';
+
+  @override
   String get viewerCloseTooltip => 'Закрыть';
 
   @override

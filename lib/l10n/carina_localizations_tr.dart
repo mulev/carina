@@ -314,6 +314,71 @@ class CarinaLocalizationsTr extends CarinaLocalizations {
   String get commonUnknown => 'Bilinmiyor';
 
   @override
+  String get monetizationPaywallError =>
+      'Bir şeyler ters gitti. Lütfen tekrar deneyin.';
+
+  @override
+  String get monetizationPaywallPurchaseButton => 'Kilidi aç';
+
+  @override
+  String get monetizationPaywallRestoreButton => 'Satın almayı geri yükle';
+
+  @override
+  String get monetizationPaywallRestoredOnPurchaseToast =>
+      'Tekrar hoş geldin. Her şey yeniden açıldı.';
+
+  @override
+  String get monetizationPaywallStoreRetry => 'Yeniden dene';
+
+  @override
+  String get monetizationPaywallStoreUnavailable =>
+      'Satın alma seçenekleri yüklenemedi. Lütfen tekrar deneyin.';
+
+  @override
+  String get monetizationPaywallSubscribeButton => 'Abone ol';
+
+  @override
+  String get monetizationPaywallSubtitle =>
+      'Tek seferlik alım, sonsuza dek senin';
+
+  @override
+  String get monetizationPaywallTitle => 'Her şeyin kilidini aç';
+
+  @override
+  String get monetizationRestoreNotFoundToast => 'Satın alma bulunamadı';
+
+  @override
+  String get monetizationRestorePurchasesAction => 'Satın almaları geri yükle';
+
+  @override
+  String get monetizationRestoreSuccessToast => 'Satın alma geri yüklendi';
+
+  @override
+  String get monetizationSectionTitle => 'Premium';
+
+  @override
+  String get monetizationStatusFree => 'Ücretsiz';
+
+  @override
+  String get monetizationStatusLabel => 'Durum';
+
+  @override
+  String get monetizationStatusUnlocked => 'Kilidi açıldı';
+
+  @override
+  String get monetizationUnlockNudgeBody =>
+      'Tek seferlik satın almayla her şeyin kilidini aç.';
+
+  @override
+  String get monetizationUnlockNudgeCta => 'Kilidi aç';
+
+  @override
+  String get monetizationUnlockNudgeDismiss => 'Şimdi değil';
+
+  @override
+  String get monetizationUnlockNudgeTitle => 'Beğendiniz mi?';
+
+  @override
   String get viewerCloseTooltip => 'Kapat';
 
   @override

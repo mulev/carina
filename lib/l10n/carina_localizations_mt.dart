@@ -320,6 +320,69 @@ class CarinaLocalizationsMt extends CarinaLocalizations {
   String get commonUnknown => 'Mhux magħruf';
 
   @override
+  String get monetizationPaywallError =>
+      'Xi ħaġa marret ħażin. Jekk jogħġbok erġa\' pprova.';
+
+  @override
+  String get monetizationPaywallPurchaseButton => 'Iftaħ';
+
+  @override
+  String get monetizationPaywallRestoreButton => 'Irrestawra x-xirja';
+
+  @override
+  String get monetizationPaywallRestoredOnPurchaseToast =>
+      'Merħba lura. Kollox infetaħ mill-ġdid.';
+
+  @override
+  String get monetizationPaywallStoreRetry => 'Erġa\' pprova';
+
+  @override
+  String get monetizationPaywallStoreUnavailable =>
+      'Ma setgħux jitgħabbew l-għażliet tax-xiri. Jekk jogħġbok erġa\' pprova.';
+
+  @override
+  String get monetizationPaywallSubscribeButton => 'Abbona';
+
+  @override
+  String get monetizationPaywallSubtitle => 'Xirja waħda, tiegħek għal dejjem';
+
+  @override
+  String get monetizationPaywallTitle => 'Iftaħ kollox';
+
+  @override
+  String get monetizationRestoreNotFoundToast => 'L-ebda xirja ma nstabet';
+
+  @override
+  String get monetizationRestorePurchasesAction => 'Irrestawra x-xirjiet';
+
+  @override
+  String get monetizationRestoreSuccessToast => 'Ix-xirja ġiet irrestawrata';
+
+  @override
+  String get monetizationSectionTitle => 'Premium';
+
+  @override
+  String get monetizationStatusFree => 'B\'xejn';
+
+  @override
+  String get monetizationStatusLabel => 'Status';
+
+  @override
+  String get monetizationStatusUnlocked => 'Miftuħ';
+
+  @override
+  String get monetizationUnlockNudgeBody => 'Iftaħ kollox b\'xirja unika.';
+
+  @override
+  String get monetizationUnlockNudgeCta => 'Iftaħ';
+
+  @override
+  String get monetizationUnlockNudgeDismiss => 'Mhux issa';
+
+  @override
+  String get monetizationUnlockNudgeTitle => 'Gawdejtu?';
+
+  @override
   String get viewerCloseTooltip => 'Agħlaq';
 
   @override

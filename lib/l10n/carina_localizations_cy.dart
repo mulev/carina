@@ -322,6 +322,69 @@ class CarinaLocalizationsCy extends CarinaLocalizations {
   String get commonUnknown => 'Anhysbys';
 
   @override
+  String get monetizationPaywallError => 'Aeth rhywbeth o\'i le. Ceisiwch eto.';
+
+  @override
+  String get monetizationPaywallPurchaseButton => 'Datgloi';
+
+  @override
+  String get monetizationPaywallRestoreButton => 'Adfer pryniant';
+
+  @override
+  String get monetizationPaywallRestoredOnPurchaseToast =>
+      'Croeso yn ôl. Mae popeth ar agor eto.';
+
+  @override
+  String get monetizationPaywallStoreRetry => 'Rhowch gynnig arall';
+
+  @override
+  String get monetizationPaywallStoreUnavailable =>
+      'Methu llwytho opsiynau prynu. Rhowch gynnig arall arni.';
+
+  @override
+  String get monetizationPaywallSubscribeButton => 'Tanysgrifio';
+
+  @override
+  String get monetizationPaywallSubtitle => 'Un pryniant, eich un chi am byth';
+
+  @override
+  String get monetizationPaywallTitle => 'Datglowch bopeth';
+
+  @override
+  String get monetizationRestoreNotFoundToast => 'Dim pryniant wedi\'i ganfod';
+
+  @override
+  String get monetizationRestorePurchasesAction => 'Adfer pryniannau';
+
+  @override
+  String get monetizationRestoreSuccessToast => 'Pryniant wedi\'i adfer';
+
+  @override
+  String get monetizationSectionTitle => 'Premium';
+
+  @override
+  String get monetizationStatusFree => 'Am ddim';
+
+  @override
+  String get monetizationStatusLabel => 'Statws';
+
+  @override
+  String get monetizationStatusUnlocked => 'Wedi\'i ddatgloi';
+
+  @override
+  String get monetizationUnlockNudgeBody =>
+      'Datglowch bopeth gydag un pryniant.';
+
+  @override
+  String get monetizationUnlockNudgeCta => 'Datgloi';
+
+  @override
+  String get monetizationUnlockNudgeDismiss => 'Nid nawr';
+
+  @override
+  String get monetizationUnlockNudgeTitle => 'Wnaethoch chi fwynhau?';
+
+  @override
   String get viewerCloseTooltip => 'Cau';
 
   @override

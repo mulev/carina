@@ -312,6 +312,69 @@ class CarinaLocalizationsIs extends CarinaLocalizations {
   String get commonUnknown => 'Óþekkt';
 
   @override
+  String get monetizationPaywallError =>
+      'Eitthvað fór úrskeiðis. Reyndu aftur.';
+
+  @override
+  String get monetizationPaywallPurchaseButton => 'Opna';
+
+  @override
+  String get monetizationPaywallRestoreButton => 'Endurheimta kaup';
+
+  @override
+  String get monetizationPaywallRestoredOnPurchaseToast =>
+      'Velkomin aftur. Allt er opið á ný.';
+
+  @override
+  String get monetizationPaywallStoreRetry => 'Reyna aftur';
+
+  @override
+  String get monetizationPaywallStoreUnavailable =>
+      'Ekki tókst að hlaða inn kaupmöguleikum. Reyndu aftur.';
+
+  @override
+  String get monetizationPaywallSubscribeButton => 'Gerast áskrifandi';
+
+  @override
+  String get monetizationPaywallSubtitle => 'Ein kaup, þín að eilífu';
+
+  @override
+  String get monetizationPaywallTitle => 'Opnaðu allt';
+
+  @override
+  String get monetizationRestoreNotFoundToast => 'Engin kaup fundust';
+
+  @override
+  String get monetizationRestorePurchasesAction => 'Endurheimta kaup';
+
+  @override
+  String get monetizationRestoreSuccessToast => 'Kaup endurheimt';
+
+  @override
+  String get monetizationSectionTitle => 'Premium';
+
+  @override
+  String get monetizationStatusFree => 'Ókeypis';
+
+  @override
+  String get monetizationStatusLabel => 'Staða';
+
+  @override
+  String get monetizationStatusUnlocked => 'Opið';
+
+  @override
+  String get monetizationUnlockNudgeBody => 'Opnaðu allt með einum kaupum.';
+
+  @override
+  String get monetizationUnlockNudgeCta => 'Opna';
+
+  @override
+  String get monetizationUnlockNudgeDismiss => 'Ekki núna';
+
+  @override
+  String get monetizationUnlockNudgeTitle => 'Líkaði þér við það?';
+
+  @override
   String get viewerCloseTooltip => 'Loka';
 
   @override

@@ -314,6 +314,70 @@ class CarinaLocalizationsNl extends CarinaLocalizations {
   String get commonUnknown => 'Onbekend';
 
   @override
+  String get monetizationPaywallError =>
+      'Er is iets misgegaan. Probeer het opnieuw.';
+
+  @override
+  String get monetizationPaywallPurchaseButton => 'Ontgrendelen';
+
+  @override
+  String get monetizationPaywallRestoreButton => 'Aankoop herstellen';
+
+  @override
+  String get monetizationPaywallRestoredOnPurchaseToast =>
+      'Welkom terug. Alles is weer ontgrendeld.';
+
+  @override
+  String get monetizationPaywallStoreRetry => 'Opnieuw proberen';
+
+  @override
+  String get monetizationPaywallStoreUnavailable =>
+      'Aankoopopties konden niet worden geladen. Probeer het opnieuw.';
+
+  @override
+  String get monetizationPaywallSubscribeButton => 'Abonneren';
+
+  @override
+  String get monetizationPaywallSubtitle => 'Eén aankoop, voor altijd van jou';
+
+  @override
+  String get monetizationPaywallTitle => 'Alles ontgrendelen';
+
+  @override
+  String get monetizationRestoreNotFoundToast => 'Geen aankoop gevonden';
+
+  @override
+  String get monetizationRestorePurchasesAction => 'Aankopen herstellen';
+
+  @override
+  String get monetizationRestoreSuccessToast => 'Aankoop hersteld';
+
+  @override
+  String get monetizationSectionTitle => 'Premium';
+
+  @override
+  String get monetizationStatusFree => 'Gratis';
+
+  @override
+  String get monetizationStatusLabel => 'Status';
+
+  @override
+  String get monetizationStatusUnlocked => 'Ontgrendeld';
+
+  @override
+  String get monetizationUnlockNudgeBody =>
+      'Ontgrendel alles met een eenmalige aankoop.';
+
+  @override
+  String get monetizationUnlockNudgeCta => 'Ontgrendelen';
+
+  @override
+  String get monetizationUnlockNudgeDismiss => 'Niet nu';
+
+  @override
+  String get monetizationUnlockNudgeTitle => 'Beviel het je?';
+
+  @override
   String get viewerCloseTooltip => 'Sluiten';
 
   @override

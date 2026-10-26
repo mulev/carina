@@ -315,6 +315,68 @@ class CarinaLocalizationsHe extends CarinaLocalizations {
   String get commonUnknown => 'לא ידוע';
 
   @override
+  String get monetizationPaywallError => 'משהו השתבש. אנא נסה שוב.';
+
+  @override
+  String get monetizationPaywallPurchaseButton => 'פתחו';
+
+  @override
+  String get monetizationPaywallRestoreButton => 'שחזור רכישה';
+
+  @override
+  String get monetizationPaywallRestoredOnPurchaseToast =>
+      'ברוכים השבים. הכול פתוח שוב.';
+
+  @override
+  String get monetizationPaywallStoreRetry => 'לנסות שוב';
+
+  @override
+  String get monetizationPaywallStoreUnavailable =>
+      'לא ניתן לטעון את אפשרויות הרכישה. אנא נסה שוב.';
+
+  @override
+  String get monetizationPaywallSubscribeButton => 'רכישת מנוי';
+
+  @override
+  String get monetizationPaywallSubtitle => 'רכישה אחת, שלכם לתמיד';
+
+  @override
+  String get monetizationPaywallTitle => 'פתחו הכול';
+
+  @override
+  String get monetizationRestoreNotFoundToast => 'לא נמצאה רכישה';
+
+  @override
+  String get monetizationRestorePurchasesAction => 'שחזר רכישות';
+
+  @override
+  String get monetizationRestoreSuccessToast => 'הרכישה שוחזרה';
+
+  @override
+  String get monetizationSectionTitle => 'פרימיום';
+
+  @override
+  String get monetizationStatusFree => 'חינמי';
+
+  @override
+  String get monetizationStatusLabel => 'סטטוס';
+
+  @override
+  String get monetizationStatusUnlocked => 'פתוח';
+
+  @override
+  String get monetizationUnlockNudgeBody => 'פתחו הכול ברכישה חד-פעמית.';
+
+  @override
+  String get monetizationUnlockNudgeCta => 'פתחו';
+
+  @override
+  String get monetizationUnlockNudgeDismiss => 'לא עכשיו';
+
+  @override
+  String get monetizationUnlockNudgeTitle => 'נהנית?';
+
+  @override
   String get viewerCloseTooltip => 'סגור';
 
   @override

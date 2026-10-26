@@ -314,6 +314,70 @@ class CarinaLocalizationsEu extends CarinaLocalizations {
   String get commonUnknown => 'Ezezaguna';
 
   @override
+  String get monetizationPaywallError =>
+      'Zerbait oker joan da. Mesedez saiatu berriro.';
+
+  @override
+  String get monetizationPaywallPurchaseButton => 'Desblokeatu';
+
+  @override
+  String get monetizationPaywallRestoreButton => 'Berrezarri erosketa';
+
+  @override
+  String get monetizationPaywallRestoredOnPurchaseToast =>
+      'Ongi etorri berriro. Dena desblokeatuta dago berriz.';
+
+  @override
+  String get monetizationPaywallStoreRetry => 'Saiatu berriro';
+
+  @override
+  String get monetizationPaywallStoreUnavailable =>
+      'Ezin izan dira erosketa-aukerak kargatu. Saiatu berriro.';
+
+  @override
+  String get monetizationPaywallSubscribeButton => 'Harpidetu';
+
+  @override
+  String get monetizationPaywallSubtitle => 'Erosketa bakarra, betiko zurea';
+
+  @override
+  String get monetizationPaywallTitle => 'Desblokeatu dena';
+
+  @override
+  String get monetizationRestoreNotFoundToast => 'Ez da erosketarik aurkitu';
+
+  @override
+  String get monetizationRestorePurchasesAction => 'Berreskuratu erosketak';
+
+  @override
+  String get monetizationRestoreSuccessToast => 'Erosketa berreskuratua';
+
+  @override
+  String get monetizationSectionTitle => 'Premium';
+
+  @override
+  String get monetizationStatusFree => 'Doan';
+
+  @override
+  String get monetizationStatusLabel => 'Egoera';
+
+  @override
+  String get monetizationStatusUnlocked => 'Desblokeatua';
+
+  @override
+  String get monetizationUnlockNudgeBody =>
+      'Desblokeatu dena erosketa bakar batekin.';
+
+  @override
+  String get monetizationUnlockNudgeCta => 'Desblokeatu';
+
+  @override
+  String get monetizationUnlockNudgeDismiss => 'Orain ez';
+
+  @override
+  String get monetizationUnlockNudgeTitle => 'Gustatu al zaizu?';
+
+  @override
   String get viewerCloseTooltip => 'Itxi';
 
   @override

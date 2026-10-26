@@ -314,6 +314,70 @@ class CarinaLocalizationsHu extends CarinaLocalizations {
   String get commonUnknown => 'Ismeretlen';
 
   @override
+  String get monetizationPaywallError =>
+      'Valami hiba történt. Kérjük, próbáld újra.';
+
+  @override
+  String get monetizationPaywallPurchaseButton => 'Feloldás';
+
+  @override
+  String get monetizationPaywallRestoreButton => 'Vásárlás visszaállítása';
+
+  @override
+  String get monetizationPaywallRestoredOnPurchaseToast =>
+      'Üdv újra. Minden ismét fel van oldva.';
+
+  @override
+  String get monetizationPaywallStoreRetry => 'Újra';
+
+  @override
+  String get monetizationPaywallStoreUnavailable =>
+      'A vásárlási lehetőségek nem tölthetők be. Kérjük, próbálja újra.';
+
+  @override
+  String get monetizationPaywallSubscribeButton => 'Előfizetés';
+
+  @override
+  String get monetizationPaywallSubtitle => 'Egyszeri vásárlás, örökre a tiéd';
+
+  @override
+  String get monetizationPaywallTitle => 'Oldj fel mindent';
+
+  @override
+  String get monetizationRestoreNotFoundToast => 'Nem található vásárlás';
+
+  @override
+  String get monetizationRestorePurchasesAction => 'Vásárlások visszaállítása';
+
+  @override
+  String get monetizationRestoreSuccessToast => 'Vásárlás visszaállítva';
+
+  @override
+  String get monetizationSectionTitle => 'Prémium';
+
+  @override
+  String get monetizationStatusFree => 'Ingyenes';
+
+  @override
+  String get monetizationStatusLabel => 'Állapot';
+
+  @override
+  String get monetizationStatusUnlocked => 'Feloldva';
+
+  @override
+  String get monetizationUnlockNudgeBody =>
+      'Oldj fel mindent egyetlen vásárlással.';
+
+  @override
+  String get monetizationUnlockNudgeCta => 'Feloldás';
+
+  @override
+  String get monetizationUnlockNudgeDismiss => 'Most nem';
+
+  @override
+  String get monetizationUnlockNudgeTitle => 'Tetszett?';
+
+  @override
   String get viewerCloseTooltip => 'Bezárás';
 
   @override

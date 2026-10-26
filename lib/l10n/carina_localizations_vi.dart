@@ -310,6 +310,68 @@ class CarinaLocalizationsVi extends CarinaLocalizations {
   String get commonUnknown => 'Không rõ';
 
   @override
+  String get monetizationPaywallError => 'Đã xảy ra lỗi. Vui lòng thử lại.';
+
+  @override
+  String get monetizationPaywallPurchaseButton => 'Mở khóa';
+
+  @override
+  String get monetizationPaywallRestoreButton => 'Khôi phục giao dịch mua';
+
+  @override
+  String get monetizationPaywallRestoredOnPurchaseToast =>
+      'Chào mừng trở lại. Mọi thứ đã được mở khóa lại.';
+
+  @override
+  String get monetizationPaywallStoreRetry => 'Thử lại';
+
+  @override
+  String get monetizationPaywallStoreUnavailable =>
+      'Không thể tải tùy chọn mua hàng. Vui lòng thử lại.';
+
+  @override
+  String get monetizationPaywallSubscribeButton => 'Đăng ký';
+
+  @override
+  String get monetizationPaywallSubtitle => 'Mua một lần, của bạn mãi mãi';
+
+  @override
+  String get monetizationPaywallTitle => 'Mở khóa mọi thứ';
+
+  @override
+  String get monetizationRestoreNotFoundToast => 'Không tìm thấy giao dịch';
+
+  @override
+  String get monetizationRestorePurchasesAction => 'Khôi phục giao dịch';
+
+  @override
+  String get monetizationRestoreSuccessToast => 'Đã khôi phục giao dịch';
+
+  @override
+  String get monetizationSectionTitle => 'Cao cấp';
+
+  @override
+  String get monetizationStatusFree => 'Miễn phí';
+
+  @override
+  String get monetizationStatusLabel => 'Trạng thái';
+
+  @override
+  String get monetizationStatusUnlocked => 'Đã mở khóa';
+
+  @override
+  String get monetizationUnlockNudgeBody => 'Mở khóa mọi thứ với một lần mua.';
+
+  @override
+  String get monetizationUnlockNudgeCta => 'Mở khóa';
+
+  @override
+  String get monetizationUnlockNudgeDismiss => 'Không phải bây giờ';
+
+  @override
+  String get monetizationUnlockNudgeTitle => 'Bạn có thích không?';
+
+  @override
   String get viewerCloseTooltip => 'Đóng';
 
   @override

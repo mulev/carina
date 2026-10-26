@@ -314,6 +314,70 @@ class CarinaLocalizationsLb extends CarinaLocalizations {
   String get commonUnknown => 'Onbekannt';
 
   @override
+  String get monetizationPaywallError =>
+      'Eppes ass schief gaangen. Wann ech glift nees probéieren.';
+
+  @override
+  String get monetizationPaywallPurchaseButton => 'Fräischalten';
+
+  @override
+  String get monetizationPaywallRestoreButton => 'Kaf widderherstellen';
+
+  @override
+  String get monetizationPaywallRestoredOnPurchaseToast =>
+      'Wëllkomm zréck. Alles ass erëm fräigeschalt.';
+
+  @override
+  String get monetizationPaywallStoreRetry => 'Nach eng Kéier probéieren';
+
+  @override
+  String get monetizationPaywallStoreUnavailable =>
+      'Kafoptiounen konnten net gelueden ginn. Probéiert w.e.g. nach eng Kéier.';
+
+  @override
+  String get monetizationPaywallSubscribeButton => 'Abonnéieren';
+
+  @override
+  String get monetizationPaywallSubtitle => 'Eemol kafen, fir ëmmer ären';
+
+  @override
+  String get monetizationPaywallTitle => 'Alles fräischalten';
+
+  @override
+  String get monetizationRestoreNotFoundToast => 'Kee Kaf fonnt';
+
+  @override
+  String get monetizationRestorePurchasesAction => 'Käschen erëmstellen';
+
+  @override
+  String get monetizationRestoreSuccessToast => 'Kaf erëmgestallt';
+
+  @override
+  String get monetizationSectionTitle => 'Premium';
+
+  @override
+  String get monetizationStatusFree => 'Gratis';
+
+  @override
+  String get monetizationStatusLabel => 'Status';
+
+  @override
+  String get monetizationStatusUnlocked => 'Fräigeschalt';
+
+  @override
+  String get monetizationUnlockNudgeBody =>
+      'Schalt alles mat engem eemolege Kaf fräi.';
+
+  @override
+  String get monetizationUnlockNudgeCta => 'Fräischalten';
+
+  @override
+  String get monetizationUnlockNudgeDismiss => 'Net elo';
+
+  @override
+  String get monetizationUnlockNudgeTitle => 'Huet et Iech gefalen?';
+
+  @override
   String get viewerCloseTooltip => 'Zoumaachen';
 
   @override

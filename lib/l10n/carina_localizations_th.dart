@@ -310,6 +310,69 @@ class CarinaLocalizationsTh extends CarinaLocalizations {
   String get commonUnknown => 'ไม่ทราบ';
 
   @override
+  String get monetizationPaywallError => 'เกิดข้อผิดพลาด โปรดลองใหม่อีกครั้ง';
+
+  @override
+  String get monetizationPaywallPurchaseButton => 'ปลดล็อก';
+
+  @override
+  String get monetizationPaywallRestoreButton => 'กู้คืนการซื้อ';
+
+  @override
+  String get monetizationPaywallRestoredOnPurchaseToast =>
+      'ยินดีต้อนรับกลับมา ทุกอย่างปลดล็อกอีกครั้งแล้ว';
+
+  @override
+  String get monetizationPaywallStoreRetry => 'ลองอีกครั้ง';
+
+  @override
+  String get monetizationPaywallStoreUnavailable =>
+      'ไม่สามารถโหลดตัวเลือกการซื้อได้ กรุณาลองอีกครั้ง';
+
+  @override
+  String get monetizationPaywallSubscribeButton => 'สมัครสมาชิก';
+
+  @override
+  String get monetizationPaywallSubtitle => 'ซื้อครั้งเดียว เป็นของคุณตลอดไป';
+
+  @override
+  String get monetizationPaywallTitle => 'ปลดล็อกทุกอย่าง';
+
+  @override
+  String get monetizationRestoreNotFoundToast => 'ไม่พบการซื้อ';
+
+  @override
+  String get monetizationRestorePurchasesAction => 'กู้คืนการซื้อ';
+
+  @override
+  String get monetizationRestoreSuccessToast => 'กู้คืนการซื้อสำเร็จ';
+
+  @override
+  String get monetizationSectionTitle => 'พรีเมียม';
+
+  @override
+  String get monetizationStatusFree => 'ฟรี';
+
+  @override
+  String get monetizationStatusLabel => 'สถานะ';
+
+  @override
+  String get monetizationStatusUnlocked => 'ปลดล็อกแล้ว';
+
+  @override
+  String get monetizationUnlockNudgeBody =>
+      'ปลดล็อกทุกอย่างด้วยการซื้อครั้งเดียว';
+
+  @override
+  String get monetizationUnlockNudgeCta => 'ปลดล็อก';
+
+  @override
+  String get monetizationUnlockNudgeDismiss => 'ไม่ใช่ตอนนี้';
+
+  @override
+  String get monetizationUnlockNudgeTitle => 'ชอบไหม?';
+
+  @override
   String get viewerCloseTooltip => 'ปิด';
 
   @override

@@ -313,6 +313,70 @@ class CarinaLocalizationsEn extends CarinaLocalizations {
   String get commonUnknown => 'Unknown';
 
   @override
+  String get monetizationPaywallError =>
+      'Something went wrong. Please try again.';
+
+  @override
+  String get monetizationPaywallPurchaseButton => 'Unlock';
+
+  @override
+  String get monetizationPaywallRestoreButton => 'Restore purchase';
+
+  @override
+  String get monetizationPaywallRestoredOnPurchaseToast =>
+      'Welcome back. Everything is unlocked again.';
+
+  @override
+  String get monetizationPaywallStoreRetry => 'Try again';
+
+  @override
+  String get monetizationPaywallStoreUnavailable =>
+      'Unable to load purchase options. Please try again.';
+
+  @override
+  String get monetizationPaywallSubscribeButton => 'Subscribe';
+
+  @override
+  String get monetizationPaywallSubtitle => 'One purchase, yours for good';
+
+  @override
+  String get monetizationPaywallTitle => 'Unlock everything';
+
+  @override
+  String get monetizationRestoreNotFoundToast => 'No purchase found';
+
+  @override
+  String get monetizationRestorePurchasesAction => 'Restore purchases';
+
+  @override
+  String get monetizationRestoreSuccessToast => 'Purchase restored';
+
+  @override
+  String get monetizationSectionTitle => 'Premium';
+
+  @override
+  String get monetizationStatusFree => 'Free';
+
+  @override
+  String get monetizationStatusLabel => 'Status';
+
+  @override
+  String get monetizationStatusUnlocked => 'Unlocked';
+
+  @override
+  String get monetizationUnlockNudgeBody =>
+      'Unlock everything with a one-time purchase.';
+
+  @override
+  String get monetizationUnlockNudgeCta => 'Unlock';
+
+  @override
+  String get monetizationUnlockNudgeDismiss => 'Not now';
+
+  @override
+  String get monetizationUnlockNudgeTitle => 'Enjoyed that?';
+
+  @override
   String get viewerCloseTooltip => 'Close';
 
   @override

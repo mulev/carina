@@ -313,6 +313,70 @@ class CarinaLocalizationsHi extends CarinaLocalizations {
   String get commonUnknown => 'अज्ञात';
 
   @override
+  String get monetizationPaywallError =>
+      'कुछ गलत हो गया। कृपया फिर से प्रयास करें।';
+
+  @override
+  String get monetizationPaywallPurchaseButton => 'अनलॉक करें';
+
+  @override
+  String get monetizationPaywallRestoreButton => 'खरीद पुनर्स्थापित करें';
+
+  @override
+  String get monetizationPaywallRestoredOnPurchaseToast =>
+      'वापसी पर स्वागत है। सब कुछ फिर से अनलॉक है।';
+
+  @override
+  String get monetizationPaywallStoreRetry => 'फिर कोशिश करें';
+
+  @override
+  String get monetizationPaywallStoreUnavailable =>
+      'खरीदारी विकल्प लोड नहीं हो सके। कृपया पुनः प्रयास करें।';
+
+  @override
+  String get monetizationPaywallSubscribeButton => 'सदस्यता लें';
+
+  @override
+  String get monetizationPaywallSubtitle => 'एक बार की खरीद, हमेशा के लिए आपकी';
+
+  @override
+  String get monetizationPaywallTitle => 'सब कुछ अनलॉक करें';
+
+  @override
+  String get monetizationRestoreNotFoundToast => 'कोई खरीदारी नहीं मिली';
+
+  @override
+  String get monetizationRestorePurchasesAction => 'खरीदारी पुनर्स्थापित करें';
+
+  @override
+  String get monetizationRestoreSuccessToast => 'खरीदारी पुनर्स्थापित हुई';
+
+  @override
+  String get monetizationSectionTitle => 'प्रीमियम';
+
+  @override
+  String get monetizationStatusFree => 'निःशुल्क';
+
+  @override
+  String get monetizationStatusLabel => 'स्थिति';
+
+  @override
+  String get monetizationStatusUnlocked => 'अनलॉक';
+
+  @override
+  String get monetizationUnlockNudgeBody =>
+      'एकबारगी खरीद के साथ सब कुछ अनलॉक करें।';
+
+  @override
+  String get monetizationUnlockNudgeCta => 'अनलॉक करें';
+
+  @override
+  String get monetizationUnlockNudgeDismiss => 'अभी नहीं';
+
+  @override
+  String get monetizationUnlockNudgeTitle => 'पसंद आया?';
+
+  @override
   String get viewerCloseTooltip => 'बंद करें';
 
   @override

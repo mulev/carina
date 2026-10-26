@@ -313,6 +313,69 @@ class CarinaLocalizationsEt extends CarinaLocalizations {
   String get commonUnknown => 'Tundmatu';
 
   @override
+  String get monetizationPaywallError =>
+      'Midagi läks valesti. Palun proovige uuesti.';
+
+  @override
+  String get monetizationPaywallPurchaseButton => 'Ava';
+
+  @override
+  String get monetizationPaywallRestoreButton => 'Taasta ost';
+
+  @override
+  String get monetizationPaywallRestoredOnPurchaseToast =>
+      'Tere tulemast tagasi. Kõik on taas avatud.';
+
+  @override
+  String get monetizationPaywallStoreRetry => 'Proovi uuesti';
+
+  @override
+  String get monetizationPaywallStoreUnavailable =>
+      'Ostuvõimalusi ei õnnestunud laadida. Palun proovi uuesti.';
+
+  @override
+  String get monetizationPaywallSubscribeButton => 'Telli';
+
+  @override
+  String get monetizationPaywallSubtitle => 'Üks ost, sinu omaks jäädavalt';
+
+  @override
+  String get monetizationPaywallTitle => 'Ava kõik';
+
+  @override
+  String get monetizationRestoreNotFoundToast => 'Ostu ei leitud';
+
+  @override
+  String get monetizationRestorePurchasesAction => 'Taasta ostud';
+
+  @override
+  String get monetizationRestoreSuccessToast => 'Ost taastatud';
+
+  @override
+  String get monetizationSectionTitle => 'Premium';
+
+  @override
+  String get monetizationStatusFree => 'Tasuta';
+
+  @override
+  String get monetizationStatusLabel => 'Olek';
+
+  @override
+  String get monetizationStatusUnlocked => 'Avatud';
+
+  @override
+  String get monetizationUnlockNudgeBody => 'Ava kõik ühekordse ostuga.';
+
+  @override
+  String get monetizationUnlockNudgeCta => 'Ava';
+
+  @override
+  String get monetizationUnlockNudgeDismiss => 'Mitte praegu';
+
+  @override
+  String get monetizationUnlockNudgeTitle => 'Meeldis?';
+
+  @override
   String get viewerCloseTooltip => 'Sulge';
 
   @override

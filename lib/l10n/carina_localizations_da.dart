@@ -313,6 +313,68 @@ class CarinaLocalizationsDa extends CarinaLocalizations {
   String get commonUnknown => 'Ukendt';
 
   @override
+  String get monetizationPaywallError => 'Noget gik galt. Prøv venligst igen.';
+
+  @override
+  String get monetizationPaywallPurchaseButton => 'Lås op';
+
+  @override
+  String get monetizationPaywallRestoreButton => 'Gendan køb';
+
+  @override
+  String get monetizationPaywallRestoredOnPurchaseToast =>
+      'Velkommen tilbage. Alt er låst op igen.';
+
+  @override
+  String get monetizationPaywallStoreRetry => 'Prøv igen';
+
+  @override
+  String get monetizationPaywallStoreUnavailable =>
+      'Indstillingerne til køb kunne ikke indlæses. Prøv venligst igen.';
+
+  @override
+  String get monetizationPaywallSubscribeButton => 'Abonner';
+
+  @override
+  String get monetizationPaywallSubtitle => 'Ét køb, dit for altid';
+
+  @override
+  String get monetizationPaywallTitle => 'Lås alt op';
+
+  @override
+  String get monetizationRestoreNotFoundToast => 'Intet køb fundet';
+
+  @override
+  String get monetizationRestorePurchasesAction => 'Gendan køb';
+
+  @override
+  String get monetizationRestoreSuccessToast => 'Køb gendannet';
+
+  @override
+  String get monetizationSectionTitle => 'Premium';
+
+  @override
+  String get monetizationStatusFree => 'Gratis';
+
+  @override
+  String get monetizationStatusLabel => 'Status';
+
+  @override
+  String get monetizationStatusUnlocked => 'Låst op';
+
+  @override
+  String get monetizationUnlockNudgeBody => 'Lås alt op med et engangskøb.';
+
+  @override
+  String get monetizationUnlockNudgeCta => 'Lås op';
+
+  @override
+  String get monetizationUnlockNudgeDismiss => 'Ikke nu';
+
+  @override
+  String get monetizationUnlockNudgeTitle => 'Kunne du lide den?';
+
+  @override
   String get viewerCloseTooltip => 'Luk';
 
   @override

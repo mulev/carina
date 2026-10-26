@@ -312,6 +312,70 @@ class CarinaLocalizationsId extends CarinaLocalizations {
   String get commonUnknown => 'Tidak diketahui';
 
   @override
+  String get monetizationPaywallError => 'Ada yang salah. Silakan coba lagi.';
+
+  @override
+  String get monetizationPaywallPurchaseButton => 'Buka kunci';
+
+  @override
+  String get monetizationPaywallRestoreButton => 'Pulihkan pembelian';
+
+  @override
+  String get monetizationPaywallRestoredOnPurchaseToast =>
+      'Selamat datang kembali. Semua terbuka lagi.';
+
+  @override
+  String get monetizationPaywallStoreRetry => 'Coba lagi';
+
+  @override
+  String get monetizationPaywallStoreUnavailable =>
+      'Opsi pembelian tidak dapat dimuat. Silakan coba lagi.';
+
+  @override
+  String get monetizationPaywallSubscribeButton => 'Berlangganan';
+
+  @override
+  String get monetizationPaywallSubtitle => 'Sekali beli, milikmu selamanya';
+
+  @override
+  String get monetizationPaywallTitle => 'Buka semua';
+
+  @override
+  String get monetizationRestoreNotFoundToast =>
+      'Tidak ada pembelian ditemukan';
+
+  @override
+  String get monetizationRestorePurchasesAction => 'Pulihkan pembelian';
+
+  @override
+  String get monetizationRestoreSuccessToast => 'Pembelian dipulihkan';
+
+  @override
+  String get monetizationSectionTitle => 'Premium';
+
+  @override
+  String get monetizationStatusFree => 'Gratis';
+
+  @override
+  String get monetizationStatusLabel => 'Status';
+
+  @override
+  String get monetizationStatusUnlocked => 'Terbuka';
+
+  @override
+  String get monetizationUnlockNudgeBody =>
+      'Buka semua dengan pembelian sekali waktu.';
+
+  @override
+  String get monetizationUnlockNudgeCta => 'Buka kunci';
+
+  @override
+  String get monetizationUnlockNudgeDismiss => 'Bukan sekarang';
+
+  @override
+  String get monetizationUnlockNudgeTitle => 'Menikmatinya?';
+
+  @override
   String get viewerCloseTooltip => 'Tutup';
 
   @override

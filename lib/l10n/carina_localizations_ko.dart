@@ -306,6 +306,68 @@ class CarinaLocalizationsKo extends CarinaLocalizations {
   String get commonUnknown => '알 수 없음';
 
   @override
+  String get monetizationPaywallError => '문제가 발생했습니다. 다시 시도해 주세요.';
+
+  @override
+  String get monetizationPaywallPurchaseButton => '잠금 해제';
+
+  @override
+  String get monetizationPaywallRestoreButton => '구매 복원';
+
+  @override
+  String get monetizationPaywallRestoredOnPurchaseToast =>
+      '다시 오신 것을 환영해요. 모두 다시 잠금 해제되었어요.';
+
+  @override
+  String get monetizationPaywallStoreRetry => '다시 시도';
+
+  @override
+  String get monetizationPaywallStoreUnavailable =>
+      '구매 옵션을 불러올 수 없습니다. 다시 시도해 주세요.';
+
+  @override
+  String get monetizationPaywallSubscribeButton => '구독하기';
+
+  @override
+  String get monetizationPaywallSubtitle => '한 번 구매로 영원히 내 것';
+
+  @override
+  String get monetizationPaywallTitle => '모두 잠금 해제';
+
+  @override
+  String get monetizationRestoreNotFoundToast => '구매 내역 없음';
+
+  @override
+  String get monetizationRestorePurchasesAction => '구매 복원';
+
+  @override
+  String get monetizationRestoreSuccessToast => '구매가 복원되었습니다';
+
+  @override
+  String get monetizationSectionTitle => '프리미엄';
+
+  @override
+  String get monetizationStatusFree => '무료';
+
+  @override
+  String get monetizationStatusLabel => '상태';
+
+  @override
+  String get monetizationStatusUnlocked => '잠금 해제됨';
+
+  @override
+  String get monetizationUnlockNudgeBody => '일회성 구매로 모두 잠금 해제하세요.';
+
+  @override
+  String get monetizationUnlockNudgeCta => '잠금 해제';
+
+  @override
+  String get monetizationUnlockNudgeDismiss => '나중에';
+
+  @override
+  String get monetizationUnlockNudgeTitle => '즐거우셨나요?';
+
+  @override
   String get viewerCloseTooltip => '닫기';
 
   @override

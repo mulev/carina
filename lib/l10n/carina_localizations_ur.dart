@@ -314,6 +314,71 @@ class CarinaLocalizationsUr extends CarinaLocalizations {
   String get commonUnknown => 'نامعلوم';
 
   @override
+  String get monetizationPaywallError =>
+      'کچھ غلط ہو گیا۔ براہ کرم دوبارہ کوشش کریں۔';
+
+  @override
+  String get monetizationPaywallPurchaseButton => 'کھولیں';
+
+  @override
+  String get monetizationPaywallRestoreButton => 'خریداری بحال کریں';
+
+  @override
+  String get monetizationPaywallRestoredOnPurchaseToast =>
+      'واپسی مبارک۔ سب کچھ دوبارہ کھل گیا ہے۔';
+
+  @override
+  String get monetizationPaywallStoreRetry => 'دوبارہ کوشش کریں';
+
+  @override
+  String get monetizationPaywallStoreUnavailable =>
+      'خریداری کے اختیارات لوڈ نہیں ہو سکے۔ براہ کرم دوبارہ کوشش کریں۔';
+
+  @override
+  String get monetizationPaywallSubscribeButton => 'رکنیت لیں';
+
+  @override
+  String get monetizationPaywallSubtitle =>
+      'ایک بار کی خریداری، ہمیشہ کے لیے آپ کی';
+
+  @override
+  String get monetizationPaywallTitle => 'سب کچھ کھولیں';
+
+  @override
+  String get monetizationRestoreNotFoundToast => 'کوئی خریداری نہیں ملی';
+
+  @override
+  String get monetizationRestorePurchasesAction => 'خریداری بحال کریں';
+
+  @override
+  String get monetizationRestoreSuccessToast => 'خریداری بحال ہوگئی';
+
+  @override
+  String get monetizationSectionTitle => 'پریمیم';
+
+  @override
+  String get monetizationStatusFree => 'مفت';
+
+  @override
+  String get monetizationStatusLabel => 'حیثیت';
+
+  @override
+  String get monetizationStatusUnlocked => 'غیر مقفل';
+
+  @override
+  String get monetizationUnlockNudgeBody =>
+      'ایک بار کی خریداری سے سب کچھ کھولیں۔';
+
+  @override
+  String get monetizationUnlockNudgeCta => 'کھولیں';
+
+  @override
+  String get monetizationUnlockNudgeDismiss => 'ابھی نہیں';
+
+  @override
+  String get monetizationUnlockNudgeTitle => 'پسند آیا؟';
+
+  @override
   String get viewerCloseTooltip => 'بند کریں';
 
   @override

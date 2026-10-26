@@ -321,6 +321,68 @@ class CarinaLocalizationsAr extends CarinaLocalizations {
   String get commonUnknown => 'غير معروف';
 
   @override
+  String get monetizationPaywallError => 'حدث خطأ ما. يرجى المحاولة مجددًا.';
+
+  @override
+  String get monetizationPaywallPurchaseButton => 'افتح';
+
+  @override
+  String get monetizationPaywallRestoreButton => 'استعادة الشراء';
+
+  @override
+  String get monetizationPaywallRestoredOnPurchaseToast =>
+      'مرحبًا بعودتك. كل شيء مفتوح من جديد.';
+
+  @override
+  String get monetizationPaywallStoreRetry => 'أعد المحاولة';
+
+  @override
+  String get monetizationPaywallStoreUnavailable =>
+      'تعذّر تحميل خيارات الشراء. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get monetizationPaywallSubscribeButton => 'اشترك';
+
+  @override
+  String get monetizationPaywallSubtitle => 'عملية شراء واحدة، ملكك للأبد';
+
+  @override
+  String get monetizationPaywallTitle => 'افتح كل شيء';
+
+  @override
+  String get monetizationRestoreNotFoundToast => 'لم يُعثر على مشتريات';
+
+  @override
+  String get monetizationRestorePurchasesAction => 'استعادة المشتريات';
+
+  @override
+  String get monetizationRestoreSuccessToast => 'تمت استعادة الشراء';
+
+  @override
+  String get monetizationSectionTitle => 'بريميوم';
+
+  @override
+  String get monetizationStatusFree => 'مجاني';
+
+  @override
+  String get monetizationStatusLabel => 'الحالة';
+
+  @override
+  String get monetizationStatusUnlocked => 'مفتوح';
+
+  @override
+  String get monetizationUnlockNudgeBody => 'افتح كل شيء بعملية شراء واحدة.';
+
+  @override
+  String get monetizationUnlockNudgeCta => 'افتح';
+
+  @override
+  String get monetizationUnlockNudgeDismiss => 'ليس الآن';
+
+  @override
+  String get monetizationUnlockNudgeTitle => 'هل أعجبك؟';
+
+  @override
   String get viewerCloseTooltip => 'إغلاق';
 
   @override

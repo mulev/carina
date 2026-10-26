@@ -314,6 +314,70 @@ class CarinaLocalizationsFr extends CarinaLocalizations {
   String get commonUnknown => 'Inconnu';
 
   @override
+  String get monetizationPaywallError =>
+      'Une erreur s\'est produite. Veuillez réessayer.';
+
+  @override
+  String get monetizationPaywallPurchaseButton => 'Débloquer';
+
+  @override
+  String get monetizationPaywallRestoreButton => 'Restaurer l\'achat';
+
+  @override
+  String get monetizationPaywallRestoredOnPurchaseToast =>
+      'Bon retour. Tout est de nouveau débloqué.';
+
+  @override
+  String get monetizationPaywallStoreRetry => 'Réessayer';
+
+  @override
+  String get monetizationPaywallStoreUnavailable =>
+      'Impossible de charger les options d\'achat. Veuillez réessayer.';
+
+  @override
+  String get monetizationPaywallSubscribeButton => 'S\'abonner';
+
+  @override
+  String get monetizationPaywallSubtitle => 'Un achat, à vous pour toujours';
+
+  @override
+  String get monetizationPaywallTitle => 'Tout débloquer';
+
+  @override
+  String get monetizationRestoreNotFoundToast => 'Aucun achat trouvé';
+
+  @override
+  String get monetizationRestorePurchasesAction => 'Restaurer les achats';
+
+  @override
+  String get monetizationRestoreSuccessToast => 'Achat restauré';
+
+  @override
+  String get monetizationSectionTitle => 'Premium';
+
+  @override
+  String get monetizationStatusFree => 'Gratuit';
+
+  @override
+  String get monetizationStatusLabel => 'Statut';
+
+  @override
+  String get monetizationStatusUnlocked => 'Déverrouillé';
+
+  @override
+  String get monetizationUnlockNudgeBody =>
+      'Débloquez tout avec un achat unique.';
+
+  @override
+  String get monetizationUnlockNudgeCta => 'Débloquer';
+
+  @override
+  String get monetizationUnlockNudgeDismiss => 'Pas maintenant';
+
+  @override
+  String get monetizationUnlockNudgeTitle => 'Tu as aimé ?';
+
+  @override
   String get viewerCloseTooltip => 'Fermer';
 
   @override

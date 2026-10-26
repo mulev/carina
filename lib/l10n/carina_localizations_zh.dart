@@ -302,6 +302,66 @@ class CarinaLocalizationsZh extends CarinaLocalizations {
   String get commonUnknown => '未知';
 
   @override
+  String get monetizationPaywallError => '出现了问题，请重试。';
+
+  @override
+  String get monetizationPaywallPurchaseButton => '解锁';
+
+  @override
+  String get monetizationPaywallRestoreButton => '恢复购买';
+
+  @override
+  String get monetizationPaywallRestoredOnPurchaseToast => '欢迎回来。全部内容已重新解锁。';
+
+  @override
+  String get monetizationPaywallStoreRetry => '重试';
+
+  @override
+  String get monetizationPaywallStoreUnavailable => '无法加载购买选项。请重试。';
+
+  @override
+  String get monetizationPaywallSubscribeButton => '订阅';
+
+  @override
+  String get monetizationPaywallSubtitle => '一次购买，永久拥有';
+
+  @override
+  String get monetizationPaywallTitle => '解锁全部';
+
+  @override
+  String get monetizationRestoreNotFoundToast => '未找到购买记录';
+
+  @override
+  String get monetizationRestorePurchasesAction => '恢复购买';
+
+  @override
+  String get monetizationRestoreSuccessToast => '购买已恢复';
+
+  @override
+  String get monetizationSectionTitle => '高级版';
+
+  @override
+  String get monetizationStatusFree => '免费';
+
+  @override
+  String get monetizationStatusLabel => '状态';
+
+  @override
+  String get monetizationStatusUnlocked => '已解锁';
+
+  @override
+  String get monetizationUnlockNudgeBody => '一次购买即可解锁全部。';
+
+  @override
+  String get monetizationUnlockNudgeCta => '解锁';
+
+  @override
+  String get monetizationUnlockNudgeDismiss => '暂不';
+
+  @override
+  String get monetizationUnlockNudgeTitle => '喜欢吗？';
+
+  @override
   String get viewerCloseTooltip => '关闭';
 
   @override
@@ -627,6 +687,66 @@ class CarinaLocalizationsZhTw extends CarinaLocalizationsZh {
 
   @override
   String get commonUnknown => '未知';
+
+  @override
+  String get monetizationPaywallError => '發生了問題，請重試。';
+
+  @override
+  String get monetizationPaywallPurchaseButton => '解鎖';
+
+  @override
+  String get monetizationPaywallRestoreButton => '恢復購買';
+
+  @override
+  String get monetizationPaywallRestoredOnPurchaseToast => '歡迎回來。所有內容已重新解鎖。';
+
+  @override
+  String get monetizationPaywallStoreRetry => '重試';
+
+  @override
+  String get monetizationPaywallStoreUnavailable => '無法載入購買選項。請重試。';
+
+  @override
+  String get monetizationPaywallSubscribeButton => '訂閱';
+
+  @override
+  String get monetizationPaywallSubtitle => '一次購買，永久擁有';
+
+  @override
+  String get monetizationPaywallTitle => '解鎖全部';
+
+  @override
+  String get monetizationRestoreNotFoundToast => '找不到購買記錄';
+
+  @override
+  String get monetizationRestorePurchasesAction => '恢復購買';
+
+  @override
+  String get monetizationRestoreSuccessToast => '購買已恢復';
+
+  @override
+  String get monetizationSectionTitle => '進階版';
+
+  @override
+  String get monetizationStatusFree => '免費';
+
+  @override
+  String get monetizationStatusLabel => '狀態';
+
+  @override
+  String get monetizationStatusUnlocked => '已解鎖';
+
+  @override
+  String get monetizationUnlockNudgeBody => '一次購買即可解鎖全部。';
+
+  @override
+  String get monetizationUnlockNudgeCta => '解鎖';
+
+  @override
+  String get monetizationUnlockNudgeDismiss => '暫不';
+
+  @override
+  String get monetizationUnlockNudgeTitle => '喜歡嗎？';
 
   @override
   String get viewerCloseTooltip => '關閉';

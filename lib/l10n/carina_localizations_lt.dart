@@ -316,6 +316,71 @@ class CarinaLocalizationsLt extends CarinaLocalizations {
   String get commonUnknown => 'Nežinoma';
 
   @override
+  String get monetizationPaywallError =>
+      'Kažkas nutiko. Prašome bandyti dar kartą.';
+
+  @override
+  String get monetizationPaywallPurchaseButton => 'Atrakinti';
+
+  @override
+  String get monetizationPaywallRestoreButton => 'Atkurti pirkinį';
+
+  @override
+  String get monetizationPaywallRestoredOnPurchaseToast =>
+      'Sveiki sugrįžę. Viskas vėl atrakinta.';
+
+  @override
+  String get monetizationPaywallStoreRetry => 'Bandyti dar kartą';
+
+  @override
+  String get monetizationPaywallStoreUnavailable =>
+      'Nepavyko įkelti pirkimo parinkčių. Bandykite dar kartą.';
+
+  @override
+  String get monetizationPaywallSubscribeButton => 'Prenumeruoti';
+
+  @override
+  String get monetizationPaywallSubtitle =>
+      'Vienas pirkimas – jūsų visam laikui';
+
+  @override
+  String get monetizationPaywallTitle => 'Atrakinkite viską';
+
+  @override
+  String get monetizationRestoreNotFoundToast => 'Pirkimas nerastas';
+
+  @override
+  String get monetizationRestorePurchasesAction => 'Atkurti pirkimus';
+
+  @override
+  String get monetizationRestoreSuccessToast => 'Pirkimas atkurtas';
+
+  @override
+  String get monetizationSectionTitle => 'Premium';
+
+  @override
+  String get monetizationStatusFree => 'Nemokama';
+
+  @override
+  String get monetizationStatusLabel => 'Būsena';
+
+  @override
+  String get monetizationStatusUnlocked => 'Atrakinta';
+
+  @override
+  String get monetizationUnlockNudgeBody =>
+      'Atrakinkite viską vienkartiniu pirkimu.';
+
+  @override
+  String get monetizationUnlockNudgeCta => 'Atrakinti';
+
+  @override
+  String get monetizationUnlockNudgeDismiss => 'Ne dabar';
+
+  @override
+  String get monetizationUnlockNudgeTitle => 'Patiko?';
+
+  @override
   String get viewerCloseTooltip => 'Uždaryti';
 
   @override

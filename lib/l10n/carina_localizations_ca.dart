@@ -315,6 +315,70 @@ class CarinaLocalizationsCa extends CarinaLocalizations {
   String get commonUnknown => 'Desconegut';
 
   @override
+  String get monetizationPaywallError =>
+      'Alguna cosa ha anat malament. Torna-ho a intentar.';
+
+  @override
+  String get monetizationPaywallPurchaseButton => 'Desbloqueja';
+
+  @override
+  String get monetizationPaywallRestoreButton => 'Restaurar compra';
+
+  @override
+  String get monetizationPaywallRestoredOnPurchaseToast =>
+      'Benvingut de nou. Tot torna a estar desbloquejat.';
+
+  @override
+  String get monetizationPaywallStoreRetry => 'Torna-ho a provar';
+
+  @override
+  String get monetizationPaywallStoreUnavailable =>
+      'No s\'han pogut carregar les opcions de compra. Torneu-ho a provar.';
+
+  @override
+  String get monetizationPaywallSubscribeButton => 'Subscriu-t\'hi';
+
+  @override
+  String get monetizationPaywallSubtitle => 'Una compra, teva per sempre';
+
+  @override
+  String get monetizationPaywallTitle => 'Desbloqueja-ho tot';
+
+  @override
+  String get monetizationRestoreNotFoundToast => 'No s\'ha trobat cap compra';
+
+  @override
+  String get monetizationRestorePurchasesAction => 'Restaura les compres';
+
+  @override
+  String get monetizationRestoreSuccessToast => 'Compra restaurada';
+
+  @override
+  String get monetizationSectionTitle => 'Premium';
+
+  @override
+  String get monetizationStatusFree => 'Gratuït';
+
+  @override
+  String get monetizationStatusLabel => 'Estat';
+
+  @override
+  String get monetizationStatusUnlocked => 'Desbloquejat';
+
+  @override
+  String get monetizationUnlockNudgeBody =>
+      'Desbloqueja-ho tot amb una compra única.';
+
+  @override
+  String get monetizationUnlockNudgeCta => 'Desbloqueja';
+
+  @override
+  String get monetizationUnlockNudgeDismiss => 'Ara no';
+
+  @override
+  String get monetizationUnlockNudgeTitle => 'T\'ha agradat?';
+
+  @override
   String get viewerCloseTooltip => 'Tanca';
 
   @override

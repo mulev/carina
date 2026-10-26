@@ -307,6 +307,68 @@ class CarinaLocalizationsJa extends CarinaLocalizations {
   String get commonUnknown => '不明';
 
   @override
+  String get monetizationPaywallError => '問題が発生しました。もう一度お試しください。';
+
+  @override
+  String get monetizationPaywallPurchaseButton => 'アンロック';
+
+  @override
+  String get monetizationPaywallRestoreButton => '購入を復元';
+
+  @override
+  String get monetizationPaywallRestoredOnPurchaseToast =>
+      'おかえりなさい。すべて再びアンロックされました。';
+
+  @override
+  String get monetizationPaywallStoreRetry => '再試行';
+
+  @override
+  String get monetizationPaywallStoreUnavailable =>
+      '購入オプションを読み込めませんでした。もう一度お試しください。';
+
+  @override
+  String get monetizationPaywallSubscribeButton => '登録する';
+
+  @override
+  String get monetizationPaywallSubtitle => '一度の購入で、ずっとあなたのもの';
+
+  @override
+  String get monetizationPaywallTitle => 'すべてをアンロック';
+
+  @override
+  String get monetizationRestoreNotFoundToast => '購入が見つかりません';
+
+  @override
+  String get monetizationRestorePurchasesAction => '購入を復元';
+
+  @override
+  String get monetizationRestoreSuccessToast => '購入が復元されました';
+
+  @override
+  String get monetizationSectionTitle => 'プレミアム';
+
+  @override
+  String get monetizationStatusFree => '無料';
+
+  @override
+  String get monetizationStatusLabel => 'ステータス';
+
+  @override
+  String get monetizationStatusUnlocked => 'ロック解除済み';
+
+  @override
+  String get monetizationUnlockNudgeBody => '一回限りの購入で、すべてをアンロックできます。';
+
+  @override
+  String get monetizationUnlockNudgeCta => 'アンロック';
+
+  @override
+  String get monetizationUnlockNudgeDismiss => '今は不要';
+
+  @override
+  String get monetizationUnlockNudgeTitle => '楽しめましたか？';
+
+  @override
   String get viewerCloseTooltip => '閉じる';
 
   @override

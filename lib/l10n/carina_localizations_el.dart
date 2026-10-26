@@ -314,6 +314,70 @@ class CarinaLocalizationsEl extends CarinaLocalizations {
   String get commonUnknown => 'Άγνωστο';
 
   @override
+  String get monetizationPaywallError =>
+      'Κάτι πήγε στραβά. Παρακαλώ δοκιμάστε ξανά.';
+
+  @override
+  String get monetizationPaywallPurchaseButton => 'Ξεκλείδωμα';
+
+  @override
+  String get monetizationPaywallRestoreButton => 'Επαναφορά αγοράς';
+
+  @override
+  String get monetizationPaywallRestoredOnPurchaseToast =>
+      'Καλώς ήρθες ξανά. Όλα ξεκλειδώθηκαν πάλι.';
+
+  @override
+  String get monetizationPaywallStoreRetry => 'Δοκιμάστε ξανά';
+
+  @override
+  String get monetizationPaywallStoreUnavailable =>
+      'Δεν ήταν δυνατή η φόρτωση επιλογών αγοράς. Παρακαλώ δοκιμάστε ξανά.';
+
+  @override
+  String get monetizationPaywallSubscribeButton => 'Συνδρομή';
+
+  @override
+  String get monetizationPaywallSubtitle => 'Μία αγορά, δική σου για πάντα';
+
+  @override
+  String get monetizationPaywallTitle => 'Ξεκλείδωσε τα πάντα';
+
+  @override
+  String get monetizationRestoreNotFoundToast => 'Δεν βρέθηκε αγορά';
+
+  @override
+  String get monetizationRestorePurchasesAction => 'Επαναφορά αγορών';
+
+  @override
+  String get monetizationRestoreSuccessToast => 'Η αγορά επαναφέρθηκε';
+
+  @override
+  String get monetizationSectionTitle => 'Premium';
+
+  @override
+  String get monetizationStatusFree => 'Δωρεάν';
+
+  @override
+  String get monetizationStatusLabel => 'Κατάσταση';
+
+  @override
+  String get monetizationStatusUnlocked => 'Ξεκλειδωμένο';
+
+  @override
+  String get monetizationUnlockNudgeBody =>
+      'Ξεκλείδωσε τα πάντα με μία εφάπαξ αγορά.';
+
+  @override
+  String get monetizationUnlockNudgeCta => 'Ξεκλείδωμα';
+
+  @override
+  String get monetizationUnlockNudgeDismiss => 'Όχι τώρα';
+
+  @override
+  String get monetizationUnlockNudgeTitle => 'Σου άρεσε;';
+
+  @override
   String get viewerCloseTooltip => 'Κλείσιμο';
 
   @override

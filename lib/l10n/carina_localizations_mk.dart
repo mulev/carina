@@ -314,6 +314,70 @@ class CarinaLocalizationsMk extends CarinaLocalizations {
   String get commonUnknown => 'Непознато';
 
   @override
+  String get monetizationPaywallError =>
+      'Нешто тргна наопаку. Ве молиме обидете се повторно.';
+
+  @override
+  String get monetizationPaywallPurchaseButton => 'Отклучи';
+
+  @override
+  String get monetizationPaywallRestoreButton => 'Врати купувачка';
+
+  @override
+  String get monetizationPaywallRestoredOnPurchaseToast =>
+      'Добре дојдовте назад. Сè е повторно отклучено.';
+
+  @override
+  String get monetizationPaywallStoreRetry => 'Обиди се повторно';
+
+  @override
+  String get monetizationPaywallStoreUnavailable =>
+      'Опциите за купување не може да се вчитаат. Обидете се повторно.';
+
+  @override
+  String get monetizationPaywallSubscribeButton => 'Претплати се';
+
+  @override
+  String get monetizationPaywallSubtitle => 'Една купувачка, ваша засекогаш';
+
+  @override
+  String get monetizationPaywallTitle => 'Отклучете сè';
+
+  @override
+  String get monetizationRestoreNotFoundToast => 'Не е пронајдено купување';
+
+  @override
+  String get monetizationRestorePurchasesAction => 'Врати купувања';
+
+  @override
+  String get monetizationRestoreSuccessToast => 'Купувањето е вратено';
+
+  @override
+  String get monetizationSectionTitle => 'Премиум';
+
+  @override
+  String get monetizationStatusFree => 'Бесплатно';
+
+  @override
+  String get monetizationStatusLabel => 'Статус';
+
+  @override
+  String get monetizationStatusUnlocked => 'Отклучено';
+
+  @override
+  String get monetizationUnlockNudgeBody =>
+      'Отклучете сè со еднократна купувачка.';
+
+  @override
+  String get monetizationUnlockNudgeCta => 'Отклучи';
+
+  @override
+  String get monetizationUnlockNudgeDismiss => 'Не сега';
+
+  @override
+  String get monetizationUnlockNudgeTitle => 'Уживавте?';
+
+  @override
   String get viewerCloseTooltip => 'Затвори';
 
   @override
