@@ -160,12 +160,14 @@ by containment, because a server may append parameters such as
 sealed class ItemImportResult<T extends CarinaItem> { }
 ```
 
-Four outcomes: `ItemImportSuccess` (the item was persisted),
-`ItemImportDuplicate` (a match already exists, with the pending row and the
-copied file so you can add it anyway or clean up), `ItemImportFailure`, and
-`ItemImportLimitReached` — a failure that carries `currentCount`, `limit` and
-`attemptedCount`. Carina carries the numbers; what the limit is, and what it
-costs to lift, are yours.
+Five outcomes: `ItemImportSuccess` (the item was persisted),
+`ItemImportDuplicate` (a match already exists; it carries the copied file,
+which is also the handle the acquisition pipeline takes back to add the item
+anyway or delete the copy), `ItemImportFailure` with an optional `error`,
+`ItemImportRefused` — the app's admission check said no, and `reason` is its
+own already-localized sentence — and `ItemImportLimitReached`, a failure that
+carries `currentCount`, `limit` and `attemptedCount`. Carina carries the
+numbers; what the limit is, and what it costs to lift, are yours.
 
 Being sealed is the point: a `switch` over a result is exhaustive, and adding
 an outcome later breaks every caller that has not handled it.

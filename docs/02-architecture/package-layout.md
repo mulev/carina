@@ -52,7 +52,7 @@ parallel cannot invent two import paths for the same subsystem.
 | `lib/debug.dart` | In-app debug overlay | Phase 12 |
 | `lib/items.dart` | Item contract, kind registry, store, progress | Phases 14, 15, 20 |
 | `lib/collection.dart` | Item cards, collection view, collection chrome | Phases 16, 17, 18 |
-| `lib/acquisition.dart` | Acquisition sources and the download runner | Phase 19 |
+| `lib/acquisition.dart` | [The processor seam and the import pipeline](acquisition.md), plus the download runner | Phase 19 |
 | `lib/catalog.dart` | Remote catalog contract, state and chrome | Phase 21 |
 | `lib/opds.dart` | OPDS dialect of the catalog contract | Phase 22 |
 | `lib/viewer.dart` | Content viewer scaffold | Phase 23 |
