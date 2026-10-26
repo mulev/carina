@@ -1,0 +1,78 @@
+import 'package:shared_preferences/shared_preferences.dart';
+
+/// One one-time pass over an app's data.
+final class CarinaMigration {
+  /// Declares a pass. [id] is the persisted flag's key, so bump it (`…_v2`)
+  /// when a pass must run again.
+  const CarinaMigration({required this.id, required this.run});
+
+  /// Stable name, and the suffix of the ran-flag carina keeps for it.
+  final String id;
+
+  /// The pass itself.
+  final Future<void> Function() run;
+}
+
+/// Runs an app's one-time migrations once each, in order, after the shell's
+/// first frame.
+///
+/// The app supplies the id and the pass; carina owns the bookkeeping, so a new
+/// pass never has to invent a preference key.
+final class CarinaStartupMigrations {
+  /// Takes the [migrations] to run. [hasRun] and [markRun] default to a
+  /// `SharedPreferences` ledger; pass your own to keep the flags elsewhere, or
+  /// to test the runner without a platform channel.
+  CarinaStartupMigrations({
+    required this.migrations,
+    Future<bool> Function(String id)? hasRun,
+    Future<void> Function(String id)? markRun,
+    this.onError,
+    this.settleDelay = const Duration(seconds: 3),
+  }) : _hasRun = hasRun ?? _prefsHasRun,
+       _markRun = markRun ?? _prefsMarkRun;
+
+  static const _flagPrefix = 'carina.migration.';
+
+  /// The passes, in the order they run.
+  final List<CarinaMigration> migrations;
+
+  final Future<bool> Function(String id) _hasRun;
+  final Future<void> Function(String id) _markRun;
+
+  /// Receives a failed pass. Wire it to the crash reporter: a background pass
+  /// must never crash startup, and an unflagged pass retries next launch.
+  final void Function(String id, Object error, StackTrace stack)? onError;
+
+  /// Paid between two passes that both ran, so the second does not contend
+  /// with the first for the cores the first frames need. A pass that was
+  /// flag-skipped created no contention, so it pays nothing.
+  final Duration settleDelay;
+
+  /// Runs every pass whose flag is unset, in list order.
+  Future<void> runPending() async {
+    for (var i = 0; i < migrations.length; i++) {
+      final migration = migrations[i];
+      var ran = false;
+      try {
+        if (!await _hasRun(migration.id)) {
+          await migration.run();
+          // Only a completed pass is flagged: an interrupted first run retries.
+          await _markRun(migration.id);
+          ran = true;
+        }
+      } on Object catch (error, stack) {
+        onError?.call(migration.id, error, stack);
+      }
+      if (ran && i < migrations.length - 1) {
+        await Future<void>.delayed(settleDelay);
+      }
+    }
+  }
+
+  static Future<bool> _prefsHasRun(String id) async =>
+      (await SharedPreferences.getInstance()).getBool('$_flagPrefix$id') ??
+      false;
+
+  static Future<void> _prefsMarkRun(String id) async =>
+      (await SharedPreferences.getInstance()).setBool('$_flagPrefix$id', true);
+}
