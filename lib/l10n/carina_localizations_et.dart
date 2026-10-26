@@ -11,6 +11,41 @@ class CarinaLocalizationsEt extends CarinaLocalizations {
   CarinaLocalizationsEt([String locale = 'et']) : super(locale);
 
   @override
+  String get acquisitionDuplicateAddAnyway => 'Lisa ikkagi';
+
+  @override
+  String acquisitionDuplicateOpen(String title) {
+    return 'Ava \"$title\"';
+  }
+
+  @override
+  String get acquisitionDuplicateSheetBody =>
+      'See üksus kattub juba kogus oleva üksusega.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyHighConfidence =>
+      'See üksus on juba sinu kogus.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyLowConfidence =>
+      'See üksus on võib-olla juba sinu kogus.';
+
+  @override
+  String get acquisitionDuplicateSheetTitle => 'Juba sinu kogus';
+
+  @override
+  String get acquisitionPermissionPlatformNotSupported =>
+      'Platvorm ei ole toetatud';
+
+  @override
+  String get acquisitionPermissionStorageEnableInSettings =>
+      'Luba salvestusluba seadetes';
+
+  @override
+  String get acquisitionPermissionStorageRequired =>
+      'Üksuste lisamiseks on vaja salvestusruumi luba';
+
+  @override
   String get bootstrapErrorSurfaceMessage =>
       'Midagi läks valesti. Palun proovige uuesti.';
 

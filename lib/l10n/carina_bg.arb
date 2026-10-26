@@ -12,5 +12,14 @@
   "collectionFilterAll": "Всички",
   "collectionFabOpenActions": "Отвори опции за добавяне",
   "collectionOfflineMode": "Офлайн режим",
-  "collectionSortTooltip": "Сортиране"
+  "collectionSortTooltip": "Сортиране",
+  "acquisitionDuplicateOpen": "Отвори \"{title}\"",
+  "acquisitionDuplicateAddAnyway": "Добави въпреки това",
+  "acquisitionPermissionStorageEnableInSettings": "Моля, активирайте разрешението за съхранение в настройките",
+  "acquisitionPermissionPlatformNotSupported": "Платформата не се поддържа",
+  "acquisitionDuplicateSheetTitle": "Вече е в колекцията ви",
+  "acquisitionDuplicateSheetBody": "Този елемент съвпада с вече съществуващ в колекцията ви.",
+  "acquisitionDuplicateSheetBodyHighConfidence": "Този елемент вече е в колекцията ви.",
+  "acquisitionDuplicateSheetBodyLowConfidence": "Този елемент може би вече е в колекцията ви.",
+  "acquisitionPermissionStorageRequired": "Необходимо е разрешение за съхранение за добавяне на елементи"
 }

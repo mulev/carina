@@ -12,5 +12,14 @@
   "collectionFilterAll": "הכל",
   "collectionFabOpenActions": "פתח אפשרויות הוספה",
   "collectionOfflineMode": "מצב לא מקוון",
-  "collectionSortTooltip": "מיון"
+  "collectionSortTooltip": "מיון",
+  "acquisitionDuplicateOpen": "פתח את \"{title}\"",
+  "acquisitionDuplicateAddAnyway": "הוסף בכל מקרה",
+  "acquisitionPermissionStorageEnableInSettings": "אנא הפעל הרשאת אחסון בהגדרות",
+  "acquisitionPermissionPlatformNotSupported": "פלטפורמה אינה נתמכת",
+  "acquisitionDuplicateSheetTitle": "כבר נמצא באוסף שלך",
+  "acquisitionDuplicateSheetBody": "פריט זה תואם לפריט שכבר קיים באוסף שלך.",
+  "acquisitionDuplicateSheetBodyHighConfidence": "פריט זה כבר נמצא באוסף שלך.",
+  "acquisitionDuplicateSheetBodyLowConfidence": "ייתכן שפריט זה כבר נמצא באוסף שלך.",
+  "acquisitionPermissionStorageRequired": "נדרשת הרשאת אחסון להוספת פריטים"
 }

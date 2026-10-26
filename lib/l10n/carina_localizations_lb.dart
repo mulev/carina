@@ -11,6 +11,41 @@ class CarinaLocalizationsLb extends CarinaLocalizations {
   CarinaLocalizationsLb([String locale = 'lb']) : super(locale);
 
   @override
+  String get acquisitionDuplicateAddAnyway => 'Aweideren';
+
+  @override
+  String acquisitionDuplicateOpen(String title) {
+    return '\"$title\" opmaachen';
+  }
+
+  @override
+  String get acquisitionDuplicateSheetBody =>
+      'Dëst Element entsprécht engem deen scho an Ärer Sammlung ass.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyHighConfidence =>
+      'Dëst Element ass schon an Ärer Sammlung.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyLowConfidence =>
+      'Dëst Element ass vläicht schon an Ärer Sammlung.';
+
+  @override
+  String get acquisitionDuplicateSheetTitle => 'Scho an Ärer Sammlung';
+
+  @override
+  String get acquisitionPermissionPlatformNotSupported =>
+      'Plattform net ënnerstëtzt';
+
+  @override
+  String get acquisitionPermissionStorageEnableInSettings =>
+      'Aktivéiert d\'Späichererlabnis an de Astellungen';
+
+  @override
+  String get acquisitionPermissionStorageRequired =>
+      'Späichererlabnis ass néideg fir Elementer dobäizesëtzen';
+
+  @override
   String get bootstrapErrorSurfaceMessage =>
       'Eppes ass schief gaangen. Wann ech glift nees probéieren.';
 

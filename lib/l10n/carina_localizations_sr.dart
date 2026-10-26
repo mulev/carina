@@ -11,6 +11,41 @@ class CarinaLocalizationsSr extends CarinaLocalizations {
   CarinaLocalizationsSr([String locale = 'sr']) : super(locale);
 
   @override
+  String get acquisitionDuplicateAddAnyway => 'Додај свеједно';
+
+  @override
+  String acquisitionDuplicateOpen(String title) {
+    return 'Отвори \"$title\"';
+  }
+
+  @override
+  String get acquisitionDuplicateSheetBody =>
+      'Ова ставка одговара ставци која је већ у вашој збирци.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyHighConfidence =>
+      'Ова ставка је већ у вашој збирци.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyLowConfidence =>
+      'Ова ставка је можда већ у вашој збирци.';
+
+  @override
+  String get acquisitionDuplicateSheetTitle => 'Већ је у вашој збирци';
+
+  @override
+  String get acquisitionPermissionPlatformNotSupported =>
+      'Платформа није подржана';
+
+  @override
+  String get acquisitionPermissionStorageEnableInSettings =>
+      'Омогућите дозволу за складиштење у подешавањима';
+
+  @override
+  String get acquisitionPermissionStorageRequired =>
+      'Дозвола за складиштење је потребна за додавање ставки';
+
+  @override
   String get bootstrapErrorSurfaceMessage =>
       'Нешто је пошло наопако. Молимо покушајте поново.';
 

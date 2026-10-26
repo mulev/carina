@@ -12,5 +12,14 @@
   "collectionFilterAll": "Все",
   "collectionFabOpenActions": "Открыть параметры добавления",
   "collectionOfflineMode": "Офлайн-режим",
-  "collectionSortTooltip": "Сортировка"
+  "collectionSortTooltip": "Сортировка",
+  "acquisitionDuplicateOpen": "Открыть \"{title}\"",
+  "acquisitionDuplicateAddAnyway": "Добавить в любом случае",
+  "acquisitionPermissionStorageEnableInSettings": "Включите доступ к хранилищу в настройках",
+  "acquisitionPermissionPlatformNotSupported": "Платформа не поддерживается",
+  "acquisitionDuplicateSheetTitle": "Уже есть в вашей коллекции",
+  "acquisitionDuplicateSheetBody": "Этот элемент совпадает с элементом, который уже есть в вашей коллекции.",
+  "acquisitionDuplicateSheetBodyHighConfidence": "Этот элемент уже есть в вашей коллекции.",
+  "acquisitionDuplicateSheetBodyLowConfidence": "Этот элемент, возможно, уже есть в вашей коллекции.",
+  "acquisitionPermissionStorageRequired": "Для добавления элементов требуется доступ к хранилищу"
 }

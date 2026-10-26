@@ -11,6 +11,41 @@ class CarinaLocalizationsId extends CarinaLocalizations {
   CarinaLocalizationsId([String locale = 'id']) : super(locale);
 
   @override
+  String get acquisitionDuplicateAddAnyway => 'Tambahkan saja';
+
+  @override
+  String acquisitionDuplicateOpen(String title) {
+    return 'Buka \"$title\"';
+  }
+
+  @override
+  String get acquisitionDuplicateSheetBody =>
+      'Item ini cocok dengan satu yang sudah ada di koleksi Anda.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyHighConfidence =>
+      'Item ini sudah ada di koleksi Anda.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyLowConfidence =>
+      'Item ini mungkin sudah ada di koleksi Anda.';
+
+  @override
+  String get acquisitionDuplicateSheetTitle => 'Sudah ada di koleksi Anda';
+
+  @override
+  String get acquisitionPermissionPlatformNotSupported =>
+      'Platform tidak didukung';
+
+  @override
+  String get acquisitionPermissionStorageEnableInSettings =>
+      'Harap aktifkan izin penyimpanan di pengaturan';
+
+  @override
+  String get acquisitionPermissionStorageRequired =>
+      'Izin penyimpanan diperlukan untuk menambahkan item';
+
+  @override
   String get bootstrapErrorSurfaceMessage =>
       'Ada yang salah. Silakan coba lagi.';
 

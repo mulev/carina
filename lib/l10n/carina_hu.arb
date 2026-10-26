@@ -12,5 +12,14 @@
   "collectionFilterAll": "Összes",
   "collectionFabOpenActions": "Hozzáadási lehetőségek megnyitása",
   "collectionOfflineMode": "Offline mód",
-  "collectionSortTooltip": "Rendezés"
+  "collectionSortTooltip": "Rendezés",
+  "acquisitionDuplicateOpen": "Megnyitás: \"{title}\"",
+  "acquisitionDuplicateAddAnyway": "Hozzáadás mindenképpen",
+  "acquisitionPermissionStorageEnableInSettings": "Engedélyezze a tárolási jogosultságot a beállításokban",
+  "acquisitionPermissionPlatformNotSupported": "A platform nem támogatott",
+  "acquisitionDuplicateSheetTitle": "Már szerepel a gyűjteményedben",
+  "acquisitionDuplicateSheetBody": "Ez az elem egyezik egy már meglévővel a gyűjteményedben.",
+  "acquisitionDuplicateSheetBodyHighConfidence": "Ez az elem már megtalálható a gyűjteményedben.",
+  "acquisitionDuplicateSheetBodyLowConfidence": "Ez az elem talán már megtalálható a gyűjteményedben.",
+  "acquisitionPermissionStorageRequired": "Tárolási engedély szükséges az elemek hozzáadásához"
 }

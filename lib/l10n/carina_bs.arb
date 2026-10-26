@@ -12,5 +12,14 @@
   "collectionFilterAll": "Sve",
   "collectionFabOpenActions": "Otvori opcije dodavanja",
   "collectionOfflineMode": "Van mreže",
-  "collectionSortTooltip": "Sortiraj"
+  "collectionSortTooltip": "Sortiraj",
+  "acquisitionDuplicateOpen": "Otvori \"{title}\"",
+  "acquisitionDuplicateAddAnyway": "Dodaj svejedno",
+  "acquisitionPermissionStorageEnableInSettings": "Omogućite dozvolu za pohranu u postavkama",
+  "acquisitionPermissionPlatformNotSupported": "Platforma nije podržana",
+  "acquisitionDuplicateSheetTitle": "Već u vašoj kolekciji",
+  "acquisitionDuplicateSheetBody": "Ova stavka odgovara jednoj koja već postoji u vašoj kolekciji.",
+  "acquisitionDuplicateSheetBodyHighConfidence": "Ova stavka je već u vašoj kolekciji.",
+  "acquisitionDuplicateSheetBodyLowConfidence": "Ova stavka je možda već u vašoj kolekciji.",
+  "acquisitionPermissionStorageRequired": "Dozvola za pohranu je potrebna za dodavanje stavki"
 }

@@ -1,5 +1,46 @@
 {
   "@@locale": "en",
+  "acquisitionDuplicateAddAnyway": "Add anyway",
+  "@acquisitionDuplicateAddAnyway": {
+    "description": "Label of the duplicate sheet's secondary action, which adds the incoming item even though a match exists"
+  },
+  "acquisitionDuplicateOpen": "Open \"{title}\"",
+  "@acquisitionDuplicateOpen": {
+    "description": "Label of the duplicate sheet's primary action, which opens the item already in the collection",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "acquisitionDuplicateSheetBody": "This item matches one already in your collection.",
+  "@acquisitionDuplicateSheetBody": {
+    "description": "Body of the duplicate sheet when a hash or identifier match makes the duplicate certain"
+  },
+  "acquisitionDuplicateSheetBodyHighConfidence": "This item is already in your collection.",
+  "@acquisitionDuplicateSheetBodyHighConfidence": {
+    "description": "Body of the duplicate sheet when the title similarity scored above the high-confidence threshold"
+  },
+  "acquisitionDuplicateSheetBodyLowConfidence": "This item may already be in your collection.",
+  "@acquisitionDuplicateSheetBodyLowConfidence": {
+    "description": "Body of the duplicate sheet when the title similarity scored below the high-confidence threshold"
+  },
+  "acquisitionDuplicateSheetTitle": "Already in your collection",
+  "@acquisitionDuplicateSheetTitle": {
+    "description": "Title of the sheet shown when an incoming item matches one the collection already holds"
+  },
+  "acquisitionPermissionPlatformNotSupported": "Platform not supported",
+  "@acquisitionPermissionPlatformNotSupported": {
+    "description": "Shown when a storage permission is requested on a platform carina has no permission flow for"
+  },
+  "acquisitionPermissionStorageEnableInSettings": "Please enable storage permission in settings",
+  "@acquisitionPermissionStorageEnableInSettings": {
+    "description": "Shown when the storage permission was permanently denied and only the system settings can grant it"
+  },
+  "acquisitionPermissionStorageRequired": "Storage permission is required to add items",
+  "@acquisitionPermissionStorageRequired": {
+    "description": "Shown when the storage permission was denied and the file the user picked cannot be read"
+  },
   "bootstrapErrorSurfaceMessage": "Something went wrong. Please try again.",
   "@bootstrapErrorSurfaceMessage": {
     "description": "The release-build error surface carina's shell renders in place of a widget that failed to build"

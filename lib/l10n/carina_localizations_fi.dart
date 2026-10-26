@@ -11,6 +11,40 @@ class CarinaLocalizationsFi extends CarinaLocalizations {
   CarinaLocalizationsFi([String locale = 'fi']) : super(locale);
 
   @override
+  String get acquisitionDuplicateAddAnyway => 'Lisää silti';
+
+  @override
+  String acquisitionDuplicateOpen(String title) {
+    return 'Avaa \"$title\"';
+  }
+
+  @override
+  String get acquisitionDuplicateSheetBody =>
+      'Tämä kohde vastaa yhtä, joka on jo kokoelmassasi.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyHighConfidence =>
+      'Tämä kohde on jo kokoelmassasi.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyLowConfidence =>
+      'Tämä kohde saattaa olla jo kokoelmassasi.';
+
+  @override
+  String get acquisitionDuplicateSheetTitle => 'Jo kokoelmassasi';
+
+  @override
+  String get acquisitionPermissionPlatformNotSupported => 'Alustaa ei tueta';
+
+  @override
+  String get acquisitionPermissionStorageEnableInSettings =>
+      'Ota tallennustilan käyttöoikeus käyttöön asetuksissa';
+
+  @override
+  String get acquisitionPermissionStorageRequired =>
+      'Tallennustilan käyttöoikeus vaaditaan kohteiden lisäämiseen';
+
+  @override
   String get bootstrapErrorSurfaceMessage =>
       'Jotain meni pieleen. Yritä uudelleen.';
 

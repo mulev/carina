@@ -12,5 +12,14 @@
   "collectionFilterAll": "Tot",
   "collectionFabOpenActions": "Obre les opcions d’addició",
   "collectionOfflineMode": "Fora de línia",
-  "collectionSortTooltip": "Ordena"
+  "collectionSortTooltip": "Ordena",
+  "acquisitionDuplicateOpen": "Obre \"{title}\"",
+  "acquisitionDuplicateAddAnyway": "Afegeix igualment",
+  "acquisitionPermissionStorageEnableInSettings": "Activa el permís d’emmagatzematge a la configuració",
+  "acquisitionPermissionPlatformNotSupported": "Plataforma no compatible",
+  "acquisitionDuplicateSheetTitle": "Ja és a la teva col·lecció",
+  "acquisitionDuplicateSheetBody": "Aquest element coincideix amb un que ja tens a la teva col·lecció.",
+  "acquisitionDuplicateSheetBodyHighConfidence": "Aquest element ja es troba a la teva col·lecció.",
+  "acquisitionDuplicateSheetBodyLowConfidence": "Aquest element podria ja estar a la teva col·lecció.",
+  "acquisitionPermissionStorageRequired": "Es requereix permís d’emmagatzematge per afegir elements"
 }

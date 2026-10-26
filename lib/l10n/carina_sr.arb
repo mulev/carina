@@ -12,5 +12,14 @@
   "collectionFilterAll": "Све",
   "collectionFabOpenActions": "Отвори опције додавања",
   "collectionOfflineMode": "Ванмрежни режим",
-  "collectionSortTooltip": "Сортирај"
+  "collectionSortTooltip": "Сортирај",
+  "acquisitionDuplicateOpen": "Отвори \"{title}\"",
+  "acquisitionDuplicateAddAnyway": "Додај свеједно",
+  "acquisitionPermissionStorageEnableInSettings": "Омогућите дозволу за складиштење у подешавањима",
+  "acquisitionPermissionPlatformNotSupported": "Платформа није подржана",
+  "acquisitionDuplicateSheetTitle": "Већ је у вашој збирци",
+  "acquisitionDuplicateSheetBody": "Ова ставка одговара ставци која је већ у вашој збирци.",
+  "acquisitionDuplicateSheetBodyHighConfidence": "Ова ставка је већ у вашој збирци.",
+  "acquisitionDuplicateSheetBodyLowConfidence": "Ова ставка је можда већ у вашој збирци.",
+  "acquisitionPermissionStorageRequired": "Дозвола за складиштење је потребна за додавање ставки"
 }

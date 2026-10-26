@@ -12,5 +12,14 @@
   "collectionFilterAll": "Всі",
   "collectionFabOpenActions": "Відкрити варіанти додавання",
   "collectionOfflineMode": "Офлайн-режим",
-  "collectionSortTooltip": "Сортування"
+  "collectionSortTooltip": "Сортування",
+  "acquisitionDuplicateOpen": "Відкрити \"{title}\"",
+  "acquisitionDuplicateAddAnyway": "Додати в будь-якому разі",
+  "acquisitionPermissionStorageEnableInSettings": "Увімкніть доступ до сховища в налаштуваннях",
+  "acquisitionPermissionPlatformNotSupported": "Платформа не підтримується",
+  "acquisitionDuplicateSheetTitle": "Вже є у вашій колекції",
+  "acquisitionDuplicateSheetBody": "Цей елемент збігається з елементом, який уже є у вашій колекції.",
+  "acquisitionDuplicateSheetBodyHighConfidence": "Цей елемент уже є у вашій колекції.",
+  "acquisitionDuplicateSheetBodyLowConfidence": "Цей елемент, можливо, вже є у вашій колекції.",
+  "acquisitionPermissionStorageRequired": "Для додавання елементів потрібен доступ до сховища"
 }

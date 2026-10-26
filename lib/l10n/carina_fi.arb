@@ -12,5 +12,14 @@
   "collectionFilterAll": "Kaikki",
   "collectionFabOpenActions": "Avaa lisäysasetukset",
   "collectionOfflineMode": "Offline-tila",
-  "collectionSortTooltip": "Lajittele"
+  "collectionSortTooltip": "Lajittele",
+  "acquisitionDuplicateOpen": "Avaa \"{title}\"",
+  "acquisitionDuplicateAddAnyway": "Lisää silti",
+  "acquisitionPermissionStorageEnableInSettings": "Ota tallennustilan käyttöoikeus käyttöön asetuksissa",
+  "acquisitionPermissionPlatformNotSupported": "Alustaa ei tueta",
+  "acquisitionDuplicateSheetTitle": "Jo kokoelmassasi",
+  "acquisitionDuplicateSheetBody": "Tämä kohde vastaa yhtä, joka on jo kokoelmassasi.",
+  "acquisitionDuplicateSheetBodyHighConfidence": "Tämä kohde on jo kokoelmassasi.",
+  "acquisitionDuplicateSheetBodyLowConfidence": "Tämä kohde saattaa olla jo kokoelmassasi.",
+  "acquisitionPermissionStorageRequired": "Tallennustilan käyttöoikeus vaaditaan kohteiden lisäämiseen"
 }

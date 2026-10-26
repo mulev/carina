@@ -12,5 +12,14 @@
   "collectionFilterAll": "Allt",
   "collectionFabOpenActions": "Opna bætivalmynd",
   "collectionOfflineMode": "Offline-hamur",
-  "collectionSortTooltip": "Raða"
+  "collectionSortTooltip": "Raða",
+  "acquisitionDuplicateOpen": "Opna \"{title}\"",
+  "acquisitionDuplicateAddAnyway": "Bæta við engu að síður",
+  "acquisitionPermissionStorageEnableInSettings": "Virkjaðu geymsluheimild í stillingum",
+  "acquisitionPermissionPlatformNotSupported": "Kerfi ekki stutt",
+  "acquisitionDuplicateSheetTitle": "Þegar í safninu þínu",
+  "acquisitionDuplicateSheetBody": "Þetta atriði samsvarar einu sem þegar er í safninu þínu.",
+  "acquisitionDuplicateSheetBodyHighConfidence": "Þetta atriði er þegar í safninu þínu.",
+  "acquisitionDuplicateSheetBodyLowConfidence": "Þetta atriði gæti þegar verið í safninu þínu.",
+  "acquisitionPermissionStorageRequired": "Geymsluheimild er nauðsynleg til að bæta við atriðum"
 }

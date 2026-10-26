@@ -12,5 +12,14 @@
   "collectionFilterAll": "Усе",
   "collectionFabOpenActions": "Адкрыць параметры дадання",
   "collectionOfflineMode": "Аўтаномны рэжым",
-  "collectionSortTooltip": "Сартаванне"
+  "collectionSortTooltip": "Сартаванне",
+  "acquisitionDuplicateOpen": "Адкрыць \"{title}\"",
+  "acquisitionDuplicateAddAnyway": "Усё роўна дадаць",
+  "acquisitionPermissionStorageEnableInSettings": "Уключыце дазвол на захоўванне ў налады",
+  "acquisitionPermissionPlatformNotSupported": "Платформа не падтрымліваецца",
+  "acquisitionDuplicateSheetTitle": "Ужо ёсць у вашай калекцыі",
+  "acquisitionDuplicateSheetBody": "Гэты элемент супадае з элементам з вашай калекцыі.",
+  "acquisitionDuplicateSheetBodyHighConfidence": "Гэты элемент ужо ёсць у вашай калекцыі.",
+  "acquisitionDuplicateSheetBodyLowConfidence": "Магчыма, гэты элемент ужо ёсць у вашай калекцыі.",
+  "acquisitionPermissionStorageRequired": "Дазвол на захоўванне патрабуецца для дадання элементаў"
 }

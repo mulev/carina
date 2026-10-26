@@ -11,6 +11,41 @@ class CarinaLocalizationsNl extends CarinaLocalizations {
   CarinaLocalizationsNl([String locale = 'nl']) : super(locale);
 
   @override
+  String get acquisitionDuplicateAddAnyway => 'Toch toevoegen';
+
+  @override
+  String acquisitionDuplicateOpen(String title) {
+    return 'Open \"$title\"';
+  }
+
+  @override
+  String get acquisitionDuplicateSheetBody =>
+      'Dit item komt overeen met een item dat al in je collectie staat.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyHighConfidence =>
+      'Dit item staat al in je collectie.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyLowConfidence =>
+      'Dit item staat misschien al in je collectie.';
+
+  @override
+  String get acquisitionDuplicateSheetTitle => 'Al in je collectie';
+
+  @override
+  String get acquisitionPermissionPlatformNotSupported =>
+      'Platform niet ondersteund';
+
+  @override
+  String get acquisitionPermissionStorageEnableInSettings =>
+      'Schakel opslagmachtiging in via instellingen';
+
+  @override
+  String get acquisitionPermissionStorageRequired =>
+      'Opslagmachtiging is vereist om items toe te voegen';
+
+  @override
   String get bootstrapErrorSurfaceMessage =>
       'Er is iets misgegaan. Probeer het opnieuw.';
 

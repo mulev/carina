@@ -11,6 +11,41 @@ class CarinaLocalizationsDe extends CarinaLocalizations {
   CarinaLocalizationsDe([String locale = 'de']) : super(locale);
 
   @override
+  String get acquisitionDuplicateAddAnyway => 'Trotzdem hinzufügen';
+
+  @override
+  String acquisitionDuplicateOpen(String title) {
+    return 'Öffne \"$title\"';
+  }
+
+  @override
+  String get acquisitionDuplicateSheetBody =>
+      'Dieses Element entspricht einem bereits in deiner Sammlung.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyHighConfidence =>
+      'Dieses Element befindet sich bereits in deiner Sammlung.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyLowConfidence =>
+      'Dieses Element könnte sich bereits in deiner Sammlung befinden.';
+
+  @override
+  String get acquisitionDuplicateSheetTitle => 'Bereits in deiner Sammlung';
+
+  @override
+  String get acquisitionPermissionPlatformNotSupported =>
+      'Plattform nicht unterstützt';
+
+  @override
+  String get acquisitionPermissionStorageEnableInSettings =>
+      'Bitte aktivieren Sie den Speicherzugriff in den Einstellungen';
+
+  @override
+  String get acquisitionPermissionStorageRequired =>
+      'Speicherzugriff ist erforderlich, um Elemente hinzuzufügen';
+
+  @override
   String get bootstrapErrorSurfaceMessage =>
       'Etwas ist schiefgelaufen. Bitte versuche es erneut.';
 

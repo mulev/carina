@@ -12,5 +12,14 @@
   "collectionFilterAll": "Visi",
   "collectionFabOpenActions": "Atvērt pievienošanas opcijas",
   "collectionOfflineMode": "Bezsaistes režīms",
-  "collectionSortTooltip": "Kārtot"
+  "collectionSortTooltip": "Kārtot",
+  "acquisitionDuplicateOpen": "Atvērt \"{title}\"",
+  "acquisitionDuplicateAddAnyway": "Pievienot tāpat",
+  "acquisitionPermissionStorageEnableInSettings": "Lūdzu, iespējojiet krātuves atļauju iestatījumos",
+  "acquisitionPermissionPlatformNotSupported": "Platforma netiek atbalstīta",
+  "acquisitionDuplicateSheetTitle": "Jau ir jūsu kolekcijā",
+  "acquisitionDuplicateSheetBody": "Šis vienums atbilst vienumam, kas jau ir jūsu kolekcijā.",
+  "acquisitionDuplicateSheetBodyHighConfidence": "Šis vienums jau ir jūsu kolekcijā.",
+  "acquisitionDuplicateSheetBodyLowConfidence": "Šis vienums, iespējams, jau ir jūsu kolekcijā.",
+  "acquisitionPermissionStorageRequired": "Lai pievienotu vienumus, nepieciešama atļauja piekļuvei krātuvei"
 }

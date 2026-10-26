@@ -12,5 +12,14 @@
   "collectionFilterAll": "Të gjitha",
   "collectionFabOpenActions": "Hap opsionet e shtimit",
   "collectionOfflineMode": "Jashtë linje",
-  "collectionSortTooltip": "Rendit"
+  "collectionSortTooltip": "Rendit",
+  "acquisitionDuplicateOpen": "Hap \"{title}\"",
+  "acquisitionDuplicateAddAnyway": "Shto gjithsesi",
+  "acquisitionPermissionStorageEnableInSettings": "Ju lutemi aktivizoni lejen e ruajtjes në cilësimet",
+  "acquisitionPermissionPlatformNotSupported": "Platforma nuk mbështetet",
+  "acquisitionDuplicateSheetTitle": "Tashmë në koleksionin tuaj",
+  "acquisitionDuplicateSheetBody": "Ky element përputhet me një që ekziston tashmë në koleksionin tuaj.",
+  "acquisitionDuplicateSheetBodyHighConfidence": "Ky element është tashmë në koleksionin tuaj.",
+  "acquisitionDuplicateSheetBodyLowConfidence": "Ky element mund të jetë tashmë në koleksionin tuaj.",
+  "acquisitionPermissionStorageRequired": "Leja e ruajtjes kërkohet për të shtuar elemente"
 }

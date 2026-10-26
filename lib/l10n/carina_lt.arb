@@ -12,5 +12,14 @@
   "collectionFilterAll": "Visi",
   "collectionFabOpenActions": "Atidaryti pridėjimo parinktis",
   "collectionOfflineMode": "Atjungties būsena",
-  "collectionSortTooltip": "Rikiuoti"
+  "collectionSortTooltip": "Rikiuoti",
+  "acquisitionDuplicateOpen": "Atidaryti „{title}“",
+  "acquisitionDuplicateAddAnyway": "Pridėti vis tiek",
+  "acquisitionPermissionStorageEnableInSettings": "Įjunkite saugyklos leidimą nustatymuose",
+  "acquisitionPermissionPlatformNotSupported": "Platforma nepalaikoma",
+  "acquisitionDuplicateSheetTitle": "Jau yra jūsų kolekcijoje",
+  "acquisitionDuplicateSheetBody": "Šis elementas atitinka jau jūsų kolekcijoje esantį.",
+  "acquisitionDuplicateSheetBodyHighConfidence": "Šis elementas jau yra jūsų kolekcijoje.",
+  "acquisitionDuplicateSheetBodyLowConfidence": "Šis elementas galbūt jau yra jūsų kolekcijoje.",
+  "acquisitionPermissionStorageRequired": "Saugyklos leidimas reikalingas norint pridėti elementų"
 }

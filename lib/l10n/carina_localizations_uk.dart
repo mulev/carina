@@ -11,6 +11,41 @@ class CarinaLocalizationsUk extends CarinaLocalizations {
   CarinaLocalizationsUk([String locale = 'uk']) : super(locale);
 
   @override
+  String get acquisitionDuplicateAddAnyway => 'Додати в будь-якому разі';
+
+  @override
+  String acquisitionDuplicateOpen(String title) {
+    return 'Відкрити \"$title\"';
+  }
+
+  @override
+  String get acquisitionDuplicateSheetBody =>
+      'Цей елемент збігається з елементом, який уже є у вашій колекції.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyHighConfidence =>
+      'Цей елемент уже є у вашій колекції.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyLowConfidence =>
+      'Цей елемент, можливо, вже є у вашій колекції.';
+
+  @override
+  String get acquisitionDuplicateSheetTitle => 'Вже є у вашій колекції';
+
+  @override
+  String get acquisitionPermissionPlatformNotSupported =>
+      'Платформа не підтримується';
+
+  @override
+  String get acquisitionPermissionStorageEnableInSettings =>
+      'Увімкніть доступ до сховища в налаштуваннях';
+
+  @override
+  String get acquisitionPermissionStorageRequired =>
+      'Для додавання елементів потрібен доступ до сховища';
+
+  @override
   String get bootstrapErrorSurfaceMessage =>
       'Щось пішло не так. Будь ласка, спробуйте ще раз.';
 

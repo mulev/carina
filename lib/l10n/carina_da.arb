@@ -12,5 +12,14 @@
   "collectionFilterAll": "Alle",
   "collectionFabOpenActions": "Åbn tilføjelsesindstillinger",
   "collectionOfflineMode": "Offlinetilstand",
-  "collectionSortTooltip": "Sortér"
+  "collectionSortTooltip": "Sortér",
+  "acquisitionDuplicateOpen": "Åbn \"{title}\"",
+  "acquisitionDuplicateAddAnyway": "Tilføj alligevel",
+  "acquisitionPermissionStorageEnableInSettings": "Aktivér lagringstilladelse i indstillinger",
+  "acquisitionPermissionPlatformNotSupported": "Platform ikke understøttet",
+  "acquisitionDuplicateSheetTitle": "Allerede i din samling",
+  "acquisitionDuplicateSheetBody": "Dette element matcher et, du allerede har i din samling.",
+  "acquisitionDuplicateSheetBodyHighConfidence": "Dette element er allerede i din samling.",
+  "acquisitionDuplicateSheetBodyLowConfidence": "Dette element er muligvis allerede i din samling.",
+  "acquisitionPermissionStorageRequired": "Lagringstilladelse er påkrævet for at tilføje elementer"
 }

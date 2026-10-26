@@ -12,5 +12,14 @@
   "collectionFilterAll": "All",
   "collectionFabOpenActions": "Dobäisetz-Optiounen opmaachen",
   "collectionOfflineMode": "Offline-Modus",
-  "collectionSortTooltip": "Zortéieren"
+  "collectionSortTooltip": "Zortéieren",
+  "acquisitionDuplicateOpen": "\"{title}\" opmaachen",
+  "acquisitionDuplicateAddAnyway": "Aweideren",
+  "acquisitionPermissionStorageEnableInSettings": "Aktivéiert d'Späichererlabnis an de Astellungen",
+  "acquisitionPermissionPlatformNotSupported": "Plattform net ënnerstëtzt",
+  "acquisitionDuplicateSheetTitle": "Scho an Ärer Sammlung",
+  "acquisitionDuplicateSheetBody": "Dëst Element entsprécht engem deen scho an Ärer Sammlung ass.",
+  "acquisitionDuplicateSheetBodyHighConfidence": "Dëst Element ass schon an Ärer Sammlung.",
+  "acquisitionDuplicateSheetBodyLowConfidence": "Dëst Element ass vläicht schon an Ärer Sammlung.",
+  "acquisitionPermissionStorageRequired": "Späichererlabnis ass néideg fir Elementer dobäizesëtzen"
 }

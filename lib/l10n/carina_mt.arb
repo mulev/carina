@@ -12,5 +12,14 @@
   "collectionFilterAll": "Kollox",
   "collectionFabOpenActions": "Iftaħ l-għażliet tal-żieda",
   "collectionOfflineMode": "Modalità offline",
-  "collectionSortTooltip": "Issortja"
+  "collectionSortTooltip": "Issortja",
+  "acquisitionDuplicateOpen": "Iftaħ \"{title}\"",
+  "acquisitionDuplicateAddAnyway": "Żid xorta waħda",
+  "acquisitionPermissionStorageEnableInSettings": "Jekk jogħġbok attiva l-permess tal-ħażna fis-settings",
+  "acquisitionPermissionPlatformNotSupported": "Il-pjattaforma mhix appoġġjata",
+  "acquisitionDuplicateSheetTitle": "Diġà fil-kollezzjoni tiegħek",
+  "acquisitionDuplicateSheetBody": "Dan l-oġġett jaqbel ma' wieħed li diġà għandek fil-kollezzjoni tiegħek.",
+  "acquisitionDuplicateSheetBodyHighConfidence": "Dan l-oġġett diġà jinsab fil-kollezzjoni tiegħek.",
+  "acquisitionDuplicateSheetBodyLowConfidence": "Dan l-oġġett forsi diġà jinsab fil-kollezzjoni tiegħek.",
+  "acquisitionPermissionStorageRequired": "Permess tal-ħażna meħtieġ biex iżżid oġġetti"
 }

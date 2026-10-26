@@ -12,5 +12,14 @@
   "collectionFilterAll": "Όλα",
   "collectionFabOpenActions": "Άνοιγμα επιλογών προσθήκης",
   "collectionOfflineMode": "Εκτός σύνδεσης",
-  "collectionSortTooltip": "Ταξινόμηση"
+  "collectionSortTooltip": "Ταξινόμηση",
+  "acquisitionDuplicateOpen": "Άνοιγμα \"{title}\"",
+  "acquisitionDuplicateAddAnyway": "Προσθήκη ούτως ή άλλως",
+  "acquisitionPermissionStorageEnableInSettings": "Ενεργοποιήστε την άδεια αποθήκευσης στις ρυθμίσεις",
+  "acquisitionPermissionPlatformNotSupported": "Η πλατφόρμα δεν υποστηρίζεται",
+  "acquisitionDuplicateSheetTitle": "Ήδη στη συλλογή σου",
+  "acquisitionDuplicateSheetBody": "Αυτό το στοιχείο ταιριάζει με ένα που υπάρχει ήδη στη συλλογή σου.",
+  "acquisitionDuplicateSheetBodyHighConfidence": "Αυτό το στοιχείο βρίσκεται ήδη στη συλλογή σου.",
+  "acquisitionDuplicateSheetBodyLowConfidence": "Αυτό το στοιχείο ίσως βρίσκεται ήδη στη συλλογή σου.",
+  "acquisitionPermissionStorageRequired": "Απαιτείται άδεια αποθήκευσης για την προσθήκη στοιχείων"
 }

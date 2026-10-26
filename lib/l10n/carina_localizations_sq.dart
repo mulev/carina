@@ -11,6 +11,41 @@ class CarinaLocalizationsSq extends CarinaLocalizations {
   CarinaLocalizationsSq([String locale = 'sq']) : super(locale);
 
   @override
+  String get acquisitionDuplicateAddAnyway => 'Shto gjithsesi';
+
+  @override
+  String acquisitionDuplicateOpen(String title) {
+    return 'Hap \"$title\"';
+  }
+
+  @override
+  String get acquisitionDuplicateSheetBody =>
+      'Ky element përputhet me një që ekziston tashmë në koleksionin tuaj.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyHighConfidence =>
+      'Ky element është tashmë në koleksionin tuaj.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyLowConfidence =>
+      'Ky element mund të jetë tashmë në koleksionin tuaj.';
+
+  @override
+  String get acquisitionDuplicateSheetTitle => 'Tashmë në koleksionin tuaj';
+
+  @override
+  String get acquisitionPermissionPlatformNotSupported =>
+      'Platforma nuk mbështetet';
+
+  @override
+  String get acquisitionPermissionStorageEnableInSettings =>
+      'Ju lutemi aktivizoni lejen e ruajtjes në cilësimet';
+
+  @override
+  String get acquisitionPermissionStorageRequired =>
+      'Leja e ruajtjes kërkohet për të shtuar elemente';
+
+  @override
   String get bootstrapErrorSurfaceMessage =>
       'Diçka shkoi keq. Ju lutem provoni përsëri.';
 

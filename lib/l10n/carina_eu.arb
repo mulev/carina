@@ -12,5 +12,14 @@
   "collectionFilterAll": "Guztiak",
   "collectionFabOpenActions": "Ireki gehitzeko aukerak",
   "collectionOfflineMode": "Lineaz kanpoko",
-  "collectionSortTooltip": "Ordenatu"
+  "collectionSortTooltip": "Ordenatu",
+  "acquisitionDuplicateOpen": "Ireki \"{title}\"",
+  "acquisitionDuplicateAddAnyway": "Gehitu hala ere",
+  "acquisitionPermissionStorageEnableInSettings": "Mesedez gaitu biltegiratze baimena ezarpenetan",
+  "acquisitionPermissionPlatformNotSupported": "Plataforma ez da onartzen",
+  "acquisitionDuplicateSheetTitle": "Dagoeneko zure bilduman dago",
+  "acquisitionDuplicateSheetBody": "Elementu hau zure bilduman dagoen batekin bat dator.",
+  "acquisitionDuplicateSheetBodyHighConfidence": "Elementu hau dagoeneko zure bilduman dago.",
+  "acquisitionDuplicateSheetBodyLowConfidence": "Elementu hau agian dagoeneko zure bilduman dago.",
+  "acquisitionPermissionStorageRequired": "Biltegiratze baimena behar da elementuak gehitzeko"
 }

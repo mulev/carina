@@ -11,6 +11,41 @@ class CarinaLocalizationsGl extends CarinaLocalizations {
   CarinaLocalizationsGl([String locale = 'gl']) : super(locale);
 
   @override
+  String get acquisitionDuplicateAddAnyway => 'Engadir de todas formas';
+
+  @override
+  String acquisitionDuplicateOpen(String title) {
+    return 'Abrir \"$title\"';
+  }
+
+  @override
+  String get acquisitionDuplicateSheetBody =>
+      'Este elemento coincide cun que xa tes na túa colección.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyHighConfidence =>
+      'Este elemento xa está na túa colección.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyLowConfidence =>
+      'Este elemento pode que xa estea na túa colección.';
+
+  @override
+  String get acquisitionDuplicateSheetTitle => 'Xa está na túa colección';
+
+  @override
+  String get acquisitionPermissionPlatformNotSupported =>
+      'Plataforma non compatible';
+
+  @override
+  String get acquisitionPermissionStorageEnableInSettings =>
+      'Activa o permiso de almacenamento na configuración';
+
+  @override
+  String get acquisitionPermissionStorageRequired =>
+      'É necesario o permiso de almacenamento para engadir elementos';
+
+  @override
   String get bootstrapErrorSurfaceMessage =>
       'Algo foi mal. Por favor, téntao de novo.';
 

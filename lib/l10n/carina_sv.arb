@@ -12,5 +12,14 @@
   "collectionFilterAll": "Alla",
   "collectionFabOpenActions": "Öppna lägg till-alternativ",
   "collectionOfflineMode": "Offlineläge",
-  "collectionSortTooltip": "Sortera"
+  "collectionSortTooltip": "Sortera",
+  "acquisitionDuplicateOpen": "Öppna \"{title}\"",
+  "acquisitionDuplicateAddAnyway": "Lägg till ändå",
+  "acquisitionPermissionStorageEnableInSettings": "Aktivera lagringsbehörighet i inställningarna",
+  "acquisitionPermissionPlatformNotSupported": "Plattformen stöds inte",
+  "acquisitionDuplicateSheetTitle": "Redan i din samling",
+  "acquisitionDuplicateSheetBody": "Det här objektet matchar ett som redan finns i din samling.",
+  "acquisitionDuplicateSheetBodyHighConfidence": "Det här objektet finns redan i din samling.",
+  "acquisitionDuplicateSheetBodyLowConfidence": "Det här objektet kanske redan finns i din samling.",
+  "acquisitionPermissionStorageRequired": "Lagringsbehörighet krävs för att lägga till objekt"
 }

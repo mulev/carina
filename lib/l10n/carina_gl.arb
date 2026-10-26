@@ -12,5 +12,14 @@
   "collectionFilterAll": "Todo",
   "collectionFabOpenActions": "Abrir opcións de adición",
   "collectionOfflineMode": "Modo sen conexión",
-  "collectionSortTooltip": "Ordenar"
+  "collectionSortTooltip": "Ordenar",
+  "acquisitionDuplicateOpen": "Abrir \"{title}\"",
+  "acquisitionDuplicateAddAnyway": "Engadir de todas formas",
+  "acquisitionPermissionStorageEnableInSettings": "Activa o permiso de almacenamento na configuración",
+  "acquisitionPermissionPlatformNotSupported": "Plataforma non compatible",
+  "acquisitionDuplicateSheetTitle": "Xa está na túa colección",
+  "acquisitionDuplicateSheetBody": "Este elemento coincide cun que xa tes na túa colección.",
+  "acquisitionDuplicateSheetBodyHighConfidence": "Este elemento xa está na túa colección.",
+  "acquisitionDuplicateSheetBodyLowConfidence": "Este elemento pode que xa estea na túa colección.",
+  "acquisitionPermissionStorageRequired": "É necesario o permiso de almacenamento para engadir elementos"
 }

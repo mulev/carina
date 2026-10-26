@@ -11,6 +11,41 @@ class CarinaLocalizationsCs extends CarinaLocalizations {
   CarinaLocalizationsCs([String locale = 'cs']) : super(locale);
 
   @override
+  String get acquisitionDuplicateAddAnyway => 'Přidat i tak';
+
+  @override
+  String acquisitionDuplicateOpen(String title) {
+    return 'Otevřít \"$title\"';
+  }
+
+  @override
+  String get acquisitionDuplicateSheetBody =>
+      'Tato položka odpovídá položce, kterou již máte ve sbírce.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyHighConfidence =>
+      'Tato položka je již ve vaší sbírce.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyLowConfidence =>
+      'Tato položka možná již je ve vaší sbírce.';
+
+  @override
+  String get acquisitionDuplicateSheetTitle => 'Již ve vaší sbírce';
+
+  @override
+  String get acquisitionPermissionPlatformNotSupported =>
+      'Platforma není podporována';
+
+  @override
+  String get acquisitionPermissionStorageEnableInSettings =>
+      'Povolte oprávnění k úložišti v nastavení';
+
+  @override
+  String get acquisitionPermissionStorageRequired =>
+      'Oprávnění k úložišti je vyžadováno pro přidání položek';
+
+  @override
   String get bootstrapErrorSurfaceMessage =>
       'Něco se pokazilo. Prosím zkuste to znovu.';
 

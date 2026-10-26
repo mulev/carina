@@ -196,6 +196,60 @@ abstract class CarinaLocalizations {
     Locale('zh', 'TW'),
   ];
 
+  /// Label of the duplicate sheet's secondary action, which adds the incoming item even though a match exists
+  ///
+  /// In en, this message translates to:
+  /// **'Add anyway'**
+  String get acquisitionDuplicateAddAnyway;
+
+  /// Label of the duplicate sheet's primary action, which opens the item already in the collection
+  ///
+  /// In en, this message translates to:
+  /// **'Open \"{title}\"'**
+  String acquisitionDuplicateOpen(String title);
+
+  /// Body of the duplicate sheet when a hash or identifier match makes the duplicate certain
+  ///
+  /// In en, this message translates to:
+  /// **'This item matches one already in your collection.'**
+  String get acquisitionDuplicateSheetBody;
+
+  /// Body of the duplicate sheet when the title similarity scored above the high-confidence threshold
+  ///
+  /// In en, this message translates to:
+  /// **'This item is already in your collection.'**
+  String get acquisitionDuplicateSheetBodyHighConfidence;
+
+  /// Body of the duplicate sheet when the title similarity scored below the high-confidence threshold
+  ///
+  /// In en, this message translates to:
+  /// **'This item may already be in your collection.'**
+  String get acquisitionDuplicateSheetBodyLowConfidence;
+
+  /// Title of the sheet shown when an incoming item matches one the collection already holds
+  ///
+  /// In en, this message translates to:
+  /// **'Already in your collection'**
+  String get acquisitionDuplicateSheetTitle;
+
+  /// Shown when a storage permission is requested on a platform carina has no permission flow for
+  ///
+  /// In en, this message translates to:
+  /// **'Platform not supported'**
+  String get acquisitionPermissionPlatformNotSupported;
+
+  /// Shown when the storage permission was permanently denied and only the system settings can grant it
+  ///
+  /// In en, this message translates to:
+  /// **'Please enable storage permission in settings'**
+  String get acquisitionPermissionStorageEnableInSettings;
+
+  /// Shown when the storage permission was denied and the file the user picked cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'Storage permission is required to add items'**
+  String get acquisitionPermissionStorageRequired;
+
   /// The release-build error surface carina's shell renders in place of a widget that failed to build
   ///
   /// In en, this message translates to:

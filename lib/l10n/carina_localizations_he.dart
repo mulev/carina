@@ -11,6 +11,40 @@ class CarinaLocalizationsHe extends CarinaLocalizations {
   CarinaLocalizationsHe([String locale = 'he']) : super(locale);
 
   @override
+  String get acquisitionDuplicateAddAnyway => 'הוסף בכל מקרה';
+
+  @override
+  String acquisitionDuplicateOpen(String title) {
+    return 'פתח את \"$title\"';
+  }
+
+  @override
+  String get acquisitionDuplicateSheetBody =>
+      'פריט זה תואם לפריט שכבר קיים באוסף שלך.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyHighConfidence =>
+      'פריט זה כבר נמצא באוסף שלך.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyLowConfidence =>
+      'ייתכן שפריט זה כבר נמצא באוסף שלך.';
+
+  @override
+  String get acquisitionDuplicateSheetTitle => 'כבר נמצא באוסף שלך';
+
+  @override
+  String get acquisitionPermissionPlatformNotSupported => 'פלטפורמה אינה נתמכת';
+
+  @override
+  String get acquisitionPermissionStorageEnableInSettings =>
+      'אנא הפעל הרשאת אחסון בהגדרות';
+
+  @override
+  String get acquisitionPermissionStorageRequired =>
+      'נדרשת הרשאת אחסון להוספת פריטים';
+
+  @override
   String get bootstrapErrorSurfaceMessage => 'משהו השתבש. אנא נסה שוב.';
 
   @override

@@ -11,6 +11,41 @@ class CarinaLocalizationsSv extends CarinaLocalizations {
   CarinaLocalizationsSv([String locale = 'sv']) : super(locale);
 
   @override
+  String get acquisitionDuplicateAddAnyway => 'Lägg till ändå';
+
+  @override
+  String acquisitionDuplicateOpen(String title) {
+    return 'Öppna \"$title\"';
+  }
+
+  @override
+  String get acquisitionDuplicateSheetBody =>
+      'Det här objektet matchar ett som redan finns i din samling.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyHighConfidence =>
+      'Det här objektet finns redan i din samling.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyLowConfidence =>
+      'Det här objektet kanske redan finns i din samling.';
+
+  @override
+  String get acquisitionDuplicateSheetTitle => 'Redan i din samling';
+
+  @override
+  String get acquisitionPermissionPlatformNotSupported =>
+      'Plattformen stöds inte';
+
+  @override
+  String get acquisitionPermissionStorageEnableInSettings =>
+      'Aktivera lagringsbehörighet i inställningarna';
+
+  @override
+  String get acquisitionPermissionStorageRequired =>
+      'Lagringsbehörighet krävs för att lägga till objekt';
+
+  @override
   String get bootstrapErrorSurfaceMessage =>
       'Något gick fel. Vänligen försök igen.';
 

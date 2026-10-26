@@ -11,6 +11,41 @@ class CarinaLocalizationsSk extends CarinaLocalizations {
   CarinaLocalizationsSk([String locale = 'sk']) : super(locale);
 
   @override
+  String get acquisitionDuplicateAddAnyway => 'Pridať aj tak';
+
+  @override
+  String acquisitionDuplicateOpen(String title) {
+    return 'Otvoriť \"$title\"';
+  }
+
+  @override
+  String get acquisitionDuplicateSheetBody =>
+      'Táto položka zodpovedá jednej, ktorú už máte vo svojej zbierke.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyHighConfidence =>
+      'Táto položka sa už nachádza vo vašej zbierke.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyLowConfidence =>
+      'Táto položka sa možno už nachádza vo vašej zbierke.';
+
+  @override
+  String get acquisitionDuplicateSheetTitle => 'Už vo vašej zbierke';
+
+  @override
+  String get acquisitionPermissionPlatformNotSupported =>
+      'Platforma nie je podporovaná';
+
+  @override
+  String get acquisitionPermissionStorageEnableInSettings =>
+      'Povoľte prístup k úložisku v nastaveniach';
+
+  @override
+  String get acquisitionPermissionStorageRequired =>
+      'Na pridávanie položiek je potrebný prístup k úložisku';
+
+  @override
   String get bootstrapErrorSurfaceMessage =>
       'Niečo sa pokazilo. Skúste to prosím znova.';
 

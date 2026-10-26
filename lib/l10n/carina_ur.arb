@@ -12,5 +12,14 @@
   "collectionFilterAll": "سب",
   "collectionFabOpenActions": "شامل کرنے کے اختیارات کھولیں",
   "collectionOfflineMode": "آف لائن موڈ",
-  "collectionSortTooltip": "ترتیب دیں"
+  "collectionSortTooltip": "ترتیب دیں",
+  "acquisitionDuplicateOpen": "\"{title}\" کھولیں",
+  "acquisitionDuplicateAddAnyway": "پھر بھی شامل کریں",
+  "acquisitionPermissionStorageEnableInSettings": "براہ کرم ترتیبات میں اسٹوریج کی اجازت فعال کریں",
+  "acquisitionPermissionPlatformNotSupported": "پلیٹ فارم غیر معاون ہے",
+  "acquisitionDuplicateSheetTitle": "پہلے سے آپ کے مجموعے میں موجود ہے",
+  "acquisitionDuplicateSheetBody": "یہ آئٹم آپ کے مجموعے میں پہلے سے موجود ایک آئٹم سے میل کھاتا ہے۔",
+  "acquisitionDuplicateSheetBodyHighConfidence": "یہ آئٹم پہلے سے آپ کے مجموعے میں موجود ہے۔",
+  "acquisitionDuplicateSheetBodyLowConfidence": "یہ آئٹم شاید پہلے سے آپ کے مجموعے میں موجود ہے۔",
+  "acquisitionPermissionStorageRequired": "آئٹمز شامل کرنے کے لیے اسٹوریج کی اجازت درکار ہے"
 }

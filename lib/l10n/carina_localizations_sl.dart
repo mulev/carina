@@ -11,6 +11,41 @@ class CarinaLocalizationsSl extends CarinaLocalizations {
   CarinaLocalizationsSl([String locale = 'sl']) : super(locale);
 
   @override
+  String get acquisitionDuplicateAddAnyway => 'Dodaj vseeno';
+
+  @override
+  String acquisitionDuplicateOpen(String title) {
+    return 'Odpri \"$title\"';
+  }
+
+  @override
+  String get acquisitionDuplicateSheetBody =>
+      'Ta element ustreza enemu, ki je že v vaši zbirki.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyHighConfidence =>
+      'Ta element je že v vaši zbirki.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyLowConfidence =>
+      'Ta element je morda že v vaši zbirki.';
+
+  @override
+  String get acquisitionDuplicateSheetTitle => 'Že v vaši zbirki';
+
+  @override
+  String get acquisitionPermissionPlatformNotSupported =>
+      'Platforma ni podprta';
+
+  @override
+  String get acquisitionPermissionStorageEnableInSettings =>
+      'Omogočite dovoljenje za shrambo v nastavitvah';
+
+  @override
+  String get acquisitionPermissionStorageRequired =>
+      'Za dodajanje elementov je potrebno dovoljenje za shrambo';
+
+  @override
   String get bootstrapErrorSurfaceMessage =>
       'Nekaj je šlo narobe. Prosimo poskusite znova.';
 

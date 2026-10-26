@@ -12,5 +12,14 @@
   "collectionFilterAll": "الكل",
   "collectionFabOpenActions": "فتح خيارات الإضافة",
   "collectionOfflineMode": "وضع عدم الاتصال",
-  "collectionSortTooltip": "فرز"
+  "collectionSortTooltip": "فرز",
+  "acquisitionDuplicateOpen": "فتح \"{title}\"",
+  "acquisitionDuplicateAddAnyway": "إضافة على أي حال",
+  "acquisitionPermissionStorageEnableInSettings": "يرجى تفعيل إذن التخزين في الإعدادات",
+  "acquisitionPermissionPlatformNotSupported": "هذا الجهاز غير مدعوم",
+  "acquisitionDuplicateSheetTitle": "موجود في مجموعتك بالفعل",
+  "acquisitionDuplicateSheetBody": "يطابق هذا العنصر عنصرًا موجودًا في مجموعتك.",
+  "acquisitionDuplicateSheetBodyHighConfidence": "هذا العنصر موجود بالفعل في مجموعتك.",
+  "acquisitionDuplicateSheetBodyLowConfidence": "قد يكون هذا العنصر موجودًا بالفعل في مجموعتك.",
+  "acquisitionPermissionStorageRequired": "إذن الوصول إلى التخزين مطلوب لإضافة العناصر"
 }

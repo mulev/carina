@@ -11,6 +11,42 @@ class CarinaLocalizationsGa extends CarinaLocalizations {
   CarinaLocalizationsGa([String locale = 'ga']) : super(locale);
 
   @override
+  String get acquisitionDuplicateAddAnyway => 'Cuir leis mar sin féin';
+
+  @override
+  String acquisitionDuplicateOpen(String title) {
+    return 'Oscail \"$title\"';
+  }
+
+  @override
+  String get acquisitionDuplicateSheetBody =>
+      'Meaitseálann an mhír seo ceann atá i do bhailiúchán cheana féin.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyHighConfidence =>
+      'Tá an mhír seo i do bhailiúchán cheana féin.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyLowConfidence =>
+      'B\'fhéidir go bhfuil an mhír seo i do bhailiúchán cheana féin.';
+
+  @override
+  String get acquisitionDuplicateSheetTitle =>
+      'Tá sé i do bhailiúchán cheana féin';
+
+  @override
+  String get acquisitionPermissionPlatformNotSupported =>
+      'Ardán nach dtacaítear leis';
+
+  @override
+  String get acquisitionPermissionStorageEnableInSettings =>
+      'Cumasaigh cead stórála sna socruithe le do thoil';
+
+  @override
+  String get acquisitionPermissionStorageRequired =>
+      'Tá cead stórála ag teastáil chun míreanna a chur leis';
+
+  @override
   String get bootstrapErrorSurfaceMessage =>
       'Chuaigh rud éigin mícheart. Bain triail as arís.';
 

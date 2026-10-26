@@ -12,5 +12,14 @@
   "collectionFilterAll": "Gach",
   "collectionFabOpenActions": "Oscail roghanna cur leis",
   "collectionOfflineMode": "Mód as líne",
-  "collectionSortTooltip": "Sórtáil"
+  "collectionSortTooltip": "Sórtáil",
+  "acquisitionDuplicateOpen": "Oscail \"{title}\"",
+  "acquisitionDuplicateAddAnyway": "Cuir leis mar sin féin",
+  "acquisitionPermissionStorageEnableInSettings": "Cumasaigh cead stórála sna socruithe le do thoil",
+  "acquisitionPermissionPlatformNotSupported": "Ardán nach dtacaítear leis",
+  "acquisitionDuplicateSheetTitle": "Tá sé i do bhailiúchán cheana féin",
+  "acquisitionDuplicateSheetBody": "Meaitseálann an mhír seo ceann atá i do bhailiúchán cheana féin.",
+  "acquisitionDuplicateSheetBodyHighConfidence": "Tá an mhír seo i do bhailiúchán cheana féin.",
+  "acquisitionDuplicateSheetBodyLowConfidence": "B'fhéidir go bhfuil an mhír seo i do bhailiúchán cheana féin.",
+  "acquisitionPermissionStorageRequired": "Tá cead stórála ag teastáil chun míreanna a chur leis"
 }

@@ -12,5 +12,14 @@
   "collectionFilterAll": "Сите",
   "collectionFabOpenActions": "Отвори опции за додавање",
   "collectionOfflineMode": "Офлајн режим",
-  "collectionSortTooltip": "Подреди"
+  "collectionSortTooltip": "Подреди",
+  "acquisitionDuplicateOpen": "Отвори \"{title}\"",
+  "acquisitionDuplicateAddAnyway": "Сепак додај",
+  "acquisitionPermissionStorageEnableInSettings": "Овозможете дозвола за складирање во поставките",
+  "acquisitionPermissionPlatformNotSupported": "Платформата не е поддржана",
+  "acquisitionDuplicateSheetTitle": "Веќе е во вашата збирка",
+  "acquisitionDuplicateSheetBody": "Оваа ставка се совпаѓа со ставка која веќе е во вашата збирка.",
+  "acquisitionDuplicateSheetBodyHighConfidence": "Оваа ставка веќе е во вашата збирка.",
+  "acquisitionDuplicateSheetBodyLowConfidence": "Оваа ставка можеби веќе е во вашата збирка.",
+  "acquisitionPermissionStorageRequired": "Потребна е дозвола за складирање за додавање ставки"
 }

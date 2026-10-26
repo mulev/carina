@@ -12,5 +12,14 @@
   "collectionFilterAll": "全部",
   "collectionFabOpenActions": "開啟新增選項",
   "collectionOfflineMode": "離線模式",
-  "collectionSortTooltip": "排序"
+  "collectionSortTooltip": "排序",
+  "acquisitionDuplicateOpen": "開啟《{title}》",
+  "acquisitionDuplicateAddAnyway": "仍然新增",
+  "acquisitionPermissionStorageEnableInSettings": "請在設定中啟用儲存空間權限",
+  "acquisitionPermissionPlatformNotSupported": "不支援此平台",
+  "acquisitionDuplicateSheetTitle": "已在您的收藏中",
+  "acquisitionDuplicateSheetBody": "此項目與您收藏中已有的一項相同。",
+  "acquisitionDuplicateSheetBodyHighConfidence": "此項目已在您的收藏中。",
+  "acquisitionDuplicateSheetBodyLowConfidence": "此項目可能已在您的收藏中。",
+  "acquisitionPermissionStorageRequired": "新增項目需要儲存空間權限"
 }

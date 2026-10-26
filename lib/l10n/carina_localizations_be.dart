@@ -11,6 +11,41 @@ class CarinaLocalizationsBe extends CarinaLocalizations {
   CarinaLocalizationsBe([String locale = 'be']) : super(locale);
 
   @override
+  String get acquisitionDuplicateAddAnyway => 'Усё роўна дадаць';
+
+  @override
+  String acquisitionDuplicateOpen(String title) {
+    return 'Адкрыць \"$title\"';
+  }
+
+  @override
+  String get acquisitionDuplicateSheetBody =>
+      'Гэты элемент супадае з элементам з вашай калекцыі.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyHighConfidence =>
+      'Гэты элемент ужо ёсць у вашай калекцыі.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyLowConfidence =>
+      'Магчыма, гэты элемент ужо ёсць у вашай калекцыі.';
+
+  @override
+  String get acquisitionDuplicateSheetTitle => 'Ужо ёсць у вашай калекцыі';
+
+  @override
+  String get acquisitionPermissionPlatformNotSupported =>
+      'Платформа не падтрымліваецца';
+
+  @override
+  String get acquisitionPermissionStorageEnableInSettings =>
+      'Уключыце дазвол на захоўванне ў налады';
+
+  @override
+  String get acquisitionPermissionStorageRequired =>
+      'Дазвол на захоўванне патрабуецца для дадання элементаў';
+
+  @override
   String get bootstrapErrorSurfaceMessage =>
       'Нешта пайшло не так. Калі ласка, паўтарыце спробу.';
 

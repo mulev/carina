@@ -12,5 +12,14 @@
   "collectionFilterAll": "すべて",
   "collectionFabOpenActions": "追加オプションを開く",
   "collectionOfflineMode": "オフラインモード",
-  "collectionSortTooltip": "並べ替え"
+  "collectionSortTooltip": "並べ替え",
+  "acquisitionDuplicateOpen": "「{title}」を開く",
+  "acquisitionDuplicateAddAnyway": "それでも追加",
+  "acquisitionPermissionStorageEnableInSettings": "設定でストレージ権限を有効にしてください",
+  "acquisitionPermissionPlatformNotSupported": "プラットフォームはサポートされていません",
+  "acquisitionDuplicateSheetTitle": "すでにコレクションにあります",
+  "acquisitionDuplicateSheetBody": "このアイテムはコレクション内の既存のアイテムと一致します。",
+  "acquisitionDuplicateSheetBodyHighConfidence": "このアイテムはすでにコレクションにあります。",
+  "acquisitionDuplicateSheetBodyLowConfidence": "このアイテムはすでにコレクションにある可能性があります。",
+  "acquisitionPermissionStorageRequired": "アイテムを追加するにはストレージ権限が必要です"
 }

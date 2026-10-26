@@ -11,6 +11,41 @@ class CarinaLocalizationsRo extends CarinaLocalizations {
   CarinaLocalizationsRo([String locale = 'ro']) : super(locale);
 
   @override
+  String get acquisitionDuplicateAddAnyway => 'Adaugă oricum';
+
+  @override
+  String acquisitionDuplicateOpen(String title) {
+    return 'Deschide \"$title\"';
+  }
+
+  @override
+  String get acquisitionDuplicateSheetBody =>
+      'Acest element corespunde unuia deja existent în colecția ta.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyHighConfidence =>
+      'Acest element este deja în colecția ta.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyLowConfidence =>
+      'Acest element ar putea fi deja în colecția ta.';
+
+  @override
+  String get acquisitionDuplicateSheetTitle => 'Deja în colecția ta';
+
+  @override
+  String get acquisitionPermissionPlatformNotSupported =>
+      'Platformă neacceptată';
+
+  @override
+  String get acquisitionPermissionStorageEnableInSettings =>
+      'Activează permisiunea de stocare în setări';
+
+  @override
+  String get acquisitionPermissionStorageRequired =>
+      'Permisiunea de stocare este necesară pentru a adăuga elemente';
+
+  @override
   String get bootstrapErrorSurfaceMessage =>
       'Ceva a mers prost. Te rog încearcă din nou.';
 

@@ -11,6 +11,41 @@ class CarinaLocalizationsPt extends CarinaLocalizations {
   CarinaLocalizationsPt([String locale = 'pt']) : super(locale);
 
   @override
+  String get acquisitionDuplicateAddAnyway => 'Adicionar mesmo assim';
+
+  @override
+  String acquisitionDuplicateOpen(String title) {
+    return 'Abrir \"$title\"';
+  }
+
+  @override
+  String get acquisitionDuplicateSheetBody =>
+      'Este item corresponde a um que já existe na sua coleção.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyHighConfidence =>
+      'Este item já está na tua coleção.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyLowConfidence =>
+      'Este item pode já estar na tua coleção.';
+
+  @override
+  String get acquisitionDuplicateSheetTitle => 'Já está na sua coleção';
+
+  @override
+  String get acquisitionPermissionPlatformNotSupported =>
+      'Plataforma não suportada';
+
+  @override
+  String get acquisitionPermissionStorageEnableInSettings =>
+      'Ative a permissão de armazenamento nas definições';
+
+  @override
+  String get acquisitionPermissionStorageRequired =>
+      'É necessária permissão de armazenamento para adicionar itens';
+
+  @override
   String get bootstrapErrorSurfaceMessage =>
       'Algo correu mal. Tenta novamente.';
 
@@ -55,6 +90,41 @@ class CarinaLocalizationsPt extends CarinaLocalizations {
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
 class CarinaLocalizationsPtBr extends CarinaLocalizationsPt {
   CarinaLocalizationsPtBr() : super('pt_BR');
+
+  @override
+  String get acquisitionDuplicateAddAnyway => 'Adicionar mesmo assim';
+
+  @override
+  String acquisitionDuplicateOpen(String title) {
+    return 'Abrir \"$title\"';
+  }
+
+  @override
+  String get acquisitionDuplicateSheetBody =>
+      'Este item corresponde a um que já existe na sua coleção.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyHighConfidence =>
+      'Este item já está na sua coleção.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyLowConfidence =>
+      'Este item pode já estar na sua coleção.';
+
+  @override
+  String get acquisitionDuplicateSheetTitle => 'Já está na sua coleção';
+
+  @override
+  String get acquisitionPermissionPlatformNotSupported =>
+      'Plataforma não suportada';
+
+  @override
+  String get acquisitionPermissionStorageEnableInSettings =>
+      'Ative a permissão de armazenamento nas configurações';
+
+  @override
+  String get acquisitionPermissionStorageRequired =>
+      'A permissão de armazenamento é necessária para adicionar itens';
 
   @override
   String get bootstrapErrorSurfaceMessage =>

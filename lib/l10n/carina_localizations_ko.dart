@@ -11,6 +11,38 @@ class CarinaLocalizationsKo extends CarinaLocalizations {
   CarinaLocalizationsKo([String locale = 'ko']) : super(locale);
 
   @override
+  String get acquisitionDuplicateAddAnyway => '그래도 추가';
+
+  @override
+  String acquisitionDuplicateOpen(String title) {
+    return '\"$title\" 열기';
+  }
+
+  @override
+  String get acquisitionDuplicateSheetBody => '이 항목은 컬렉션에 이미 있는 항목과 일치합니다.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyHighConfidence =>
+      '이 항목은 이미 컬렉션에 있습니다.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyLowConfidence =>
+      '이 항목은 이미 컬렉션에 있을 수 있습니다.';
+
+  @override
+  String get acquisitionDuplicateSheetTitle => '이미 컬렉션에 있습니다';
+
+  @override
+  String get acquisitionPermissionPlatformNotSupported => '지원되지 않는 플랫폼입니다';
+
+  @override
+  String get acquisitionPermissionStorageEnableInSettings =>
+      '설정에서 저장소 권한을 활성화해 주세요';
+
+  @override
+  String get acquisitionPermissionStorageRequired => '항목을 추가하려면 저장소 권한이 필요합니다';
+
+  @override
   String get bootstrapErrorSurfaceMessage => '문제가 발생했습니다. 다시 시도해 주세요.';
 
   @override

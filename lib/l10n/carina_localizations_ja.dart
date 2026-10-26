@@ -11,6 +11,39 @@ class CarinaLocalizationsJa extends CarinaLocalizations {
   CarinaLocalizationsJa([String locale = 'ja']) : super(locale);
 
   @override
+  String get acquisitionDuplicateAddAnyway => 'それでも追加';
+
+  @override
+  String acquisitionDuplicateOpen(String title) {
+    return '「$title」を開く';
+  }
+
+  @override
+  String get acquisitionDuplicateSheetBody => 'このアイテムはコレクション内の既存のアイテムと一致します。';
+
+  @override
+  String get acquisitionDuplicateSheetBodyHighConfidence =>
+      'このアイテムはすでにコレクションにあります。';
+
+  @override
+  String get acquisitionDuplicateSheetBodyLowConfidence =>
+      'このアイテムはすでにコレクションにある可能性があります。';
+
+  @override
+  String get acquisitionDuplicateSheetTitle => 'すでにコレクションにあります';
+
+  @override
+  String get acquisitionPermissionPlatformNotSupported =>
+      'プラットフォームはサポートされていません';
+
+  @override
+  String get acquisitionPermissionStorageEnableInSettings =>
+      '設定でストレージ権限を有効にしてください';
+
+  @override
+  String get acquisitionPermissionStorageRequired => 'アイテムを追加するにはストレージ権限が必要です';
+
+  @override
   String get bootstrapErrorSurfaceMessage => '問題が発生しました。もう一度お試しください。';
 
   @override

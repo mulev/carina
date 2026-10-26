@@ -12,5 +12,14 @@
   "collectionFilterAll": "Kõik",
   "collectionFabOpenActions": "Ava lisamise valikud",
   "collectionOfflineMode": "Võrguühenduseta",
-  "collectionSortTooltip": "Sorteeri"
+  "collectionSortTooltip": "Sorteeri",
+  "acquisitionDuplicateOpen": "Ava \"{title}\"",
+  "acquisitionDuplicateAddAnyway": "Lisa ikkagi",
+  "acquisitionPermissionStorageEnableInSettings": "Luba salvestusluba seadetes",
+  "acquisitionPermissionPlatformNotSupported": "Platvorm ei ole toetatud",
+  "acquisitionDuplicateSheetTitle": "Juba sinu kogus",
+  "acquisitionDuplicateSheetBody": "See üksus kattub juba kogus oleva üksusega.",
+  "acquisitionDuplicateSheetBodyHighConfidence": "See üksus on juba sinu kogus.",
+  "acquisitionDuplicateSheetBodyLowConfidence": "See üksus on võib-olla juba sinu kogus.",
+  "acquisitionPermissionStorageRequired": "Üksuste lisamiseks on vaja salvestusruumi luba"
 }

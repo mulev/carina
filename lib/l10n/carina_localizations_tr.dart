@@ -11,6 +11,41 @@ class CarinaLocalizationsTr extends CarinaLocalizations {
   CarinaLocalizationsTr([String locale = 'tr']) : super(locale);
 
   @override
+  String get acquisitionDuplicateAddAnyway => 'Yine de ekle';
+
+  @override
+  String acquisitionDuplicateOpen(String title) {
+    return '\"$title\" kitabını aç';
+  }
+
+  @override
+  String get acquisitionDuplicateSheetBody =>
+      'Bu öğe, koleksiyonunuzda zaten bulunan bir öğeyle eşleşiyor.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyHighConfidence =>
+      'Bu öğe zaten koleksiyonunuzda mevcut.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyLowConfidence =>
+      'Bu öğe zaten koleksiyonunuzda mevcut olabilir.';
+
+  @override
+  String get acquisitionDuplicateSheetTitle => 'Zaten koleksiyonunuzda var';
+
+  @override
+  String get acquisitionPermissionPlatformNotSupported =>
+      'Platform desteklenmiyor';
+
+  @override
+  String get acquisitionPermissionStorageEnableInSettings =>
+      'Lütfen ayarlarda depolama iznini etkinleştirin';
+
+  @override
+  String get acquisitionPermissionStorageRequired =>
+      'Öğe eklemek için depolama izni gereklidir';
+
+  @override
   String get bootstrapErrorSurfaceMessage =>
       'Bir şeyler ters gitti. Lütfen tekrar deneyin.';
 

@@ -12,5 +12,14 @@
   "collectionFilterAll": "Tümü",
   "collectionFabOpenActions": "Ekleme seçeneklerini aç",
   "collectionOfflineMode": "Çevrimdışı mod",
-  "collectionSortTooltip": "Sırala"
+  "collectionSortTooltip": "Sırala",
+  "acquisitionDuplicateOpen": "\"{title}\" kitabını aç",
+  "acquisitionDuplicateAddAnyway": "Yine de ekle",
+  "acquisitionPermissionStorageEnableInSettings": "Lütfen ayarlarda depolama iznini etkinleştirin",
+  "acquisitionPermissionPlatformNotSupported": "Platform desteklenmiyor",
+  "acquisitionDuplicateSheetTitle": "Zaten koleksiyonunuzda var",
+  "acquisitionDuplicateSheetBody": "Bu öğe, koleksiyonunuzda zaten bulunan bir öğeyle eşleşiyor.",
+  "acquisitionDuplicateSheetBodyHighConfidence": "Bu öğe zaten koleksiyonunuzda mevcut.",
+  "acquisitionDuplicateSheetBodyLowConfidence": "Bu öğe zaten koleksiyonunuzda mevcut olabilir.",
+  "acquisitionPermissionStorageRequired": "Öğe eklemek için depolama izni gereklidir"
 }

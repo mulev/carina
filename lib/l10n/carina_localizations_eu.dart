@@ -11,6 +11,41 @@ class CarinaLocalizationsEu extends CarinaLocalizations {
   CarinaLocalizationsEu([String locale = 'eu']) : super(locale);
 
   @override
+  String get acquisitionDuplicateAddAnyway => 'Gehitu hala ere';
+
+  @override
+  String acquisitionDuplicateOpen(String title) {
+    return 'Ireki \"$title\"';
+  }
+
+  @override
+  String get acquisitionDuplicateSheetBody =>
+      'Elementu hau zure bilduman dagoen batekin bat dator.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyHighConfidence =>
+      'Elementu hau dagoeneko zure bilduman dago.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyLowConfidence =>
+      'Elementu hau agian dagoeneko zure bilduman dago.';
+
+  @override
+  String get acquisitionDuplicateSheetTitle => 'Dagoeneko zure bilduman dago';
+
+  @override
+  String get acquisitionPermissionPlatformNotSupported =>
+      'Plataforma ez da onartzen';
+
+  @override
+  String get acquisitionPermissionStorageEnableInSettings =>
+      'Mesedez gaitu biltegiratze baimena ezarpenetan';
+
+  @override
+  String get acquisitionPermissionStorageRequired =>
+      'Biltegiratze baimena behar da elementuak gehitzeko';
+
+  @override
   String get bootstrapErrorSurfaceMessage =>
       'Zerbait oker joan da. Mesedez saiatu berriro.';
 

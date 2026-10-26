@@ -12,5 +12,14 @@
   "collectionFilterAll": "ทั้งหมด",
   "collectionFabOpenActions": "เปิดตัวเลือกการเพิ่ม",
   "collectionOfflineMode": "โหมดออฟไลน์",
-  "collectionSortTooltip": "จัดเรียง"
+  "collectionSortTooltip": "จัดเรียง",
+  "acquisitionDuplicateOpen": "เปิด \"{title}\"",
+  "acquisitionDuplicateAddAnyway": "เพิ่มอยู่ดี",
+  "acquisitionPermissionStorageEnableInSettings": "โปรดเปิดใช้สิทธิ์การจัดเก็บข้อมูลในการตั้งค่า",
+  "acquisitionPermissionPlatformNotSupported": "ไม่รองรับแพลตฟอร์ม",
+  "acquisitionDuplicateSheetTitle": "มีอยู่ในคอลเลกชันของคุณแล้ว",
+  "acquisitionDuplicateSheetBody": "รายการนี้ตรงกับรายการที่มีอยู่ในคอลเลกชันของคุณแล้ว",
+  "acquisitionDuplicateSheetBodyHighConfidence": "รายการนี้มีอยู่ในคอลเลกชันของคุณแล้ว",
+  "acquisitionDuplicateSheetBodyLowConfidence": "รายการนี้อาจมีอยู่ในคอลเลกชันของคุณแล้ว",
+  "acquisitionPermissionStorageRequired": "ต้องการสิทธิ์การจัดเก็บข้อมูลเพื่อเพิ่มรายการ"
 }

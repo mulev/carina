@@ -12,5 +12,14 @@
   "collectionFilterAll": "Semua",
   "collectionFabOpenActions": "Buka opsi tambah",
   "collectionOfflineMode": "Mode offline",
-  "collectionSortTooltip": "Urutkan"
+  "collectionSortTooltip": "Urutkan",
+  "acquisitionDuplicateOpen": "Buka \"{title}\"",
+  "acquisitionDuplicateAddAnyway": "Tambahkan saja",
+  "acquisitionPermissionStorageEnableInSettings": "Harap aktifkan izin penyimpanan di pengaturan",
+  "acquisitionPermissionPlatformNotSupported": "Platform tidak didukung",
+  "acquisitionDuplicateSheetTitle": "Sudah ada di koleksi Anda",
+  "acquisitionDuplicateSheetBody": "Item ini cocok dengan satu yang sudah ada di koleksi Anda.",
+  "acquisitionDuplicateSheetBodyHighConfidence": "Item ini sudah ada di koleksi Anda.",
+  "acquisitionDuplicateSheetBodyLowConfidence": "Item ini mungkin sudah ada di koleksi Anda.",
+  "acquisitionPermissionStorageRequired": "Izin penyimpanan diperlukan untuk menambahkan item"
 }

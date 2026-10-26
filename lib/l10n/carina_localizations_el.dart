@@ -11,6 +11,41 @@ class CarinaLocalizationsEl extends CarinaLocalizations {
   CarinaLocalizationsEl([String locale = 'el']) : super(locale);
 
   @override
+  String get acquisitionDuplicateAddAnyway => 'Προσθήκη ούτως ή άλλως';
+
+  @override
+  String acquisitionDuplicateOpen(String title) {
+    return 'Άνοιγμα \"$title\"';
+  }
+
+  @override
+  String get acquisitionDuplicateSheetBody =>
+      'Αυτό το στοιχείο ταιριάζει με ένα που υπάρχει ήδη στη συλλογή σου.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyHighConfidence =>
+      'Αυτό το στοιχείο βρίσκεται ήδη στη συλλογή σου.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyLowConfidence =>
+      'Αυτό το στοιχείο ίσως βρίσκεται ήδη στη συλλογή σου.';
+
+  @override
+  String get acquisitionDuplicateSheetTitle => 'Ήδη στη συλλογή σου';
+
+  @override
+  String get acquisitionPermissionPlatformNotSupported =>
+      'Η πλατφόρμα δεν υποστηρίζεται';
+
+  @override
+  String get acquisitionPermissionStorageEnableInSettings =>
+      'Ενεργοποιήστε την άδεια αποθήκευσης στις ρυθμίσεις';
+
+  @override
+  String get acquisitionPermissionStorageRequired =>
+      'Απαιτείται άδεια αποθήκευσης για την προσθήκη στοιχείων';
+
+  @override
   String get bootstrapErrorSurfaceMessage =>
       'Κάτι πήγε στραβά. Παρακαλώ δοκιμάστε ξανά.';
 

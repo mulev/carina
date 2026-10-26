@@ -12,5 +12,14 @@
   "collectionFilterAll": "Tutto",
   "collectionFabOpenActions": "Apri opzioni di aggiunta",
   "collectionOfflineMode": "Modalità offline",
-  "collectionSortTooltip": "Ordina"
+  "collectionSortTooltip": "Ordina",
+  "acquisitionDuplicateOpen": "Apri \"{title}\"",
+  "acquisitionDuplicateAddAnyway": "Aggiungi comunque",
+  "acquisitionPermissionStorageEnableInSettings": "Abilita l'autorizzazione all'archiviazione nelle impostazioni",
+  "acquisitionPermissionPlatformNotSupported": "Piattaforma non supportata",
+  "acquisitionDuplicateSheetTitle": "Già nella tua collezione",
+  "acquisitionDuplicateSheetBody": "Questo elemento corrisponde a uno già presente nella tua collezione.",
+  "acquisitionDuplicateSheetBodyHighConfidence": "Questo elemento è già nella tua collezione.",
+  "acquisitionDuplicateSheetBodyLowConfidence": "Questo elemento potrebbe essere già nella tua collezione.",
+  "acquisitionPermissionStorageRequired": "È necessaria l'autorizzazione all'archiviazione per aggiungere elementi"
 }

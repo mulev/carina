@@ -11,6 +11,41 @@ class CarinaLocalizationsMt extends CarinaLocalizations {
   CarinaLocalizationsMt([String locale = 'mt']) : super(locale);
 
   @override
+  String get acquisitionDuplicateAddAnyway => 'Żid xorta waħda';
+
+  @override
+  String acquisitionDuplicateOpen(String title) {
+    return 'Iftaħ \"$title\"';
+  }
+
+  @override
+  String get acquisitionDuplicateSheetBody =>
+      'Dan l-oġġett jaqbel ma\' wieħed li diġà għandek fil-kollezzjoni tiegħek.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyHighConfidence =>
+      'Dan l-oġġett diġà jinsab fil-kollezzjoni tiegħek.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyLowConfidence =>
+      'Dan l-oġġett forsi diġà jinsab fil-kollezzjoni tiegħek.';
+
+  @override
+  String get acquisitionDuplicateSheetTitle => 'Diġà fil-kollezzjoni tiegħek';
+
+  @override
+  String get acquisitionPermissionPlatformNotSupported =>
+      'Il-pjattaforma mhix appoġġjata';
+
+  @override
+  String get acquisitionPermissionStorageEnableInSettings =>
+      'Jekk jogħġbok attiva l-permess tal-ħażna fis-settings';
+
+  @override
+  String get acquisitionPermissionStorageRequired =>
+      'Permess tal-ħażna meħtieġ biex iżżid oġġetti';
+
+  @override
   String get bootstrapErrorSurfaceMessage =>
       'Xi ħaġa marret ħażin. Jekk jogħġbok erġa\' pprova.';
 

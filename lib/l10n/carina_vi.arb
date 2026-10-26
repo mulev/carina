@@ -12,5 +12,14 @@
   "collectionFilterAll": "Tất cả",
   "collectionFabOpenActions": "Mở tùy chọn thêm",
   "collectionOfflineMode": "Chế độ ngoại tuyến",
-  "collectionSortTooltip": "Sắp xếp"
+  "collectionSortTooltip": "Sắp xếp",
+  "acquisitionDuplicateOpen": "Mở \"{title}\"",
+  "acquisitionDuplicateAddAnyway": "Thêm dù sao",
+  "acquisitionPermissionStorageEnableInSettings": "Vui lòng bật quyền lưu trữ trong cài đặt",
+  "acquisitionPermissionPlatformNotSupported": "Nền tảng không được hỗ trợ",
+  "acquisitionDuplicateSheetTitle": "Đã có trong bộ sưu tập của bạn",
+  "acquisitionDuplicateSheetBody": "Mục này trùng với một mục đã có trong bộ sưu tập của bạn.",
+  "acquisitionDuplicateSheetBodyHighConfidence": "Mục này đã có trong bộ sưu tập của bạn.",
+  "acquisitionDuplicateSheetBodyLowConfidence": "Mục này có thể đã có trong bộ sưu tập của bạn.",
+  "acquisitionPermissionStorageRequired": "Cần quyền lưu trữ để thêm mục"
 }

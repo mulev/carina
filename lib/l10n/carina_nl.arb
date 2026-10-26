@@ -12,5 +12,14 @@
   "collectionFilterAll": "Alles",
   "collectionFabOpenActions": "Toevoegopties openen",
   "collectionOfflineMode": "Offlinemodus",
-  "collectionSortTooltip": "Sorteren"
+  "collectionSortTooltip": "Sorteren",
+  "acquisitionDuplicateOpen": "Open \"{title}\"",
+  "acquisitionDuplicateAddAnyway": "Toch toevoegen",
+  "acquisitionPermissionStorageEnableInSettings": "Schakel opslagmachtiging in via instellingen",
+  "acquisitionPermissionPlatformNotSupported": "Platform niet ondersteund",
+  "acquisitionDuplicateSheetTitle": "Al in je collectie",
+  "acquisitionDuplicateSheetBody": "Dit item komt overeen met een item dat al in je collectie staat.",
+  "acquisitionDuplicateSheetBodyHighConfidence": "Dit item staat al in je collectie.",
+  "acquisitionDuplicateSheetBodyLowConfidence": "Dit item staat misschien al in je collectie.",
+  "acquisitionPermissionStorageRequired": "Opslagmachtiging is vereist om items toe te voegen"
 }

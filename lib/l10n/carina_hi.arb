@@ -12,5 +12,14 @@
   "collectionFilterAll": "सभी",
   "collectionFabOpenActions": "जोड़ने के विकल्प खोलें",
   "collectionOfflineMode": "ऑफ़लाइन मोड",
-  "collectionSortTooltip": "क्रमबद्ध करें"
+  "collectionSortTooltip": "क्रमबद्ध करें",
+  "acquisitionDuplicateOpen": "\"{title}\" खोलें",
+  "acquisitionDuplicateAddAnyway": "फिर भी जोड़ें",
+  "acquisitionPermissionStorageEnableInSettings": "कृपया सेटिंग में स्टोरेज अनुमति सक्षम करें",
+  "acquisitionPermissionPlatformNotSupported": "प्लेटफ़ॉर्म समर्थित नहीं है",
+  "acquisitionDuplicateSheetTitle": "पहले से आपके संग्रह में है",
+  "acquisitionDuplicateSheetBody": "यह आइटम आपके संग्रह में पहले से मौजूद एक आइटम से मेल खाता है।",
+  "acquisitionDuplicateSheetBodyHighConfidence": "यह आइटम पहले से ही आपके संग्रह में है।",
+  "acquisitionDuplicateSheetBodyLowConfidence": "यह आइटम शायद पहले से ही आपके संग्रह में है।",
+  "acquisitionPermissionStorageRequired": "आइटम जोड़ने के लिए स्टोरेज अनुमति आवश्यक है"
 }

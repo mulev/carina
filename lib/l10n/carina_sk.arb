@@ -12,5 +12,14 @@
   "collectionFilterAll": "Všetky",
   "collectionFabOpenActions": "Otvoriť možnosti pridania",
   "collectionOfflineMode": "Offline režim",
-  "collectionSortTooltip": "Zoradiť"
+  "collectionSortTooltip": "Zoradiť",
+  "acquisitionDuplicateOpen": "Otvoriť \"{title}\"",
+  "acquisitionDuplicateAddAnyway": "Pridať aj tak",
+  "acquisitionPermissionStorageEnableInSettings": "Povoľte prístup k úložisku v nastaveniach",
+  "acquisitionPermissionPlatformNotSupported": "Platforma nie je podporovaná",
+  "acquisitionDuplicateSheetTitle": "Už vo vašej zbierke",
+  "acquisitionDuplicateSheetBody": "Táto položka zodpovedá jednej, ktorú už máte vo svojej zbierke.",
+  "acquisitionDuplicateSheetBodyHighConfidence": "Táto položka sa už nachádza vo vašej zbierke.",
+  "acquisitionDuplicateSheetBodyLowConfidence": "Táto položka sa možno už nachádza vo vašej zbierke.",
+  "acquisitionPermissionStorageRequired": "Na pridávanie položiek je potrebný prístup k úložisku"
 }

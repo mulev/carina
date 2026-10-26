@@ -11,6 +11,41 @@ class CarinaLocalizationsLt extends CarinaLocalizations {
   CarinaLocalizationsLt([String locale = 'lt']) : super(locale);
 
   @override
+  String get acquisitionDuplicateAddAnyway => 'Pridėti vis tiek';
+
+  @override
+  String acquisitionDuplicateOpen(String title) {
+    return 'Atidaryti „$title“';
+  }
+
+  @override
+  String get acquisitionDuplicateSheetBody =>
+      'Šis elementas atitinka jau jūsų kolekcijoje esantį.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyHighConfidence =>
+      'Šis elementas jau yra jūsų kolekcijoje.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyLowConfidence =>
+      'Šis elementas galbūt jau yra jūsų kolekcijoje.';
+
+  @override
+  String get acquisitionDuplicateSheetTitle => 'Jau yra jūsų kolekcijoje';
+
+  @override
+  String get acquisitionPermissionPlatformNotSupported =>
+      'Platforma nepalaikoma';
+
+  @override
+  String get acquisitionPermissionStorageEnableInSettings =>
+      'Įjunkite saugyklos leidimą nustatymuose';
+
+  @override
+  String get acquisitionPermissionStorageRequired =>
+      'Saugyklos leidimas reikalingas norint pridėti elementų';
+
+  @override
   String get bootstrapErrorSurfaceMessage =>
       'Kažkas nutiko. Prašome bandyti dar kartą.';
 

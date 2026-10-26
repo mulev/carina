@@ -12,5 +12,14 @@
   "collectionFilterAll": "Toate",
   "collectionFabOpenActions": "Deschide opțiunile de adăugare",
   "collectionOfflineMode": "Mod offline",
-  "collectionSortTooltip": "Sortare"
+  "collectionSortTooltip": "Sortare",
+  "acquisitionDuplicateOpen": "Deschide \"{title}\"",
+  "acquisitionDuplicateAddAnyway": "Adaugă oricum",
+  "acquisitionPermissionStorageEnableInSettings": "Activează permisiunea de stocare în setări",
+  "acquisitionPermissionPlatformNotSupported": "Platformă neacceptată",
+  "acquisitionDuplicateSheetTitle": "Deja în colecția ta",
+  "acquisitionDuplicateSheetBody": "Acest element corespunde unuia deja existent în colecția ta.",
+  "acquisitionDuplicateSheetBodyHighConfidence": "Acest element este deja în colecția ta.",
+  "acquisitionDuplicateSheetBodyLowConfidence": "Acest element ar putea fi deja în colecția ta.",
+  "acquisitionPermissionStorageRequired": "Permisiunea de stocare este necesară pentru a adăuga elemente"
 }

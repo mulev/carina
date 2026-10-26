@@ -11,6 +11,41 @@ class CarinaLocalizationsEs extends CarinaLocalizations {
   CarinaLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
+  String get acquisitionDuplicateAddAnyway => 'Agregar de todas formas';
+
+  @override
+  String acquisitionDuplicateOpen(String title) {
+    return 'Abrir \"$title\"';
+  }
+
+  @override
+  String get acquisitionDuplicateSheetBody =>
+      'Este elemento coincide con uno que ya tienes en tu colección.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyHighConfidence =>
+      'Este elemento ya está en tu colección.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyLowConfidence =>
+      'Este elemento puede que ya esté en tu colección.';
+
+  @override
+  String get acquisitionDuplicateSheetTitle => 'Ya está en tu colección';
+
+  @override
+  String get acquisitionPermissionPlatformNotSupported =>
+      'Plataforma no compatible';
+
+  @override
+  String get acquisitionPermissionStorageEnableInSettings =>
+      'Activa el permiso de almacenamiento en los ajustes';
+
+  @override
+  String get acquisitionPermissionStorageRequired =>
+      'Se requiere permiso de almacenamiento para añadir elementos';
+
+  @override
   String get bootstrapErrorSurfaceMessage =>
       'Algo salió mal. Por favor, inténtalo de nuevo.';
 

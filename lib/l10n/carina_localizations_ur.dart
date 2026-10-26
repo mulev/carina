@@ -11,6 +11,42 @@ class CarinaLocalizationsUr extends CarinaLocalizations {
   CarinaLocalizationsUr([String locale = 'ur']) : super(locale);
 
   @override
+  String get acquisitionDuplicateAddAnyway => 'پھر بھی شامل کریں';
+
+  @override
+  String acquisitionDuplicateOpen(String title) {
+    return '\"$title\" کھولیں';
+  }
+
+  @override
+  String get acquisitionDuplicateSheetBody =>
+      'یہ آئٹم آپ کے مجموعے میں پہلے سے موجود ایک آئٹم سے میل کھاتا ہے۔';
+
+  @override
+  String get acquisitionDuplicateSheetBodyHighConfidence =>
+      'یہ آئٹم پہلے سے آپ کے مجموعے میں موجود ہے۔';
+
+  @override
+  String get acquisitionDuplicateSheetBodyLowConfidence =>
+      'یہ آئٹم شاید پہلے سے آپ کے مجموعے میں موجود ہے۔';
+
+  @override
+  String get acquisitionDuplicateSheetTitle =>
+      'پہلے سے آپ کے مجموعے میں موجود ہے';
+
+  @override
+  String get acquisitionPermissionPlatformNotSupported =>
+      'پلیٹ فارم غیر معاون ہے';
+
+  @override
+  String get acquisitionPermissionStorageEnableInSettings =>
+      'براہ کرم ترتیبات میں اسٹوریج کی اجازت فعال کریں';
+
+  @override
+  String get acquisitionPermissionStorageRequired =>
+      'آئٹمز شامل کرنے کے لیے اسٹوریج کی اجازت درکار ہے';
+
+  @override
   String get bootstrapErrorSurfaceMessage =>
       'کچھ غلط ہو گیا۔ براہ کرم دوبارہ کوشش کریں۔';
 

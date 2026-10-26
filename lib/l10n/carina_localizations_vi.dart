@@ -11,6 +11,41 @@ class CarinaLocalizationsVi extends CarinaLocalizations {
   CarinaLocalizationsVi([String locale = 'vi']) : super(locale);
 
   @override
+  String get acquisitionDuplicateAddAnyway => 'Thêm dù sao';
+
+  @override
+  String acquisitionDuplicateOpen(String title) {
+    return 'Mở \"$title\"';
+  }
+
+  @override
+  String get acquisitionDuplicateSheetBody =>
+      'Mục này trùng với một mục đã có trong bộ sưu tập của bạn.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyHighConfidence =>
+      'Mục này đã có trong bộ sưu tập của bạn.';
+
+  @override
+  String get acquisitionDuplicateSheetBodyLowConfidence =>
+      'Mục này có thể đã có trong bộ sưu tập của bạn.';
+
+  @override
+  String get acquisitionDuplicateSheetTitle => 'Đã có trong bộ sưu tập của bạn';
+
+  @override
+  String get acquisitionPermissionPlatformNotSupported =>
+      'Nền tảng không được hỗ trợ';
+
+  @override
+  String get acquisitionPermissionStorageEnableInSettings =>
+      'Vui lòng bật quyền lưu trữ trong cài đặt';
+
+  @override
+  String get acquisitionPermissionStorageRequired =>
+      'Cần quyền lưu trữ để thêm mục';
+
+  @override
   String get bootstrapErrorSurfaceMessage => 'Đã xảy ra lỗi. Vui lòng thử lại.';
 
   @override

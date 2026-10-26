@@ -12,5 +12,14 @@
   "collectionFilterAll": "全部",
   "collectionFabOpenActions": "打开添加选项",
   "collectionOfflineMode": "离线模式",
-  "collectionSortTooltip": "排序"
+  "collectionSortTooltip": "排序",
+  "acquisitionDuplicateOpen": "打开《{title}》",
+  "acquisitionDuplicateAddAnyway": "仍然添加",
+  "acquisitionPermissionStorageEnableInSettings": "请在设置中启用存储权限",
+  "acquisitionPermissionPlatformNotSupported": "平台不受支持",
+  "acquisitionDuplicateSheetTitle": "已在您的收藏中",
+  "acquisitionDuplicateSheetBody": "此项目与您收藏中已有的一项相同。",
+  "acquisitionDuplicateSheetBodyHighConfidence": "此项目已在您的收藏中。",
+  "acquisitionDuplicateSheetBodyLowConfidence": "此项目可能已在您的收藏中。",
+  "acquisitionPermissionStorageRequired": "添加项目需要存储权限"
 }
