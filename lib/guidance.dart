@@ -21,3 +21,5 @@ export 'src/guidance/guidance_presenter.dart';
 export 'src/guidance/guidance_progress.dart';
 export 'src/guidance/guidance_progress_tracker.dart';
 export 'src/guidance/guidance_surface.dart';
+export 'src/guidance/note/guidance_note.dart';
+export 'src/guidance/note/inline_note_presenter.dart';
