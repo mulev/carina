@@ -7,4 +7,7 @@
 library;
 
 export 'src/acquisition/duplicate_scan.dart';
+export 'src/acquisition/isolate_worker_pool.dart';
 export 'src/acquisition/item_fingerprint.dart';
+export 'src/acquisition/item_processing_runner.dart';
+export 'src/acquisition/item_processor.dart';
