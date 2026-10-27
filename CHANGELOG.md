@@ -41,6 +41,14 @@
   once; `CarinaMigration` takes `alreadyRan`, so a pass the app already ran
   under its own flag is adopted into carina's ledger rather than run a second
   time. Both are optional and every existing call site behaves as before.
+- Added the storage keys an adopting app already ships: `StoredEntitlement`
+  takes `key`, `GuidanceLedger` takes `offeredPrefix`, `shownPrefix` and
+  `retiredPrefix`, and `GuidanceProgressTracker` takes `counterPrefix`,
+  `statePrefix` and `usedPrefix`. A paying customer's unlock flag and a
+  user's tour history are read from the keys the app's released versions
+  wrote, instead of a paying user reading back as un-entitled and every
+  lesson being taught a second time. All seven are optional and every
+  existing call site behaves as before.
 
 ## 0.0.1
 

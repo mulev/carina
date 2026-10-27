@@ -193,18 +193,28 @@ copy of a carina file.
 Komiro was a fresh-ish codebase; fablum, migrated next, is a shipping app with
 users, and it found the part that only a shipping app can find. Carina's
 defaults invent their own storage keys, which for a first adopter is a feature
-and for an upgrade is a silent reset. Two knobs exist for it, both optional:
+and for an upgrade is a silent reset. Five knobs exist for it, all optional:
 
 - `CollectionSortPreferences(fieldKey:, directionKey:)` — read and keep writing
   the sort keys the app already ships, instead of `carina.collection.sort.*`.
 - `CarinaMigration(alreadyRan:)` — answer "this pass already ran" from the
   app's own flag, so a migration that rewrites files or rows does not run a
   second time at upgrade.
+- `StoredEntitlement(key:)` — read the flag that says this customer paid from
+  the key the app's released versions wrote. This is the one with teeth: left
+  on carina's `carina_entitled`, every paying user reads back as un-entitled
+  on the first launch after the upgrade and is asked to buy what they own.
+- `GuidanceLedger(offeredPrefix:, shownPrefix:, retiredPrefix:)` and
+  `GuidanceProgressTracker(counterPrefix:, statePrefix:, usedPrefix:)` — read
+  the tour state and the counters the app's own tip engine already wrote,
+  instead of copying six key families across in a migration of your own.
 
-Before wiring either facet, list what the app persists today: preference keys,
-run-once flags, schema versions. Anything carina would key differently needs
-one of these knobs or a one-time copy, and the time to decide which is before
-the release, not after the first support mail.
+Before wiring any of these facets, list what the app persists today:
+preference keys, run-once flags, schema versions. Anything carina would key
+differently needs one of these knobs or a one-time copy, and the time to
+decide which is before the release, not after the first support mail. The
+entitlement key is the one to check first: a wrong sort order is an annoyance,
+a withdrawn purchase is a refund request.
 
 ## Identity: `carina.yaml`, and the test that proves it
 

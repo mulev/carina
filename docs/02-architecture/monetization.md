@@ -114,7 +114,7 @@ a restore that only ever timed out.
 
 | Key | Value | Purpose |
 |---|---|---|
-| `carina_entitled` | `bool` | Whether the entitlement has been granted. |
+| `carina_entitled` | `bool` | Whether the entitlement has been granted. Rename it with `StoredEntitlement(key:)`. |
 
 `StoredEntitlement.load()` reads it. On the launch that finds no key at all it
 asks the injected `grantOnFirstRun` callback whether this install predates
@@ -130,6 +130,21 @@ StoredEntitlement(
 
 The probe runs once. A user who adds items after that first launch is not
 grandfathered, which is the donor's behaviour and the one the ported suite pins.
+
+### The key a paying user already has
+
+An app adopting carina with customers already on it passes the key its
+released versions wrote, and nothing else changes:
+
+```dart
+StoredEntitlement(key: 'premium_unlocked');
+```
+
+Without it the flag is read from `carina_entitled`, which no shipped release
+ever wrote: every paying customer would read back as un-entitled on the first
+launch after the upgrade and be asked to buy what they already own. The
+parameter is optional and the default is the key above, so an app adopting
+carina before it charges anyone needs nothing.
 
 ## Receipt verification ceiling
 

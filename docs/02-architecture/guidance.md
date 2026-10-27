@@ -444,6 +444,36 @@ marking shown spends the upgrader's earned budget on lessons they have already
 had. The flag names belong to the app that wrote them, so the migration does
 too — register it with `CarinaRegistry`'s runner and it runs once per install.
 
+### Prefixes an app already ships
+
+A tour of its own usually means stores of its own. Both guidance stores take
+the prefixes they key under, so an adopting app points them at what its
+releases already wrote instead of copying six key families across by hand:
+
+```dart
+GuidanceEngine(
+  ledger: GuidanceLedger(
+    offeredPrefix: 'tip_offered_',
+    shownPrefix: 'tip_shown_',
+    retiredPrefix: 'tip_retired_',
+  ),
+  tracker: GuidanceProgressTracker(
+    counterPrefix: 'tip_progress_',
+    statePrefix: 'tip_state_',
+    usedPrefix: 'tip_progress_used_',
+  ),
+  catalog: lessons,
+);
+```
+
+All six are optional; left unset, the keys are carina's own
+`carina_guidance_*` as before. A used-flag prefix may nest inside the counter
+prefix — fablum's `tip_progress_used_` sits inside its `tip_progress_` —
+because a flag is resolved by its boolean value before any counter prefix is
+considered. The counter and state prefixes must not nest in each other: both
+hold numbers, so nothing could tell which one a key belongs to, and a re-arm
+would clear the state it exists to keep.
+
 ## Analytics
 
 Four facts go through the Phase 6 analytics slot, which is a no-op until an
