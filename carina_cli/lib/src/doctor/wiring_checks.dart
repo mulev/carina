@@ -16,7 +16,7 @@ List<DoctorFinding> checkWiring(CarinaYaml yaml, TargetApp app) {
     if (pubspec != null) ..._dependencyFindings(yaml, pubspec),
     if (pubspec != null && yaml.subsystems.contains('l10n'))
       ..._localizationFindings(app, pubspec),
-    if (pubspec != null) ..._duplicateIdentityFindings(pubspec),
+    if (pubspec != null) ..._projectedBlockFindings(yaml, pubspec),
   ];
 }
 
@@ -122,17 +122,51 @@ List<DoctorFinding> _localizationFindings(TargetApp app, YamlMap pubspec) {
   ];
 }
 
-/// `carina sync` owns the icon and splash blocks now, so a copy left in the
-/// pubspec is a hand edit waiting to be overwritten — a warning, not an error.
-List<DoctorFinding> _duplicateIdentityFindings(YamlMap pubspec) => [
-  for (final block in ['flutter_launcher_icons', 'flutter_native_splash'])
-    if (pubspec.containsKey(block))
-      DoctorFinding.warning(
-        'pubspec.yaml still declares $block',
-        detail: 'carina.yaml owns this block and carina sync overwrites it.',
-        fix: 'delete the $block block from pubspec.yaml',
-      ),
-];
+/// `carina sync` projects `carina.yaml`'s `icons:` and `splash:` into the
+/// pubspec, so a block that matches what sync writes is sync's own output and
+/// nothing to report — warning about it told developers to delete what the
+/// tool had just written. A block that disagrees is the copy the next sync
+/// overwrites, which is the drift worth naming.
+///
+/// A block `carina.yaml` does not declare is silent: sync leaves it alone, so
+/// carina does not own it and has no opinion about it.
+List<DoctorFinding> _projectedBlockFindings(CarinaYaml yaml, YamlMap pubspec) =>
+    [
+      for (final (block, declared) in [
+        ('flutter_launcher_icons', yaml.icons),
+        ('flutter_native_splash', yaml.splash),
+      ])
+        if (declared.isNotEmpty &&
+            pubspec.containsKey(block) &&
+            !_sameValue(pubspec[block], declared))
+          DoctorFinding.warning(
+            "pubspec.yaml's $block block disagrees with carina.yaml",
+            detail:
+                'carina.yaml owns this block; pubspec.yaml carries another '
+                'copy of it.',
+            fix: 'carina sync',
+          ),
+    ];
+
+/// Whether a `package:yaml` node holds what `carina.yaml` declared.
+///
+/// `==` cannot answer it: a YamlMap is equal only to itself, so the two sides
+/// are walked.
+bool _sameValue(Object? found, Object? declared) {
+  if (found is Map && declared is Map) {
+    return found.length == declared.length &&
+        declared.entries.every(
+          (entry) =>
+              found.containsKey(entry.key) &&
+              _sameValue(found[entry.key], entry.value),
+        );
+  }
+  if (found is List && declared is List) {
+    return found.length == declared.length &&
+        declared.indexed.every((e) => _sameValue(found[e.$1], e.$2));
+  }
+  return found == declared;
+}
 
 bool _libContains(TargetApp app, String symbol) {
   final lib = Directory(app.libDir);

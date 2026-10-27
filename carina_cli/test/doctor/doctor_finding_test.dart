@@ -21,20 +21,16 @@ void main() {
 
     test('renders a warning with the softer marker', () {
       const finding = DoctorFinding.warning(
-        'pubspec.yaml still declares flutter_native_splash',
-        detail: 'carina sync writes this block from carina.yaml.',
-        fix: 'delete the flutter_native_splash block from pubspec.yaml',
+        "pubspec.yaml's flutter_native_splash block disagrees with carina.yaml",
+        detail:
+            'carina.yaml owns this block; pubspec.yaml carries another '
+            'copy of it.',
+        fix: 'carina sync',
       );
 
       expect(finding.severity, DoctorSeverity.warning);
-      expect(finding.render(), startsWith('  ! pubspec.yaml still declares'));
-      expect(
-        finding.render(),
-        endsWith(
-          'fix: delete the flutter_native_splash block from '
-          'pubspec.yaml',
-        ),
-      );
+      expect(finding.render(), startsWith("  ! pubspec.yaml's"));
+      expect(finding.render(), endsWith('fix: carina sync'));
     });
 
     test('indents every line of a multi-line detail', () {

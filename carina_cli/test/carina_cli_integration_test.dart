@@ -30,6 +30,32 @@ void main() {
       expect(doctor.out, contains('no problems found'));
     });
 
+    test('accepts a tree carina sync just wrote', () async {
+      final app = copySampleApp();
+      await runCarina(['generate', '--root', app.root]);
+
+      final sync = await runCarina(['sync', '--root', app.root]);
+      expect(sync.code, 0);
+      expect(
+        File(app.pubspec).readAsStringSync(),
+        allOf(
+          contains('flutter_launcher_icons:'),
+          contains('flutter_native_splash:'),
+        ),
+        reason:
+            'sync must project the blocks, or the doctor has nothing to '
+            'contradict',
+      );
+
+      final doctor = await runCarina(['doctor', '--root', app.root]);
+
+      expect(doctor.code, 0);
+      expect(doctor.out, isNot(contains('✗')));
+      // Every finding renders a fix: line, warnings included.
+      expect(doctor.out, isNot(contains('fix:')));
+      expect(doctor.out, contains('no problems found'));
+    });
+
     test('exits 1 on a native project that drifted', () async {
       final app = copySampleApp();
       await runCarina(['generate', '--root', app.root]);

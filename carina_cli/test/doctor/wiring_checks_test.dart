@@ -93,7 +93,7 @@ void main() {
       expect(findings.single.detail, contains('generate: true'));
     });
 
-    test('warns, rather than errors, about a leftover splash block', () async {
+    test('warns, rather than errors, about a block that drifted', () async {
       final app = await _generatedSampleApp();
       File(app.pubspec).writeAsStringSync(
         '${File(app.pubspec).readAsStringSync()}\n'
@@ -106,6 +106,43 @@ void main() {
       expect(findings, hasLength(1));
       expect(findings.single.severity.name, 'warning');
       expect(findings.single.title, contains('flutter_native_splash'));
+      expect(findings.single.fix, 'carina sync');
+    });
+
+    test('accepts the icon and splash blocks carina sync wrote', () async {
+      final app = await _generatedSampleApp();
+
+      final sync = await runCarina(['sync', '--root', app.root]);
+
+      expect(sync.code, 0);
+      expect(
+        File(app.pubspec).readAsStringSync(),
+        allOf(
+          contains('flutter_launcher_icons:'),
+          contains('flutter_native_splash:'),
+        ),
+      );
+      expect(checkWiring(_yamlOf(app), app), isEmpty);
+    });
+
+    test('says nothing about a block carina.yaml does not declare', () async {
+      final app = copySampleApp();
+      final source = File(app.carinaYaml).readAsStringSync();
+      File(app.carinaYaml).writeAsStringSync(
+        source.replaceRange(
+          source.indexOf('\nicons:'),
+          source.indexOf('\nsplash:'),
+          '\nicons: {}\n',
+        ),
+      );
+      await CarinaCommandRunner().run(['generate', '--root', app.root]);
+      File(app.pubspec).writeAsStringSync(
+        '${File(app.pubspec).readAsStringSync()}\n'
+        'flutter_launcher_icons:\n'
+        '  image_path: "assets/logo.png"\n',
+      );
+
+      expect(checkWiring(_yamlOf(app), app), isEmpty);
     });
 
     test('checks no dependency when every subsystem is off', () async {
