@@ -111,5 +111,46 @@ void main() {
       );
       expect(scan.run(app, configOf(app)), isEmpty);
     });
+
+    test('leaves a scheme named for a flavor the project declares', () {
+      final app = copyAppTree();
+
+      final artifacts = scanAfterRename(app);
+
+      expect(
+        File(app.iosPbxproj).readAsStringSync(),
+        contains('name = "Debug-prod"'),
+        reason:
+            'the fixture must declare the flavors the schemes are named '
+            'for, or the case proves nothing',
+      );
+      expect(
+        artifacts.map((a) => a.path),
+        isNot(contains(contains('.xcscheme'))),
+      );
+    });
+
+    test('reports a scheme named for an app the project is not', () {
+      final app = copyAppTree();
+      final schemes = p.join(
+        'ios',
+        'Runner.xcodeproj',
+        'xcshareddata',
+        'xcschemes',
+      );
+      // The donor's own bytes under the donor's name: the scheme is a
+      // leftover because of what it is called, not what it contains.
+      File(
+        p.join(app.root, schemes, 'prod.xcscheme'),
+      ).copySync(p.join(app.root, schemes, 'fablum.xcscheme'));
+
+      final artifacts = scanAfterRename(app);
+
+      final leftover = artifacts.singleWhere(
+        (a) => a.path == p.join(schemes, 'fablum.xcscheme'),
+      );
+      expect(leftover.kind, StaleKind.orphanFile);
+      expect(leftover.detail, contains('fablum'));
+    });
   });
 }

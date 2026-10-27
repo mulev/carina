@@ -34,9 +34,13 @@ class StaleIdentityScan {
       );
     }
 
+    final flavors = _declaredFlavors(app);
     for (final file in _walk(app.root)) {
       final owner = _generatedName.firstMatch(p.basename(file))?.group(1);
-      if (owner == null || owner == identity.name || owner == _flutterTarget) {
+      if (owner == null ||
+          owner == identity.name ||
+          owner == _flutterTarget ||
+          flavors.contains(owner)) {
         continue;
       }
       report(
@@ -114,6 +118,22 @@ String? _leftoverToken(String path, CarinaAppIdentity identity) {
   return null;
 }
 
+/// The flavors the app's own Xcode projects declare.
+///
+/// Flutter builds an iOS flavor from build configurations named
+/// `Debug-<flavor>`, and the scheme that selects them is `<flavor>.xcscheme`.
+/// A scheme whose flavor the project still declares is this app's own, so
+/// `prod.xcscheme` beside a `Debug-prod` configuration is the app being
+/// correct — not a previous app's leftover.
+Set<String> _declaredFlavors(TargetApp app) => {
+  for (final path in [app.iosPbxproj, app.macosPbxproj])
+    if (File(path).existsSync())
+      for (final match in _flavorConfiguration.allMatches(
+        File(path).readAsStringSync(),
+      ))
+        match.group(1)!,
+};
+
 /// The files sync owns, plus the workflows that name the project by hand.
 ///
 /// fablum's `.github/workflows/test.yml` still uploads coverage under
@@ -188,4 +208,7 @@ const _skipped = {
 };
 final _generatedName = RegExp(
   r'^(.+?)(?:_android)?\.(?:iml|storekit|xcscheme)$',
+);
+final _flavorConfiguration = RegExp(
+  r'name = "?(?:Debug|Release|Profile)-([A-Za-z0-9_]+)"?;',
 );
