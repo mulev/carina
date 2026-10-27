@@ -19,19 +19,27 @@ typedef EntitlementRule =
 /// fed it stay in the app — [grantOnFirstRun] is the seam they come back
 /// through.
 class StoredEntitlement extends ChangeNotifier implements CarinaEntitlement {
-  /// Persists under one key, applying [rule] to every [allows] question.
+  /// Persists under [key], applying [rule] to every [allows] question.
   ///
   /// [grantOnFirstRun] is asked once, on the launch that finds no stored flag
   /// at all: an app that shipped before it charged answers "yes, this install
   /// predates monetization". Null means nobody is grandfathered.
+  ///
+  /// [key] names the preference holding the flag. An app adopting carina with
+  /// paying users already on it passes the key those releases wrote, and a
+  /// purchase made before the upgrade is read back instead of lost — the
+  /// default `carina_entitled` would report every one of them un-entitled and
+  /// ask them to buy again. It stays private, so a test fake or an adopter's
+  /// subclass that `implements` this class grows no member for it.
   StoredEntitlement({
     EntitlementRule? rule,
     Future<bool> Function()? grantOnFirstRun,
+    String key = 'carina_entitled',
   }) : _rule = rule,
-       _grantOnFirstRun = grantOnFirstRun;
+       _grantOnFirstRun = grantOnFirstRun,
+       _key = key;
 
-  static const _key = 'carina_entitled';
-
+  final String _key;
   final EntitlementRule? _rule;
   final Future<bool> Function()? _grantOnFirstRun;
 

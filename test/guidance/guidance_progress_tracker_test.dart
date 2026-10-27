@@ -263,4 +263,61 @@ void main() {
       expect((await tracker.snapshot()).usedFeatures, {toc});
     });
   });
+
+  // The adoption case, measured on fablum: counters, state and used-flags
+  // under the app's own prefixes — and the used-flags nest inside the counter
+  // prefix (`tip_progress_used_` inside `tip_progress_`), which is the shape
+  // a real store arrives in.
+  group('prefixes an app already ships', () {
+    GuidanceProgressTracker legacy() => GuidanceProgressTracker(
+      counterPrefix: 'tip_progress_',
+      statePrefix: 'tip_state_',
+      usedPrefix: 'tip_progress_used_',
+    );
+
+    test('reads progress recorded before carina was wired in', () async {
+      SharedPreferences.setMockInitialValues({
+        'tip_progress_chapters_read': 3,
+        'tip_state_book_count': 12,
+        'tip_progress_used_reader_toc': true,
+      });
+
+      final progress = await legacy().snapshot();
+
+      expect(progress.counter('chapters_read'), 3);
+      expect(progress.counter('book_count'), 12);
+      expect(progress.hasUsed(toc), isTrue);
+    });
+
+    test('keeps writing the keys the app already reads', () async {
+      final tracker = legacy();
+
+      await tracker.increment('chapters_read');
+      await tracker.set('book_count', 4);
+      await tracker.recordFeatureUsed(toc);
+
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getInt('tip_progress_chapters_read'), 1);
+      expect(prefs.getInt('tip_state_book_count'), 4);
+      expect(prefs.getBool('tip_progress_used_reader_toc'), isTrue);
+      expect(prefs.get('carina_guidance_counter_chapters_read'), isNull);
+    });
+
+    test(
+      'a re-arm clears the app-prefixed behaviour and keeps state',
+      () async {
+        final tracker = legacy();
+        await tracker.increment('chapters_read');
+        await tracker.set('book_count', 4);
+        await tracker.recordFeatureUsed(toc);
+
+        await tracker.reset();
+
+        final progress = await tracker.snapshot();
+        expect(progress.counter('chapters_read'), 0);
+        expect(progress.counter('book_count'), 4);
+        expect(progress.hasUsed(toc), isFalse);
+      },
+    );
+  });
 }

@@ -156,5 +156,41 @@ void main() {
 
       expect(seen, 'anything at all');
     });
+
+    // The adoption case, measured on fablum: paying users already carry the
+    // app's own unlock flag, written by releases that shipped before carina
+    // existed. Reading `carina_entitled` instead takes their purchase away.
+    group('a key the app already ships', () {
+      test('a flag written before adoption reads back as entitled', () async {
+        SharedPreferences.setMockInitialValues({'premium_unlocked': true});
+        var asked = false;
+        final entitlement = StoredEntitlement(
+          key: 'premium_unlocked',
+          grantOnFirstRun: () async {
+            asked = true;
+            return false;
+          },
+        );
+
+        await entitlement.load();
+
+        expect(entitlement.isEntitled, isTrue);
+        expect(
+          asked,
+          isFalse,
+          reason: 'a user who already paid is not a first run',
+        );
+      });
+
+      test('keeps writing the key the app already reads', () async {
+        final entitlement = StoredEntitlement(key: 'premium_unlocked');
+
+        await entitlement.grant();
+
+        final prefs = await SharedPreferences.getInstance();
+        expect(prefs.getBool('premium_unlocked'), isTrue);
+        expect(prefs.getBool('carina_entitled'), isNull);
+      });
+    });
   });
 }

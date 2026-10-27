@@ -45,9 +45,24 @@ enum GuidanceLedgerStatus {
 /// than marking shown is what stops a migration spending an upgrader's earned
 /// budget.
 class GuidanceLedger {
-  static const _offeredPrefix = 'carina_guidance_offered_';
-  static const _shownPrefix = 'carina_guidance_shown_';
-  static const _retiredPrefix = 'carina_guidance_retired_';
+  /// Keys the three facts under the three prefixes.
+  ///
+  /// An app adopting carina with its own tour already shipped passes the
+  /// prefixes its releases wrote, and the ledger reads what those users have
+  /// already been taught instead of starting empty and teaching everything a
+  /// second time. All three stay private, so a test fake or an adopter's
+  /// subclass that `implements` this class grows no member for them.
+  GuidanceLedger({
+    String offeredPrefix = 'carina_guidance_offered_',
+    String shownPrefix = 'carina_guidance_shown_',
+    String retiredPrefix = 'carina_guidance_retired_',
+  }) : _offeredPrefix = offeredPrefix,
+       _shownPrefix = shownPrefix,
+       _retiredPrefix = retiredPrefix;
+
+  final String _offeredPrefix;
+  final String _shownPrefix;
+  final String _retiredPrefix;
 
   Future<SharedPreferences> get _prefs => SharedPreferences.getInstance();
 

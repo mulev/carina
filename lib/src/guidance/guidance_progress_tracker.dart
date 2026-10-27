@@ -21,9 +21,31 @@ import 'guidance_progress.dart';
 /// report an empty collection and permanently disqualify the lesson that
 /// waits for a full one, which is the opposite of a re-arm.
 class GuidanceProgressTracker {
-  static const _counterPrefix = 'carina_guidance_counter_';
-  static const _statePrefix = 'carina_guidance_state_';
-  static const _usedPrefix = 'carina_guidance_used_';
+  /// Keys counters, state and used-flags under the three prefixes.
+  ///
+  /// An app adopting carina passes the prefixes its own tip engine already
+  /// wrote, and the behaviour its users have already built up counts from
+  /// the first launch on carina instead of starting at zero. All three stay
+  /// private, so a test fake or an adopter's subclass that `implements` this
+  /// class grows no member for them.
+  ///
+  /// A used-flag prefix may nest inside the counter prefix — fablum's
+  /// `tip_progress_used_` sits inside its `tip_progress_` — because a flag is
+  /// resolved by its boolean value before any counter prefix is considered.
+  /// The counter and state prefixes must not nest in each other: both hold
+  /// numbers, so nothing could tell which one a key belongs to, and [reset]
+  /// would clear the state it exists to keep.
+  GuidanceProgressTracker({
+    String counterPrefix = 'carina_guidance_counter_',
+    String statePrefix = 'carina_guidance_state_',
+    String usedPrefix = 'carina_guidance_used_',
+  }) : _counterPrefix = counterPrefix,
+       _statePrefix = statePrefix,
+       _usedPrefix = usedPrefix;
+
+  final String _counterPrefix;
+  final String _statePrefix;
+  final String _usedPrefix;
 
   /// The feature most recently recorded as used, for a host with a
   /// presentation on screen right now.
@@ -95,12 +117,16 @@ class GuidanceProgressTracker {
     final counters = <String, num>{};
     final used = <GuidanceFeature>{};
     for (final key in prefs.getKeys()) {
-      if (key.startsWith(_counterPrefix)) {
+      // The used-flags come first, and only for a `true` boolean: an app's
+      // own layout may nest its used prefix inside its counter prefix, and
+      // the counter branch would otherwise read a flag as a counter worth
+      // zero — losing the one fact that disqualifies a lesson.
+      if (key.startsWith(_usedPrefix) && (prefs.getBool(key) ?? false)) {
+        used.add(GuidanceFeature(key.substring(_usedPrefix.length)));
+      } else if (key.startsWith(_counterPrefix)) {
         counters[key.substring(_counterPrefix.length)] = _read(prefs, key);
       } else if (key.startsWith(_statePrefix)) {
         counters[key.substring(_statePrefix.length)] = _read(prefs, key);
-      } else if (key.startsWith(_usedPrefix) && (prefs.getBool(key) ?? false)) {
-        used.add(GuidanceFeature(key.substring(_usedPrefix.length)));
       }
     }
     return GuidanceProgress(counters: counters, usedFeatures: used);

@@ -217,4 +217,41 @@ void main() {
       expect(await ledger.statusFor('lesson_b'), GuidanceLedgerStatus.fresh);
     });
   });
+
+  // The adoption case, measured on fablum: the app's own tip engine wrote
+  // three prefixes of its own, and a ledger that cannot read them teaches
+  // every lesson a second time at upgrade.
+  group('prefixes an app already ships', () {
+    GuidanceLedger legacy() => GuidanceLedger(
+      offeredPrefix: 'tip_offered_',
+      shownPrefix: 'tip_shown_',
+      retiredPrefix: 'tip_retired_',
+    );
+
+    test('reads a ledger written before carina was wired in', () async {
+      SharedPreferences.setMockInitialValues({
+        'tip_shown_lesson_a': 'unconditional',
+        'tip_retired_lesson_b': true,
+        'tip_offered_lesson_c': 2,
+      });
+      final ledger = legacy();
+
+      expect(await ledger.statusFor('lesson_a'), GuidanceLedgerStatus.shown);
+      expect(await ledger.statusFor('lesson_b'), GuidanceLedgerStatus.retired);
+      expect(await ledger.offerCount('lesson_c'), 2);
+      expect(await ledger.shownCount(tier: GuidanceTier.unconditional), 1);
+    });
+
+    test('keeps writing the prefixes the app already reads', () async {
+      final ledger = legacy();
+
+      await ledger.markShown(lessonWith(id: 'lesson_a'));
+      await ledger.markOffered(lessonWith(id: 'lesson_c'), offerCap: 3);
+
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString('tip_shown_lesson_a'), 'unconditional');
+      expect(prefs.getInt('tip_offered_lesson_c'), 1);
+      expect(prefs.getString('carina_guidance_shown_lesson_a'), isNull);
+    });
+  });
 }
