@@ -187,6 +187,14 @@ forked from fablum and still carries `fablum.iml` at its repo root and
 `android/fablum_android.iml`. `Runner` is the Flutter template's own target
 name and is never treated as an app id.
 
+A scheme named for a flavor the project itself declares is not a leftover.
+Flutter builds an iOS flavor from build configurations called
+`Debug-<flavor>`, `Release-<flavor>` and `Profile-<flavor>`, and names the
+scheme that selects them `<flavor>.xcscheme` — so fablum's `prod.xcscheme` and
+`fixtures.xcscheme` are its own flavors, not a previous app's files. The scan
+reads the flavor names out of the `project.pbxproj` of `ios/` and `macos/`,
+which is the same project the scheme belongs to.
+
 **Leftover tokens.** A reverse-DNS identifier that shares the organization
 prefix of `app.application_id` but is neither it nor an extension of it, or a
 name listed in `app.previous_names`. Read in every file sync owns, plus

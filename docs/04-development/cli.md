@@ -216,9 +216,9 @@ Carina doctor — /Users/mulev/Documents/projects/fablum
       android/app/build.gradle.kts  dev.madbunnies.fablum.beta
       fix: carina sync
 
-  ! pubspec.yaml still declares flutter_native_splash
-      carina.yaml owns this block and carina sync overwrites it.
-      fix: delete the flutter_native_splash block from pubspec.yaml
+  ! pubspec.yaml's flutter_native_splash block disagrees with carina.yaml
+      carina.yaml owns this block; pubspec.yaml carries another copy of it.
+      fix: carina sync
 
 1 error, 1 warning
 ```
@@ -261,11 +261,18 @@ extension being correct, not drift.
 | each enabled subsystem's packages are in `dependencies:` | error — fix: `flutter pub add <package>` |
 | with `l10n` on, some file under `lib/` names `CarinaLocalizations.delegate` | error — carina's own strings would render in English in all 51 locales, silently |
 | with `l10n` on, `pubspec.yaml` sets `flutter: generate: true` | error |
-| `pubspec.yaml` no longer declares `flutter_launcher_icons` or `flutter_native_splash` | warning — the block in `carina.yaml` is the one that survives |
+| `pubspec.yaml`'s `flutter_launcher_icons` and `flutter_native_splash` blocks hold what `carina.yaml` projects into them | warning when they differ — fix: `carina sync` |
 
 The digest comparison is what makes `carina.yaml` authoritative rather than
 aspirational, and it is exact: a modification-time comparison calls a
 round-tripped file stale and a restored one current.
+
+The icon and splash row compares the block's *shape*, not its presence.
+`carina sync` writes those blocks out of `carina.yaml`, so a pubspec copy that
+matches is sync's own output and the doctor says nothing about it; warning on
+presence told developers to delete what the tool had just written, and both
+migrations hit it. A block `carina.yaml` leaves empty is silent for the other
+reason: sync never writes it, so carina does not own it.
 
 Subsystem dependencies, one row per facet that needs anything beyond carina
 itself:

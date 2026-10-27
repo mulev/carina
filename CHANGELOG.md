@@ -49,6 +49,15 @@
   wrote, instead of a paying user reading back as un-entitled and every
   lesson being taught a second time. All seven are optional and every
   existing call site behaves as before.
+- `carina doctor` no longer tells an app to delete the `flutter_launcher_icons`
+  and `flutter_native_splash` blocks `carina sync` had just written. It now
+  compares the blocks against what `carina.yaml` projects and warns only when
+  they differ, with `carina sync` as the fix; a block `carina.yaml` leaves
+  empty is sync's to ignore and the doctor's to pass over.
+- `carina sync`'s stale scan no longer reports an app's own Flutter flavor
+  schemes as leftovers. A `<flavor>.xcscheme` whose `Debug-<flavor>` build
+  configuration the Xcode project still declares is the app being correct;
+  a scheme named for an app this one is not is still reported.
 
 ## 0.0.1
 
