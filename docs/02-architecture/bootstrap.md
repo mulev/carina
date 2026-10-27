@@ -218,6 +218,26 @@ Carina keeps the ran-flag under `carina.migration.<id>` in
 `SharedPreferences`, so adding a pass does not mean inventing a preference key.
 Bump the id (`…_v2`) when a pass has to run again.
 
+An app adopting carina has usually run some of these passes already, under a
+flag of its own. `alreadyRan` answers for it, and carina never learns what
+that flag is:
+
+```dart
+CarinaMigration(
+  id: 'cover_format_v1',
+  run: runCoverFormatMigration,
+  alreadyRan: () async =>
+      (await SharedPreferences.getInstance())
+          .getBool('cover_format_migration_v1_done') ??
+      false,
+);
+```
+
+A `true` answer is written into carina's ledger, so the app is asked once and
+can drop the check a release later. An answer that throws is reported to
+`onError` and the pass retries next launch — a failed read is not permission
+to re-run something that rewrites files.
+
 The rules the runner enforces:
 
 - Passes run in list order, after the splash clears and after the next frame.

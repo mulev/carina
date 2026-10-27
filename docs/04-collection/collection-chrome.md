@@ -87,6 +87,26 @@ CollectionSortController(
 );
 ```
 
+### Keys an app already ships
+
+An app that stored its sort long before it adopted carina points the store at
+the keys it already writes, and nothing resets at upgrade:
+
+```dart
+CollectionSortPreferences(
+  fieldKey: 'library_sort_field',
+  directionKey: (field) => switch (field.id) {
+    'dateAdded' => 'library_sort_direction_date',
+    _ => 'library_sort_direction_${field.id}',
+  },
+);
+```
+
+`directionKey` takes the field rather than a second prefix because a shipping
+app's keys need not be derivable from the id at all — fablum stored its
+`dateAdded` direction under `library_sort_direction_date`. Both are optional:
+left unset, the keys come from `keyPrefix` as before.
+
 ## Filter
 
 One dimension declaration feeds both filter affordances:

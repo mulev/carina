@@ -188,6 +188,24 @@ copy of a carina file.
     description are the same word would never have noticed; one with a tagline
     hits it on the first sync. **Fixed.**
 
+## Carrying state the app already ships
+
+Komiro was a fresh-ish codebase; fablum, migrated next, is a shipping app with
+users, and it found the part that only a shipping app can find. Carina's
+defaults invent their own storage keys, which for a first adopter is a feature
+and for an upgrade is a silent reset. Two knobs exist for it, both optional:
+
+- `CollectionSortPreferences(fieldKey:, directionKey:)` — read and keep writing
+  the sort keys the app already ships, instead of `carina.collection.sort.*`.
+- `CarinaMigration(alreadyRan:)` — answer "this pass already ran" from the
+  app's own flag, so a migration that rewrites files or rows does not run a
+  second time at upgrade.
+
+Before wiring either facet, list what the app persists today: preference keys,
+run-once flags, schema versions. Anything carina would key differently needs
+one of these knobs or a one-time copy, and the time to decide which is before
+the release, not after the first support mail.
+
 ## Identity: `carina.yaml`, and the test that proves it
 
 The last stage is the one with the most leverage per line. Komiro's identity

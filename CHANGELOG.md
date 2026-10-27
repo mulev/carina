@@ -35,6 +35,12 @@
 - `CarinaRegistration.rollback` is now optional. A subsystem with no teardown
   registers without one, and the undo pass skips it instead of forcing an
   empty closure. Existing registrations are unaffected.
+- Added two seams an app needs when it adopts carina with users already on it:
+  `CollectionSortPreferences` takes `fieldKey` and `directionKey`, so the sort
+  keys the app already ships keep being read and written instead of resetting
+  once; `CarinaMigration` takes `alreadyRan`, so a pass the app already ran
+  under its own flag is adopted into carina's ledger rather than run a second
+  time. Both are optional and every existing call site behaves as before.
 
 ## 0.0.1
 
