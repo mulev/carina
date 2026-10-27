@@ -4,13 +4,28 @@ import 'package:shared_preferences/shared_preferences.dart';
 final class CarinaMigration {
   /// Declares a pass. [id] is the persisted flag's key, so bump it (`…_v2`)
   /// when a pass must run again.
-  const CarinaMigration({required this.id, required this.run});
+  const CarinaMigration({required this.id, required this.run, this.alreadyRan});
 
   /// Stable name, and the suffix of the ran-flag carina keeps for it.
   final String id;
 
   /// The pass itself.
   final Future<void> Function() run;
+
+  /// Whether the pass is already done, asked only when carina's own flag is
+  /// unset.
+  ///
+  /// An app adopting carina answers from the flag its released versions
+  /// already wrote — carina never learns what that flag is. A pass the app
+  /// ran years ago then does not run a second time, which for a pass that
+  /// rewrites files or rows is the difference between an upgrade and an
+  /// incident. A `true` answer is written into carina's ledger, so the app is
+  /// asked once and the check can be dropped later.
+  ///
+  /// An answer that throws is reported to `onError` and the pass retries on
+  /// the next launch: a read that failed is not permission to re-run
+  /// something destructive.
+  final Future<bool> Function()? alreadyRan;
 }
 
 /// Runs an app's one-time migrations once each, in order, after the shell's
@@ -55,10 +70,16 @@ final class CarinaStartupMigrations {
       var ran = false;
       try {
         if (!await _hasRun(migration.id)) {
-          await migration.run();
-          // Only a completed pass is flagged: an interrupted first run retries.
-          await _markRun(migration.id);
-          ran = true;
+          final ranBeforeCarina = await migration.alreadyRan?.call() ?? false;
+          if (ranBeforeCarina) {
+            await _markRun(migration.id);
+          } else {
+            await migration.run();
+            // Only a completed pass is flagged: an interrupted first run
+            // retries.
+            await _markRun(migration.id);
+            ran = true;
+          }
         }
       } on Object catch (error, stack) {
         onError?.call(migration.id, error, stack);

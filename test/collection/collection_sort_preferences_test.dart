@@ -238,5 +238,45 @@ void main() {
       expect(await shelf.loadField(fields), title);
       expect(await archive.loadField(fields), dateAdded);
     });
+
+    // The adoption case, measured on fablum: the app shipped
+    // `library_sort_field` and a direction key per field that no prefix
+    // scheme derives (`dateAdded` stored under `…_date`). A user's stored
+    // sort has to survive the move onto carina.
+    group('keys an app already ships', () {
+      const legacy = CollectionSortPreferences(
+        fieldKey: 'library_sort_field',
+        directionKey: _libraryDirectionKey,
+      );
+
+      test('reads a sort stored before carina was wired in', () async {
+        SharedPreferences.setMockInitialValues({
+          'library_sort_field': 'title',
+          'library_sort_direction_title': 'descending',
+        });
+
+        expect(await legacy.loadField(fields), title);
+        expect(await legacy.loadDirection(title), SortDirection.descending);
+      });
+
+      test('keeps writing the keys the app already reads', () async {
+        SharedPreferences.setMockInitialValues({});
+
+        await legacy.saveField(dateAdded);
+        await legacy.saveDirection(dateAdded, SortDirection.ascending);
+
+        final prefs = await SharedPreferences.getInstance();
+
+        expect(prefs.getString('library_sort_field'), 'dateAdded');
+        expect(prefs.getString('library_sort_direction_date'), 'ascending');
+        expect(prefs.getString('carina.collection.sort.field'), isNull);
+      });
+    });
   });
 }
+
+// fablum's direction keys, which no prefix scheme derives.
+String _libraryDirectionKey(CollectionSortField field) => switch (field.id) {
+  'dateAdded' => 'library_sort_direction_date',
+  _ => 'library_sort_direction_${field.id}',
+};

@@ -180,5 +180,59 @@ void main() {
       await runner.runPending();
       expect(passes, 1, reason: 'the persisted flag survives a second pass');
     });
+
+    // The adoption case, measured on fablum: both passes already ran under
+    // the app's own flags before carina's ledger existed, and re-running one
+    // of them re-encodes every stored cover.
+    test('skips a pass the app already ran under its own flag', () async {
+      SharedPreferences.setMockInitialValues({
+        'cover_format_migration_v1_done': true,
+      });
+      var passes = 0;
+
+      await CarinaStartupMigrations(
+        migrations: [
+          CarinaMigration(
+            id: 'cover_format_v1',
+            run: () async => passes++,
+            alreadyRan: _coverFormatRanBefore,
+          ),
+        ],
+      ).runPending();
+
+      final prefs = await SharedPreferences.getInstance();
+
+      expect(passes, 0);
+      expect(
+        prefs.getBool('carina.migration.cover_format_v1'),
+        isTrue,
+        reason: 'the app is asked once, then carina owns the answer',
+      );
+    });
+
+    test('runs a pass the app never ran under its own flag', () async {
+      SharedPreferences.setMockInitialValues({});
+      var passes = 0;
+
+      await CarinaStartupMigrations(
+        migrations: [
+          CarinaMigration(
+            id: 'cover_format_v1',
+            run: () async => passes++,
+            alreadyRan: _coverFormatRanBefore,
+          ),
+        ],
+      ).runPending();
+
+      expect(passes, 1);
+    });
   });
 }
+
+// fablum's own run-once flag for the cover format pass, set by a release that
+// shipped before carina's ledger existed.
+Future<bool> _coverFormatRanBefore() async =>
+    (await SharedPreferences.getInstance()).getBool(
+      'cover_format_migration_v1_done',
+    ) ??
+    false;

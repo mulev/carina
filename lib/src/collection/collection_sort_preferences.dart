@@ -13,8 +13,27 @@ import 'collection_sort.dart';
 /// Here the key is derived from the field's [CollectionSortField.id], so the
 /// switch is gone and an app may declare as many dimensions as it likes.
 class CollectionSortPreferences {
-  /// Stores this collection's sort under [keyPrefix].
-  const CollectionSortPreferences({this.keyPrefix = 'carina.collection.sort'});
+  /// Stores this collection's sort under [keyPrefix], or, for an app that
+  /// already ships its own storage, under the keys it already writes.
+  ///
+  /// [fieldKey] names the key holding the chosen field, otherwise
+  /// `<keyPrefix>.field`. [directionKey] names the key holding one field's
+  /// direction, otherwise `<keyPrefix>.direction.<id>`; it takes the field
+  /// rather than a second prefix because a shipping app's direction keys need
+  /// not be derivable from the id at all — fablum stored its `dateAdded`
+  /// direction under `library_sort_direction_date`. An app adopting carina
+  /// passes both, and the sort its users chose is read back after the upgrade
+  /// instead of resetting once.
+  ///
+  /// Both stay private: a test fake or an adopter's subclass `implements`
+  /// this class, and a public field would be one more member every one of
+  /// them has to grow.
+  const CollectionSortPreferences({
+    this.keyPrefix = 'carina.collection.sort',
+    String? fieldKey,
+    String Function(CollectionSortField field)? directionKey,
+  }) : _appFieldKey = fieldKey,
+       _appDirectionKey = directionKey;
 
   /// What every key this instance writes starts with.
   ///
@@ -22,10 +41,13 @@ class CollectionSortPreferences {
   /// an archive do not overwrite each other's choice.
   final String keyPrefix;
 
-  String get _fieldKey => '$keyPrefix.field';
+  final String? _appFieldKey;
+  final String Function(CollectionSortField field)? _appDirectionKey;
 
-  String _directionKey(CollectionSortField field) =>
-      '$keyPrefix.direction.${field.id}';
+  String get _fieldKey => _appFieldKey ?? '$keyPrefix.field';
+
+  String _directionKeyFor(CollectionSortField field) =>
+      _appDirectionKey?.call(field) ?? '$keyPrefix.direction.${field.id}';
 
   /// Stores [field] as the dimension in force.
   Future<void> saveField(CollectionSortField field) async {
@@ -59,14 +81,14 @@ class CollectionSortPreferences {
   ) async {
     if (field.directionLocked) return;
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_directionKey(field), direction.name);
+    await prefs.setString(_directionKeyFor(field), direction.name);
   }
 
   /// The stored direction of [field], or that field's own default.
   Future<SortDirection> loadDirection(CollectionSortField field) async {
     if (field.directionLocked) return field.defaultDirection;
     final prefs = await SharedPreferences.getInstance();
-    final stored = prefs.getString(_directionKey(field));
+    final stored = prefs.getString(_directionKeyFor(field));
     return SortDirection.values.firstWhere(
       (direction) => direction.name == stored,
       orElse: () => field.defaultDirection,
