@@ -140,6 +140,28 @@ tbody tr:nth-child(even) { background: color-mix(in srgb, var(--surface) 55%, tr
   overflow-x: auto;
   text-align: center;
 }
+/* Mermaid sets an inline max-width equal to the diagram's natural width,
+   which makes a wide diagram shrink until its labels are unreadable. Render
+   at full size and let the box scroll sideways instead. */
+.mermaid svg { max-width: none !important; height: auto; }
+.mermaid::after {
+  content: "scroll sideways to see the rest";
+  display: none;
+  padding-top: 10px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.mermaid.wide::after { display: block; }
+#doc img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 22px 0;
+  padding: 18px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
 .anchor { color: var(--border); text-decoration: none; margin-left: 8px; font-weight: 400; }
 h2:hover .anchor, h3:hover .anchor { color: var(--accent); }
 #offline {
@@ -193,6 +215,7 @@ function esc(s) {
 function inline(s) {
   return esc(s)
     .replace(/`([^`]+)`/g, (_, c) => `<code>\${c}</code>`)
+    .replace(/!\\[([^\\]]*)\\]\\(([^)]+)\\)/g, '<img src="\$2" alt="\$1">')
     .replace(/\\[([^\\]]+)\\]\\(([^)]+)\\)/g, '<a href="\$2">\$1</a>')
     .replace(/\\*\\*([^*]+)\\*\\*/g, '<strong>\$1</strong>')
     .replace(/(^|[^*])\\*([^*]+)\\*/g, '\$1<em>\$2</em>');
@@ -310,6 +333,21 @@ try {
   const dark = matchMedia('(prefers-color-scheme: dark)').matches;
   mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'default' });
   await mermaid.run({ querySelector: '.mermaid' });
+  // Mark the ones a reader has to scroll, so the cut-off edge is not a
+  // surprise.
+  for (const host of document.querySelectorAll('.mermaid')) {
+    const svg = host.querySelector('svg');
+    if (!svg) continue;
+    const box = svg.viewBox?.baseVal;
+    if (!box || !box.width) continue;
+    // Mermaid serves `width="100%"` plus an inline max-width, so a diagram
+    // wider than the column is scaled down until its labels are unreadable.
+    // Pin it to its own width and let the box scroll sideways.
+    if (box.width > host.clientWidth) {
+      svg.style.width = box.width + 'px';
+      host.classList.add('wide');
+    }
+  }
 } catch (_) {
   document.getElementById('offline').style.display = 'block';
 }

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif">
+  <title>Target package layout: a plugin-free core, with adapters in separate packages</title>
+
+  <defs>
+    <marker id="up" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6f9c6f"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="560" fill="#ffffff"/>
+
+  <text x="30" y="34" font-size="18" font-weight="700" fill="#1b1f27">Target package layout</text>
+  <text x="30" y="55" font-size="12.5" fill="#5c6370">The core keeps the interfaces. Every plugin moves into a package an app adds on purpose.</text>
+
+  <!-- core -->
+  <rect x="30" y="76" width="1140" height="212" rx="10" fill="#f3f4f7" stroke="#d8dce3"/>
+  <text x="46" y="98" font-size="12" font-weight="700" fill="#4a5160" letter-spacing="0.06em">CARINA — FLUTTER AND PURE DART ONLY, NO PLUGINS</text>
+
+  <rect x="46" y="110" width="360" height="74" rx="7" fill="#ffffff" stroke="#c9ced6"/>
+  <text x="226" y="134" font-size="13.5" font-weight="700" text-anchor="middle" fill="#1b1f27">chassis</text>
+  <text x="226" y="154" font-size="11.5" text-anchor="middle" fill="#5c6370">bootstrap · design_system</text>
+  <text x="226" y="171" font-size="11.5" text-anchor="middle" fill="#5c6370">layout · l10n</text>
+
+  <rect x="422" y="110" width="748" height="74" rx="7" fill="#ffffff" stroke="#c9ced6"/>
+  <text x="796" y="134" font-size="13.5" font-weight="700" text-anchor="middle" fill="#1b1f27">domain and surfaces</text>
+  <text x="796" y="154" font-size="11.5" text-anchor="middle" fill="#5c6370">items · collection · images · acquisition · viewer · catalog</text>
+  <text x="796" y="171" font-size="11.5" text-anchor="middle" fill="#5c6370">monetization · guidance · help · debug</text>
+
+  <rect x="46" y="196" width="1124" height="78" rx="7" fill="#fff8e9" stroke="#dfb871"/>
+  <text x="608" y="220" font-size="13.5" font-weight="700" text-anchor="middle" fill="#1b1f27">interfaces — what an adapter implements</text>
+  <text x="608" y="240" font-size="11.5" text-anchor="middle" fill="#5c6370">CrashReporter · PerformanceMonitor · AnalyticsService · RemoteConfigService · PurchaseStore · ItemStore · CatalogSource · LogSink</text>
+  <text x="608" y="260" font-size="11.5" text-anchor="middle" fill="#5c6370">KeyValueStore* · FileSystemPaths* · LinkLauncher*            (* to be written: two methods each, 15 call sites in total)</text>
+
+  <!-- adapters -->
+  <rect x="30" y="326" width="920" height="150" rx="10" fill="#eef6ee" stroke="#bcd9bc"/>
+  <text x="46" y="348" font-size="12" font-weight="700" fill="#3f6b3f" letter-spacing="0.06em">ADAPTER PACKAGES — ONE PLUGIN CONCERN EACH, ADDED BY THE APP</text>
+
+  <rect x="46" y="360" width="170" height="100" rx="7" fill="#ffffff" stroke="#9cc49c"/>
+  <text x="131" y="384" font-size="13" font-weight="700" text-anchor="middle" fill="#1b1f27">carina_firebase</text>
+  <text x="131" y="404" font-size="11" text-anchor="middle" fill="#5c6370">crashlytics</text>
+  <text x="131" y="420" font-size="11" text-anchor="middle" fill="#5c6370">performance</text>
+  <text x="131" y="436" font-size="11" text-anchor="middle" fill="#5c6370">analytics</text>
+  <text x="131" y="452" font-size="11" text-anchor="middle" fill="#5c6370">remote_config</text>
+
+  <rect x="232" y="360" width="170" height="100" rx="7" fill="#ffffff" stroke="#9cc49c"/>
+  <text x="317" y="384" font-size="13" font-weight="700" text-anchor="middle" fill="#1b1f27">carina_iap</text>
+  <text x="317" y="404" font-size="11" text-anchor="middle" fill="#5c6370">in_app_purchase</text>
+  <text x="317" y="428" font-size="11" text-anchor="middle" fill="#8b919c">the paywall and the</text>
+  <text x="317" y="444" font-size="11" text-anchor="middle" fill="#8b919c">entitlement stay in core</text>
+
+  <rect x="418" y="360" width="200" height="100" rx="7" fill="#ffffff" stroke="#9cc49c"/>
+  <text x="518" y="384" font-size="13" font-weight="700" text-anchor="middle" fill="#1b1f27">carina_platform</text>
+  <text x="518" y="404" font-size="11" text-anchor="middle" fill="#5c6370">path_provider</text>
+  <text x="518" y="420" font-size="11" text-anchor="middle" fill="#5c6370">shared_preferences</text>
+  <text x="518" y="436" font-size="11" text-anchor="middle" fill="#5c6370">url_launcher</text>
+  <text x="518" y="452" font-size="11" text-anchor="middle" fill="#5c6370">connectivity_plus</text>
+
+  <rect x="634" y="360" width="150" height="100" rx="7" fill="#ffffff" stroke="#9cc49c"/>
+  <text x="709" y="384" font-size="13" font-weight="700" text-anchor="middle" fill="#1b1f27">carina_files</text>
+  <text x="709" y="404" font-size="11" text-anchor="middle" fill="#5c6370">permission_handler</text>
+  <text x="709" y="420" font-size="11" text-anchor="middle" fill="#5c6370">device_info_plus</text>
+
+  <rect x="800" y="360" width="134" height="100" rx="7" fill="#ffffff" stroke="#9cc49c"/>
+  <text x="867" y="384" font-size="13" font-weight="700" text-anchor="middle" fill="#1b1f27">carina_opds</text>
+  <text x="867" y="404" font-size="11" text-anchor="middle" fill="#5c6370">pure Dart</text>
+  <text x="867" y="420" font-size="11" text-anchor="middle" fill="#8b919c">split for</text>
+  <text x="867" y="436" font-size="11" text-anchor="middle" fill="#8b919c">symmetry</text>
+
+  <!-- tools -->
+  <rect x="974" y="326" width="196" height="150" rx="10" fill="#f3f4f7" stroke="#d8dce3"/>
+  <text x="990" y="348" font-size="12" font-weight="700" fill="#4a5160" letter-spacing="0.06em">TOOLS — ALREADY</text>
+  <text x="990" y="364" font-size="12" font-weight="700" fill="#4a5160" letter-spacing="0.06em">SEPARATE</text>
+  <rect x="990" y="376" width="164" height="38" rx="7" fill="#ffffff" stroke="#c9ced6"/>
+  <text x="1072" y="400" font-size="13" font-weight="700" text-anchor="middle" fill="#1b1f27">carina_cli</text>
+  <rect x="990" y="422" width="164" height="38" rx="7" fill="#ffffff" stroke="#c9ced6"/>
+  <text x="1072" y="446" font-size="13" font-weight="700" text-anchor="middle" fill="#1b1f27">carina_shots</text>
+
+  <path d="M 490 326 L 490 300" stroke="#6f9c6f" stroke-width="1.6" stroke-dasharray="5 4" fill="none" marker-end="url(#up)"/>
+  <text x="504" y="316" font-size="11.5" fill="#3f6b3f">implement the interfaces above</text>
+
+  <text x="30" y="520" font-size="11.5" fill="#5c6370">An app that wants Sentry instead of Crashlytics writes four methods and adds none of these. An app that sells nothing links no billing SDK.</text>
+  <text x="30" y="540" font-size="11.5" fill="#5c6370">carina new adds carina_platform by default, so a generated app still runs out of the box — but the dependency is in the app's pubspec, where its owner can drop it.</text>
+</svg>

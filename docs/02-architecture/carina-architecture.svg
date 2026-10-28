@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 1180" width="1480" height="1180" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif">
+  <title>Carina architecture: the app, the seventeen facets, and the adapter packages</title>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b919c"/>
+    </marker>
+    <marker id="arrowDash" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6f9c6f"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1480" height="1180" fill="#ffffff"/>
+
+  <text x="40" y="40" font-size="21" font-weight="700" fill="#1b1f27">Carina architecture</text>
+  <text x="40" y="62" font-size="13" fill="#5c6370">Arrows point from the thing that depends on the thing it depends upon. Nothing points upward.</text>
+
+  <!-- ============ band: your app ============ -->
+  <rect x="30" y="86" width="1380" height="132" rx="10" fill="#eaf1fd" stroke="#bcd3f5"/>
+  <text x="46" y="106" font-size="12" font-weight="700" fill="#2f5fa8" letter-spacing="0.06em">YOUR APP — EVERYTHING DOMAIN-SPECIFIC</text>
+
+  <g>
+    <rect x="46" y="116" width="256" height="88" rx="7" fill="#ffffff" stroke="#9db9e4"/>
+    <text x="174" y="142" font-size="14" font-weight="700" text-anchor="middle" fill="#1b1f27">models</text>
+    <text x="174" y="162" font-size="11.5" text-anchor="middle" fill="#5c6370">Book · Plant · Recipe</text>
+    <text x="174" y="180" font-size="11.5" text-anchor="middle" fill="#5c6370">implements CarinaItem</text>
+  </g>
+  <g>
+    <rect x="318" y="116" width="256" height="88" rx="7" fill="#ffffff" stroke="#9db9e4"/>
+    <text x="446" y="142" font-size="14" font-weight="700" text-anchor="middle" fill="#1b1f27">screens</text>
+    <text x="446" y="162" font-size="11.5" text-anchor="middle" fill="#5c6370">home · detail · reader</text>
+    <text x="446" y="180" font-size="11.5" text-anchor="middle" fill="#5c6370">built from carina widgets</text>
+  </g>
+  <g>
+    <rect x="590" y="116" width="256" height="88" rx="7" fill="#ffffff" stroke="#9db9e4"/>
+    <text x="718" y="142" font-size="14" font-weight="700" text-anchor="middle" fill="#1b1f27">parsers</text>
+    <text x="718" y="162" font-size="11.5" text-anchor="middle" fill="#5c6370">EPUB · CBZ · schema.org</text>
+    <text x="718" y="180" font-size="11.5" text-anchor="middle" fill="#5c6370">ItemProcessorRegistry</text>
+  </g>
+  <g>
+    <rect x="862" y="116" width="256" height="88" rx="7" fill="#ffffff" stroke="#9db9e4"/>
+    <text x="990" y="142" font-size="14" font-weight="700" text-anchor="middle" fill="#1b1f27">strings</text>
+    <text x="990" y="162" font-size="11.5" text-anchor="middle" fill="#5c6370">its own .arb files,</text>
+    <text x="990" y="180" font-size="11.5" text-anchor="middle" fill="#5c6370">beside carina's 51 locales</text>
+  </g>
+  <g>
+    <rect x="1134" y="116" width="260" height="88" rx="7" fill="#ffffff" stroke="#9db9e4"/>
+    <text x="1264" y="142" font-size="14" font-weight="700" text-anchor="middle" fill="#1b1f27">wiring</text>
+    <text x="1264" y="162" font-size="11.5" text-anchor="middle" fill="#5c6370">CarinaConfig + CarinaSlots</text>
+    <text x="1264" y="180" font-size="11.5" text-anchor="middle" fill="#5c6370">main.dart, ~30 lines</text>
+  </g>
+
+  <path d="M 720 218 L 720 246" stroke="#8b919c" stroke-width="1.6" marker-end="url(#arrow)" fill="none"/>
+  <text x="732" y="238" font-size="11.5" fill="#5c6370">imports and configures</text>
+
+  <!-- ============ band: surfaces ============ -->
+  <rect x="30" y="254" width="1380" height="222" rx="10" fill="#f3f4f7" stroke="#d8dce3"/>
+  <text x="46" y="274" font-size="12" font-weight="700" fill="#4a5160" letter-spacing="0.06em">CARINA · SURFACES — SCREENS AND FLOWS, ONE IMPORT EACH</text>
+
+  <g>
+    <rect x="46" y="284" width="325" height="86" rx="7" fill="#ffffff" stroke="#c9ced6"/>
+    <text x="208" y="308" font-size="14" font-weight="700" text-anchor="middle" fill="#1b1f27">collection</text>
+    <text x="208" y="328" font-size="11.5" text-anchor="middle" fill="#5c6370">CollectionGrid · CollectionList</text>
+    <text x="208" y="346" font-size="11.5" text-anchor="middle" fill="#5c6370">tiles · sort · filter · search · menu</text>
+  </g>
+  <g>
+    <rect x="387" y="284" width="325" height="86" rx="7" fill="#ffffff" stroke="#c9ced6"/>
+    <text x="549" y="308" font-size="14" font-weight="700" text-anchor="middle" fill="#1b1f27">catalog</text>
+    <text x="549" y="328" font-size="11.5" text-anchor="middle" fill="#5c6370">CatalogPage · CatalogBrowseSpec</text>
+    <text x="549" y="346" font-size="11.5" text-anchor="middle" fill="#5c6370">trail · filters · paging · search</text>
+  </g>
+  <g>
+    <rect x="728" y="284" width="325" height="86" rx="7" fill="#ffffff" stroke="#c9ced6"/>
+    <text x="890" y="308" font-size="14" font-weight="700" text-anchor="middle" fill="#1b1f27">acquisition</text>
+    <text x="890" y="328" font-size="11.5" text-anchor="middle" fill="#5c6370">ItemDownloadManager · pipeline</text>
+    <text x="890" y="346" font-size="11.5" text-anchor="middle" fill="#5c6370">duplicate scan · isolate pool</text>
+  </g>
+  <g>
+    <rect x="1069" y="284" width="325" height="86" rx="7" fill="#ffffff" stroke="#c9ced6"/>
+    <text x="1231" y="308" font-size="14" font-weight="700" text-anchor="middle" fill="#1b1f27">viewer</text>
+    <text x="1231" y="328" font-size="11.5" text-anchor="middle" fill="#5c6370">ViewerScaffold · chrome controller</text>
+    <text x="1231" y="346" font-size="11.5" text-anchor="middle" fill="#5c6370">page dock · progress tracking</text>
+  </g>
+
+  <g>
+    <rect x="46" y="380" width="325" height="86" rx="7" fill="#ffffff" stroke="#c9ced6"/>
+    <text x="208" y="404" font-size="14" font-weight="700" text-anchor="middle" fill="#1b1f27">monetization</text>
+    <text x="208" y="424" font-size="11.5" text-anchor="middle" fill="#5c6370">Monetization · CarinaPaywall</text>
+    <text x="208" y="442" font-size="11.5" text-anchor="middle" fill="#5c6370">purchase service · entitlement</text>
+  </g>
+  <g>
+    <rect x="387" y="380" width="325" height="86" rx="7" fill="#ffffff" stroke="#c9ced6"/>
+    <text x="549" y="404" font-size="14" font-weight="700" text-anchor="middle" fill="#1b1f27">guidance</text>
+    <text x="549" y="424" font-size="11.5" text-anchor="middle" fill="#5c6370">GuidanceEngine · GuidanceHost</text>
+    <text x="549" y="442" font-size="11.5" text-anchor="middle" fill="#5c6370">lessons · ledger · spotlight</text>
+  </g>
+  <g>
+    <rect x="728" y="380" width="325" height="86" rx="7" fill="#ffffff" stroke="#c9ced6"/>
+    <text x="890" y="404" font-size="14" font-weight="700" text-anchor="middle" fill="#1b1f27">help</text>
+    <text x="890" y="424" font-size="11.5" text-anchor="middle" fill="#5c6370">HelpSheet · hub · FAQ</text>
+    <text x="890" y="442" font-size="11.5" text-anchor="middle" fill="#5c6370">search over the app's own words</text>
+  </g>
+  <g>
+    <rect x="1069" y="380" width="325" height="86" rx="7" fill="#ffffff" stroke="#c9ced6"/>
+    <text x="1231" y="404" font-size="14" font-weight="700" text-anchor="middle" fill="#1b1f27">debug</text>
+    <text x="1231" y="424" font-size="11.5" text-anchor="middle" fill="#5c6370">CarinaDebugOverlay</text>
+    <text x="1231" y="442" font-size="11.5" text-anchor="middle" fill="#5c6370">actions · shake trigger</text>
+  </g>
+
+  <path d="M 720 476 L 720 504" stroke="#8b919c" stroke-width="1.6" marker-end="url(#arrow)" fill="none"/>
+
+  <!-- ============ band: domain ============ -->
+  <rect x="30" y="512" width="1380" height="126" rx="10" fill="#f3f4f7" stroke="#d8dce3"/>
+  <text x="46" y="532" font-size="12" font-weight="700" fill="#4a5160" letter-spacing="0.06em">CARINA · DOMAIN — WHAT AN APP'S THINGS ARE, WITHOUT KNOWING WHAT THEY ARE</text>
+
+  <g>
+    <rect x="46" y="542" width="670" height="82" rx="7" fill="#ffffff" stroke="#c9ced6"/>
+    <text x="381" y="566" font-size="14" font-weight="700" text-anchor="middle" fill="#1b1f27">items</text>
+    <text x="381" y="586" font-size="11.5" text-anchor="middle" fill="#5c6370">CarinaItem · ItemKind · ItemKindRegistry · ItemStore · SqfliteItemStore</text>
+    <text x="381" y="604" font-size="11.5" text-anchor="middle" fill="#5c6370">progress storage with write coalescing · schema migrations · sort</text>
+  </g>
+  <g>
+    <rect x="736" y="542" width="658" height="82" rx="7" fill="#ffffff" stroke="#c9ced6"/>
+    <text x="1065" y="566" font-size="14" font-weight="700" text-anchor="middle" fill="#1b1f27">images</text>
+    <text x="1065" y="586" font-size="11.5" text-anchor="middle" fill="#5c6370">RemoteImageCache on disk · decode ceiling · JPEG re-encode</text>
+    <text x="1065" y="604" font-size="11.5" text-anchor="middle" fill="#5c6370">generated cover art when an item has no picture</text>
+  </g>
+
+  <path d="M 720 638 L 720 666" stroke="#8b919c" stroke-width="1.6" marker-end="url(#arrow)" fill="none"/>
+
+  <!-- ============ band: chassis ============ -->
+  <rect x="30" y="674" width="1380" height="126" rx="10" fill="#f3f4f7" stroke="#d8dce3"/>
+  <text x="46" y="694" font-size="12" font-weight="700" fill="#4a5160" letter-spacing="0.06em">CARINA · CHASSIS — HOW AN APP STARTS AND HOW IT LOOKS</text>
+
+  <g>
+    <rect x="46" y="704" width="325" height="82" rx="7" fill="#ffffff" stroke="#c9ced6"/>
+    <text x="208" y="728" font-size="14" font-weight="700" text-anchor="middle" fill="#1b1f27">bootstrap</text>
+    <text x="208" y="748" font-size="11.5" text-anchor="middle" fill="#5c6370">runCarina · CarinaConfig · slots</text>
+    <text x="208" y="766" font-size="11.5" text-anchor="middle" fill="#5c6370">registrations · startup migrations</text>
+  </g>
+  <g>
+    <rect x="387" y="704" width="325" height="82" rx="7" fill="#ffffff" stroke="#c9ced6"/>
+    <text x="549" y="728" font-size="14" font-weight="700" text-anchor="middle" fill="#1b1f27">design_system</text>
+    <text x="549" y="748" font-size="11.5" text-anchor="middle" fill="#5c6370">CarinaTheme · 6 token tables</text>
+    <text x="549" y="766" font-size="11.5" text-anchor="middle" fill="#5c6370">19 widgets, light and dark</text>
+  </g>
+  <g>
+    <rect x="728" y="704" width="325" height="82" rx="7" fill="#ffffff" stroke="#c9ced6"/>
+    <text x="890" y="728" font-size="14" font-weight="700" text-anchor="middle" fill="#1b1f27">layout</text>
+    <text x="890" y="748" font-size="11.5" text-anchor="middle" fill="#5c6370">AdaptiveLayout from window width</text>
+    <text x="890" y="766" font-size="11.5" text-anchor="middle" fill="#5c6370">orientation lock</text>
+  </g>
+  <g>
+    <rect x="1069" y="704" width="325" height="82" rx="7" fill="#ffffff" stroke="#c9ced6"/>
+    <text x="1231" y="728" font-size="14" font-weight="700" text-anchor="middle" fill="#1b1f27">l10n</text>
+    <text x="1231" y="748" font-size="11.5" text-anchor="middle" fill="#5c6370">CarinaLocalizations · 51 locales</text>
+    <text x="1231" y="766" font-size="11.5" text-anchor="middle" fill="#5c6370">LocaleNotifier</text>
+  </g>
+
+  <path d="M 720 800 L 720 828" stroke="#8b919c" stroke-width="1.6" marker-end="url(#arrow)" fill="none"/>
+
+  <!-- ============ band: foundation ============ -->
+  <rect x="30" y="836" width="1380" height="126" rx="10" fill="#f3f4f7" stroke="#d8dce3"/>
+  <text x="46" y="856" font-size="12" font-weight="700" fill="#4a5160" letter-spacing="0.06em">CARINA · FOUNDATION — NO WIDGETS, NO DOMAIN</text>
+
+  <g>
+    <rect x="46" y="866" width="440" height="82" rx="7" fill="#ffffff" stroke="#c9ced6"/>
+    <text x="266" y="890" font-size="14" font-weight="700" text-anchor="middle" fill="#1b1f27">utils</text>
+    <text x="266" y="910" font-size="11.5" text-anchor="middle" fill="#5c6370">CarinaLogger with a pluggable LogSink</text>
+    <text x="266" y="928" font-size="11.5" text-anchor="middle" fill="#5c6370">StringSimilarity · locale resolution</text>
+  </g>
+  <g>
+    <rect x="502" y="866" width="440" height="82" rx="7" fill="#ffffff" stroke="#c9ced6"/>
+    <text x="722" y="890" font-size="14" font-weight="700" text-anchor="middle" fill="#1b1f27">services</text>
+    <text x="722" y="910" font-size="11.5" text-anchor="middle" fill="#5c6370">HttpService: timeouts, retries, conn. cap</text>
+    <text x="722" y="928" font-size="11.5" text-anchor="middle" fill="#5c6370">connectivity · theme preference · links</text>
+  </g>
+  <g>
+    <rect x="958" y="866" width="436" height="82" rx="7" fill="#fff8e9" stroke="#dfb871"/>
+    <text x="1176" y="890" font-size="14" font-weight="700" text-anchor="middle" fill="#1b1f27">observability — interfaces only</text>
+    <text x="1176" y="910" font-size="11.5" text-anchor="middle" fill="#5c6370">CrashReporter · PerformanceMonitor</text>
+    <text x="1176" y="928" font-size="11.5" text-anchor="middle" fill="#5c6370">AnalyticsService · RemoteConfigService</text>
+  </g>
+
+  <!-- ============ band: separate packages ============ -->
+  <rect x="30" y="998" width="1380" height="118" rx="10" fill="#eef6ee" stroke="#bcd9bc"/>
+  <text x="46" y="1018" font-size="12" font-weight="700" fill="#3f6b3f" letter-spacing="0.06em">SEPARATE PACKAGES — AN APP ADDS THE ONES IT WANTS</text>
+
+  <g>
+    <rect x="46" y="1028" width="325" height="74" rx="7" fill="#ffffff" stroke="#9cc49c"/>
+    <text x="208" y="1052" font-size="14" font-weight="700" text-anchor="middle" fill="#1b1f27">opds</text>
+    <text x="208" y="1072" font-size="11.5" text-anchor="middle" fill="#5c6370">OpdsCatalogSource — one dialect</text>
+    <text x="208" y="1090" font-size="11.5" text-anchor="middle" fill="#5c6370">of the CatalogSource interface</text>
+  </g>
+  <g>
+    <rect x="387" y="1028" width="325" height="74" rx="7" fill="#ffffff" stroke="#9cc49c"/>
+    <text x="549" y="1052" font-size="14" font-weight="700" text-anchor="middle" fill="#1b1f27">observability_firebase</text>
+    <text x="549" y="1072" font-size="11.5" text-anchor="middle" fill="#5c6370">Crashlytics · Performance</text>
+    <text x="549" y="1090" font-size="11.5" text-anchor="middle" fill="#5c6370">Analytics · Remote Config</text>
+  </g>
+  <g>
+    <rect x="728" y="1028" width="325" height="74" rx="7" fill="#ffffff" stroke="#c9ced6"/>
+    <text x="890" y="1052" font-size="14" font-weight="700" text-anchor="middle" fill="#1b1f27">carina_cli</text>
+    <text x="890" y="1072" font-size="11.5" text-anchor="middle" fill="#5c6370">new · doctor · generate · sync</text>
+    <text x="890" y="1090" font-size="11.5" text-anchor="middle" fill="#5c6370">build-time only, never linked in</text>
+  </g>
+  <g>
+    <rect x="1069" y="1028" width="325" height="74" rx="7" fill="#ffffff" stroke="#c9ced6"/>
+    <text x="1231" y="1052" font-size="14" font-weight="700" text-anchor="middle" fill="#1b1f27">carina_shots</text>
+    <text x="1231" y="1072" font-size="11.5" text-anchor="middle" fill="#5c6370">store screenshots from the app</text>
+    <text x="1231" y="1090" font-size="11.5" text-anchor="middle" fill="#5c6370">build-time only, never linked in</text>
+  </g>
+
+  <!-- adapter arrows, drawn up the sides so they cross nothing -->
+  <path d="M 46 1065 L 16 1065 L 16 244 L 549 244 L 549 282" stroke="#6f9c6f" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#arrowDash)"/>
+  <text x="26" y="640" font-size="11.5" fill="#3f6b3f" transform="rotate(-90 26 640)" text-anchor="middle">implements CatalogSource</text>
+
+  <path d="M 549 1102 L 549 1126 L 1444 1126 L 1444 907 L 1396 907" stroke="#6f9c6f" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#arrowDash)"/>
+  <text x="1460" y="820" font-size="11.5" fill="#3f6b3f" transform="rotate(-90 1460 820)" text-anchor="middle">implements the four interfaces</text>
+
+  <!-- legend -->
+  <text x="40" y="1152" font-size="11.5" fill="#5c6370">Solid arrow: imports. Dashed green arrow: implements an interface the core declares. A facet an app never imports is not linked into its binary.</text>
+  <text x="40" y="1170" font-size="11.5" fill="#5c6370">Carina also depends on plugins it should not — see "The plugin problem" below, which is why the green band is the shape the rest of it is moving to.</text>
+</svg>

@@ -1,416 +1,453 @@
-# Architecture
+# Carina architecture
 
-What carina is, what an app brings, and where the line between them runs.
-[package-layout.md](package-layout.md) says where files go; this page says why
-the shape is what it is.
+This page describes the whole of carina: what it contains, how an app plugs
+into it, what runs at startup, and which rules the package holds itself to.
+Read it before changing carina, and before building an app on it.
 
-## 1. The one-sentence version
+- [What carina is](#what-carina-is)
+- [The whole system in one diagram](#the-whole-system-in-one-diagram)
+- [What you write, and what you get](#what-you-write-and-what-you-get)
+- [Facet reference](#facet-reference)
+- [Extension points](#extension-points)
+- [Startup](#startup)
+- [Two runtime flows](#two-runtime-flows)
+- [Three apps on the same framework](#three-apps-on-the-same-framework)
+- [The plugin problem](#the-plugin-problem)
+- [Target package layout](#target-package-layout)
+- [Rules for changing carina](#rules-for-changing-carina)
 
-Carina is the part of an app that is the same in every app: the boot sequence,
-the design system, the adaptive layout, a generic item/collection domain, and
-a set of surfaces over it. An app brings its nouns, its parsers, its words and
-its platform choices. Nothing in carina knows what a book, a page or a recipe
-is.
+## What carina is
 
-```mermaid
-graph LR
-  APP["<b>the app</b> — fablum · komiro · Mise<br/><br/>nouns: Book · Chapter · Recipe<br/>parsers: EPUB · CBZ · schema.org<br/>words: its own ARB files<br/>platform: which plugins ship"]
-  CAR["<b>carina</b><br/><br/>bootstrap · design system<br/>item / collection<br/>surfaces"]
-  APP -->|"fills seams"| CAR
-  CAR -->|"calls back"| APP
+Carina is a Flutter package that supplies the parts of an app that are the
+same in every app:
+
+- an application shell: `runCarina()`, a splash gate, error handling,
+  service registration, startup migrations
+- a design system: 19 widgets and 6 token tables, in light and dark
+- adaptive layout and 51 locales
+- a generic domain layer: items, a collection of items, storage, progress
+- surfaces over that domain: a collection grid, a remote catalog browser, an
+  acquisition pipeline, a viewer shell, a paywall, in-app guidance, a help
+  centre, a debug overlay
+
+Carina does not know what your items are. It has no `Book`, no `Page`, no
+`Recipe`. It stores a file without knowing its format, draws a card without
+knowing what is on it, and sorts a collection without knowing what the sort
+field means. Everything domain-specific is supplied by the app through the
+extension points listed [below](#extension-points).
+
+The package is split into 17 **facets**. Each facet is one `import`, and a
+facet you do not import contributes no code to your binary. A build of the
+reference app with every facet produces a 7,209,904-byte `libapp.so`; the same
+app with the minimum produces 3,998,640 bytes.
+
+## The whole system in one diagram
+
+Every box is real: a barrel file, a class, or a package. Arrows point from the
+thing that depends on the thing it depends upon. The diagram is an SVG — open
+it on its own at [carina-architecture.svg](carina-architecture.svg) to zoom.
+
+![The complete carina architecture: your app on top, then carina's surfaces, domain, chassis and foundation, with the adapter and tool packages at the bottom](carina-architecture.svg)
+
+
+Three things the diagram is saying:
+
+1. **Arrows never point up.** A surface may use the domain and the chassis; the
+   chassis never reaches back into a surface. `lib/carina.dart` exports the
+   chassis only — eight files, all under `lib/src/bootstrap/`.
+2. **The app is above everything.** No file in `lib/src/` imports an app, and
+   no file in `lib/src/` names an app's vocabulary. A test fails if one does.
+3. **Dashed arrows are adapters.** `opds` and `observability_firebase`
+   implement interfaces the core declares. They are the model for every
+   backend: if you want Sentry instead of Crashlytics, you write the four
+   methods and the core never notices.
+
+## What you write, and what you get
+
+This is the reference app's entire `main.dart` — the real file, at
+`example/lib/main.dart`:
+
+```dart
+final CarinaConfig appConfig = CarinaConfig(
+  appId: 'dev.madbunnies.carinaexample',
+  appName: 'Carina Garden',
+  slots: CarinaSlots(
+    home: (context) => PlantCollectionScreen(garden: appGarden),
+    guidanceOverlay: appGuidanceOverlay,
+  ),
+  localizationsDelegates: [
+    const FallbackMaterialLocalizationsDelegate(),
+    const FallbackCupertinoLocalizationsDelegate(),
+    ...CarinaLocalizations.localizationsDelegates,
+    ...AppLocalizations.localizationsDelegates,
+  ],
+  supportedLocales: AppLocalizations.supportedLocales,
+  services: [
+    CarinaRegistration(
+      id: 'monetization',
+      apply: appMonetization.initialize,
+      rollback: appMonetization.dispose,
+    ),
+    CarinaRegistration(
+      id: 'plant_store',
+      apply: openPlantStore,
+      rollback: closePlantStore,
+    ),
+  ],
+  onReady: appGarden.load,
+  debugActions: (context) => CarinaDebugActions.builtIn,
+);
+
+void main() => runCarina(appConfig);
 ```
 
-The arrow that matters is the one that does not exist: carina never imports an
-app, and carina never names an app's vocabulary.
+Everything else the app writes falls into four groups.
 
-## 2. Four invariants
+**A model that satisfies `CarinaItem`.** Seven getters, implemented over
+whatever fields the app already has. No base class, no adapter, no code
+generation:
 
-1. **No domain vocabulary.** Carina's types are `CarinaItem`, `ItemKind`,
-   `CatalogEntry`, `ViewerPosition`. There is no `Book`, no `Page`, no
-   `Author`. A test (`test/package/no_flureadium_import_test.dart` and the
-   facet-boundary suites) fails if one appears.
-2. **No format knowledge.** Carina stores a file, hashes it and asks the app
-   what it is. Every parser is the app's, registered as a processor.
-3. **Opt-in by import.** A facet an app never imports contributes no Dart code
-   to its binary. Measured, not asserted: a build with every facet produces a
-   7,209,904-byte `libapp.so`, the minimal one 3,998,640.
-4. **No plugin in the core.** See §4 — this is the invariant the current
-   version violates, and §9 is how it gets fixed.
-
-## 3. The layer map
-
-Facets sit in four tiers. A tier may depend downward, never upward, and never
-sideways across the top tier.
-
-```mermaid
-graph TB
-  subgraph T4["surfaces — what a user touches"]
-    catalog["catalog"]
-    collection["collection"]
-    viewer["viewer"]
-    acquisition["acquisition"]
-    monetization["monetization"]
-    guidance["guidance"]
-    help["help"]
-    debug["debug"]
-  end
-  subgraph T3["domain — what an app's things are"]
-    items["items"]
-    images["images"]
-  end
-  subgraph T2["chassis — how an app starts and looks"]
-    bootstrap["bootstrap"]
-    design_system["design_system"]
-    layout["layout"]
-    l10n["l10n"]
-  end
-  subgraph T1["foundation — no Flutter widgets"]
-    utils["utils"]
-    services["services"]
-    observability["observability"]
-  end
-  subgraph SAT["satellites — separate packages"]
-    opds["opds: one CatalogSource dialect"]
-    fb["observability_firebase: four adapters"]
-  end
-
-  T4 --> T3
-  T4 --> T2
-  T3 --> T2
-  T2 --> T1
-  opds -.implements.-> catalog
-  fb -.implements.-> observability
+```dart
+class Plant implements CarinaItem {
+  @override String get id => ...;
+  @override String get title => nickname;        // app's own field
+  @override String? get subtitle => species.commonName;
+  @override CoverSource? get cover => ...;
+  @override ItemKind get kind => ...;
+  @override DateTime get addedAt => ...;
+  @override DateTime? get openedAt => lastWatered;  // "last opened" means
+                                                    // "last watered" here
+}
 ```
 
-`lib/carina.dart` exports the chassis only — eight files, all of
-`src/bootstrap/`. Everything else is reached through its own barrel, which is
-what makes invariant 3 mechanical rather than aspirational.
+Carina sorts a garden by thirst without knowing the word "watered".
 
-| Barrel | Holds | Pulls in |
-|---|---|---|
-| `carina.dart` | `runCarina`, `CarinaConfig`, `CarinaSlots`, registrations, migrations | the chassis, nothing else |
-| `design_system.dart` | 19 components, 6 theme tables, `CarinaTheme` | — |
-| `layout.dart` | `AdaptiveLayout`, orientation lock | — |
-| `l10n.dart` | `CarinaLocalizations` (51 locales), `LocaleNotifier` | `intl` |
-| `utils.dart` | `CarinaLogger`, `LogSink`, `StringSimilarity`, locale resolution | `logger` |
-| `services.dart` | HTTP, connectivity, theme preference, external links | plugins today |
-| `observability.dart` | four ports + the registry | — |
-| `items.dart` | `CarinaItem`, `ItemKind`, `ItemStore`, progress | `sqflite_common` |
-| `images.dart` | decode ceiling, disk cache, JPEG re-encode | `image`, `crypto` |
-| `collection.dart` | grid, cards, sort, filter, chrome | — |
-| `catalog.dart` | remote browse: trail, filters, search, paging | — |
-| `acquisition.dart` | download, import pipeline, duplicate scan, isolate pool | — |
-| `viewer.dart` | chrome, page dock, progress tracking | — |
-| `monetization.dart` | entitlement, paywall, purchase service | `in_app_purchase` today |
-| `guidance.dart` | lessons, ledger, engine, presenters | — |
-| `help.dart` | hub, FAQ, search | — |
-| `debug.dart` | overlay, actions, shake trigger | — |
-| `opds.dart` | Atom/OPDS dialect | `xml` |
-| `observability_firebase.dart` | Crashlytics, Performance, Analytics, Remote Config | five Firebase plugins |
+**A store, if the items are persisted.** `SqfliteItemStore` takes the app's
+database factory, a schema with the app's extra columns, and a codec:
 
-## 4. The dependency rule, and where it is broken today
+```dart
+SqfliteItemStore<Plant>(
+  factory: databaseFactory,
+  path: p.join(await getDatabasesPath(), 'plants.db'),
+  schema: ItemSchema(appColumns: [
+    ItemColumn('latin_name', ItemColumnType.text),
+    ItemColumn('repotted_at', ItemColumnType.integer),
+  ]),
+  codec: const PlantCodec(),
+)
+```
 
-Dart tree-shaking removes **code**. It does not remove a **plugin**.
+`repotted_at` is a column carina has no slot for. It is stored, returned, and
+never read by the framework.
 
-A Flutter plugin registers itself natively through `GeneratedPluginRegistrant`,
-which is generated from the dependency graph, not from the import graph. So a
-plugin in carina's `pubspec.yaml` lands in every consumer's binary even if no
-Dart line references it: its Android manifest entries merge, its permissions
-merge, its iOS pods link, its privacy manifest is filed.
+**Screens built from carina widgets.** The collection screen is a `Scaffold`
+with one carina widget in its body:
 
-That is a different thing from "pure Dart that tree-shakes", and the current
-dependency list mixes the two:
+```dart
+CollectionGrid<Plant>(
+  items: widget.garden.plants,
+  onOpen: _open,
+  actions: widget.garden.actionsFor,
+  emptyState: Text(l10n.emptyCollection),
+)
+```
 
-| Dependency | Kind | Reaches every consumer? | Used by |
+The grid, the cards, the long-press menu, the selection mode, the sort menu
+and the empty state are carina's. What a plant is, where the list comes from,
+what opening one does and what the menu offers are the app's.
+
+**Its own strings.** Carina ships 51 locales for its own words — "Cancel",
+"Retry", "Search". The app ships its own ARB files for its own words, and both
+delegate lists are handed to `CarinaConfig` together.
+
+## Facet reference
+
+One row per facet. "Must supply" is what the app has to provide for that facet
+to work at all.
+
+| Facet | Import | What it gives you | Must supply |
 |---|---|---|---|
-| `intl`, `logger`, `image`, `crypto`, `http`, `path`, `xml`, `sqflite_common` | pure Dart | no — tree-shaken | l10n, utils, images, catalog, items |
-| `flutter_localized_locales` | pure Dart | no | l10n |
-| `path_provider` | **plugin** | **yes** | images (2 files) |
-| `shared_preferences` | **plugin** | **yes** | theme, sort, guidance, entitlement (6) |
-| `url_launcher` | **plugin** | **yes** | help, catalog links (7) |
-| `connectivity_plus` | **plugin** | **yes** | services (1) |
-| `device_info_plus` | **plugin** | **yes** | acquisition permission (1) |
-| `permission_handler` | **plugin** | **yes** | acquisition permission (1) |
-| `in_app_purchase` | **plugin** | **yes** | monetization (3) |
-| `firebase_core` + 4 | **plugin** | **yes** | `observability_firebase` only (5 files) |
+| bootstrap | `package:carina/carina.dart` | `runCarina`, splash gate, error surface, service registration with rollback, startup migrations | `appId`, `appName`, a `home` slot |
+| design_system | `design_system.dart` | `CarinaTheme`, colours, typography, spacing, radii, shadows; app bar, buttons, chips, dialogs, sheets, fields, toasts, FAB, skeletons, empty states | nothing |
+| layout | `layout.dart` | `AdaptiveLayout` (phone/rail/wide from window width), orientation lock | nothing |
+| l10n | `l10n.dart` | `CarinaLocalizations` in 51 locales, `LocaleNotifier` for in-app language choice | its own delegates alongside |
+| utils | `utils.dart` | `CarinaLogger` with a pluggable `LogSink`, `StringSimilarity`, locale resolution, fallback localizations | nothing |
+| services | `services.dart` | `HttpService` (timeouts, retries, connection cap), `ConnectivityService`, theme preference storage, external link launching | nothing |
+| observability | `observability.dart` | Four ports and a registry; everything else in carina reports through them | an implementation, or nothing (no-ops) |
+| items | `items.dart` | `CarinaItem`, `ItemKind`, `ItemKindRegistry`, `ItemStore`, `SqfliteItemStore`, progress storage with write coalescing, migrations | a model, kinds, a codec |
+| images | `images.dart` | Disk-backed `RemoteImageCache`, decode ceiling, JPEG re-encode, generated cover art | nothing |
+| collection | `collection.dart` | `CollectionGrid`, `CollectionList`, tiles and rows, sort, filter, search, selection, context menu | the item list and its actions |
+| catalog | `catalog.dart` | A full remote-browse surface: breadcrumb trail, filter pills, search, paging, grouping, acquisition rows, capability records | a `CatalogSource` |
+| acquisition | `acquisition.dart` | Download manager with retry and cancel, import pipeline, duplicate scan, fingerprinting, isolate worker pool | an `ItemProcessorRegistry` |
+| viewer | `viewer.dart` | Viewer shell: chrome controller, top and bottom bars, page dock with fisheye lens, progress tracking | a `ViewerNavigator` and the rendering widget |
+| monetization | `monetization.dart` | `Monetization`, paywall sheet, purchase service and state machine, stored entitlement, settings sheet, unlock nudge | product ids, an entitlement rule |
+| guidance | `guidance.dart` | Lesson engine with budgets and caps, ledger, progress tracking, inline notes and spotlights | a lesson catalogue, surfaces |
+| help | `help.dart` | Help sheet, hub, FAQ view with search | `HelpContent` — every word |
+| debug | `debug.dart` | Debug overlay, built-in actions, shake trigger | nothing |
 
-The Firebase row is the worst of them and the reason this section exists.
-`firebase_analytics` drags `play-services-ads-identifier` in, which puts
-`com.google.android.gms.permission.AD_ID` and
-`android.permission.ACCESS_ADSERVICES_AD_ID` into the merged manifest and
-`GoogleAdsOnDeviceConversion` into the iOS binary. A reading app that collects
-nothing then has to file an advertising identifier with two stores, or strip
-the permissions by hand — which is what both migrated apps do today
-(`AndroidManifest.xml` overrides plus `firebase_analytics_collection_enabled`
-off). That is a workaround in every consumer for a decision carina made.
+## Extension points
 
-**The rule, stated properly:**
+Each row is an interface in the core. The app, or an adapter package, supplies
+the implementation.
 
-> Carina's core may depend on Flutter and on pure-Dart packages. It may not
-> depend on a single plugin. Every capability that needs one is a port in the
-> core and an adapter in a satellite package the app chooses.
+| Interface | Declared in | Supplies | Shipped implementations |
+|---|---|---|---|
+| `CarinaItem` | `items` | what an item is | none — always the app's |
+| `ItemKind` / `ItemKindRegistry` | `items` | the kinds an app holds, with extensions, MIME types and magic bytes | none |
+| `ItemRowCodec` | `items` | model ↔ database row | none |
+| `ItemStore` | `items` | storage | `SqfliteItemStore` |
+| `ItemProcessorRegistry` | `acquisition` | one parser per kind, with an optional root-isolate continuation for plugin-bound work | none |
+| `CatalogSource` | `catalog` | `fetch`, `probe`, `search` against a remote catalogue | `OpdsCatalogSource` |
+| `OpdsEntryDialect` | `opds` | how one catalogue's quirks are read | standard, Gutenberg |
+| `ViewerNavigator` | `viewer` | where "page 4 of 9" comes from | none |
+| `CarinaEntitlement` | `monetization` | what "unlocked" means | `StoredEntitlement` |
+| `PurchaseStore` | `monetization` | the store transaction | `CarinaPurchaseService`'s default |
+| `CrashReporter` | `observability` | crash reporting | `FirebaseCrashReporter` |
+| `PerformanceMonitor` | `observability` | traces | `FirebasePerformanceMonitor` |
+| `AnalyticsService` | `observability` | events | `FirebaseAnalyticsService` |
+| `RemoteConfigService` | `observability` | remote flags | `FirebaseRemoteConfigService` |
+| `LogSink` | `utils` | where warnings and errors go beyond the console | `CrashReporterLogSink` |
+| `GuidancePresenter` | `guidance` | how a lesson is drawn | inline note, spotlight |
 
-The core already has the ports — `CrashReporter`, `PerformanceMonitor`,
-`AnalyticsService`, `RemoteConfigService`, `PurchaseStore`, `ItemStore`,
-`CatalogSource`, `LogSink`. The mistake was shipping some adapters inside the
-core rather than beside it.
+## Startup
 
-## 5. Target package shape
-
-```mermaid
-graph TB
-  subgraph core["carina — zero plugins"]
-    direction TB
-    chassis["bootstrap · design_system · layout · l10n"]
-    domain["items · collection · images · acquisition · viewer"]
-    surfaces["catalog · monetization · guidance · help · debug"]
-    ports["ports<br/>CrashReporter · PerformanceMonitor · AnalyticsService<br/>RemoteConfigService · PurchaseStore · ItemStore · CatalogSource<br/>KeyValueStore* · FileSystemPaths* · LinkLauncher*"]
-  end
-  subgraph sat["satellites — one plugin concern each"]
-    direction LR
-    cfb["carina_firebase<br/>crashlytics · performance<br/>analytics · remote_config"]
-    ciap["carina_iap<br/>in_app_purchase"]
-    cplat["carina_platform<br/>path_provider · shared_preferences<br/>url_launcher · connectivity_plus"]
-    cfiles["carina_files<br/>permission_handler<br/>device_info_plus"]
-    copds["carina_opds<br/>pure Dart, split for symmetry"]
-  end
-  subgraph tools["tools — already separate"]
-    direction LR
-    cli["carina_cli"]
-    shots["carina_shots"]
-  end
-  sat -->|"implement ports"| core
-  cli -. "scaffolds and checks" .-> core
-```
-
-`*` marks the three ports that do not exist yet.
-
-Four satellites, each one plugin concern, each optional. An app that wants
-crash reporting adds `carina_firebase`; one that wants Sentry writes forty
-lines against the same four ports and adds nothing. An app with no purchases
-never links a billing SDK. A kiosk app with no network never links
-connectivity.
-
-`carina new` wires `carina_platform` by default, so the generated app still
-runs with no thought required — the difference is that the dependency is in
-the *app's* pubspec, where its owner can see it and drop it.
-
-Three ports do not exist yet and are the work this implies: `KeyValueStore`
-(behind the six `shared_preferences` call sites), `FileSystemPaths` (behind
-the two `path_provider` ones) and `LinkLauncher` (behind the seven
-`url_launcher` ones). Each is two methods.
-
-## 6. Boot
+`runCarina(config)` does six things, in this order.
 
 ```mermaid
 sequenceDiagram
-  participant M as main.dart
-  participant R as runCarina
-  participant Reg as CarinaRegistry
-  participant App as CarinaApp
-  participant Slots as app slots
+  participant main as main.dart
+  participant run as runCarina
+  participant reg as CarinaRegistry
+  participant app as CarinaApp
+  participant slots as your slots
 
-  M->>R: runCarina(config)
-  R->>R: CarinaWidgetsBinding.ensureInitialized()
-  R->>R: install PlatformDispatcher.onError + FlutterError.onError
-  R->>Reg: register(config.services)
-  Note over Reg: one at a time, rollback on failure,<br/>a failed one reported not thrown
-  R->>App: runApp(CarinaApp(config))
-  App->>Slots: splash
-  par floor
-    App->>App: splashMinimumDuration
+  main->>run: runCarina(config)
+  run->>run: 1. ensure the Flutter binding
+  run->>run: 2. install error handlers
+  run->>reg: 3. register services, in order
+  Note over reg: every registration carries a rollback<br/>a failure rolls the earlier ones back<br/>and is reported rather than thrown
+  run->>app: 4. runApp(CarinaApp)
+  app->>slots: splash
+  par minimum duration
+    app->>app: splashMinimumDuration elapses
   and readiness
-    App->>Slots: config.onReady()
-    Note over App: a throw here is logged and reported,<br/>never left on the splash
+    app->>slots: 5. config.onReady()
+    Note over app: a throw here is logged and reported<br/>and the splash still clears
   end
-  App->>Slots: home
-  App->>App: post-frame: CarinaStartupMigrations.runPending()
+  app->>slots: home
+  app->>app: 6. after first frame: startup migrations
 ```
 
-Three properties worth naming: registrations roll back as a unit so a half-
-registered app cannot run; the splash clears on a floor **and** readiness, so a
-fast device still shows the brand and a slow one is not cut off; migrations run
-after the first frame, because they are CPU-heavy and the user is watching.
+Why it is arranged this way:
 
-## 7. The seams an app fills
+- **Error handlers before anything else**, so a failure during registration is
+  reported rather than printed to a console nobody is reading.
+- **Registration is all-or-nothing**, so an app cannot run half-configured.
+  Each `CarinaRegistration` carries a `rollback`.
+- **The splash waits for both a floor and readiness.** The floor stops a fast
+  device flashing the brand for 80ms; readiness stops a slow device showing an
+  empty shelf. Whichever is longer wins.
+- **Migrations run after the first frame**, because they are CPU-heavy and the
+  user is already looking at the app.
 
-| Seam | Type | What the app supplies | Required |
-|---|---|---|---|
-| Identity | `CarinaConfig.appId/appName` | its own | yes |
-| Screens | `CarinaSlots` | `home`, `splash`, `errorSurface`, optional `paywall`, `guidanceOverlay` | yes |
-| Services | `List<CarinaRegistration>` | what must be live before the first frame, with rollback | no |
-| Readiness | `onReady` / `onResumed` | database open, file scan | no |
-| Migrations | `List<CarinaMigration>` | one-shot passes, with an `alreadyRan` probe for installs that ran them before carina | no |
-| Items | `CarinaItem` | seven getters on its own model — no adapter, no base class | per facet |
-| Kinds | `ItemKindRegistry` | its formats, their extensions, MIME types, magic bytes | per facet |
-| Storage | `ItemStore` | usually `SqfliteItemStore` with the app's factory | per facet |
-| Parsers | `ItemProcessorRegistry` | one background pass per kind, plus a root-isolate continuation for anything plugin-bound | per facet |
-| Remote | `CatalogSource` | `fetch`, `probe`, `search` — OPDS is one implementation | per facet |
-| Entitlement | `CarinaEntitlement` | what "unlocked" means, and its storage key | per facet |
-| Purchases | `PurchaseStore` | the store adapter | per facet |
-| Observability | four ports | the backend, or nothing | no |
-| Guidance | `List<GuidanceLesson>`, `GuidanceSurface` | what is worth teaching, and the budget | per facet |
-| Help | `HelpContent` | every word | per facet |
-| Debug | `CarinaDebugAction`, `debugTriggers` | what the overlay can do, and what opens it | no |
+## Two runtime flows
 
-"Per facet" means: required if you import that facet, absent otherwise.
-
-## 8. Three apps
-
-### fablum — books, the donor
+### Adding an item from a file
 
 ```mermaid
-graph LR
-  subgraph F["fablum"]
-    FB["Book implements CarinaItem"]
-    FP["EPUB / PDF / audiobook<br/>via flureadium"]
-    FC["BookCatalogSource<br/>over OpdsCatalogSource"]
-    FE["BookLimitEntitlement<br/>5 free, lifetime unlock"]
-    FG["3 earned lessons"]
+sequenceDiagram
+  participant U as user
+  participant App as app screen
+  participant Pipe as ItemImportPipeline
+  participant Scan as DuplicateScan
+  participant Proc as ItemProcessingRunner
+  participant W as worker isolate
+  participant Store as ItemStore
+
+  U->>App: picks a file
+  App->>Pipe: importFile(path, kind)
+  Pipe->>Pipe: copy to app storage, hash it
+  Pipe->>Scan: already have this?
+  alt duplicate
+    Scan-->>App: DuplicateItemSheet — open, add anyway, cancel
   end
-  subgraph C["carina facets"]
-    direction TB
-    c1["items · collection · acquisition"]
-    c2["catalog + opds"]
-    c3["viewer · images"]
-    c4["monetization · guidance · help · debug"]
-    c5["design_system · layout · l10n · services · observability"]
+  Pipe->>Proc: process(file, kind)
+  Proc->>W: the app's background parser
+  W-->>Proc: ProcessedMetadata, or NeedsRootIsolate
+  opt plugin-bound parse
+    Proc->>App: the app's root-isolate continuation
   end
-  FB --> c1
-  FP --> c1
-  FC --> c2
-  FE --> c4
-  FG --> c4
-  F --> c3
-  F --> c5
+  Proc-->>Pipe: title, subtitle, cover, extra fields
+  Pipe->>Store: persist
+  Pipe-->>App: ItemImportSuccess
 ```
 
-Every facet, which is expected: carina was extracted from it. The interesting
-part is what fablum kept — the readers, the format handling, the library model,
-the CarPlay and Android Auto surfaces — and that none of it needed a carina
-concept to exist.
+The pipeline never parses anything. It copies, hashes, de-duplicates,
+schedules and persists; the parse is the app's function, running on carina's
+isolate pool.
 
-### komiro — comics, the second consumer
+### Browsing a remote catalogue
 
 ```mermaid
-graph LR
-  subgraph K["komiro"]
-    KB["Book implements CarinaItem"]
-    KP["CBZ / DiViNa / EPUB / PDF"]
-    KD["CbzPageDock<br/>over carina's page-dock math"]
-    KU["UnlockService<br/>premium_unlocked"]
-    KO["own spotlight onboarding"]
+sequenceDiagram
+  participant U as user
+  participant Page as CatalogPage
+  participant Front as CatalogFrontPageController
+  participant Src as CatalogSource (app's)
+  participant Rec as capability record
+
+  U->>Page: opens a catalogue
+  Page->>Rec: what do we know about this source?
+  Page->>Front: open(sourceUrl, record)
+  Front->>Src: fetch(root)
+  Src-->>Front: feed
+  alt the root lists items
+    Front-->>Page: show them
+  else the root lists shelves
+    Front->>Src: fetch(each way in) until items appear
+    Front->>Rec: remember the way in that worked
   end
-  subgraph C["carina facets"]
-    c1["items · collection · acquisition"]
-    c2["catalog + opds"]
-    c3["viewer · images"]
-    c4["monetization · help · debug"]
-    c5["design_system · layout · l10n · services · observability"]
-  end
-  KB --> c1
-  KP --> c1
-  KD --> c3
-  KU --> c4
-  K --> c2
-  K --> c5
+  Page->>Src: fetch(page 2…) as the user scrolls
+  Src-->>Rec: what this response proved — languages, dialect
 ```
 
-Komiro takes everything except `guidance`: its spotlight onboarding predates
-carina's lesson engine and swapping it is a rewrite, not a migration. That is
-the facet model working — one facet declined, nothing else disturbed. Its
-`main.dart` is nineteen lines.
+The record is why a catalogue is fast on the second open: the discovery walk
+happens once, not every time.
 
-### Mise — a recipe app that does not exist
+## Three apps on the same framework
 
-The useful example is the one that stresses the framework where the two
-readers do not.
+**fablum** is a book reader: EPUB, PDF and audiobooks, an OPDS catalogue,
+CarPlay and Android Auto. It is where carina came from, so it uses every
+facet.
 
-```mermaid
-graph LR
-  subgraph M["Mise"]
-    MR["Recipe implements CarinaItem<br/>no file at all"]
-    MK["kinds: dish · bake · drink<br/>no extensions, no magic bytes"]
-    MS["CommunityIndexSource<br/>JSON, not OPDS"]
-    MI["ImportedPage processor<br/>schema.org from a URL"]
-    MP["StepPlayer — its own"]
-  end
-  subgraph C["carina facets"]
-    c1["items · collection"]
-    c2["catalog"]
-    c3["acquisition · images"]
-    c4["guidance · help"]
-    c5["design_system · layout · l10n · services"]
-  end
-  MR --> c1
-  MK --> c1
-  MS --> c2
-  MI --> c3
-  M --> c4
-  M --> c5
-  MP -. declines .-> c2
-```
+**komiro** is a comics reader: CBZ and DiViNa alongside EPUB and PDF, with a
+page dock built on carina's fisheye lens. It takes everything except
+`guidance` — its spotlight onboarding predates carina's lesson engine, and
+replacing it would be a rewrite rather than a migration. Its `main.dart` is 19
+lines.
 
-What it shows:
+**Mise** does not exist. It is here because the two readers are too similar to
+show the framework's range: a recipe app whose items are *not files*.
 
-- **Items need not be files.** `CarinaItem` asks for seven things: `id`,
-  `title`, `subtitle`, `cover`, `kind`, `addedAt` and `openedAt`. A recipe the
-  user typed has all seven and no bytes on disk. `ItemKind` with empty
-  `extensions` and no `magicBytes` is a first-class kind.
-- **A catalog need not be OPDS.** `CommunityIndexSource implements
-  CatalogSource` over a JSON index. The trail, the filters, the search box,
-  the paging and the owned-row marking are carina's; the three methods are the
-  app's. `opds` is never imported, so neither is `xml`.
-- **Acquisition without a download.** Importing from a URL is a processor that
-  reads schema.org JSON-LD out of a page; the duplicate scan, the admission
-  check and the pipeline are unchanged.
-- **No viewer, no monetization.** Mise cooks with its own step player and sells
-  nothing. Neither facet is imported, so no billing SDK is linked — which is
-  only true once §5 lands.
-- **Guidance with no reader.** Two earned lessons: "press and hold a card to
-  add it to a shopping list" and "tap the timer in a step". The engine does not
-  know what a step is; it knows a surface, a budget and a trigger.
-
-### What each app opts into
+- A recipe the user typed has an id, a title, a subtitle, a photo, a kind and
+  two timestamps — all seven `CarinaItem` members — and no bytes on disk.
+  `ItemKind` with no extensions and no magic bytes is a normal kind.
+- Its catalogue is a community JSON index, not OPDS: three methods on
+  `CatalogSource`, and the trail, filters, search, paging and owned-row
+  marking all work unchanged. The `opds` facet is never imported, so `xml` is
+  never linked.
+- Importing from a URL is a processor that reads schema.org JSON-LD out of a
+  page. The duplicate scan and the pipeline do not change.
+- It has no viewer (it ships its own step-by-step cooking screen) and sells
+  nothing, so neither facet is imported.
 
 | Facet | fablum | komiro | Mise |
 |---|:--:|:--:|:--:|
-| design_system · layout · l10n · utils · services | ● | ● | ● |
-| observability | ● | ● | ○ |
-| items · collection | ● | ● | ● |
-| images | ● | ● | ● |
-| acquisition | ● | ● | ● |
-| catalog | ● | ● | ● |
-| opds | ● | ● | ○ |
-| viewer | ● | ● | ○ |
-| monetization | ● | ● | ○ |
-| guidance | ● | ○ | ● |
-| help | ● | ● | ● |
-| debug | ● | ● | ● |
+| bootstrap, design_system, layout, l10n, utils, services | yes | yes | yes |
+| items, collection, images, acquisition, catalog, help, debug | yes | yes | yes |
+| observability | yes | yes | no |
+| opds | yes | yes | no |
+| viewer | yes | yes | no |
+| monetization | yes | yes | no |
+| guidance | yes | no | yes |
 
-● imported ○ not imported
+## The plugin problem
 
-## 9. Getting from here to §5
+Carina currently breaks its own opt-in rule, and this section exists so nobody
+has to rediscover why.
 
-Ordered by what it buys, and each step is independently shippable.
+Dart tree-shaking removes unused **code**. It does not remove a **plugin**.
+Flutter generates `GeneratedPluginRegistrant` from the dependency graph, not
+from the import graph, so every plugin in carina's `pubspec.yaml` registers
+natively inside every app that depends on carina — whether or not a single
+Dart line references it. Its Android manifest entries merge in. Its
+permissions merge in. Its iOS pods link. Its privacy manifest is filed.
 
-1. **`carina_firebase`.** Move `lib/observability_firebase.dart` and
-   `lib/src/observability/firebase/` into their own package; drop five plugins
-   from the core. Both apps change one dependency line and one import. Ends the
-   ad-identifier workaround. Tracked as `carina-nt8`.
-2. **`carina_iap`.** `CarinaPurchaseService`'s `PurchaseStore` adapter moves
-   out; the paywall, the entitlement and the state machine stay. An app with no
-   purchases stops linking a billing SDK.
-3. **Three ports, one satellite.** `KeyValueStore`, `FileSystemPaths` and
-   `LinkLauncher` land in the core with their adapters in `carina_platform`,
-   taking `shared_preferences`, `path_provider` and `url_launcher` out. This is
-   the largest step — fourteen call sites — and the one that makes the rule
-   true rather than nearly true.
-4. **`carina_files`.** `permission_handler` and `device_info_plus` follow, out
-   of `acquisition/storage_permission.dart`.
-5. **Assert it.** A test over `pubspec.yaml` that fails when a dependency has
-   an `android/` or `ios/` directory — the mechanical definition of a plugin.
-   Without that test, step 1 is undone by the first convenient import.
+Twelve plugins are in the core today:
 
-Until step 5 exists, this page is the only thing holding the line, and a page
-has never stopped anyone.
+| Plugin | Used by | Dart files using it |
+|---|---|---|
+| `firebase_core`, `firebase_crashlytics`, `firebase_performance`, `firebase_analytics`, `firebase_remote_config` | the Firebase observability adapters | 5 |
+| `in_app_purchase` | monetization | 3 |
+| `url_launcher` | help and catalog links | 7 |
+| `shared_preferences` | theme, sort, guidance, entitlement | 6 |
+| `path_provider` | image cache | 2 |
+| `connectivity_plus` | connectivity service | 1 |
+| `device_info_plus` | storage permission | 1 |
+| `permission_handler` | storage permission | 1 |
+
+The worst of these is `firebase_analytics`. It pulls in
+`play-services-ads-identifier`, which puts `AD_ID` and `ACCESS_ADSERVICES_AD_ID`
+into the merged Android manifest and `GoogleAdsOnDeviceConversion` into the iOS
+binary. A reading app that collects nothing then has to declare an advertising
+identifier to two app stores, or strip the permissions by hand — which is what
+both migrated apps do today, with manifest overrides and
+`firebase_analytics_collection_enabled` turned off. That is a workaround in
+every consumer for a decision carina made.
+
+The rule, stated so it can be enforced:
+
+> Carina's core may depend on Flutter and on pure-Dart packages. It may not
+> depend on a plugin. Any capability that needs one is an interface in the
+> core and an implementation in a separate package the app chooses.
+
+Pure-Dart dependencies are fine and stay: `intl`, `logger`, `image`, `crypto`,
+`http`, `path`, `xml`, `sqflite_common`, `flutter_localized_locales`. None of
+them register natively, and unused ones are tree-shaken away.
+
+## Target package layout
+
+![Target package layout: a plugin-free core holding the interfaces, with five adapter packages below it and the two build-time tools beside them](carina-target-packages.svg)
+
+
+The three starred interfaces do not exist yet. Each is two methods:
+`KeyValueStore` has 6 call sites to move behind it, `LinkLauncher` 7, and
+`FileSystemPaths` 2.
+
+**Migration order.** Each step ships on its own:
+
+1. `carina_firebase` — moves five plugins out, ends the manifest workaround in
+   both apps. Each app changes one dependency line and one import.
+2. `carina_iap` — moves the billing SDK out. The paywall, the entitlement and
+   the purchase state machine stay in the core.
+3. `KeyValueStore`, `FileSystemPaths` and `LinkLauncher`, with
+   `carina_platform` behind them. Fifteen call sites; the largest step.
+4. `carina_files` — permissions and device info out of
+   `acquisition/storage_permission.dart`.
+5. **A test that fails when a dependency ships an `android/` or `ios/`
+   directory.** This is the step that makes the rule stick. Without it, the
+   first convenient import undoes step 1.
+
+Tracked as `carina-nt8`.
+
+## Rules for changing carina
+
+1. **No domain vocabulary in `lib/src/`.** No `Book`, no `Page`, no `Recipe`.
+   If a concept cannot be expressed as an item, a kind, an entry or a
+   position, it belongs in the app.
+2. **No format knowledge.** Carina stores and hashes a file; the app's
+   processor is the only thing that opens it.
+3. **A facet imports downward only.** Surfaces may use the domain and the
+   chassis. The chassis may use the foundation. Nothing imports upward, and no
+   surface imports another surface. `test/*/..._facet_boundary_test.dart`
+   enforces this per facet.
+4. **No plugin in the core.** See [the plugin problem](#the-plugin-problem).
+5. **A seam over a fork.** When an app needs different behaviour, add a
+   parameter or an interface. Both migrated apps found roughly a dozen of
+   these; every one became a constructor argument rather than a copy of the
+   widget.
+6. **Published API is forever.** A record type on a seam cannot gain a field;
+   a `final class` with named optional parameters can. Prefer the class.
+
+## Related pages
+
+- [package-layout.md](package-layout.md) — where files go, and which phase
+  owns which directory
+- [bootstrap.md](bootstrap.md) — the chassis in detail
+- [item-contract.md](item-contract.md) and [item-store.md](item-store.md) —
+  the domain layer
+- [catalog.md](catalog.md), [acquisition.md](acquisition.md),
+  [viewer.md](viewer.md), [monetization.md](monetization.md),
+  [guidance.md](guidance.md), [help.md](help.md) — one page per surface
+- [../04-development/migrating-an-existing-app.md](../04-development/migrating-an-existing-app.md)
+  — moving an app that already ships onto carina
