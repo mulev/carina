@@ -41,6 +41,25 @@ void main() {
       expect(findings.single.detail, contains('3.0.9'));
     });
 
+    test('says nothing about a build number carina.yaml never declared', () {
+      // Regression: a release job bumps `+N` on every push. Reporting it as
+      // drift sends the reader to `carina sync`, which used to undo it.
+      final app = copySampleApp();
+      editFile(app.pubspec, 'version: 3.1.0', 'version: 3.1.0+41');
+
+      expect(checkIdentity(_yamlOf(app), app), isEmpty);
+    });
+
+    test('still reports drift under a build number', () {
+      final app = copySampleApp();
+      editFile(app.pubspec, 'version: 3.1.0', 'version: 3.0.9+41');
+
+      final findings = checkIdentity(_yamlOf(app), app);
+
+      expect(findings, hasLength(1));
+      expect(findings.single.detail, contains('3.0.9'));
+    });
+
     test('reports a mutated applicationId, naming the gradle file', () {
       final app = copySampleApp();
       editFile(

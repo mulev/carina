@@ -37,6 +37,7 @@ class CatalogBrowseSpec {
     required this.acquireLabel,
     required this.openLabel,
     this.holdsItem = entryOffersAcquisition,
+    this.rememberPrimaryWayIn,
     this.ownedLabel,
     this.acquisition,
     this.rowKindOf,
@@ -77,6 +78,14 @@ class CatalogBrowseSpec {
 
   /// Which rows are items rather than ways in.
   final CatalogEntryPredicate holdsItem;
+
+  /// Told the way in a discovery walk found, for the app to write into the
+  /// record it keeps for this source.
+  ///
+  /// Null where the app keeps no record. Without it the walk runs on every
+  /// open instead of once per source.
+  final Future<void> Function(String sourceUrl, String wayIn)?
+  rememberPrimaryWayIn;
 
   /// The app's word for an acquisition link's media type.
   final CatalogLinkLabel labelOf;

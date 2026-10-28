@@ -32,6 +32,31 @@ void main() {
       expect(pubspec['version'], '3.2.0');
     });
 
+    test('keeps a build number carina.yaml does not declare', () {
+      // Regression: a release job or a pre-push hook owns the build number.
+      // Projecting `3.2.0` over `3.1.0+41` used to walk it back to no build
+      // at all, and the next archive shipped under the older label.
+      final app = copyAppTree();
+      editFile(app.pubspec, 'version: 3.1.0', 'version: 3.1.0+41');
+      editFile(app.carinaYaml, 'version: 3.1.0', 'version: 3.2.0');
+
+      applyChanges(target.apply(app, configOf(app)));
+
+      final pubspec = loadYaml(File(app.pubspec).readAsStringSync()) as YamlMap;
+      expect(pubspec['version'], '3.2.0+41');
+    });
+
+    test('a declared build number wins over the one on disk', () {
+      final app = copyAppTree();
+      editFile(app.pubspec, 'version: 3.1.0', 'version: 3.1.0+41');
+      editFile(app.carinaYaml, 'version: 3.1.0', 'version: 3.2.0+7');
+
+      applyChanges(target.apply(app, configOf(app)));
+
+      final pubspec = loadYaml(File(app.pubspec).readAsStringSync()) as YamlMap;
+      expect(pubspec['version'], '3.2.0+7');
+    });
+
     test('projects the icons and splash blocks from carina.yaml', () {
       final app = copyAppTree();
       renameToKomiro(app);

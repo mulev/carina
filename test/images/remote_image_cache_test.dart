@@ -71,6 +71,24 @@ void main() {
     });
   });
 
+  group('the directory an app names', () {
+    test('is where the bytes land', () async {
+      // An app migrating onto carina keeps the cache its users already have
+      // on disk, instead of stranding it under a new name.
+      final cache = RemoteImageCache(
+        directoryProvider: () async => dir,
+        directoryName: 'cover_cache',
+        client: MockClient(
+          (request) async => http.Response.bytes(imageBytes, 200),
+        ),
+      );
+
+      expect(await cache.bytesFor(imageUrl), isNotNull);
+      expect(Directory('${dir.path}/cover_cache').listSync(), hasLength(1));
+      expect(Directory('${dir.path}/image_cache').existsSync(), isFalse);
+    });
+  });
+
   group('a data: image', () {
     test(
       'is answered from the URL, with no request and nothing on disk',

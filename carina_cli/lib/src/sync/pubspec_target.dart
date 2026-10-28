@@ -35,7 +35,7 @@ class PubspecTarget implements SyncTarget {
       )
       ..set(
         'version',
-        (source) => _update(source, ['version'], identity.version),
+        (source) => _update(source, ['version'], _version(source, identity)),
       )
       ..set(
         'flutter_launcher_icons',
@@ -52,6 +52,25 @@ class PubspecTarget implements SyncTarget {
     return [?pubspec.change];
   }
 }
+
+/// The version to write: the declared one, carrying the build number the
+/// pubspec already holds when `carina.yaml` names none.
+///
+/// A build number is release machinery — a CI job or a pre-push hook bumps it
+/// every time — and a config file that restates it would walk it backwards on
+/// the next sync. Declare `1.2.0` and the `+41` on disk survives; declare
+/// `1.2.0+41` and sync owns both halves.
+String _version(String source, CarinaAppIdentity identity) {
+  if (identity.version.contains('+')) return identity.version;
+  final build = _pubspecVersion
+      .firstMatch(source)
+      ?.group(1)
+      ?.split('+')
+      .elementAtOrNull(1);
+  return build == null ? identity.version : '${identity.version}+$build';
+}
+
+final _pubspecVersion = RegExp(r'^version:\s*(\S+)\s*$', multiLine: true);
 
 /// Sets one key through `package:yaml_edit`, so every comment, every unrelated
 /// key and the file's key order survive the write.

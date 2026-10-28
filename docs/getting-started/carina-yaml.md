@@ -54,6 +54,12 @@ Identity. `name` is the pub package name and has to match `pubspec.yaml`.
 `version` is the single source for both the pubspec version and the native
 build numbers, so bumping it here is the whole release bump.
 
+The build number is optional, and leaving it out is the useful case. Declare
+`1.2.0` and `carina sync` writes the semver while keeping whatever `+N` the
+pubspec already carries, which is what a CI job or a pre-push hook bumps on
+every build; `carina doctor` says nothing about that number either. Declare
+`1.2.0+41` and carina owns both halves, overwriting anything on disk.
+
 The two ids are separate on purpose and often differ: Apple rejects an
 underscore in a bundle id, Android does not, and the generator strips the
 underscore for `bundle_id` while leaving `application_id` alone. That is why

@@ -51,9 +51,21 @@ List<DoctorFinding> _pubspecFindings(CarinaYaml yaml, TargetApp app) {
       file: _relative(app, app.pubspec),
       key: 'app.version',
       expected: yaml.app.version,
-      found: _pubspecVersion.firstMatch(source)?.group(1),
+      // A declaration without a build number owns the semver only, so the
+      // `+41` a release job wrote is not drift. Compare what was declared.
+      found: _comparable(
+        _pubspecVersion.firstMatch(source)?.group(1),
+        yaml.app.version,
+      ),
     ),
   ];
+}
+
+/// [found] cut down to the shape [expected] declares, so a build number the
+/// config does not name is never reported as a mismatch.
+String? _comparable(String? found, String expected) {
+  if (found == null || expected.contains('+')) return found;
+  return found.split('+').first;
 }
 
 List<DoctorFinding> _androidFindings(CarinaYaml yaml, TargetApp app) {

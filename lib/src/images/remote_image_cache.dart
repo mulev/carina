@@ -33,6 +33,7 @@ class RemoteImageCache {
     http.Client? client,
     this.maxBytes = defaultMaxBytes,
     this.fetchTimeout = defaultFetchTimeout,
+    this.directoryName = defaultDirectoryName,
   }) : _directoryProvider = directoryProvider ?? getTemporaryDirectory,
        _client = client ?? http.Client();
 
@@ -43,8 +44,18 @@ class RemoteImageCache {
   /// 30 seconds, the same deadline `HttpService` holds its own requests to.
   static const Duration defaultFetchTimeout = Duration(seconds: 30);
 
+  /// Where the bytes land under the OS cache directory.
+  static const String defaultDirectoryName = 'image_cache';
+
   /// Ceiling for the cache directory, past which [bytesFor] evicts.
   final int maxBytes;
+
+  /// The directory this cache owns, under the one [directoryProvider] gives.
+  ///
+  /// An app migrating onto carina passes the name it already shipped, so the
+  /// cache a user has on disk is the cache this one reads: a rename strands
+  /// every byte of it, unreadable and unevictable, and re-fetches the lot.
+  final String directoryName;
 
   /// How long one image fetch may take.
   ///
@@ -132,7 +143,7 @@ class RemoteImageCache {
     final existing = _dir;
     if (existing != null) return existing;
     final dir = Directory(
-      p.join((await _directoryProvider()).path, 'image_cache'),
+      p.join((await _directoryProvider()).path, directoryName),
     );
     await dir.create(recursive: true);
     _dir = dir;

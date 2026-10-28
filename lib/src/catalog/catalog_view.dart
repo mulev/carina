@@ -112,6 +112,7 @@ class _CatalogViewState extends State<CatalogView> {
       sourceUrl: _spec.initialUrl,
       savedTitle: _spec.initialTitle,
       holdsItem: _spec.holdsItem,
+      rememberPrimaryWayIn: _spec.rememberPrimaryWayIn,
     );
     _stack = CatalogCrumbStack(
       session: _spec.session,

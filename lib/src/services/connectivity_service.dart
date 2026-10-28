@@ -343,7 +343,15 @@ class ConnectivityService {
       return await _hasInternetAccess()
           ? _Reachability.online
           : _Reachability.unreachable;
-    } on Object catch (_) {
+    } on Object catch (error) {
+      // The state change alone says "unreachable" and never says why. Without
+      // this, a plugin or DNS failure is indistinguishable from an offline
+      // device in a crash report.
+      CarinaLogger.warning(
+        'reachability check failed, treating as unreachable',
+        channel: 'CONNECTIVITY',
+        error: error,
+      );
       return _Reachability.unreachable;
     }
   }
