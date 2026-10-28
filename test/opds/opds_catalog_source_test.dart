@@ -247,6 +247,27 @@ void main() {
 
       expect(refreshed, isEmpty);
     });
+
+    test('a fetch with no record of its own writes nothing', () async {
+      // Widening `stranger` is not widening the app's record: writing it
+      // would replace a record holding a search template and a way in with
+      // one holding neither.
+      final refreshed = <CatalogCapabilities>[];
+      final source = OpdsCatalogSource(
+        http: HttpService(
+          userAgent: _userAgent,
+          httpClient: MockClient((request) async {
+            sent.add(request);
+            return http.Response(_dialectSensitiveFeed, 200);
+          }),
+        ),
+        onCapabilitiesRefreshed: (_, caps) => refreshed.add(caps),
+      );
+
+      await source.fetch(Uri.parse(_catalog));
+
+      expect(refreshed, isEmpty);
+    });
   });
 
   group('the dialect comes from the record, never from the address', () {

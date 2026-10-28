@@ -28,7 +28,9 @@ jobs:
   cli:
     name: carina_cli
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # Its integration suite scaffolds two apps with `carina new` and runs each
+    # generated app's own gate, which the suite itself budgets 20 minutes for.
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2

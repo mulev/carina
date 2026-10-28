@@ -254,12 +254,12 @@ file unread — komiro's `appId`, `appName`, shake channel and User-Agent all
 come from it now, which is four literals that can no longer drift from the
 identity file.
 
-**`CarinaLocalizations.delegate`, spelled exactly.** The doctor greps `lib/`
-for that string. An app that spreads `...CarinaLocalizations.localizationsDelegates`
-— idiomatic, and what gen-l10n's own output invites — does not match it, and
-the check fails on a correct app. Komiro names the delegate explicitly and
-takes the global delegates from its own generated list, which is one delegate
-shorter anyway.
+**The delegate spelling.** The doctor greps `lib/` for the symbol that hands
+Localizations carina's strings. It used to accept only
+`CarinaLocalizations.delegate`, so an app spreading
+`...CarinaLocalizations.localizationsDelegates` — idiomatic, and what
+gen-l10n's own output invites — failed the check while being correctly wired;
+`carina new`'s own output failed it. Both spellings are accepted now.
 
 The proof that sync preserved komiro's identity rather than imposing carina's:
 two tests the app already had, `test/core/config/desktop_web_rename_test.dart`

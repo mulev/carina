@@ -269,13 +269,21 @@ void main() {
       spawnArgInbox.close();
     });
 
-    test('gives up on a worker that never answers', () async {
+    test('gives up on a worker that never answers, and cleans up', () async {
       final spawnArgInbox = ReceivePort();
+      final spawned = <Isolate>[];
       Future<Isolate> spawnSilent(
         void Function(SendPort) entryPoint,
         SendPort message, {
         bool paused = false,
-      }) => Isolate.spawn(_silentWorker, spawnArgInbox.sendPort);
+      }) async {
+        final isolate = await Isolate.spawn(
+          _silentWorker,
+          spawnArgInbox.sendPort,
+        );
+        spawned.add(isolate);
+        return isolate;
+      }
 
       final pool = IsolateWorkerPool<int, int>(
         size: 1,
@@ -289,6 +297,18 @@ void main() {
         throwsA(isA<TimeoutException>()),
         reason: 'a worker that never sends its port must not hang startup',
       );
+
+      // The isolate it spawned was never registered, so only start() could
+      // have killed it. And the pool has to be startable again rather than
+      // wedged with _started true and no workers, which would turn the next
+      // submit into "Bad state: No element".
+      expect(pool.workerCount, 0);
+      await expectLater(
+        pool.start(),
+        throwsA(isA<TimeoutException>()),
+        reason: 'a pool that failed to start is not silently already started',
+      );
+      expect(spawned, hasLength(2));
 
       await pool.dispose();
       spawnArgInbox.close();

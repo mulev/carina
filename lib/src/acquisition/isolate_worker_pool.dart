@@ -119,7 +119,10 @@ class IsolateWorkerPool<J, R> {
   ///
   /// Throws [TimeoutException] when a worker does not answer within
   /// [handshakeTimeout], rather than hanging the caller's startup on an
-  /// isolate that died on the way up.
+  /// isolate that died on the way up. A pool that throws here has torn itself
+  /// down — every isolate killed, the inbox closed — and can be started
+  /// again, which is what lets a caller retry rather than hold a wedged pool
+  /// for the life of the process.
   Future<void> start() async {
     if (_started) return;
     _started = true;
@@ -142,19 +145,40 @@ class IsolateWorkerPool<J, R> {
         isolate.resume(pauseCapability);
       }
 
-      final sendPort = await handshake.future.timeout(
-        handshakeTimeout,
-        onTimeout: () => throw TimeoutException(
-          'carina: worker $i never sent its port',
+      final SendPort sendPort;
+      try {
+        sendPort = await handshake.future.timeout(
           handshakeTimeout,
-        ),
-      );
+          onTimeout: () => throw TimeoutException(
+            'carina: worker $i never sent its port',
+            handshakeTimeout,
+          ),
+        );
+      } on Object {
+        // The silent one is only reachable through this local: it was never
+        // registered, so dispose() could not kill it.
+        isolate.kill(priority: Isolate.immediate);
+        _abandonStart();
+        rethrow;
+      }
       _workers.add(_Worker(isolate, sendPort));
       if (initialPayload != null) {
         sendPort.send(['init', initialPayload]);
       }
     }
     _pendingHandshake = null;
+  }
+
+  /// Undoes a partial [start] so the pool can be started again.
+  void _abandonStart() {
+    for (final w in _workers) {
+      w.isolate.kill(priority: Isolate.immediate);
+    }
+    _workers.clear();
+    _pendingHandshake = null;
+    _mainInbox?.close();
+    _mainInbox = null;
+    _started = false;
   }
 
   /// Sends [job] to the least busy worker and returns its results.

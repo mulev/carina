@@ -259,7 +259,7 @@ extension being correct, not drift.
 | `lib/carina.g.dart` exists | error — fix: `carina generate` |
 | its `// Digest:` line is the sha256 of the current `carina.yaml` | error — fix: `carina generate` |
 | each enabled subsystem's packages are in `dependencies:` | error — fix: `flutter pub add <package>` |
-| with `l10n` on, some file under `lib/` names `CarinaLocalizations.delegate` | error — carina's own strings would render in English in all 51 locales, silently |
+| with `l10n` on, some file under `lib/` names `CarinaLocalizations.localizationsDelegates` or `CarinaLocalizations.delegate` | error — carina's own strings would render in English in all 51 locales, silently |
 | with `l10n` on, `pubspec.yaml` sets `flutter: generate: true` | error |
 | `pubspec.yaml`'s `flutter_launcher_icons` and `flutter_native_splash` blocks hold what `carina.yaml` projects into them | warning when they differ — fix: `carina sync` |
 

@@ -117,7 +117,14 @@ class ItemProcessingRunner {
   Future<void> dispose() async {
     if (_disposed) return;
     _disposed = true;
-    final pool = await _pool;
+    // A pool whose start threw has already torn itself down, and awaiting its
+    // future here would rethrow that failure into the caller's teardown.
+    IsolateWorkerPool<ProcessingJob, ProcessingOutcome>? pool;
+    try {
+      pool = await _pool;
+    } on Object {
+      pool = null;
+    }
     await pool?.dispose();
   }
 
@@ -212,7 +219,15 @@ class ItemProcessingRunner {
       size: poolSize,
       entryPoint: carinaProcessingWorker,
     );
-    await pool.start();
+    try {
+      await pool.start();
+    } on Object {
+      // Not cached: a worker that missed its handshake once — a cold device
+      // under load — would otherwise fail every import for the life of the
+      // process, with a pool that already killed itself.
+      _pool = null;
+      rethrow;
+    }
     return pool;
   }
 

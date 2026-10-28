@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.0
 
 - First release. `runShotCapture` walks every locale and every scene an app
   declares, holds each finished screen still while the host photographs the

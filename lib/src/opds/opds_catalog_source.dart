@@ -168,6 +168,12 @@ class OpdsCatalogSource implements CatalogSource {
 
   /// Hands the app a widened record, if this response widened one.
   ///
+  /// Only for a fetch the caller gave a record to. A fetch that passed none
+  /// is working from [CatalogCapabilities.stranger], and what one response
+  /// proves about a stranger is not a widening of the app's record — writing
+  /// it would replace a record carrying a search template and a way in with
+  /// one carrying neither.
+  ///
   /// Kinds stay the app's: this source has no registry to resolve one, so it
   /// widens languages, the dialect and the way in, and leaves kinds alone.
   void _refresh(
@@ -178,6 +184,7 @@ class OpdsCatalogSource implements CatalogSource {
   ) {
     final listener = onCapabilitiesRefreshed;
     if (listener == null) return;
+    if (identical(caps, CatalogCapabilities.stranger)) return;
     final next = caps.refreshedFrom(
       feed,
       kindsOf: (_) => const <String>{},

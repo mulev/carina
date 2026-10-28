@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../utils/carina_logger.dart';
 import 'catalog_capabilities.dart';
 import 'catalog_entry.dart';
 import 'catalog_feed.dart';
@@ -225,7 +226,18 @@ class CatalogFrontPageController extends ChangeNotifier {
       if (feed.entries.any(holdsItem)) {
         _items = feed;
         _primaryWayIn = link.href;
-        await rememberPrimaryWayIn?.call(sourceUrl, link.href);
+        // The app's write, not ours: a locked database is no reason to tell
+        // the reader the shelf would not open, with the items already in
+        // hand. The cost of losing it is one more walk on the next open.
+        try {
+          await rememberPrimaryWayIn?.call(sourceUrl, link.href);
+        } on Object catch (error) {
+          CarinaLogger.warning(
+            'could not record the way in for $sourceUrl',
+            channel: 'CATALOG',
+            error: error,
+          );
+        }
         return;
       }
     }

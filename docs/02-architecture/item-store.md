@@ -178,8 +178,10 @@ redundant or premature. One slot holds the most recent write: a write for
 another item always lands, a repeat of the values already stored never does,
 and a new value inside the window (two seconds by default) waits.
 
-A values map carrying a null is a clear, and a clear is never dropped — losing
-one would leave behind the state the user just reset.
+A null carries no special meaning: a values map is just values, and a nullable
+column — a resume token, say — is an ordinary one. State the user just reset
+has to reach the database, so clear it with `force`, which is what
+`ItemProgressStore.write` does for a null progress.
 
 Pass `force` at a moment whose state has to survive the app dying: a pause, a
 stop, a dispose. fablum's reader autosaves every five seconds, and the window
