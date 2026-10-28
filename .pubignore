@@ -43,6 +43,10 @@ CONTRIBUTING.md
 # it reads docs/04-development/localization.md.
 scripts/
 
+# Doc tooling: writes docs/02-architecture/overview.html in the repo, and docs/
+# is not published.
+tool/
+
 # Recorded third-party HTTP bodies, read only by the suites in this repo:
 # 306 files and 15 MB on disk, 6 MB of the published archive, and no consumer
 # can run the tests that read them from a pub cache. The suites read them off

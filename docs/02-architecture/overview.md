@@ -13,19 +13,9 @@ its platform choices. Nothing in carina knows what a book, a page or a recipe
 is.
 
 ```mermaid
-graph TB
-  subgraph APP["the app — fablum, komiro, Mise"]
-    N["nouns<br/>Book · Chapter · Recipe"]
-    P["parsers<br/>EPUB · CBZ · schema.org"]
-    W["words<br/>its own ARB files"]
-    PL["platform choices<br/>which plugins ship"]
-  end
-  subgraph CAR["carina"]
-    B["bootstrap"]
-    DS["design system"]
-    DOM["item / collection"]
-    SUR["surfaces"]
-  end
+graph LR
+  APP["<b>the app</b> — fablum · komiro · Mise<br/><br/>nouns: Book · Chapter · Recipe<br/>parsers: EPUB · CBZ · schema.org<br/>words: its own ARB files<br/>platform: which plugins ship"]
+  CAR["<b>carina</b><br/><br/>bootstrap · design system<br/>item / collection<br/>surfaces"]
   APP -->|"fills seams"| CAR
   CAR -->|"calls back"| APP
 ```
@@ -168,27 +158,32 @@ core rather than beside it.
 ## 5. Target package shape
 
 ```mermaid
-graph LR
+graph TB
   subgraph core["carina — zero plugins"]
+    direction TB
     chassis["bootstrap · design_system · layout · l10n"]
     domain["items · collection · images · acquisition · viewer"]
     surfaces["catalog · monetization · guidance · help · debug"]
-    ports["ports: CrashReporter · PerformanceMonitor · AnalyticsService ·<br/>RemoteConfigService · PurchaseStore · ItemStore · CatalogSource ·<br/>KeyValueStore · FileSystemPaths · LinkLauncher · Reachability · Permissions"]
+    ports["ports<br/>CrashReporter · PerformanceMonitor · AnalyticsService<br/>RemoteConfigService · PurchaseStore · ItemStore · CatalogSource<br/>KeyValueStore* · FileSystemPaths* · LinkLauncher*"]
   end
   subgraph sat["satellites — one plugin concern each"]
-    cplat["carina_platform<br/>path_provider · shared_preferences ·<br/>url_launcher · connectivity_plus"]
-    cfb["carina_firebase<br/>crashlytics · performance ·<br/>analytics · remote_config"]
+    direction LR
+    cfb["carina_firebase<br/>crashlytics · performance<br/>analytics · remote_config"]
     ciap["carina_iap<br/>in_app_purchase"]
-    cfiles["carina_files<br/>permission_handler · device_info_plus"]
+    cplat["carina_platform<br/>path_provider · shared_preferences<br/>url_launcher · connectivity_plus"]
+    cfiles["carina_files<br/>permission_handler<br/>device_info_plus"]
     copds["carina_opds<br/>pure Dart, split for symmetry"]
   end
   subgraph tools["tools — already separate"]
+    direction LR
     cli["carina_cli"]
     shots["carina_shots"]
   end
-  sat -->|implements ports| core
-  cli -. scaffolds+checks .-> core
+  sat -->|"implement ports"| core
+  cli -. "scaffolds and checks" .-> core
 ```
+
+`*` marks the three ports that do not exist yet.
 
 Four satellites, each one plugin concern, each optional. An app that wants
 crash reporting adds `carina_firebase`; one that wants Sentry writes forty

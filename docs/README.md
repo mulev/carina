@@ -26,6 +26,13 @@ the same change.
 Facet pages sit at the docs root until a numbered section claims them:
 [layout.md](layout.md).
 
+[`02-architecture/overview.md`](02-architecture/overview.md) also ships as
+[`overview.html`](02-architecture/overview.html): the same markdown, embedded
+in a self-contained page that renders its diagrams and builds a table of
+contents. Open it in a browser. It is written by
+`dart run tool/build_architecture_html.dart`, and
+`test/docs/architecture_html_test.dart` fails when the two drift.
+
 ## Conventions
 
 - One page per subsystem, named for the subsystem: `observability.md`, not
