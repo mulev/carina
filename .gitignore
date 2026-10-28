@@ -8,6 +8,9 @@ pubspec.lock
 .idea/
 .vscode/
 
+# The locale scripts are Python; their bytecode is not source.
+__pycache__/
+
 # Beads / Dolt files (added by bd init)
 .dolt/
 *.db

@@ -34,7 +34,7 @@ So the harness is its own package. An app adds it where it belongs:
 
 ```yaml
 dev_dependencies:
-  carina_shots: ^0.0.1
+  carina_shots: ^0.1.0
   flutter_driver:
     sdk: flutter
   integration_test:

@@ -216,6 +216,25 @@ void main() {
       await subscription.cancel();
     });
 
+    test('purchase leaves purchasing when the store declines to start', () async {
+      // Regression: `false` means the billing sheet never opened, so no
+      // purchase update is coming. The service used to sit in `purchasing`
+      // for the rest of its life, with the paywall's buy button spinning.
+      store
+        ..products = [purchaseProduct()]
+        ..buyLaunches = false;
+      final states = <PurchaseState>[];
+      final subscription = service.stateStream.listen(states.add);
+      await service.initialize();
+
+      final purchased = await service.purchase();
+      await pumpEventQueue();
+
+      expect(purchased, isFalse);
+      expect(states, [PurchaseState.purchasing, PurchaseState.error]);
+      await subscription.cancel();
+    });
+
     test('a canceled update with an empty productID resets to idle', () async {
       store.products = [purchaseProduct()];
       final states = <PurchaseState>[];

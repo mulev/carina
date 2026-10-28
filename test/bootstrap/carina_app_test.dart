@@ -113,6 +113,23 @@ void main() {
       expect(find.text('home'), findsOneWidget);
     });
 
+    testWidgets('clears the splash when onReady throws', (tester) async {
+      // Regression: the rejection used to sink the whole settle future, so a
+      // failed database open left the user on a splash screen forever with no
+      // surface to report it.
+      await tester.pumpWidget(
+        CarinaApp(
+          config: _config(onReady: () async => throw StateError('no db')),
+        ),
+      );
+
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pump();
+
+      expect(find.text('home'), findsOneWidget);
+      expect(find.text('splash'), findsNothing);
+    });
+
     testWidgets('stops the startup trace once, when the splash clears', (
       tester,
     ) async {

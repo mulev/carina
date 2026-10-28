@@ -24,12 +24,16 @@ import 'package:carina/opds.dart';
 Nothing in `package:carina/carina.dart` imports this facet. `runCarina()` never
 constructs the source and never registers it, so an app that browses something
 else does not reference the parser, the dialects, the language table or the
-merger, and the tree shaker drops all of it. Wiring is one line:
+merger, and the tree shaker drops all of it. Wiring is handing the source to
+the catalog, where the app already builds its browse spec:
 
 ```dart
-runCarina(
-  config: CarinaConfig(/* … */),
-  registry: CarinaRegistry(catalogSource: OpdsCatalogSource()),
+CatalogPage(
+  spec: CatalogBrowseSpec(
+    source: OpdsCatalogSource(),
+    initialUrl: myCatalogFrontPage,
+    /* … */
+  ),
 );
 ```
 

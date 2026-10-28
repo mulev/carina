@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -53,6 +54,22 @@ void main() {
     if (!cacheDir.existsSync()) return const [];
     return cacheDir.listSync();
   }
+
+  group('a host that never answers', () {
+    test('gives up on the deadline and leaves the URL refetchable', () async {
+      // Regression: the fetch was unbounded, so a half-open connection parked
+      // the URL in the in-flight map for the life of the process — the
+      // fallback never drew and a scroll-back could never refetch.
+      final cache = RemoteImageCache(
+        directoryProvider: () async => dir,
+        fetchTimeout: const Duration(milliseconds: 50),
+        client: MockClient((request) => Completer<http.Response>().future),
+      );
+
+      expect(await cache.bytesFor(imageUrl), isNull);
+      expect(await cache.bytesFor(imageUrl), isNull);
+    });
+  });
 
   group('a data: image', () {
     test(

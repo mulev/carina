@@ -1,14 +1,17 @@
 /// OPDS: one dialect behind carina's remote-catalog contract.
 ///
-/// Opt in by importing this library and registering [OpdsCatalogSource] as the
-/// app's `CatalogSource`. Nothing in `package:carina/carina.dart` imports it,
-/// so an app that browses a different kind of source never references the
-/// parser and the tree shaker drops it.
+/// Opt in by importing this library and handing [OpdsCatalogSource] to the
+/// catalog widgets. Nothing in `package:carina/carina.dart` imports it, so an
+/// app that browses a different kind of source never references the parser
+/// and the tree shaker drops it.
 ///
 /// ```dart
-/// runCarina(
-///   config: CarinaConfig(/* … */),
-///   registry: CarinaRegistry(catalogSource: OpdsCatalogSource()),
+/// CatalogPage(
+///   spec: CatalogBrowseSpec(
+///     source: OpdsCatalogSource(),
+///     initialUrl: myCatalogFrontPage,
+///     /* … */
+///   ),
 /// );
 /// ```
 library;

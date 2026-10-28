@@ -73,14 +73,25 @@ void main() {
       final app = await _generatedSampleApp();
       editFile(
         '${app.libDir}/main.dart',
-        'CarinaLocalizations.delegate',
-        'AppLocalizations.delegate',
+        'CarinaLocalizations.localizationsDelegates',
+        'AppLocalizations.localizationsDelegates',
       );
 
       final findings = checkWiring(_yamlOf(app), app);
 
       expect(findings, hasLength(1));
-      expect(findings.single.title, contains('CarinaLocalizations.delegate'));
+      expect(findings.single.detail, contains('CarinaLocalizations'));
+    });
+
+    test('accepts the delegate bundle carina new writes', () async {
+      // Regression: the check grepped for `CarinaLocalizations.delegate`, a
+      // spelling neither the brick nor the example uses, so doctor failed on
+      // a correctly wired app — including the one `carina new` had just made.
+      final app = await _generatedSampleApp();
+
+      final findings = checkWiring(_yamlOf(app), app);
+
+      expect(findings, isEmpty);
     });
 
     test('reports flutter: generate turned off', () async {

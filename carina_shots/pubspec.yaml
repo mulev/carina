@@ -2,7 +2,7 @@ name: carina_shots
 description: >-
   Store-asset capture harness for Carina apps: a shot contract, a scene
   contract, and a capture loop that photographs an app in every locale.
-version: 0.0.1
+version: 0.1.0
 homepage: https://madbunnies.dev
 repository: https://github.com/mulev/carina
 issue_tracker: https://github.com/mulev/carina/issues

@@ -126,9 +126,20 @@ class CarinaPurchaseService {
     if (product == null) return false;
     _setState(PurchaseState.purchasing);
     try {
-      return await _store.buyNonConsumable(
+      final launched = await _store.buyNonConsumable(
         purchaseParam: PurchaseParam(productDetails: product),
       );
+      if (!launched) {
+        // The platform never opened the billing sheet, so no purchase update
+        // is coming. Staying in `purchasing` spins the paywall's buy button
+        // for the life of the service.
+        CarinaLogger.warning(
+          'the store declined to start the purchase',
+          channel: monetizationLogChannel,
+        );
+        _setState(PurchaseState.error);
+      }
+      return launched;
     } on Object catch (error, stack) {
       CarinaLogger.error(
         'buyNonConsumable threw',

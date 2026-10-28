@@ -45,10 +45,13 @@ void main() {
     expect(subject.shouldWrite('i1', second, force: true), isTrue);
   });
 
-  test('writes a values map carrying a null inside the window', () {
+  test('throttles values that carry a null inside the window', () {
+    // Regression: a nullable column — a resume token — used to be read as a
+    // "clear" and skip the window, which turned the throttle off for every
+    // token-less position a reader writes.
     final subject = coalescer(window)..recordWrite('i1', first);
 
-    expect(subject.shouldWrite('i1', const {'progress': null}), isTrue);
+    expect(subject.shouldWrite('i1', const {'progress': null}), isFalse);
   });
 
   test('writes for another item inside the window', () {

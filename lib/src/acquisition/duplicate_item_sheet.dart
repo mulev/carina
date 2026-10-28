@@ -35,6 +35,7 @@ class DuplicateItemSheet extends StatelessWidget {
     super.key,
     this.confidence = DuplicateConfidence.definitive,
     this.bodyOverride,
+    this.scrollController,
   });
 
   /// Title of the item already in the collection.
@@ -45,6 +46,10 @@ class DuplicateItemSheet extends StatelessWidget {
 
   /// The app's own sentence in place of the confidence one, or null.
   final String? bodyOverride;
+
+  /// The controller [CarinaBottomSheet.show] handed the builder, which the
+  /// scrollable inside the sheet must drive for the drag to work.
+  final ScrollController? scrollController;
 
   /// Called when the user chose the item already in the collection.
   final VoidCallback onOpenExisting;
@@ -70,13 +75,14 @@ class DuplicateItemSheet extends StatelessWidget {
       initialChildSize: 0.45,
       minChildSize: 0.4,
       maxChildSize: 0.6,
-      builder: (_) => DuplicateItemSheet(
+      builder: (scrollController) => DuplicateItemSheet(
         existingTitle: existingTitle,
         onOpenExisting: onOpenExisting,
         onAddAnyway: onAddAnyway,
         onCancel: onCancel,
         confidence: confidence,
         bodyOverride: bodyOverride,
+        scrollController: scrollController,
       ),
     );
 
@@ -133,6 +139,7 @@ class DuplicateItemSheet extends StatelessWidget {
     return CarinaBottomSheet(
       title: l10n.acquisitionDuplicateSheetTitle,
       content: SingleChildScrollView(
+        controller: scrollController,
         padding: EdgeInsets.fromLTRB(
           CarinaSpacing.lg,
           CarinaSpacing.lg,

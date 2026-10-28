@@ -77,6 +77,12 @@ void _cancellableWorker(SendPort mainToWorker) {
   });
 }
 
+/// Never sends its port back, which is what a worker that died on the way up
+/// looks like from the pool's side.
+void _silentWorker(SendPort mainToWorker) {
+  ReceivePort().listen((_) {});
+}
+
 void main() {
   group('IsolateWorkerPool', () {
     test('start() spawns N workers and resolves after all handshake', () async {
@@ -212,6 +218,80 @@ void main() {
       expect(results, [8]);
 
       await pool.dispose();
+    });
+
+    test('keeps a handshake port that arrives before spawn resolves', () async {
+      // Regression: a worker can send its port before Isolate.spawn's future
+      // resolves. The pool must already have somewhere to land it, or start()
+      // waits forever on a handshake it silently dropped.
+      final spawnGate = Completer<Isolate>();
+      late SendPort poolInbox;
+      var spawnCalls = 0;
+
+      Future<Isolate> fakeSpawn(
+        void Function(SendPort) entryPoint,
+        SendPort message, {
+        bool paused = false,
+      }) {
+        spawnCalls++;
+        poolInbox = message;
+        return spawnGate.future;
+      }
+
+      final pool = IsolateWorkerPool<int, int>(
+        size: 1,
+        entryPoint: _doubleWorker,
+        spawn: fakeSpawn,
+      );
+      final started = pool.start();
+      await pumpEventQueue();
+      expect(spawnCalls, 1);
+
+      final workerInbox = ReceivePort();
+      poolInbox.send(workerInbox.sendPort);
+      await pumpEventQueue();
+
+      final spawnArgInbox = ReceivePort();
+      final realIsolate = await Isolate.spawn(
+        _doubleWorker,
+        spawnArgInbox.sendPort,
+      );
+      spawnGate.complete(realIsolate);
+
+      await started.timeout(
+        const Duration(seconds: 2),
+        onTimeout: () => fail('start() hung: the early port was dropped'),
+      );
+      expect(pool.workerCount, 1);
+
+      await pool.dispose();
+      workerInbox.close();
+      spawnArgInbox.close();
+    });
+
+    test('gives up on a worker that never answers', () async {
+      final spawnArgInbox = ReceivePort();
+      Future<Isolate> spawnSilent(
+        void Function(SendPort) entryPoint,
+        SendPort message, {
+        bool paused = false,
+      }) => Isolate.spawn(_silentWorker, spawnArgInbox.sendPort);
+
+      final pool = IsolateWorkerPool<int, int>(
+        size: 1,
+        entryPoint: _silentWorker,
+        handshakeTimeout: const Duration(milliseconds: 200),
+        spawn: spawnSilent,
+      );
+
+      await expectLater(
+        pool.start(),
+        throwsA(isA<TimeoutException>()),
+        reason: 'a worker that never sends its port must not hang startup',
+      );
+
+      await pool.dispose();
+      spawnArgInbox.close();
     });
   });
 }

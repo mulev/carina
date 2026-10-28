@@ -27,11 +27,12 @@ class RemoteImageCache {
   ///
   /// Both default to the real thing: the OS cache directory and a plain
   /// [http.Client]. An app that wants retries or a user-agent supplies a
-  /// wrapping client; carina ships no fetch policy.
+  /// wrapping client; carina ships no fetch policy beyond [fetchTimeout].
   RemoteImageCache({
     Future<Directory> Function()? directoryProvider,
     http.Client? client,
     this.maxBytes = defaultMaxBytes,
+    this.fetchTimeout = defaultFetchTimeout,
   }) : _directoryProvider = directoryProvider ?? getTemporaryDirectory,
        _client = client ?? http.Client();
 
@@ -39,8 +40,19 @@ class RemoteImageCache {
   /// an OS low-storage sweep is never provoked by it.
   static const int defaultMaxBytes = 20 * 1024 * 1024;
 
+  /// 30 seconds, the same deadline `HttpService` holds its own requests to.
+  static const Duration defaultFetchTimeout = Duration(seconds: 30);
+
   /// Ceiling for the cache directory, past which [bytesFor] evicts.
   final int maxBytes;
+
+  /// How long one image fetch may take.
+  ///
+  /// Not a policy knob so much as the thing [bytesFor]'s promise rests on: a
+  /// half-open connection otherwise parks the URL in `_inFlight` for the life
+  /// of the process, so the fallback never draws and a scroll-back can never
+  /// refetch.
+  final Duration fetchTimeout;
 
   final Future<Directory> Function() _directoryProvider;
   final http.Client _client;
@@ -89,7 +101,7 @@ class RemoteImageCache {
         await _touch(file);
         return await file.readAsBytes();
       }
-      final response = await _client.get(uri);
+      final response = await _client.get(uri).timeout(fetchTimeout);
       if (response.statusCode != 200 || response.bodyBytes.isEmpty) return null;
       await file.writeAsBytes(response.bodyBytes, flush: true);
       _bytesOnDisk = (_bytesOnDisk ?? 0) + response.bodyBytes.length;

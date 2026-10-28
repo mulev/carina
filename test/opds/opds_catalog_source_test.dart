@@ -195,6 +195,60 @@ void main() {
     );
   });
 
+  group('a successful fetch hands back what the response proved', () {
+    test('a language the record did not list widens it', () async {
+      // Regression: the record was only ever written at add time, so a root
+      // that lists no language — most roots list shelves — kept an empty
+      // language set however many Dutch rows the user browsed, and the
+      // language filter was never offered.
+      final refreshed = <(Uri, CatalogCapabilities)>[];
+      final source = OpdsCatalogSource(
+        http: HttpService(
+          userAgent: _userAgent,
+          httpClient: MockClient((request) async {
+            sent.add(request);
+            return http.Response(_dialectSensitiveFeed, 200);
+          }),
+        ),
+        onCapabilitiesRefreshed: (address, caps) =>
+            refreshed.add((address, caps)),
+      );
+
+      await source.fetch(
+        Uri.parse(_catalog),
+        caps: const CatalogCapabilities(sourceDialect: 'gutenberg'),
+      );
+
+      expect(refreshed, hasLength(1));
+      expect(refreshed.single.$1, Uri.parse(_catalog));
+      expect(refreshed.single.$2.languageCodes, ['nl']);
+    });
+
+    test('a response that proves nothing new writes nothing', () async {
+      final refreshed = <CatalogCapabilities>[];
+      final source = OpdsCatalogSource(
+        http: HttpService(
+          userAgent: _userAgent,
+          httpClient: MockClient((request) async {
+            sent.add(request);
+            return http.Response(_dialectSensitiveFeed, 200);
+          }),
+        ),
+        onCapabilitiesRefreshed: (_, caps) => refreshed.add(caps),
+      );
+
+      await source.fetch(
+        Uri.parse(_catalog),
+        caps: const CatalogCapabilities(
+          sourceDialect: 'gutenberg',
+          languageCodes: ['nl'],
+        ),
+      );
+
+      expect(refreshed, isEmpty);
+    });
+  });
+
   group('the dialect comes from the record, never from the address', () {
     test('the record names it', () async {
       final gutenberg = await sourceAnswering(_dialectSensitiveFeed).fetch(

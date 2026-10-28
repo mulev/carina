@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.1.0
+
+The first version of carina as a framework. `0.0.1` on pub.dev is the old
+proprietary stub and shares nothing but the name, so the numbering starts
+again here rather than continuing from it.
 
 - Relicensed from proprietary to BSD 3-Clause. `NOTICE.md` records where the
   code came from and who relicensed it.

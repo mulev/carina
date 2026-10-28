@@ -64,6 +64,10 @@ class FakePurchaseStore implements PurchaseStore {
   /// Thrown by [buyNonConsumable] when set.
   Object? buyError;
 
+  /// What [buyNonConsumable] answers: false is a store that declined to open
+  /// the billing sheet, so no purchase update will ever follow.
+  bool buyLaunches = true;
+
   /// Thrown by [restorePurchases] when set.
   Object? restoreError;
 
@@ -97,7 +101,7 @@ class FakePurchaseStore implements PurchaseStore {
     if (error != null) throw error;
     buyCount += 1;
     purchasedProductId = purchaseParam.productDetails.id;
-    return true;
+    return buyLaunches;
   }
 
   @override

@@ -208,11 +208,14 @@ class AppVariables {
   }
 
   /// The version constraint a generated pubspec depends on carina with.
-  static const _publishedCarinaVersion = '0.0.1';
+  ///
+  /// Not `0.0.1`: that version is already on pub.dev as an unrelated stub, so
+  /// an app pinning it would resolve to a package that is not this one.
+  static const _publishedCarinaVersion = '0.1.0';
 
   /// The version constraint a generated pubspec depends on the capture rig
   /// with. Its own package, so its own version.
-  static const _publishedCarinaShotsVersion = '0.0.1';
+  static const _publishedCarinaShotsVersion = '0.1.0';
 
   final Map<String, Object?> _values;
 

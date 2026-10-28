@@ -26,6 +26,29 @@ void main() {
     test('a project with no bundle id at all returns null', () {
       expect(xcodeBundleIdPrefix('// nothing here\n'), isNull);
     });
+
+    test('keeps a lower-camel app segment that flutter create wrote', () {
+      // Regression: `carina new demo_app` makes flutter write the app segment
+      // as `demoApp`, which the old reverse-DNS test read as a target name.
+      // Dropping it made sync write `com.example.demoapp.demoApp` and then
+      // call the result in sync forever.
+      const project = '''
+\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = com.example.demoApp;
+\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = com.example.demoApp.RunnerTests;
+''';
+
+      expect(xcodeBundleIdPrefix(project), 'com.example.demoApp');
+
+      final rewritten = rewriteXcodeProject(
+        project,
+        bundleId: 'com.example.demoapp',
+        displayName: 'Demo App',
+      )!;
+
+      expect(rewritten, contains('= com.example.demoapp;'));
+      expect(rewritten, contains('= com.example.demoapp.RunnerTests;'));
+      expect(rewritten, isNot(contains('demoApp')));
+    });
   });
 
   group('rewriteXcodeProject', () {

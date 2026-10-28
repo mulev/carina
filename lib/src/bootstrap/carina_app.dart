@@ -11,6 +11,7 @@ import '../design_system/theme/theme_overrides.dart';
 import '../observability/observability.dart';
 import '../services/locale_notifier.dart';
 import '../services/theme_mode_notifier.dart';
+import '../utils/carina_logger.dart';
 import '../utils/fallback_material_localizations.dart';
 import '../utils/locale_resolver.dart';
 import 'carina_config.dart';
@@ -71,7 +72,22 @@ class _CarinaAppState extends State<CarinaApp> with WidgetsBindingObserver {
     }
 
     final floor = Future<void>.delayed(config.splashMinimumDuration);
-    final ready = config.onReady?.call() ?? Future<void>.value();
+    final ready = Future<void>(() async {
+      try {
+        await config.onReady?.call();
+      } on Object catch (error, stack) {
+        // The splash must clear whatever onReady did. An app whose database
+        // failed to open still has to reach a screen that can say so, and
+        // leaving the user on a splash forever reports nothing to anyone.
+        CarinaLogger.error(
+          'onReady failed; starting anyway',
+          channel: 'BOOTSTRAP',
+          error: error,
+          stackTrace: stack,
+        );
+        Observability.crashReporter.recordError(error, stack).ignore();
+      }
+    });
     unawaited(Future.wait([floor, ready]).then(_onStartupSettled));
   }
 

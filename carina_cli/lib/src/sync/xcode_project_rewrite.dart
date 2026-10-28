@@ -3,10 +3,12 @@ import 'assignment_rewrite.dart';
 /// The reverse-DNS prefix every bundle id in [source] shares, or `null`.
 ///
 /// Read off the tree rather than off config, so sync is correct on a project
-/// nobody has synced before — which is every project, once. Trailing segments
-/// that are not reverse-DNS are Xcode *target* names (`RunnerTests`,
-/// `FablumIntents`) and are dropped: a project whose only configuration is the
-/// test target still yields the app's own prefix.
+/// nobody has synced before — which is every project, once. A trailing
+/// capitalised segment is an Xcode *target* name (`RunnerTests`,
+/// `FablumIntents`) and is dropped: a project whose only configuration is the
+/// test target still yields the app's own prefix. Capitalisation is the whole
+/// test, because `flutter create` lower-camel-cases the app's own segment
+/// (`demo_app` becomes `demoApp`) and Xcode's target names are PascalCase.
 String? xcodeBundleIdPrefix(String source) {
   final values = _bundleIds
       .allMatches(source)
@@ -24,7 +26,7 @@ String? xcodeBundleIdPrefix(String source) {
     }
     shared = shared.sublist(0, common);
   }
-  while (shared.isNotEmpty && !_dnsSegment.hasMatch(shared.last)) {
+  while (shared.isNotEmpty && _targetName.hasMatch(shared.last)) {
     shared.removeLast();
   }
   return shared.length < 2 ? null : shared.join('.');
@@ -68,4 +70,4 @@ final _bundleIds = RegExp(
   r'^\s*PRODUCT_BUNDLE_IDENTIFIER = (?<value>[^;\n]*);',
   multiLine: true,
 );
-final _dnsSegment = RegExp(r'^[a-z][a-z0-9_]*$');
+final _targetName = RegExp(r'^[A-Z]');

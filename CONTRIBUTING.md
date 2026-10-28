@@ -108,10 +108,15 @@ Vulnerabilities do not go in the issue tracker — see
 
 ## Testing
 
+The repo holds three packages, and each runs its own suite. CI runs all three;
+so should you before opening a PR.
+
 ```bash
-flutter test                                              # everything
+flutter test                                              # the package
 flutter test test/package/no_flureadium_import_test.dart  # one file
 flutter test --coverage                                   # with lcov output
+(cd carina_cli && dart test)                              # the command line
+(cd carina_shots && flutter test)                         # the screenshot tool
 ```
 
 Every change to behaviour comes with a test that fails without it.

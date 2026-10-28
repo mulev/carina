@@ -93,11 +93,11 @@ vars:
   carina_dependency:
     type: string
     description: What follows `carina:` in pubspec.yaml — a constraint or a path.
-    default: ^0.0.1
+    default: ^0.1.0
   carina_shots_dependency:
     type: string
     description: What follows `carina_shots:` in pubspec.yaml — a constraint or a path.
-    default: ^0.0.1
+    default: ^0.1.0
   platform_ios:
     type: boolean
     description: Ship an iOS project.

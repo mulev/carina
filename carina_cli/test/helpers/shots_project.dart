@@ -52,7 +52,7 @@ version: 1.2.0+3
 dev_dependencies:
   flutter_test:
     sdk: flutter
-${withCarinaShots ? '  carina_shots: ^0.0.1\n' : ''}''');
+${withCarinaShots ? '  carina_shots: ^0.1.0\n' : ''}''');
   File('${root.path}/carina.yaml').writeAsStringSync('''
 app:
   name: demo

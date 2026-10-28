@@ -31,12 +31,13 @@ abstract final class MonetizationSettingsSheet {
     initialChildSize: 0.5,
     minChildSize: 0.35,
     maxChildSize: 0.7,
-    builder: (_) => _SettingsContent(
+    builder: (scrollController) => _SettingsContent(
       entitlement: entitlement,
       purchases: purchases,
       config: config,
       slots: slots,
       callerContext: context,
+      scrollController: scrollController,
     ),
   );
 }
@@ -48,12 +49,16 @@ class _SettingsContent extends StatefulWidget {
     required this.config,
     required this.slots,
     required this.callerContext,
+    required this.scrollController,
   });
 
   final CarinaEntitlement entitlement;
   final CarinaPurchaseService purchases;
   final MonetizationConfig config;
   final CarinaSlots? slots;
+
+  /// The sheet's own controller, which the body's scrollable must drive.
+  final ScrollController scrollController;
 
   /// The context the paywall opens over, because this sheet pops first.
   final BuildContext callerContext;
@@ -90,6 +95,7 @@ class _SettingsContentState extends State<_SettingsContent> {
     return CarinaBottomSheet(
       title: l10n.monetizationSectionTitle,
       content: SingleChildScrollView(
+        controller: widget.scrollController,
         padding: EdgeInsets.fromLTRB(
           CarinaSpacing.lg,
           CarinaSpacing.lg,

@@ -7,7 +7,7 @@ reject.
 
 ```yaml
 dev_dependencies:
-  carina_shots: ^0.0.1
+  carina_shots: ^0.1.0
 ```
 
 **A `dev_dependency`, never a dependency.** This package depends on

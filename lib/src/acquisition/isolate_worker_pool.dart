@@ -3,8 +3,30 @@ import 'dart:isolate';
 
 import 'package:flutter/foundation.dart' show visibleForTesting;
 
+import '../utils/carina_logger.dart';
+
+const _logChannel = 'ISOLATE_POOL';
+
 /// A worker isolate's entry point, which receives the port it answers on.
 typedef WorkerEntryPoint = void Function(SendPort mainToWorker);
+
+/// Spawns one worker isolate.
+///
+/// Injectable so a test can drive the spawn/handshake ordering: the race this
+/// seam exists to cover is a worker answering before [Isolate.spawn]'s future
+/// resolves, which no test can provoke through the real spawn.
+typedef SpawnFn =
+    Future<Isolate> Function(
+      WorkerEntryPoint entryPoint,
+      SendPort message, {
+      bool paused,
+    });
+
+Future<Isolate> _isolateSpawn(
+  WorkerEntryPoint entryPoint,
+  SendPort message, {
+  bool paused = false,
+}) => Isolate.spawn<SendPort>(entryPoint, message, paused: paused);
 
 /// A submitted job and the results it will produce.
 class JobHandle<R> {
@@ -32,7 +54,10 @@ class IsolateWorkerPool<J, R> {
     required this.size,
     required this.entryPoint,
     this.initialPayload,
+    this.handshakeTimeout = defaultHandshakeTimeout,
+    SpawnFn? spawn,
   }) : _spawnPaused = false,
+       _spawn = spawn ?? _isolateSpawn,
        assert(size > 0, 'pool size must be > 0');
 
   /// Spawns the isolates paused, so a test can prove [start] resumes them.
@@ -42,6 +67,8 @@ class IsolateWorkerPool<J, R> {
     required this.entryPoint,
     this.initialPayload,
   }) : _spawnPaused = true,
+       handshakeTimeout = defaultHandshakeTimeout,
+       _spawn = _isolateSpawn,
        assert(size > 0, 'pool size must be > 0');
 
   /// How many workers this pool runs.
@@ -53,7 +80,14 @@ class IsolateWorkerPool<J, R> {
   /// Sent to every worker after its handshake, or null to send nothing.
   final Object? initialPayload;
 
+  /// How long a worker has to answer with its port before [start] gives up.
+  static const Duration defaultHandshakeTimeout = Duration(seconds: 10);
+
+  /// This pool's handshake deadline.
+  final Duration handshakeTimeout;
+
   final bool _spawnPaused;
+  final SpawnFn _spawn;
 
   final List<_Worker> _workers = [];
   final Map<int, StreamController<R>> _controllers = {};
@@ -61,6 +95,7 @@ class IsolateWorkerPool<J, R> {
   final List<Object?> _initEchoes = [];
 
   ReceivePort? _mainInbox;
+  Completer<SendPort>? _pendingHandshake;
   int _nextJobId = 0;
   bool _started = false;
   bool _disposed = false;
@@ -76,6 +111,15 @@ class IsolateWorkerPool<J, R> {
   List<Object?> get debugInitEchoes => List.unmodifiable(_initEchoes);
 
   /// Spawns the workers and waits for every handshake. Idempotent.
+  ///
+  /// Workers are onboarded one at a time and each completer is registered
+  /// *before* its isolate is spawned, because a worker can send its port
+  /// before `spawn`'s future resolves and a port with nowhere to land is a
+  /// pool that never starts.
+  ///
+  /// Throws [TimeoutException] when a worker does not answer within
+  /// [handshakeTimeout], rather than hanging the caller's startup on an
+  /// isolate that died on the way up.
   Future<void> start() async {
     if (_started) return;
     _started = true;
@@ -85,24 +129,32 @@ class IsolateWorkerPool<J, R> {
     inbox.listen(_onMessage);
 
     for (var i = 0; i < size; i++) {
-      final isolate = await Isolate.spawn<SendPort>(
+      final handshake = Completer<SendPort>();
+      _pendingHandshake = handshake;
+
+      final isolate = await _spawn(
         entryPoint,
         inbox.sendPort,
         paused: _spawnPaused,
       );
-      _workers.add(_Worker(isolate, Completer<SendPort>()));
       final pauseCapability = isolate.pauseCapability;
       if (pauseCapability != null) {
         isolate.resume(pauseCapability);
       }
-    }
 
-    for (final w in _workers) {
-      w.sendPort = await w.handshake.future;
+      final sendPort = await handshake.future.timeout(
+        handshakeTimeout,
+        onTimeout: () => throw TimeoutException(
+          'carina: worker $i never sent its port',
+          handshakeTimeout,
+        ),
+      );
+      _workers.add(_Worker(isolate, sendPort));
       if (initialPayload != null) {
-        w.sendPort!.send(['init', initialPayload]);
+        sendPort.send(['init', initialPayload]);
       }
     }
+    _pendingHandshake = null;
   }
 
   /// Sends [job] to the least busy worker and returns its results.
@@ -122,7 +174,7 @@ class IsolateWorkerPool<J, R> {
     worker
       ..pendingJobs += 1
       ..jobsHandled += 1
-      ..sendPort!.send([jobId, 'job', job]);
+      ..sendPort.send([jobId, 'job', job]);
     return JobHandle<R>(jobId, controller.stream);
   }
 
@@ -130,7 +182,7 @@ class IsolateWorkerPool<J, R> {
   /// not check for cancellation runs to completion.
   void cancel(int jobId) {
     if (_disposed) return;
-    _jobOwners[jobId]?.sendPort?.send([jobId, 'cancel', null]);
+    _jobOwners[jobId]?.sendPort.send([jobId, 'cancel', null]);
   }
 
   /// Closes every open job stream and kills every worker. Idempotent.
@@ -162,27 +214,43 @@ class IsolateWorkerPool<J, R> {
 
   void _onMessage(dynamic msg) {
     if (msg is SendPort) {
-      for (final w in _workers) {
-        if (!w.handshake.isCompleted) {
-          w.handshake.complete(msg);
-          return;
-        }
-      }
+      // The worker being onboarded right now: start() registers the completer
+      // before it spawns, so this always has somewhere to land.
+      _pendingHandshake?.complete(msg);
+      _pendingHandshake = null;
       return;
     }
-    if (msg is! List) return;
+    if (msg is! List) {
+      CarinaLogger.warning(
+        'dropped a ${msg.runtimeType} message',
+        channel: _logChannel,
+      );
+      return;
+    }
 
     if (msg.length == 2 && msg[0] == '__init_echo__') {
       _initEchoes.add(msg[1]);
       return;
     }
-    if (msg.length != 3) return;
+    if (msg.length != 3) {
+      CarinaLogger.warning(
+        'dropped a malformed message of length ${msg.length}',
+        channel: _logChannel,
+      );
+      return;
+    }
 
     final jobId = msg[0] as int;
     final kind = msg[1] as String;
     final payload = msg[2];
     final controller = _controllers[jobId];
-    if (controller == null) return;
+    if (controller == null) {
+      CarinaLogger.warning(
+        'dropped a $kind for job $jobId, which has no controller',
+        channel: _logChannel,
+      );
+      return;
+    }
 
     switch (kind) {
       case 'result':
@@ -198,11 +266,10 @@ class IsolateWorkerPool<J, R> {
 }
 
 class _Worker {
-  _Worker(this.isolate, this.handshake);
+  _Worker(this.isolate, this.sendPort);
 
   final Isolate isolate;
-  final Completer<SendPort> handshake;
-  SendPort? sendPort;
+  final SendPort sendPort;
   int pendingJobs = 0;
   int jobsHandled = 0;
 }

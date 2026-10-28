@@ -27,9 +27,20 @@ class OpdsCatalogSource implements CatalogSource {
     HttpService? http,
     Map<String, OpdsEntryDialect> dialects = defaultDialects,
     Duration cacheTtl = _defaultCacheTtl,
+    this.onCapabilitiesRefreshed,
   }) : _http = http ?? HttpService.instance,
        _dialects = dialects,
        _cacheTtl = cacheTtl;
+
+  /// Called when a successful fetch widened the record it was given.
+  ///
+  /// A catalog that gains a language, a kind or a dialect is otherwise only
+  /// learned about at add time, so a filter the source does offer is never
+  /// offered to the user. The app decides whether the address names a catalog
+  /// it saved — a sub-page fetch reaches here too, and writing that record
+  /// would store a page as if it were a catalog.
+  final void Function(Uri address, CatalogCapabilities refreshed)?
+  onCapabilitiesRefreshed;
 
   /// The dialects carina ships, by the key a record stores in
   /// [CatalogCapabilities.sourceDialect].
@@ -143,7 +154,7 @@ class OpdsCatalogSource implements CatalogSource {
 
   Future<CatalogFeed> _fetch(Uri address, CatalogCapabilities caps) async {
     final url = address.toString();
-    final (feed, _) = await _parse(
+    final (feed, dialect) = await _parse(
       await _body(address, address, timeout: caps.requestTimeout),
       url,
       caps.sourceDialect,
@@ -151,7 +162,29 @@ class OpdsCatalogSource implements CatalogSource {
     _cache[url] = (feed: feed, fetchedAt: DateTime.now());
     // Dart maps keep insertion order, so the first key is the oldest write.
     if (_cache.length > _maxCachedFeeds) _cache.remove(_cache.keys.first);
+    _refresh(address, caps, feed, dialect);
     return feed;
+  }
+
+  /// Hands the app a widened record, if this response widened one.
+  ///
+  /// Kinds stay the app's: this source has no registry to resolve one, so it
+  /// widens languages, the dialect and the way in, and leaves kinds alone.
+  void _refresh(
+    Uri address,
+    CatalogCapabilities caps,
+    CatalogFeed feed,
+    String dialect,
+  ) {
+    final listener = onCapabilitiesRefreshed;
+    if (listener == null) return;
+    final next = caps.refreshedFrom(
+      feed,
+      kindsOf: (_) => const <String>{},
+      parsedWith: dialect,
+    );
+    if (next.encode() == caps.encode()) return;
+    listener(address, next);
   }
 
   /// The body at [address], or the ending its status and transport gave.

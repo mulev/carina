@@ -68,7 +68,7 @@ app it generates, and that is the only place it needs to be:
 
 ```yaml
 dependencies:
-  carina: ^0.0.1
+  carina: ^0.1.0
 ```
 
 Adding it by hand to an existing app works too (`flutter pub add carina`), but

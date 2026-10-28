@@ -29,14 +29,16 @@ class ItemWriteCoalescer {
 
   /// Whether this call must reach the database.
   ///
-  /// A values map carrying a null is a clear, so it is never dropped: losing a
-  /// clear would leave behind the state the user just reset.
+  /// Nulls carry no special meaning here: a values map is just values, and a
+  /// nullable column — a resume token, say — is an ordinary one. A caller
+  /// clearing state that must survive passes [force], which is what
+  /// `ItemProgressStore.write` does for a null progress.
   bool shouldWrite(
     String id,
     Map<String, Object?> values, {
     bool force = false,
   }) {
-    if (force || values.containsValue(null)) return true;
+    if (force) return true;
     if (id != _lastId) return true;
     if (_sameAsLast(values)) return false;
     return _clock().millisecondsSinceEpoch - _lastWriteMs >=

@@ -45,9 +45,16 @@ const _subsystemDependencies = <String, List<String>>{
   'opds': ['http', 'xml'],
 };
 
-/// The symbol an app must hand `localizationsDelegates`, or carina's own
+/// The symbols an app may hand `localizationsDelegates`, or carina's own
 /// strings render in English in every locale, silently.
-const _delegate = 'CarinaLocalizations.delegate';
+///
+/// Two spellings, because both are correct and the apps carina ships use the
+/// first: the bundle a `...spread` pulls in, and the single delegate an app
+/// composing the list by hand names.
+const _delegates = [
+  'CarinaLocalizations.localizationsDelegates',
+  'CarinaLocalizations.delegate',
+];
 
 final _digestLine = RegExp(r'^// Digest: sha256:([0-9a-f]+)$', multiLine: true);
 
@@ -107,11 +114,11 @@ List<DoctorFinding> _localizationFindings(TargetApp app, YamlMap pubspec) {
   final flutter = pubspec['flutter'];
   final generates = flutter is YamlMap && flutter['generate'] == true;
   return [
-    if (!_libContains(app, _delegate))
-      const DoctorFinding.error(
-        'No widget hands Localizations the $_delegate',
-        detail: 'nothing under lib/ names $_delegate',
-        fix: "add $_delegate to the app's localizationsDelegates",
+    if (!_delegates.any((symbol) => _libContains(app, symbol)))
+      DoctorFinding.error(
+        'No widget hands Localizations carina\'s delegates',
+        detail: 'nothing under lib/ names ${_delegates.join(' or ')}',
+        fix: "spread ${_delegates.first} into the app's localizationsDelegates",
       ),
     if (!generates)
       const DoctorFinding.error(
