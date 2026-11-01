@@ -99,6 +99,7 @@ CarinaConfig(
   …,
   services: [
     CarinaRegistration(
+      // The three Firebase names below come from `package:carina_firebase`.
       id: 'observability',
       apply: () => bootstrapObservability(
         initializeBackend: () => Firebase.initializeApp(),
@@ -302,6 +303,7 @@ toggle. Trigger sources are described in
 
 ```dart
 import 'package:carina/carina.dart';
+import 'package:carina_firebase/carina_firebase.dart'; // registerFirebaseObservability
 
 void main() => runCarina(
   CarinaConfig(

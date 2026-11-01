@@ -6,8 +6,8 @@ it defines itself, defaulting to a no-op, and an app hands in the adapters it
 has.
 
 ```dart
-import 'package:carina/observability.dart';          // backend-agnostic
-import 'package:carina/observability_firebase.dart'; // opt-in, Firebase only
+import 'package:carina/observability.dart';            // backend-agnostic
+import 'package:carina_firebase/carina_firebase.dart'; // opt-in, Firebase only
 ```
 
 ## Layout
@@ -15,7 +15,6 @@ import 'package:carina/observability_firebase.dart'; // opt-in, Firebase only
 ```
 lib/
 ├── observability.dart                 # the facet barrel
-├── observability_firebase.dart        # the Firebase sub-facet barrel
 └── src/observability/
     ├── analytics_service.dart         # contract + NoOpAnalyticsService
     ├── crash_reporter.dart            # contract + NoOpCrashReporter
@@ -23,9 +22,17 @@ lib/
     ├── remote_config_service.dart     # contract + NoOpRemoteConfigService
     ├── observability.dart             # the four-slot registry
     ├── observability_bootstrap.dart   # the guard and its rollback
-    ├── crash_reporter_log_sink.dart   # utils' CarinaLogSink, implemented
-    └── firebase/                      # five adapters, reachable only from
-        ├── firebase_analytics_service.dart       # observability_firebase.dart
+    └── crash_reporter_log_sink.dart   # utils' CarinaLogSink, implemented
+```
+
+The adapters are a package of their own, next to this one in the repo:
+
+```
+carina_firebase/
+└── lib/
+    ├── carina_firebase.dart           # the package barrel
+    └── src/
+        ├── firebase_analytics_service.dart
         ├── firebase_crash_reporter.dart
         ├── firebase_observability.dart
         ├── firebase_performance_monitor.dart
@@ -55,7 +62,7 @@ final limit = Observability.remoteConfig.getInt('max_parallel_downloads');
 fablum dropped analytics and remote config after its 3.0.0; komiro kept both
 contracts live with passing tests and a four-slot registry. Carina ships the
 union — the two contracts cost nothing until an app registers an adapter, and
-the Firebase adapters that do cost a dependency sit behind the second import.
+the Firebase adapters that do cost a dependency live in `carina_firebase`.
 
 The registry is static state, which is deliberate: it is the service-registry
 tier of carina's override surface, read from call sites that have no injection
@@ -115,12 +122,23 @@ so the sink passes a warning to `CrashReporter.log` verbatim. `debug` and
 The dependency runs one way: `observability` imports `utils`, never the
 reverse.
 
-## The Firebase sub-facet
+## The Firebase adapters
 
-`package:carina/observability_firebase.dart` is a second published entrypoint,
-not part of the first. That split is what makes Firebase opt-in: nothing
-reachable from `observability.dart` names a `firebase_*` package, so an app
-that never imports the sub-facet tree-shakes all five adapters.
+They are not in this package. They live in `carina_firebase`, a sibling
+package an app adds by name:
+
+```yaml
+dependencies:
+  carina_firebase: ^0.1.0
+```
+
+That is what makes Firebase opt-in. A plugin in a package's pubspec is
+registered through `GeneratedPluginRegistrant` in every app that depends on
+it, whatever that app imports, so the five `firebase_*` plugins reached every
+app built on carina while they sat in carina's own pubspec. Dart tree-shaking
+removes the adapter classes an app never imports; it does not remove a native
+plugin registration, which is why the import boundary was not enough and the
+package boundary is.
 
 ```dart
 await registerFirebaseObservability(
@@ -139,14 +157,10 @@ and cannot live in a framework. The call returns whether the services went
 live — a backend that is down is information the app can act on, not something
 to discover later from silent no-ops.
 
-**The cost, recorded rather than hidden.** pub has no per-facet optional
-dependency, so `firebase_core`, `firebase_crashlytics`, `firebase_performance`,
-`firebase_analytics` and `firebase_remote_config` (all BSD-3-Clause) resolve for
-every consumer, and the Flutter tool registers their native plugins in every app
-that depends on carina. Dart tree-shaking removes the adapter classes an app
-never imports; the native plugin registration is not removed. Phase 31 measures
-the subsystems-off binary, and that measurement decides whether these adapters
-move to a package of their own.
+`registerFirebaseObservability` is the Firebase half of
+`bootstrapObservability`, which stays backend-agnostic on purpose: an app on
+another vendor writes the same wrapper around its own SDK and nothing in
+carina changes.
 
 ## Testing against this facet
 
@@ -156,6 +170,7 @@ Register fakes through the registry and reset it afterwards:
 tearDown(Observability.reset);
 ```
 
-Tests for the Firebase adapters use mockito, one spec per test file — the
-Firebase SDK types are exactly the "interaction on a type carina does not own"
-case described in [the test harness page](../05-testing/test-harness.md).
+Tests for the Firebase adapters live in `carina_firebase/test/` and use
+mockito, one spec per test file — the Firebase SDK types are exactly the
+"interaction on a type carina does not own" case described in
+[the test harness page](../05-testing/test-harness.md).

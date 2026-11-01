@@ -65,6 +65,13 @@ That claim is measured, not asserted. `example/` is a working garden app —
 subsystem registered and once with none, and fails if a facet the second build
 never named contributes a byte to its Dart snapshot.
 
+A vendor plugin ships outside carina for the same reason, since imports
+cannot carry it: a plugin in a package's pubspec is registered in every app
+that depends on it, whatever that app imports. The Firebase-backed
+observability adapters are therefore a package of their own,
+[`carina_firebase`](carina_firebase/README.md), added by name by the apps that
+report to Firebase.
+
 `runCarina` boots the binding, the orientation lock, the error surface, the
 services you register and the startup trace, then mounts the shell behind a
 splash gate.

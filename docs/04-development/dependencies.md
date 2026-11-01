@@ -6,7 +6,7 @@ take too. Two rules follow from that.
 **No copyleft, ever.** Dart links statically, so one LGPL or GPL node anywhere
 in the graph propagates to every app that ships carina. A contract in carina
 plus an adapter in the app is always the answer instead —
-`observability_firebase.dart` is the worked example, and
+`carina_firebase` is the worked example, and
 `test/package/no_flureadium_import_test.dart` fails the build if the rule is
 broken.
 
@@ -35,11 +35,6 @@ A new dependency is added with its licence in the same change — in
 | `http` | `^1.6.0` | 1.6.0 | BSD-3-Clause | `HttpService`'s transport, `RemoteImageCache`'s injected client |
 | `path_provider` | `^2.1.1` | 2.1.6 | BSD-3-Clause | the OS cache directory `RemoteImageCache` defaults to |
 | `path` | `^1.8.3` | 1.9.1 | BSD-3-Clause | path joins in the image store and remote cache |
-| `firebase_core` | `^3.12.1` | 3.15.2 | BSD-3-Clause | `observability_firebase.dart` only |
-| `firebase_crashlytics` | `^4.3.2` | 4.3.10 | BSD-3-Clause | `observability_firebase.dart` only |
-| `firebase_performance` | `^0.10.0+12` | 0.10.1+10 | BSD-3-Clause | `observability_firebase.dart` only |
-| `firebase_analytics` | `^11.4.2` | 11.6.0 | BSD-3-Clause | `observability_firebase.dart` only |
-| `firebase_remote_config` | `^5.3.2` | 5.5.0 | BSD-3-Clause | `observability_firebase.dart` only |
 | `connectivity_plus` | `^6.0.0` | 6.1.5 | BSD-3-Clause | which interfaces the device has, in `ConnectivityService` |
 | `internet_connection_checker_plus` | `^2.0.0` | 2.7.2 | BSD-3-Clause | the reachability probe `ConnectivityService` corroborates with |
 | `url_launcher` | `^6.3.0` | 6.3.2 | BSD-3-Clause | `launchExternalWebUrl` |
@@ -50,9 +45,9 @@ A new dependency is added with its licence in the same change — in
 | `xml` | `^6.3.0` | 6.6.1 | MIT | the Atom documents `OpdsFeedParser` reads, in `opds.dart` only |
 | `in_app_purchase` | `^3.3.0` | 3.3.1 | BSD-3-Clause | the store calls behind `PurchaseStore`, in `monetization.dart` only |
 
-Nothing reachable from `observability.dart` names a Firebase package. The five
-of them are pulled in only by the second entrypoint, which an app imports or
-does not.
+The Firebase adapters that use those packages live in `carina_firebase/`,
+their own published package, listed under [Firebase adapters](#firebase-adapters)
+below. Nothing in `carina` names a Firebase package any more.
 
 `xml` is the `opds` facet's only dependency, and that facet is opt-in the same
 way: nothing reachable from `carina.dart` names it. It still resolves into
@@ -75,7 +70,7 @@ no Dart code from the facet is retained. Phase 31 measures that size.
 | `flutter_test` | SDK | — | BSD-3-Clause | every suite |
 | `flutter_lints` | `^6.0.0` | 6.0.0 | BSD-3-Clause | the base of `analysis_options.yaml` |
 | `path_provider_platform_interface` | `^2.1.0` | 2.1.3 | BSD-3-Clause | `test/helpers/fake_path_provider.dart` |
-| `mockito` | `^5.6.1` | 5.6.4 | Apache-2.0 | generated mocks for the Firebase SDK types |
+| `mockito` | `^5.6.1` | 5.6.4 | Apache-2.0 | generated mocks for types carina does not own |
 | `build_runner` | `>=2.10.4 <2.11.0` | 2.10.5 | BSD-3-Clause | generating those mocks |
 | `fake_async` | `^1.3.1` | 1.3.3 | Apache-2.0 | the virtual clock in `http_service_abort_test.dart` |
 | `sqflite_common_ffi` | `^2.4.0` | 2.4.0+2 | BSD-2-Clause | the FFI factory every `test/items/` store suite opens through |
@@ -132,6 +127,36 @@ parameter of `runShotCapture`, so there is no edge to add. The host half it
 talks to — `flutter_driver` and `integration_test` — is the app's
 `dev_dependency`, passed in as two functions rather than imported here. See
 [store-assets.md](store-assets.md).
+
+## Firebase adapters
+
+`carina_firebase/` is the fourth published package in this repo. An app that
+reports to Firebase adds it by name; an app that does not links none of these.
+
+| Package | Constraint | Resolved | Licence | Used by |
+|---|---|---|---|---|
+| `flutter` | SDK | — | BSD-3-Clause | the `FlutterErrorDetails` the crash reporter forwards |
+| `carina` | path | — | BSD-3-Clause | the four interfaces and the guarded bootstrap |
+| `firebase_core` | `^3.12.1` | 3.15.2 | BSD-3-Clause | `Firebase.initializeApp` in `registerFirebaseObservability` |
+| `firebase_crashlytics` | `^4.3.2` | 4.3.10 | BSD-3-Clause | `FirebaseCrashReporter` |
+| `firebase_performance` | `^0.10.0+12` | 0.10.1+10 | BSD-3-Clause | `FirebasePerformanceMonitor` |
+| `firebase_analytics` | `^11.4.2` | 11.6.0 | BSD-3-Clause | `FirebaseAnalyticsService` |
+| `firebase_remote_config` | `^5.3.2` | 5.5.0 | BSD-3-Clause | `FirebaseRemoteConfigService` |
+| `flutter_lints` | `^6.0.0` | 6.0.0 | BSD-3-Clause | the base of `carina_firebase/analysis_options.yaml` — firebase-only, dev |
+| `mockito` | `^5.6.1` | 5.6.4 | Apache-2.0 | the generated mocks for the four SDK types — firebase-only, dev |
+| `build_runner` | `>=2.10.4 <2.11.0` | 2.10.5 | BSD-3-Clause | generating those mocks — firebase-only, dev |
+| `firebase_analytics_platform_interface` | `^4.4.3` | 4.4.3 | BSD-3-Clause | imported directly by the generated analytics mocks — firebase-only, dev |
+| `firebase_performance_platform_interface` | `^0.1.5+10` | 0.1.5+10 | BSD-3-Clause | the same, for performance — firebase-only, dev |
+| `firebase_remote_config_platform_interface` | `^2.0.0` | 2.0.0 | BSD-3-Clause | the same, for remote config — firebase-only, dev |
+
+**Why these five are not in `carina`.** A plugin in a package's pubspec is
+registered through `GeneratedPluginRegistrant` in every app that depends on
+it, whatever that app imports. An import boundary — nothing reachable from
+`observability.dart` naming a `firebase_*` package — kept the Dart adapters
+out of an app that never used them, and did nothing about the five native
+plugins, their Play Services AARs, their CocoaPods or the
+`google-services.json` Firebase requires at init. A package boundary does.
+See [observability.md](../02-architecture/observability.md).
 
 ## Constraints worth knowing
 

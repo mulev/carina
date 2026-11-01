@@ -18,6 +18,11 @@ carina/
 └── docs/                    # numbered sections, one page per subsystem
 ```
 
+The repo root is the package root, and three sibling packages live beside it,
+each published on its own: `carina_cli/` (the `carina` command),
+`carina_shots/` (store-asset capture) and `carina_firebase/` (the Firebase
+observability adapters). Nothing under `lib/` imports any of them.
+
 Three rules follow from that shape:
 
 1. **Implementation lives under `lib/src/<facet>/`.** Nothing there is imported
@@ -34,9 +39,9 @@ barrel: two import paths for one symbol is how an app ends up with an
 
 ## Facets
 
-Nineteen files in `lib/`: the root library, seventeen facet barrels and one
-sub-facet barrel. Each one is reserved up front so that phases landing in
-parallel cannot invent two import paths for the same subsystem.
+Eighteen files in `lib/`: the root library and seventeen facet barrels. Each
+one is reserved up front so that phases landing in parallel cannot invent two
+import paths for the same subsystem.
 
 | Barrel | Holds | Filled by |
 |---|---|---|
@@ -46,7 +51,6 @@ parallel cannot invent two import paths for the same subsystem.
 | `lib/utils.dart` | [Standalone utility functions](utils.md), one per file | Phase 4 |
 | `lib/images.dart` | [Image loading, caching and colour extraction](image-pipeline.md) | Phase 5 |
 | `lib/observability.dart` | [Service registry, guarded bootstrap, log sink](observability.md) | Phase 6 |
-| `lib/observability_firebase.dart` | [The Firebase adapters for those slots](observability.md) | Phase 6 |
 | `lib/services.dart` | [Connectivity, HTTP, theme, locale, external links](services.md) | Phase 7 |
 | `lib/l10n.dart` | Localization delegate and supported locales | Phase 11 |
 | `lib/debug.dart` | In-app debug overlay | Phase 12 |
@@ -69,13 +73,11 @@ Three notes a later phase needs:
 - `lib/services.dart` is a facet, not a horizontal layer. `lib/src/services/`
   holds named cross-cutting contracts, each in its own file under its own
   domain name. It must never become a catch-all.
-- `lib/observability_firebase.dart` is the one sub-facet barrel, and the only
-  case where one subsystem publishes two import paths. It exists because the
-  Firebase adapters cost five dependencies: nothing reachable from
-  `lib/observability.dart` names a `firebase_*` package, so an app that never
-  imports the sub-facet tree-shakes every adapter. A second entrypoint needs
-  that kind of reason — it is not a pattern to copy for a facet that only feels
-  large.
+- `carina_firebase/` is a sibling package rather than a second barrel here.
+  The Firebase adapters cost five plugins, and a plugin in a package's pubspec
+  is registered in every app that depends on it, whatever that app imports, so
+  no import boundary could keep them out of an app that never used them. A
+  package boundary can — see [observability.md](observability.md).
 
 ## Test layout
 
