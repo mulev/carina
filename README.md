@@ -67,10 +67,12 @@ never named contributes a byte to its Dart snapshot.
 
 A vendor plugin ships outside carina for the same reason, since imports
 cannot carry it: a plugin in a package's pubspec is registered in every app
-that depends on it, whatever that app imports. The Firebase-backed
-observability adapters are therefore a package of their own,
+that depends on it, whatever that app imports. So the Firebase-backed
+observability adapters are a package of their own,
 [`carina_firebase`](carina_firebase/README.md), added by name by the apps that
-report to Firebase.
+report to Firebase, and the `in_app_purchase`-backed store adapter is
+[`carina_iap`](carina_iap/README.md), added by name by the apps that sell
+something.
 
 `runCarina` boots the binding, the orientation lock, the error surface, the
 services you register and the startup trace, then mounts the shell behind a

@@ -18,10 +18,11 @@ carina/
 └── docs/                    # numbered sections, one page per subsystem
 ```
 
-The repo root is the package root, and three sibling packages live beside it,
+The repo root is the package root, and four sibling packages live beside it,
 each published on its own: `carina_cli/` (the `carina` command),
-`carina_shots/` (store-asset capture) and `carina_firebase/` (the Firebase
-observability adapters). Nothing under `lib/` imports any of them.
+`carina_shots/` (store-asset capture), `carina_firebase/` (the Firebase
+observability adapters) and `carina_iap/` (the `in_app_purchase` store
+adapter). Nothing under `lib/` imports any of them.
 
 Three rules follow from that shape:
 
@@ -73,11 +74,13 @@ Three notes a later phase needs:
 - `lib/services.dart` is a facet, not a horizontal layer. `lib/src/services/`
   holds named cross-cutting contracts, each in its own file under its own
   domain name. It must never become a catch-all.
-- `carina_firebase/` is a sibling package rather than a second barrel here.
-  The Firebase adapters cost five plugins, and a plugin in a package's pubspec
-  is registered in every app that depends on it, whatever that app imports, so
-  no import boundary could keep them out of an app that never used them. A
-  package boundary can — see [observability.md](observability.md).
+- `carina_firebase/` and `carina_iap/` are sibling packages rather than two
+  more barrels here. The Firebase adapters cost five plugins and the store
+  adapter costs one, and a plugin in a package's pubspec is registered in
+  every app that depends on it, whatever that app imports, so no import
+  boundary could keep them out of an app that never used them. A package
+  boundary can — see [observability.md](observability.md) and
+  [monetization.md](monetization.md).
 
 ## Test layout
 

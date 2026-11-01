@@ -43,11 +43,12 @@ A new dependency is added with its licence in the same change — in
 | `permission_handler` | `^11.3.1` | 11.4.0 | MIT | the OS prompt `requestStoragePermission` raises in `acquisition` |
 | `device_info_plus` | `^10.1.2` | 10.1.2 | BSD-3-Clause | the Android SDK level that picks which storage permission to ask for |
 | `xml` | `^6.3.0` | 6.6.1 | MIT | the Atom documents `OpdsFeedParser` reads, in `opds.dart` only |
-| `in_app_purchase` | `^3.3.0` | 3.3.1 | BSD-3-Clause | the store calls behind `PurchaseStore`, in `monetization.dart` only |
 
-The Firebase adapters that use those packages live in `carina_firebase/`,
-their own published package, listed under [Firebase adapters](#firebase-adapters)
-below. Nothing in `carina` names a Firebase package any more.
+The Firebase adapters that use those packages live in `carina_firebase/`, and
+the store adapter in `carina_iap/`, each its own published package, listed
+under [Firebase adapters](#firebase-adapters) and
+[Store adapter](#store-adapter) below. Nothing in `carina` names a Firebase
+package or `in_app_purchase` any more.
 
 `xml` is the `opds` facet's only dependency, and that facet is opt-in the same
 way: nothing reachable from `carina.dart` names it. It still resolves into
@@ -55,13 +56,13 @@ every consumer's graph — carina is one package — but no code in it is
 referenced unless the app imports `package:carina/opds.dart`, so the tree
 shaker drops the parser from an app that browses something else.
 
-`in_app_purchase` is opt-in the same way on the Dart side — nothing reachable
-from `carina.dart` names it — but it is a *plugin*, so unlike `xml` its
-platform code (the Play Billing and StoreKit implementations, plus the three
-federated packages they bring) is linked into every consumer's binary whether
-or not that app ever builds a `Monetization`. An app that never initialises the
-facet pays the plugin's binary size and nothing else: no store query runs and
-no Dart code from the facet is retained. Phase 31 measures that size.
+`in_app_purchase` left this table for the same reason the Firebase packages
+did. On the Dart side it was opt-in exactly like `xml` — nothing reachable
+from `carina.dart` named it — but it is a *plugin*, so its platform code (the
+Play Billing and StoreKit implementations, plus the three federated packages
+they bring) was linked into every consumer's binary whether or not that app
+ever built a `Monetization`. An import boundary cannot reach that; a package
+boundary does, and `carina_iap` is it.
 
 ## Development
 
@@ -157,6 +158,26 @@ out of an app that never used them, and did nothing about the five native
 plugins, their Play Services AARs, their CocoaPods or the
 `google-services.json` Firebase requires at init. A package boundary does.
 See [observability.md](../02-architecture/observability.md).
+
+## Store adapter
+
+`carina_iap/` is the fifth published package in this repo. An app that sells
+something adds it by name; an app that does not links neither Play Billing nor
+StoreKit.
+
+| Package | Constraint | Resolved | Licence | Used by |
+|---|---|---|---|---|
+| `flutter` | SDK | — | BSD-3-Clause | the SDK edge `in_app_purchase` is a plugin on |
+| `carina` | path | — | BSD-3-Clause | the `PurchaseStore` seam and the carina types the adapter maps onto |
+| `in_app_purchase` | `^3.3.0` | 3.3.1 | BSD-3-Clause | the store calls behind `PurchaseStore` — the whole of this package |
+| `flutter_lints` | `^6.0.0` | 6.0.0 | BSD-3-Clause | the base of `carina_iap/analysis_options.yaml` — iap-only, dev |
+| `in_app_purchase_platform_interface` | `^1.4.0` | 1.4.1 | BSD-3-Clause | the fake store platform the adapter suite drives — iap-only, dev |
+
+`in_app_purchase` is a federated plugin: `in_app_purchase_android` (0.5.0)
+brings the Play Billing library and `in_app_purchase_storekit` (0.4.13) brings
+StoreKit, both BSD-3-Clause and both arriving transitively. That native half
+is the reason this package exists — see
+[monetization.md](../02-architecture/monetization.md).
 
 ## Constraints worth knowing
 

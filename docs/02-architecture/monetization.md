@@ -4,6 +4,9 @@ Purchase plumbing, an entitlement rule the app writes, and a paywall the app
 can replace.
 
 ```dart
+import 'package:carina/monetization.dart';
+import 'package:carina_iap/carina_iap.dart';          // the store adapter
+
 final monetization = Monetization.fromConfig(
   const MonetizationConfig(
     strategy: MonetizationStrategy.lifetimeUnlock,
@@ -13,6 +16,7 @@ final monetization = Monetization.fromConfig(
     ],
   ),
   entitlement: MyRule(),                      // yours
+  store: InAppPurchaseStore(),                // or your own PurchaseStore
 );
 await monetization.initialize();
 ```
@@ -110,8 +114,11 @@ a call failed. An app implementing this seam names nothing from a billing
 plugin, and neither does any signature `package:carina/monetization.dart`
 publishes.
 
-`InAppPurchaseStore` is the adapter over `in_app_purchase` and the only file in
-carina that names it. Two store calls need the store's own objects —
+`InAppPurchaseStore` is the adapter over `in_app_purchase`, and it lives in
+`carina_iap/`, a package of its own. Carina names the plugin nowhere, so a
+strategy that sells arrives with its store: `Monetization.fromConfig` throws
+an `ArgumentError` naming `carina_iap` rather than falling back to an adapter
+carina no longer has. Two store calls need the store's own objects —
 `buyNonConsumable` takes a `ProductDetails` the plugin issued, `completePurchase`
 takes the `PurchaseDetails` it delivered — so the adapter keeps both behind the
 ids it published instead of letting either cross the seam. A product no query
@@ -202,8 +209,8 @@ seam the count rule and the format rule go through.
    `CarinaThemeOverrides` restyles the paywall without touching it.
 3. **Swap an implementation** — pass your own `CarinaEntitlement` to
    `Monetization.fromConfig`, or your own `PurchaseStore` for a store
-   `InAppPurchaseStore` does not cover. The seam is written in carina's own
-   types, so implementing it adds no billing plugin to your app.
+   `carina_iap` does not cover. The seam is written in carina's own types, so
+   implementing it adds no billing plugin to your app.
 4. **Replace the surface** — register a builder in `CarinaSlots.paywall` and
    pass those slots to `CarinaPaywall.show` or `guard`. Your widget is shown
    instead of carina's sheet, and whatever it pops is the answer.
@@ -253,14 +260,16 @@ beyond the store.
 
 ## Dependency
 
-`in_app_purchase: ^3.3.0` (resolved 3.3.1), BSD-3-Clause, The Flutter Authors —
-recorded with its licence in
+None. The billing SDK lives in `carina_iap/`, a sibling package an app adds by
+name, and `in_app_purchase: ^3.3.0` (resolved 3.3.1), BSD-3-Clause, The Flutter
+Authors, is recorded with its licence there and in
 [dependencies.md](../04-development/dependencies.md).
 
-It is a plugin, so every consumer links its platform code: the Android and
-StoreKit implementations ship in the app binary whether or not monetization is
-initialised. What an app that never calls this facet does *not* pay is Dart-side
-— only `InAppPurchaseStore` names `in_app_purchase`, and nothing reachable
-from `carina.dart` names that, so the tree shaker drops the adapter, the
-service, the loader and the surfaces. The binary cost of the plugin itself is
-measured in Phase 31.
+It had to leave carina because it is a *plugin*: a plugin in a package's
+pubspec is registered through `GeneratedPluginRegistrant` in every app that
+depends on it, whatever that app imports, so the Play Billing and StoreKit
+implementations shipped in every carina app's binary — including the ones
+that sell nothing. An import boundary could not help, because nothing was
+importing it. A package boundary can. An app that sells something adds
+`carina_iap` and pays what it was always going to pay; an app that does not
+now pays nothing at all.
