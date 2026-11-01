@@ -192,12 +192,53 @@ void main() {
 
     test('acknowledges a purchase that arrived with no purchase id', () async {
       final updates = store.purchaseStream.first;
-      final details = pluginPurchase(purchaseID: null);
+      final details = pluginPurchase(purchaseID: null, pendingComplete: true);
       platform.emit([details]);
 
       await store.completePurchase((await updates).single);
 
       expect(platform.completed.single, same(details));
+    });
+
+    test('keeps the plugin object when the store call fails', () async {
+      final updates = store.purchaseStream.first;
+      final details = pluginPurchase(pendingComplete: true);
+      platform.emit([details]);
+      final purchase = (await updates).single;
+      platform.completeError = StateError('billing client disconnected');
+
+      await expectLater(store.completePurchase(purchase), throwsStateError);
+      await store.completePurchase(purchase);
+
+      expect(platform.completed.single, same(details));
+    });
+
+    test('holds nothing for a purchase the store wants no answer to', () async {
+      final updates = store.purchaseStream.first;
+      platform.emit([pluginPurchase(status: PurchaseStatus.canceled)]);
+
+      await store.completePurchase((await updates).single);
+
+      expect(platform.completed, isEmpty);
+    });
+
+    test('drops the product-id entry once the real id arrives', () async {
+      final pending = store.purchaseStream.first;
+      platform.emit([
+        pluginPurchase(
+          purchaseID: null,
+          status: PurchaseStatus.pending,
+          pendingComplete: true,
+        ),
+      ]);
+      final byProductId = (await pending).single;
+      final settled = store.purchaseStream.first;
+      platform.emit([pluginPurchase(pendingComplete: true)]);
+      await settled;
+
+      await store.completePurchase(byProductId);
+
+      expect(platform.completed, isEmpty);
     });
 
     test('ignores a purchase this adapter never mapped', () async {
@@ -236,6 +277,10 @@ class _FakeStorePlatform extends InAppPurchasePlatform {
     notFoundIDs: [],
   );
   final List<PurchaseDetails> completed = [];
+
+  /// Thrown by the next `completePurchase` call, then cleared — one failure,
+  /// the way a dropped billing connection recovers on the retry.
+  Object? completeError;
   PurchaseParam? boughtParam;
   int restoreCount = 0;
   bool available = true;
@@ -258,8 +303,14 @@ class _FakeStorePlatform extends InAppPurchasePlatform {
   }
 
   @override
-  Future<void> completePurchase(PurchaseDetails purchase) async =>
-      completed.add(purchase);
+  Future<void> completePurchase(PurchaseDetails purchase) async {
+    final failure = completeError;
+    if (failure != null) {
+      completeError = null;
+      throw failure;
+    }
+    completed.add(purchase);
+  }
 
   @override
   Future<void> restorePurchases({String? applicationUserName}) async {

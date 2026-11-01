@@ -8,10 +8,17 @@ import 'package:in_app_purchase/in_app_purchase.dart';
 /// [completePurchase] need the store's own object, so the adapter keeps the
 /// two it has seen behind the ids it published.
 class InAppPurchaseStore implements PurchaseStore {
-  final InAppPurchase _iap = InAppPurchase.instance;
+  /// `late` on purpose. Reading `InAppPurchase.instance` registers the
+  /// platform implementation, which opens a billing connection over a
+  /// platform channel — work a constructor has no business doing, and work
+  /// that throws outside a running app. An app composes its `CarinaConfig`,
+  /// store included, at the top level, so constructing this adapter has to
+  /// stay free for that config to be buildable in a test.
+  late final InAppPurchase _iap = InAppPurchase.instance;
 
-  /// The plugin object behind each [CarinaPurchase.purchaseId] seen so far,
-  /// dropped once the purchase is acknowledged.
+  /// The plugin object behind each [CarinaPurchase.purchaseId] the store
+  /// still wants acknowledged, dropped once the acknowledgement has gone
+  /// through.
   final Map<String, PurchaseDetails> _pending = {};
 
   /// The plugin object behind each [CarinaProduct.id] the store returned.
@@ -53,8 +60,13 @@ class InAppPurchaseStore implements PurchaseStore {
 
   @override
   Future<void> completePurchase(CarinaPurchase purchase) async {
-    final details = _pending.remove(purchase.purchaseId);
-    if (details != null) await _iap.completePurchase(details);
+    final details = _pending[purchase.purchaseId];
+    if (details == null) return;
+    await _iap.completePurchase(details);
+    // Dropped only once the store has taken it. Removing first would make a
+    // failed acknowledgement — a disconnected billing client, a dead platform
+    // channel — unretryable for the rest of the session.
+    _pending.remove(purchase.purchaseId);
   }
 
   CarinaPurchase _toCarina(PurchaseDetails details) {
@@ -62,7 +74,19 @@ class InAppPurchaseStore implements PurchaseStore {
     // fallback: one product has at most one live purchase, so the product id
     // is still unique among the entries held here.
     final id = details.purchaseID ?? details.productID;
-    _pending[id] = details;
+    // Only a purchase the store still wants acknowledged is worth keeping,
+    // and that is the only case `completePurchase` is ever called for. Errors,
+    // cancellations, purchases already acknowledged and products this app
+    // never configured are dropped as they arrive, so the map stays the size
+    // of the acknowledgements outstanding rather than of the session.
+    if (details.pendingCompletePurchase) {
+      _pending[id] = details;
+    } else {
+      _pending.remove(id);
+    }
+    // A pending update that arrived with no purchase id was filed under the
+    // product id; the real id supersedes that entry rather than joining it.
+    if (id != details.productID) _pending.remove(details.productID);
     return CarinaPurchase(
       purchaseId: id,
       productId: details.productID,
