@@ -16,11 +16,11 @@ const _adapterPackages = <String, String>{
 /// stops compiling the day that changes — the failure mode the split
 /// introduces, and the one `carina doctor` exists to catch early.
 List<DoctorFinding> checkAdapterPackages(TargetApp app) {
-  final declared = declaredDependencies(pubspecOf(app));
+  final declared = declaredPackages(pubspecOf(app));
   return [
     for (final MapEntry(key: package, value: provides)
         in _adapterPackages.entries)
-      if (!declared.contains(package) && libMentions(app, 'package:$package/'))
+      if (!declared.contains(package) && libImports(app, 'package:$package/'))
         DoctorFinding.error(
           'The app imports $package without declaring it',
           detail:

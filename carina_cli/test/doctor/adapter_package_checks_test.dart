@@ -50,6 +50,48 @@ void main() {
       });
     }
 
+    test('a commented-out import is not an import', () {
+      final app = copySampleApp();
+      _undeclare(app, 'carina_iap');
+      final main = File('${app.libDir}/main.dart');
+      main.writeAsStringSync(
+        '/// Example, for when this app starts selling:\n'
+        "/// import 'package:carina_iap/carina_iap.dart';\n"
+        "// import 'package:carina_iap/carina_iap.dart';\n"
+        "const note = 'package:carina_iap/carina_iap.dart';\n"
+        '${main.readAsStringSync()}',
+      );
+
+      expect(checkAdapterPackages(app), isEmpty);
+    });
+
+    test('a dev_dependency counts as declared', () {
+      final app = copySampleApp();
+      _undeclare(app, 'carina_firebase');
+      editFile(
+        app.pubspec,
+        'dev_dependencies:\n',
+        'dev_dependencies:\n  carina_firebase: ^0.1.0\n',
+      );
+      _import(app, 'carina_firebase');
+
+      expect(checkAdapterPackages(app), isEmpty);
+    });
+
+    test('a dependency_overrides entry counts as declared', () {
+      final app = copySampleApp();
+      _undeclare(app, 'carina_firebase');
+      File(app.pubspec).writeAsStringSync(
+        '${File(app.pubspec).readAsStringSync()}\n'
+        'dependency_overrides:\n'
+        '  carina_firebase:\n'
+        '    path: ../carina_firebase\n',
+      );
+      _import(app, 'carina_firebase');
+
+      expect(checkAdapterPackages(app), isEmpty);
+    });
+
     test('an app with no lib directory reports nothing', () {
       final app = copySampleApp();
       Directory(app.libDir).deleteSync(recursive: true);

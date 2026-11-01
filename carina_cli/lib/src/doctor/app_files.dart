@@ -21,10 +21,29 @@ YamlMap? pubspecOf(TargetApp app) {
 }
 
 /// The package names [pubspec] declares under `dependencies:`.
-Set<String> declaredDependencies(YamlMap? pubspec) {
-  final dependencies = pubspec?['dependencies'];
-  return dependencies is YamlMap
-      ? dependencies.keys.map((key) => key.toString()).toSet()
+Set<String> declaredDependencies(YamlMap? pubspec) =>
+    _names(pubspec, 'dependencies');
+
+/// The package names [pubspec] declares in any of its three dependency
+/// blocks.
+///
+/// For checks that ask whether the app has a package at all rather than
+/// whether it ships with it: a harness that takes an adapter as a
+/// `dev_dependency`, or a checkout that pins one through
+/// `dependency_overrides`, has declared it.
+Set<String> declaredPackages(YamlMap? pubspec) => {
+  for (final block in const [
+    'dependencies',
+    'dev_dependencies',
+    'dependency_overrides',
+  ])
+    ..._names(pubspec, block),
+};
+
+Set<String> _names(YamlMap? pubspec, String block) {
+  final declared = pubspec?[block];
+  return declared is YamlMap
+      ? declared.keys.map((key) => key.toString()).toSet()
       : const {};
 }
 
@@ -33,12 +52,29 @@ Set<String> declaredDependencies(YamlMap? pubspec) {
 /// Read as text rather than parsed: the doctor runs before `pub get` has
 /// necessarily succeeded, and an import the app cannot resolve yet is exactly
 /// the case worth reporting.
-bool libMentions(TargetApp app, String text) {
+bool libMentions(TargetApp app, String text) =>
+    _libFiles(app).any((source) => source.contains(text));
+
+/// Whether any Dart file under the app's `lib/` imports or exports a library
+/// whose URI starts with [uriPrefix].
+///
+/// A directive, not a substring: the package name turns up in commented-out
+/// imports, in doc-comment examples and in log lines, and reporting an app
+/// for code it does not compile is worse than reporting nothing.
+bool libImports(TargetApp app, String uriPrefix) {
+  final directive = RegExp(
+    '''^[ \\t]*(?:import|export)[ \\t]+['"]${RegExp.escape(uriPrefix)}''',
+    multiLine: true,
+  );
+  return _libFiles(app).any(directive.hasMatch);
+}
+
+Iterable<String> _libFiles(TargetApp app) {
   final lib = Directory(app.libDir);
-  if (!lib.existsSync()) return false;
+  if (!lib.existsSync()) return const [];
   return lib
       .listSync(recursive: true)
       .whereType<File>()
       .where((file) => file.path.endsWith('.dart'))
-      .any((file) => file.readAsStringSync().contains(text));
+      .map((file) => file.readAsStringSync());
 }

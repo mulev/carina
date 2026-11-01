@@ -59,14 +59,14 @@ void main() {
       expect(findings.single.fix, 'flutter pub add sensors_plus');
     });
 
-    test('reports a missing monetization dependency', () async {
+    test('says nothing about an app that writes its own store', () async {
+      // `PurchaseStore` is a seam carina publishes in its own types, and an
+      // app on a store `carina_iap` does not cover implements it directly.
+      // Demanding the package would make that supported path an error.
       final app = await _generatedSampleApp();
       editFile(app.pubspec, '  carina_iap: ^0.1.0\n', '');
 
-      final findings = checkWiring(_yamlOf(app), app);
-
-      expect(findings, hasLength(1));
-      expect(findings.single.fix, 'flutter pub add carina_iap');
+      expect(checkWiring(_yamlOf(app), app), isEmpty);
     });
 
     test('reports a localization delegate the app never wires', () async {

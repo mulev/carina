@@ -25,11 +25,14 @@ List<DoctorFinding> checkWiring(CarinaYaml yaml, TargetApp app) {
 /// is a package both donor apps already declare; a facet that needs nothing
 /// beyond `carina` itself carries no row.
 ///
-/// `observability` carries no row for that reason: its four interfaces have
-/// working no-op defaults, and which reporter sits behind them — Crashlytics
-/// through `carina_firebase`, Sentry, or none — is the app's call, not
-/// carina's. An adapter the app's code does import but has not declared is
-/// `checkAdapterPackages`'s business.
+/// `observability` and `monetization` carry no row for that reason. Each one
+/// is a seam with an implementation the app chooses: a reporter behind the
+/// four observability interfaces — Crashlytics through `carina_firebase`,
+/// Sentry, or none — and a `PurchaseStore` behind the billing seam, which is
+/// `carina_iap` for the two stores it covers and the app's own class
+/// anywhere else. Requiring the carina package named here would make the
+/// supported alternative an error. An adapter the app's code does import but
+/// has not declared is `checkAdapterPackages`'s business.
 const _subsystemDependencies = <String, List<String>>{
   'items': ['sqflite', 'path'],
   'images': ['image'],
@@ -42,11 +45,6 @@ const _subsystemDependencies = <String, List<String>>{
   'l10n': ['flutter_localizations', 'intl', 'flutter_localized_locales'],
   'debug': ['sensors_plus'],
   'acquisition': ['file_picker', 'path_provider', 'permission_handler'],
-  // An app that turns monetization on has decided to sell something, and
-  // carina ships one store adapter. The `in_app_purchase` plugin itself is
-  // no longer the answer: it arrives inside `carina_iap`, and an app that
-  // declares the plugin instead gets the billing SDK with no PurchaseStore.
-  'monetization': ['carina_iap'],
   'catalog': ['http', 'xml'],
   'opds': ['http', 'xml'],
 };
