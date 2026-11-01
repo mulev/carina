@@ -16,7 +16,16 @@ import 'page_dock_strip.dart';
 /// app wrote it to.
 ///
 /// Carina never produces one — decoding an item is the app's business.
-typedef PageThumbnail = ({int unitIndex, String path});
+final class PageThumbnail {
+  /// Names the unit this thumbnail belongs to and the file holding it.
+  const PageThumbnail({required this.unitIndex, required this.path});
+
+  /// Index of the unit this thumbnail shows.
+  final int unitIndex;
+
+  /// Path of the image file the app wrote.
+  final String path;
+}
 
 /// Gap between the dock surface and the bottom edge of the safe area.
 const double _dockBottomInset = 4;

@@ -122,7 +122,7 @@ void main() {
     expect(PageDockStrip.stride, greaterThan(PageDockStrip.thumbWidth));
 
     // page_dock/page_dock.dart
-    const thumbnail = (unitIndex: 2, path: '/tmp/2.jpg');
+    const thumbnail = PageThumbnail(unitIndex: 2, path: '/tmp/2.jpg');
     expect(
       PageDock(
         unitCount: 3,

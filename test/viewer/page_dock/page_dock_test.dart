@@ -122,7 +122,7 @@ void main() {
       expect(find.byType(Image), findsNothing);
 
       await tester.runAsync(() async {
-        controller.add((unitIndex: 3, path: path3));
+        controller.add(PageThumbnail(unitIndex: 3, path: path3));
         await tester.pump();
         await tester.pump();
       });
@@ -243,8 +243,30 @@ void main() {
       await tester.pump(const Duration(milliseconds: 400));
 
       await pumpCarinaApp(tester);
-      controller.add((unitIndex: 0, path: '/tmp/missing.jpg'));
+      controller.add(
+        const PageThumbnail(unitIndex: 0, path: '/tmp/missing.jpg'),
+      );
       await tester.pump();
+    });
+  });
+
+  group('PageThumbnail', () {
+    // Built through a function so the two instances are not const, and so Dart
+    // does not canonicalise them into one object — const instances with equal
+    // fields ARE identical, which would hide the identity semantics this pins.
+    PageThumbnail thumbnailFor(int index) =>
+        PageThumbnail(unitIndex: index, path: '/tmp/$index.jpg');
+
+    test('carries the unit index and the path the app wrote', () {
+      const thumbnail = PageThumbnail(unitIndex: 2, path: '/tmp/2.jpg');
+
+      expect(thumbnail, isA<PageThumbnail>());
+      expect(thumbnail.unitIndex, 2);
+      expect(thumbnail.path, '/tmp/2.jpg');
+    });
+
+    test('compares by identity — the dock never holds two to compare', () {
+      expect(thumbnailFor(2) == thumbnailFor(2), isFalse);
     });
   });
 
