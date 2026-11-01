@@ -86,6 +86,17 @@ A plugin that binds a vendor or a business model ships as a separate package: ca
 
 /// The packages carina declares under `dependencies:`, minus the two that
 /// come from the Flutter SDK rather than from pub.
+///
+/// Direct dependencies only, while the registrant is built from the whole
+/// resolved graph — a boundary, not an oversight. The graph holds 27 packages
+/// with a `flutter: plugin:` block and the other 21 are federated
+/// implementations of the six listed above (`path_provider_android` and the
+/// `url_launcher_*`, `shared_preferences_*` and `permission_handler_*`
+/// families, plus the `jni` pair `path_provider_android` brings), which is
+/// also why the exactly-six assertion needs this scope. The case this misses
+/// is a pure-Dart direct dependency that itself depends on a vendor plugin;
+/// widening the scan to catch it needs a second allowlist for the federated
+/// implementations, and there is nothing to catch yet.
 Set<String> _directDependencies() {
   final names = <String>{};
   var inside = false;
