@@ -7,11 +7,25 @@ import '../design_system/theme/typography.dart';
 
 /// One button in a [CarinaDebugButtonRow]: its label, its tap handler, and
 /// whether it is drawn filled.
-typedef CarinaDebugButtonSpec = ({
-  String label,
-  VoidCallback onPressed,
-  bool primary,
-});
+final class CarinaDebugButtonSpec {
+  /// Creates a button labelled [label] that calls [onPressed] when tapped.
+  ///
+  /// Outlined unless [primary] is set.
+  const CarinaDebugButtonSpec({
+    required this.label,
+    required this.onPressed,
+    this.primary = false,
+  });
+
+  /// What the button says.
+  final String label;
+
+  /// Invoked on tap.
+  final VoidCallback onPressed;
+
+  /// Whether the button is drawn filled rather than outlined.
+  final bool primary;
+}
 
 /// A row of equal-width debug buttons.
 class CarinaDebugButtonRow extends StatelessWidget {

@@ -1,8 +1,20 @@
 /// A single accelerometer reading, in m/s².
 ///
-/// Deliberately a record and not a plugin type: carina depends on no sensor
-/// package, so an app adapts whatever its own sensor plugin emits.
-typedef CarinaAcceleration = ({double x, double y, double z});
+/// Deliberately not a plugin type: carina depends on no sensor package, so an
+/// app adapts whatever its own sensor plugin emits.
+final class CarinaAcceleration {
+  /// Creates a reading from its three axes, in m/s².
+  const CarinaAcceleration({required this.x, required this.y, required this.z});
+
+  /// Acceleration along the device's x axis.
+  final double x;
+
+  /// Acceleration along the device's y axis.
+  final double y;
+
+  /// Acceleration along the device's z axis.
+  final double z;
+}
 
 /// The magnitude at or above which a reading counts as a shake.
 const double kCarinaShakeThreshold = 15;
@@ -17,7 +29,9 @@ const double kCarinaShakeThreshold = 15;
 ///
 /// ```dart
 /// carinaShakeTrigger(
-///   accelerometerEventStream().map((e) => (x: e.x, y: e.y, z: e.z)),
+///   accelerometerEventStream().map(
+///     (e) => CarinaAcceleration(x: e.x, y: e.y, z: e.z),
+///   ),
 /// )
 /// ```
 Stream<void> carinaShakeTrigger(

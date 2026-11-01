@@ -4,6 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/carina_test_app.dart';
 
+void _noop() {}
+
 void main() {
   testWidgets('CarinaDebugButtonRow renders one button per spec, in order', (
     tester,
@@ -11,9 +13,9 @@ void main() {
     await pumpCarinaApp(
       tester,
       child: CarinaDebugButtonRow([
-        (label: 'First', onPressed: () {}, primary: true),
-        (label: 'Second', onPressed: () {}, primary: false),
-        (label: 'Third', onPressed: () {}, primary: false),
+        CarinaDebugButtonSpec(label: 'First', onPressed: () {}, primary: true),
+        CarinaDebugButtonSpec(label: 'Second', onPressed: () {}),
+        CarinaDebugButtonSpec(label: 'Third', onPressed: () {}),
       ]),
     );
 
@@ -30,8 +32,8 @@ void main() {
     await pumpCarinaApp(
       tester,
       child: CarinaDebugButtonRow([
-        (label: 'Filled', onPressed: () {}, primary: true),
-        (label: 'Outlined', onPressed: () {}, primary: false),
+        CarinaDebugButtonSpec(label: 'Filled', onPressed: () {}, primary: true),
+        CarinaDebugButtonSpec(label: 'Outlined', onPressed: () {}),
       ]),
     );
 
@@ -50,8 +52,15 @@ void main() {
     await pumpCarinaApp(
       tester,
       child: CarinaDebugButtonRow([
-        (label: 'First', onPressed: () => tapped = 'first', primary: true),
-        (label: 'Second', onPressed: () => tapped = 'second', primary: false),
+        CarinaDebugButtonSpec(
+          label: 'First',
+          onPressed: () => tapped = 'first',
+          primary: true,
+        ),
+        CarinaDebugButtonSpec(
+          label: 'Second',
+          onPressed: () => tapped = 'second',
+        ),
       ]),
     );
 
@@ -59,6 +68,22 @@ void main() {
     await tester.pump();
 
     expect(tapped, 'second');
+  });
+
+  testWidgets('a spec that omits primary renders the secondary variant', (
+    tester,
+  ) async {
+    await pumpCarinaApp(
+      tester,
+      child: const CarinaDebugButtonRow([
+        CarinaDebugButtonSpec(label: 'Reset', onPressed: _noop),
+      ]),
+    );
+
+    expect(
+      tester.widget<CarinaButton>(find.byType(CarinaButton)).variant,
+      CarinaButtonVariant.secondary,
+    );
   });
 
   testWidgets('CarinaDebugSectionHeader uppercases its title', (tester) async {
