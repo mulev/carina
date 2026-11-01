@@ -42,20 +42,20 @@ class GutenbergEntryDialect implements OpdsEntryDialect {
   static final RegExp _summaryLabel = RegExp(r'^\s*Summary:\s*');
 
   @override
-  ({String title, String? languageCode}) readTitle(String rawTitle) {
+  OpdsTitleReading readTitle(String rawTitle) {
     final match = _trailingLanguageSuffix.firstMatch(rawTitle);
-    if (match == null) return (title: rawTitle, languageCode: null);
+    if (match == null) return OpdsTitleReading(title: rawTitle);
 
     final code = OpdsLanguageNames.codeFor(match.group(1)!);
-    if (code == null) return (title: rawTitle, languageCode: null);
+    if (code == null) return OpdsTitleReading(title: rawTitle);
 
     final stripped = rawTitle.substring(0, match.start).trimRight();
-    if (stripped.isEmpty) return (title: rawTitle, languageCode: null);
-    return (title: stripped, languageCode: code);
+    if (stripped.isEmpty) return OpdsTitleReading(title: rawTitle);
+    return OpdsTitleReading(title: stripped, languageCode: code);
   }
 
   @override
-  ({String? author, bool contentIsAuthor}) readAuthor({
+  OpdsAuthorReading readAuthor({
     required String? authorName,
     required String? content,
   }) {
@@ -65,7 +65,10 @@ class GutenbergEntryDialect implements OpdsEntryDialect {
         : (counted ? null : _shortSingleLine(content));
     // `counted` keeps a rejected count out of the summary too: the parser
     // publishes <content> as the summary exactly when this flag is false.
-    return (author: author, contentIsAuthor: counted || author == content);
+    return OpdsAuthorReading(
+      author: author,
+      contentIsAuthor: counted || author == content,
+    );
   }
 
   /// [content] when it is short enough and unbroken enough to be a name, and
@@ -76,13 +79,13 @@ class GutenbergEntryDialect implements OpdsEntryDialect {
       : null;
 
   @override
-  ({String? lead, String? details}) splitDescription(String markup) {
+  OpdsDescriptionReading splitDescription(String markup) {
     final XmlDocument document;
     try {
       // The markup is a fragment, and a fragment needs one root to parse.
       document = XmlDocument.parse('<description>$markup</description>');
     } on XmlException {
-      return (lead: markup, details: null);
+      return OpdsDescriptionReading(lead: markup);
     }
 
     // ponytail: paragraphs only. Across every recorded body that carries a
@@ -100,8 +103,8 @@ class GutenbergEntryDialect implements OpdsEntryDialect {
     // on the page, which is the thing this split exists to stop.
     if (index < 0) {
       return paragraphs.isEmpty
-          ? (lead: markup, details: null)
-          : (lead: null, details: markup);
+          ? OpdsDescriptionReading(lead: markup)
+          : OpdsDescriptionReading(details: markup);
     }
 
     final summary = paragraphs[index];
@@ -117,7 +120,7 @@ class GutenbergEntryDialect implements OpdsEntryDialect {
         if (i != index) paragraphs[i].toXmlString(),
     ].join();
 
-    return (
+    return OpdsDescriptionReading(
       lead: summary.toXmlString(),
       details: details.isEmpty ? null : details,
     );

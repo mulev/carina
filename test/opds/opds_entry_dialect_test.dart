@@ -4,12 +4,36 @@ import 'package:carina/opds.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// The readings that belong to one catalog, exercised directly rather than
-/// through a whole feed. Titles and authors are plain strings in, records out.
-/// The description split takes markup, so those cases read the catalog's own
-/// recorded blocks — through the *standard* dialect, which leaves them whole.
+/// through a whole feed. Titles and authors are plain strings in, readings
+/// out. The description split takes markup, so those cases read the catalog's
+/// own recorded blocks — through the *standard* dialect, which leaves them
+/// whole.
 void main() {
   const gutenberg = GutenbergEntryDialect();
   const standard = StandardEntryDialect();
+
+  group('the readings', () {
+    test('an author reading names no content flag and is not one', () {
+      const read = OpdsAuthorReading(author: 'Austen');
+
+      expect(read.author, 'Austen');
+      expect(read.contentIsAuthor, isFalse);
+    });
+
+    test('a title reading names no language and discloses none', () {
+      const read = OpdsTitleReading(title: 'Persuasion');
+
+      expect(read.title, 'Persuasion');
+      expect(read.languageCode, isNull);
+    });
+
+    test('a description reading names nothing and holds nothing', () {
+      const read = OpdsDescriptionReading();
+
+      expect(read.lead, isNull);
+      expect(read.details, isNull);
+    });
+  });
 
   group('GutenbergEntryDialect.readTitle', () {
     test('a trailing known language name is the language, and it leaves the '

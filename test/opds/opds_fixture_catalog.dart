@@ -153,16 +153,16 @@ class UnreadableDialect implements OpdsEntryDialect {
   const UnreadableDialect();
 
   @override
-  ({String title, String? languageCode}) readTitle(String rawTitle) =>
+  OpdsTitleReading readTitle(String rawTitle) =>
       throw const FormatException('unreadable');
 
   @override
-  ({String? author, bool contentIsAuthor}) readAuthor({
+  OpdsAuthorReading readAuthor({
     required String? authorName,
     required String? content,
   }) => throw const FormatException('unreadable');
 
   @override
-  ({String? lead, String? details}) splitDescription(String markup) =>
+  OpdsDescriptionReading splitDescription(String markup) =>
       throw const FormatException('unreadable');
 }

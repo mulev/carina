@@ -66,7 +66,7 @@ class OpdsFeedParser {
     // Which part of a description is the entry's own summary is a question
     // only the catalog that wrote it can answer.
     final description = markup == null
-        ? (lead: null, details: null)
+        ? const OpdsDescriptionReading()
         : _dialect.splitDescription(markup);
 
     return CatalogEntry(
