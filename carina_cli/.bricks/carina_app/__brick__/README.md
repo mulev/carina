@@ -54,3 +54,10 @@ carina doctor     # reports anything still out of sync
 A generated app ships none, so `carina.yaml`'s `icons:` and `splash:` blocks
 are empty. Fill them in once you have the files — the keys are listed in
 carina's `docs/04-development/new.md`.
+
+## Crash reporting, and selling something
+
+Carina links no vendor plugin, so neither comes with it. Add `carina_firebase`
+to report crashes, performance, analytics or remote config to Firebase; add
+`carina_iap` to sell through the app stores. `carina doctor` reports either
+one this app's code imports without declaring.

@@ -5,12 +5,13 @@ import 'package:crypto/crypto.dart';
 import 'package:yaml/yaml.dart';
 
 import '../schema/carina_yaml.dart';
+import 'app_files.dart';
 import 'doctor_finding.dart';
 import 'target_app.dart';
 
 /// Reports subsystems, delegates and generated files the app has not wired.
 List<DoctorFinding> checkWiring(CarinaYaml yaml, TargetApp app) {
-  final pubspec = _pubspec(app);
+  final pubspec = pubspecOf(app);
   return [
     ..._generatedConfigFindings(app),
     if (pubspec != null) ..._dependencyFindings(yaml, pubspec),
@@ -23,6 +24,12 @@ List<DoctorFinding> checkWiring(CarinaYaml yaml, TargetApp app) {
 /// What each facet needs in the consuming app's `dependencies:`. Every entry
 /// is a package both donor apps already declare; a facet that needs nothing
 /// beyond `carina` itself carries no row.
+///
+/// `observability` carries no row for that reason: its four interfaces have
+/// working no-op defaults, and which reporter sits behind them — Crashlytics
+/// through `carina_firebase`, Sentry, or none — is the app's call, not
+/// carina's. An adapter the app's code does import but has not declared is
+/// `checkAdapterPackages`'s business.
 const _subsystemDependencies = <String, List<String>>{
   'items': ['sqflite', 'path'],
   'images': ['image'],
@@ -32,15 +39,14 @@ const _subsystemDependencies = <String, List<String>>{
     'internet_connection_checker_plus',
     'url_launcher',
   ],
-  'observability': [
-    'firebase_core',
-    'firebase_crashlytics',
-    'firebase_performance',
-  ],
   'l10n': ['flutter_localizations', 'intl', 'flutter_localized_locales'],
   'debug': ['sensors_plus'],
   'acquisition': ['file_picker', 'path_provider', 'permission_handler'],
-  'monetization': ['in_app_purchase'],
+  // An app that turns monetization on has decided to sell something, and
+  // carina ships one store adapter. The `in_app_purchase` plugin itself is
+  // no longer the answer: it arrives inside `carina_iap`, and an app that
+  // declares the plugin instead gets the billing SDK with no PurchaseStore.
+  'monetization': ['carina_iap'],
   'catalog': ['http', 'xml'],
   'opds': ['http', 'xml'],
 };
@@ -93,10 +99,7 @@ List<DoctorFinding> _generatedConfigFindings(TargetApp app) {
 }
 
 List<DoctorFinding> _dependencyFindings(CarinaYaml yaml, YamlMap pubspec) {
-  final dependencies = pubspec['dependencies'];
-  final declared = dependencies is YamlMap
-      ? dependencies.keys.map((key) => key.toString()).toSet()
-      : const <String>{};
+  final declared = declaredDependencies(pubspec);
   return [
     for (final subsystem in yaml.subsystems)
       for (final package in _subsystemDependencies[subsystem] ?? const [])
@@ -114,7 +117,7 @@ List<DoctorFinding> _localizationFindings(TargetApp app, YamlMap pubspec) {
   final flutter = pubspec['flutter'];
   final generates = flutter is YamlMap && flutter['generate'] == true;
   return [
-    if (!_delegates.any((symbol) => _libContains(app, symbol)))
+    if (!_delegates.any((symbol) => libMentions(app, symbol)))
       DoctorFinding.error(
         'No widget hands Localizations carina\'s delegates',
         detail: 'nothing under lib/ names ${_delegates.join(' or ')}',
@@ -173,21 +176,4 @@ bool _sameValue(Object? found, Object? declared) {
         declared.indexed.every((e) => _sameValue(found[e.$1], e.$2));
   }
   return found == declared;
-}
-
-bool _libContains(TargetApp app, String symbol) {
-  final lib = Directory(app.libDir);
-  if (!lib.existsSync()) return false;
-  return lib
-      .listSync(recursive: true)
-      .whereType<File>()
-      .where((file) => file.path.endsWith('.dart'))
-      .any((file) => file.readAsStringSync().contains(symbol));
-}
-
-YamlMap? _pubspec(TargetApp app) {
-  final file = File(app.pubspec);
-  if (!file.existsSync()) return null;
-  final document = loadYaml(file.readAsStringSync());
-  return document is YamlMap ? document : null;
 }

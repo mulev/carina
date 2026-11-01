@@ -61,12 +61,12 @@ void main() {
 
     test('reports a missing monetization dependency', () async {
       final app = await _generatedSampleApp();
-      editFile(app.pubspec, '  in_app_purchase: ^3.3.0\n', '');
+      editFile(app.pubspec, '  carina_iap: ^0.1.0\n', '');
 
       final findings = checkWiring(_yamlOf(app), app);
 
       expect(findings, hasLength(1));
-      expect(findings.single.fix, 'flutter pub add in_app_purchase');
+      expect(findings.single.fix, 'flutter pub add carina_iap');
     });
 
     test('reports a localization delegate the app never wires', () async {
