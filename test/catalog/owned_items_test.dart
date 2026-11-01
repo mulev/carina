@@ -21,8 +21,17 @@ void main() {
     links: [catalogNavigationLink(href: '/$id')],
   );
 
-  OwnedItemMatch match(String id) =>
-      (item: FakeOwnedItem(id: id, title: id, kind: epubKind), score: 0.93);
+  OwnedItemMatch match(String id) => OwnedItemMatch(
+    item: FakeOwnedItem(id: id, title: id, kind: epubKind),
+    score: 0.93,
+  );
+
+  test('a match is a class, named per field, with no value equality', () {
+    expect(match('a'), isA<OwnedItemMatch>());
+    // Decided, not forgotten: nothing in carina or either app compares two
+    // matches, so this type carries no `==`. See the slice's equality grep.
+    expect(match('a'), isNot(match('a')));
+  });
 
   test('a matched row answers with the copy and its score', () async {
     final lookup = FakeOwnedItemLookup()..matches['a'] = match('a');

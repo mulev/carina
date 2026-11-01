@@ -3,8 +3,22 @@ import 'package:flutter/foundation.dart';
 import '../items/carina_item.dart';
 import 'catalog_entry.dart';
 
-/// The collection's copy of one row, and how sure the match is.
-typedef OwnedItemMatch = ({CarinaItem item, double score});
+/// The collection's copy of one row, with how sure the match is.
+///
+/// The app builds these: how a remote row is matched against a collection —
+/// by identifier, by title and author, by hash — is the app's question, so
+/// only the app can say which copy answered and how well.
+final class OwnedItemMatch {
+  /// Both answers are the app's, and neither has a sensible default, so both
+  /// stay required.
+  const OwnedItemMatch({required this.item, required this.score});
+
+  /// The collection's own copy of the row.
+  final CarinaItem item;
+
+  /// How sure the app is that [item] is the row, on the app's own scale.
+  final double score;
+}
 
 /// Answers which of [entries] the collection already holds, one answer per row
 /// in the same order, null where it holds none.

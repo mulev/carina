@@ -94,7 +94,10 @@ CatalogBrowseControllers controllersFor({
 
 /// The collection's own answer for [entry], as a match a lookup returns.
 OwnedItemMatch ownedMatch(String id, {String title = 'An item'}) =>
-    (item: FakeOwnedItem(id: id, title: title, kind: epubKind), score: 1);
+    OwnedItemMatch(
+      item: FakeOwnedItem(id: id, title: title, kind: epubKind),
+      score: 1,
+    );
 
 /// Everything a browsing session needs, with the app's words stubbed.
 CatalogBrowseSpec browseSpec({
