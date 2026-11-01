@@ -85,11 +85,32 @@ again here rather than continuing from it.
   schemes as leftovers. A `<flavor>.xcscheme` whose `Debug-<flavor>` build
   configuration the Xcode project still declares is the app being correct;
   a scheme named for an app this one is not is still reported.
-- **Breaking.** `OwnedItemMatch` is a final class with a `const` constructor
-  and named parameters, where it was an anonymous record. An
-  `OwnedItemLookup` now answers with `OwnedItemMatch(item: …, score: …)`
-  instead of a `(item: …, score: …)` literal, so carina can add a field to
-  the match without breaking every app's lookup at compile time.
+- **Breaking.** Twelve seams an app implements or constructs no longer use
+  anonymous records. `ObservabilityServices`, `KindProcessors`, the
+  `AdmissionCheck` return (now `AdmissionVerdict`), `OwnedItemMatch`,
+  `CatalogAcquisitionStatus`, `CatalogItemPageSpec`, the three
+  `OpdsEntryDialect` readings (`OpdsTitleReading`, `OpdsAuthorReading` and
+  `OpdsDescriptionReading`), `PageThumbnail`, `CarinaAcceleration` and
+  `CarinaDebugButtonSpec` are each a `final class` with a `const` constructor
+  and named parameters. A record is its field list, so each of these was a
+  type carina could never widen and a consumer had to spell out in full; a
+  class lets carina add an optional field without a consumer edit and lets a
+  consumer name only the fields it cares about. `ObservabilityServices` is
+  the case that shows the gain: its four fields were always documented as
+  optional and are now optional parameters, so an app reporting crashes only
+  writes `ObservabilityServices(crashReporter: …)` instead of passing `null`
+  three times. Every typedef is deleted rather than aliased, so a consumer
+  updates its construction sites once and the compiler names all of them.
+- Added the rule that keeps the thirteenth from appearing, as a test rather
+  than a convention. `test/package/published_records_test.dart` fails on a
+  record typedef anywhere under `lib/`, and on a record returned by a member
+  of an abstract class there — the shape the three `OpdsEntryDialect`
+  readings had. A record carina builds and an app only reads is listed with
+  the reason it is carina's to widen; seven are: `DuplicateMatch`,
+  `ProcessingJob`, `ProcessedFile`, `CarinaBootResult`,
+  `CatalogSourceCandidate`, `CatalogItemView` and `OpdsFeedParseRequest`.
+  Reading a field by name does not care how many other fields exist, which is
+  why those stay records and the twelve above could not.
 
 ## 0.0.1
 

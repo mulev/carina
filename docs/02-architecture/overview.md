@@ -209,6 +209,11 @@ the implementation.
 | `LogSink` | `utils` | where warnings and errors go beyond the console | `CrashReporterLogSink` |
 | `GuidancePresenter` | `guidance` | how a lesson is drawn | inline note, spotlight |
 
+Every type crossing a row of this table is a `final class`, never a record. An
+app writes these implementations, and a record is its field list, so a record
+on one of these seams could never gain a field without breaking every app that
+implements it. Rule 6 below names the test that enforces it.
+
 ## Startup
 
 `runCarina(config)` does six things, in this order.
@@ -492,8 +497,14 @@ each package's own graph and its licences.
    parameter or an interface. Both migrated apps found roughly a dozen of
    these; every one became a constructor argument rather than a copy of the
    widget.
-6. **Published API is forever.** A record type on a seam cannot gain a field;
-   a `final class` with named optional parameters can. Prefer the class.
+6. **A published seam takes a class, never a record.** A seam an app
+   implements or constructs takes a `final class` with a `const` constructor
+   and named parameters, so carina can add an optional field without a
+   consumer edit and a consumer can leave out the fields it does not care
+   about. A record carina builds and an app only reads goes on the list in
+   `test/package/published_records_test.dart` with the reason it is carina's
+   to widen. Any other record typedef in `lib/`, and any record returned by a
+   member of an abstract class there, fails that suite.
 
 ## Related pages
 

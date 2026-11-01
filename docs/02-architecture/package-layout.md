@@ -88,7 +88,9 @@ Three notes a later phase needs:
 `test/package/` is the first exception, and deliberately so. It holds rules
 about the package as a whole rather than about one facet —
 `no_flureadium_import_test.dart` scans every file under `lib/` and the pubspec,
-so it belongs to no facet and would be arbitrary beside any of them.
+and `published_records_test.dart` scans every file under `lib/` for a record
+on a seam an app implements or constructs, so neither belongs to a facet and
+both would be arbitrary beside any of them.
 
 `test/helpers/` is the second. It holds the shared test harness — one helper
 per file, each proved either by its own test beside it or by the suites that
