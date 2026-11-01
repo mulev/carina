@@ -240,11 +240,15 @@ class OpdsCatalogSource implements CatalogSource {
     ];
     for (final candidate in ordered) {
       try {
-        final feed = await compute(parseOpdsFeed, (
-          body: body,
-          url: url,
-          dialect: _dialects[candidate]!,
-        ), debugLabel: 'parseOpdsFeed');
+        final feed = await compute(
+          parseOpdsFeed,
+          OpdsFeedParseRequest(
+            body: body,
+            url: url,
+            dialect: _dialects[candidate]!,
+          ),
+          debugLabel: 'parseOpdsFeed',
+        );
         return (feed, candidate);
       } on Object catch (error) {
         CarinaLogger.debug(

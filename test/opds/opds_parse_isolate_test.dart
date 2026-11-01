@@ -47,11 +47,13 @@ void main() {
 
       expect(
         feedShape(
-          parseOpdsFeed((
-            body: body,
-            url: url,
-            dialect: const StandardEntryDialect(),
-          )),
+          parseOpdsFeed(
+            OpdsFeedParseRequest(
+              body: body,
+              url: url,
+              dialect: const StandardEntryDialect(),
+            ),
+          ),
         ),
         feedShape(
           OpdsFeedParser(
@@ -78,18 +80,22 @@ void main() {
 </feed>''';
 
       final asGutenberg = feedShape(
-        parseOpdsFeed((
-          body: body,
-          url: url,
-          dialect: const GutenbergEntryDialect(),
-        )),
+        parseOpdsFeed(
+          OpdsFeedParseRequest(
+            body: body,
+            url: url,
+            dialect: const GutenbergEntryDialect(),
+          ),
+        ),
       );
       final asStandard = feedShape(
-        parseOpdsFeed((
-          body: body,
-          url: url,
-          dialect: const StandardEntryDialect(),
-        )),
+        parseOpdsFeed(
+          OpdsFeedParseRequest(
+            body: body,
+            url: url,
+            dialect: const StandardEntryDialect(),
+          ),
+        ),
       );
 
       expect(
@@ -114,11 +120,13 @@ void main() {
 
     test('throws on a malformed body', () {
       expect(
-        () => parseOpdsFeed((
-          body: fixture('invalid_feeds.xml'),
-          url: 'http://example.com/invalid',
-          dialect: const StandardEntryDialect(),
-        )),
+        () => parseOpdsFeed(
+          OpdsFeedParseRequest(
+            body: fixture('invalid_feeds.xml'),
+            url: 'http://example.com/invalid',
+            dialect: const StandardEntryDialect(),
+          ),
+        ),
         throwsA(anything),
       );
     });
@@ -129,11 +137,14 @@ void main() {
       const url = 'https://www.gutenberg.org/ebooks/search.opds/';
       final body = fixture('gutenberg_feed.xml');
 
-      final crossed = await compute(parseOpdsFeed, (
-        body: body,
-        url: url,
-        dialect: const GutenbergEntryDialect(),
-      ));
+      final crossed = await compute(
+        parseOpdsFeed,
+        OpdsFeedParseRequest(
+          body: body,
+          url: url,
+          dialect: const GutenbergEntryDialect(),
+        ),
+      );
 
       expect(
         feedShape(crossed),
@@ -156,11 +167,14 @@ void main() {
       const url = 'https://www.gutenberg.org/ebooks/22946.opds';
       final body = fixture('gutenberg_22946_sound.opds');
 
-      final crossed = await compute(parseOpdsFeed, (
-        body: body,
-        url: url,
-        dialect: const GutenbergEntryDialect(),
-      ));
+      final crossed = await compute(
+        parseOpdsFeed,
+        OpdsFeedParseRequest(
+          body: body,
+          url: url,
+          dialect: const GutenbergEntryDialect(),
+        ),
+      );
       final entry = crossed.entries.first;
 
       expect(entry.acquisitionLinks, isEmpty);
@@ -174,11 +188,14 @@ void main() {
 
     test('a malformed body completes with an error, not a feed', () async {
       await expectLater(
-        compute(parseOpdsFeed, (
-          body: fixture('invalid_feeds.xml'),
-          url: 'http://example.com/invalid',
-          dialect: const StandardEntryDialect(),
-        )),
+        compute(
+          parseOpdsFeed,
+          OpdsFeedParseRequest(
+            body: fixture('invalid_feeds.xml'),
+            url: 'http://example.com/invalid',
+            dialect: const StandardEntryDialect(),
+          ),
+        ),
         throwsA(anything),
       );
     });

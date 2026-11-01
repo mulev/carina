@@ -8,11 +8,25 @@ import 'opds_feed_parser.dart';
 /// `Isolate.run(() => callback(message))`, so a callback written at the call
 /// site would capture its enclosing `this` — for `OpdsCatalogSource` that
 /// reaches `HttpService`'s socket-backed client, which cannot be sent.
-typedef OpdsFeedParseRequest = ({
-  String body,
-  String url,
-  OpdsEntryDialect dialect,
-});
+final class OpdsFeedParseRequest {
+  /// Names the [body] to parse, the [url] it came from and the [dialect]
+  /// that reads this catalogue's quirks.
+  const OpdsFeedParseRequest({
+    required this.body,
+    required this.url,
+    required this.dialect,
+  });
+
+  /// The feed document, exactly as the response carried it.
+  final String body;
+
+  /// The address the document came from, which its relative links resolve
+  /// against.
+  final String url;
+
+  /// How this catalogue's quirks are read.
+  final OpdsEntryDialect dialect;
+}
 
 /// Parses `request.body` as `request.dialect` says this catalog is written.
 ///
