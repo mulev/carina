@@ -24,6 +24,29 @@ again here rather than continuing from it.
   the locale set stay in the app. Apps take `carina_shots` as a
   `dev_dependency`, so nothing of it reaches a release build;
   `docs/04-development/store-assets.md` documents it.
+- Moved the vendor plugins out of the core package. The Firebase-backed
+  observability adapters are now `carina_firebase` and the
+  `in_app_purchase`-backed `PurchaseStore` is now `carina_iap`, each a
+  package an app adds by name; `package:carina/observability_firebase.dart`
+  is gone and `InAppPurchaseStore` moved with it. `PurchaseStore` speaks
+  carina's own types — `CarinaProduct`, `CarinaPurchase`, `CarinaProductQuery`
+  and `CarinaStoreError` — so no `in_app_purchase` type crosses a seam carina
+  publishes. An app that reports to Firebase or sells something adds one line
+  to its pubspec and changes one import; an app that does neither links
+  neither SDK. Measured on the reference app: 1.23 MiB of Firebase and Play
+  Services classes and five Android permissions left its release APK.
+- Added the rule those packages exist to keep, as a test rather than a
+  convention. A plugin that binds a vendor or a business model ships as a
+  separate package; a plugin that binds the platform stays in core and is
+  listed in `test/pubspec_plugin_policy_test.dart` with the reason it is not
+  a vendor choice. Six are listed: `path_provider`, `shared_preferences`,
+  `url_launcher`, `connectivity_plus`, `device_info_plus` and
+  `permission_handler`. Any other plugin in the pubspec fails the suite.
+- `carina doctor` now reports an adapter package the app's code imports but
+  has not declared, and no longer tells an app using `monetization` to add
+  `in_app_purchase` — it asks for `carina_iap`. The `observability` subsystem
+  asks for nothing: its interfaces have working no-op defaults, and the
+  reporter behind them is the app's choice.
 - Added the design system's guidance anchors, so a spotlight can point at a
   control carina builds for itself: `CarinaFab.mainFabKey`,
   `CarinaFabAction.actionKey` and `CarinaAppBar.searchButtonKey` key the

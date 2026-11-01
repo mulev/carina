@@ -162,6 +162,20 @@ conclude the support is missing. It is not:
 | Debug actions and triggers | `CarinaConfig.debugActions` / `debugTriggers` | the shell, at boot |
 | Slots, locales, services, migrations, lifecycle | `CarinaConfig` | `runCarina` |
 
+### Two seams arrive as packages, not as imports
+
+Carina's core links no vendor plugin, so two of its implementations live
+outside it. An app that reports to Firebase adds `carina_firebase` to its
+pubspec and imports `package:carina_firebase/carina_firebase.dart`; an app
+that sells something adds `carina_iap` and imports
+`package:carina_iap/carina_iap.dart`. Everything else about those facets —
+the four observability contracts, the paywall, the entitlement, the purchase
+state machine — stays in `carina` and needs nothing extra.
+
+Declare them even if the app's graph already happens to carry them. A
+transitive dependency is not a contract, and the day the graph changes the
+import stops resolving; `carina doctor` reports exactly this case.
+
 ## The rename you are not expecting
 
 `CarinaItem.id` is a `String`. Fablum's `books.id` is an
@@ -296,6 +310,8 @@ scripts.**
 - [ ] Identity test asserting the native trees against `carina.yaml`, written
       before the first sync.
 - [ ] Stages sequenced; one pass per stage, never two.
+- [ ] `carina_firebase` and `carina_iap` declared by the apps that need them,
+      and `carina doctor` green on the result.
 - [ ] `Semantics` labels re-checked on every adopted widget.
 - [ ] Device run on at least two screen sizes.
 - [ ] Duplication allowance empty, and no shim, alias or re-export left behind.

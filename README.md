@@ -74,6 +74,13 @@ report to Firebase, and the `in_app_purchase`-backed store adapter is
 [`carina_iap`](carina_iap/README.md), added by name by the apps that sell
 something.
 
+Six plugins stay, because they bind the platform rather than a vendor:
+`path_provider`, `shared_preferences`, `url_launcher`, `connectivity_plus`,
+`device_info_plus` and `permission_handler`. There is no single right crash
+reporter, but there is one right way to find the cache directory. That line
+is a test — `test/pubspec_plugin_policy_test.dart` fails on any other plugin
+in the pubspec, and on a listed one that is no longer a dependency.
+
 `runCarina` boots the binding, the orientation lock, the error surface, the
 services you register and the startup trace, then mounts the shell behind a
 splash gate.

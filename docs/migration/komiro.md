@@ -42,6 +42,13 @@ imports to already point at carina, and step 5 needs the app to boot.
    kinds, the entitlement predicate, the import processors, the viewer chrome.
 6. **Identity last.** `carina.yaml`, `carina generate`, `carina sync`,
    `carina doctor`. Doing it earlier means re-running it after every rename.
+7. **The adapter packages, named in the pubspec.** Komiro reports to Firebase
+   and sells a lifetime unlock, so it declares `carina_firebase` and
+   `carina_iap` beside `carina`, and its bootstrap imports
+   `package:carina_firebase/carina_firebase.dart` and
+   `package:carina_iap/carina_iap.dart`. Neither arrives with `carina` — that
+   is exactly what keeps them out of an app that wants neither — and
+   `carina doctor` reports an adapter the code imports without declaring.
 
 ## What was deleted
 
@@ -50,7 +57,7 @@ imports to already point at carina, and step 5 needs the app to boot.
 | `design_system/theme/` | 6 | `CarinaTheme`, `CarinaColorScheme`, `CarinaShadowScheme`, `CarinaTypography`, `CarinaSpacing`, `CarinaRadii` |
 | `design_system/components/` | 21 | `package:carina/design_system.dart`; the two cards map to `CarinaItemTile` / `CarinaItemRow` from `collection.dart` |
 | `core/services/` | 6 | `package:carina/services.dart` — HTTP, connectivity, theme mode, theme preference, locale notifier, link launcher |
-| `core/services/observability/` | 9 | `observability.dart` (5 contracts) + `observability_firebase.dart` (4 adapters) |
+| `core/services/observability/` | 9 | `observability.dart` (5 contracts) + `package:carina_firebase/carina_firebase.dart` (4 adapters) |
 | `core/utils/` | 4 of 5 | `CarinaLogger`, `CarinaBreakpoints`, `ImageColorCache`, `StringSimilarity` |
 | `core/bindings/` | 1 | `CarinaWidgetsBinding`, which is a superset |
 | `debug/` | 4 of 12 | `CarinaDebugOverlay`, `CarinaDebugActions.builtIn`, the three debug chrome widgets |

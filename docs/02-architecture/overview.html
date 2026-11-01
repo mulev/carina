@@ -172,7 +172,7 @@ Read it before changing carina, and before building an app on it.
 - [Two runtime flows](#two-runtime-flows)
 - [Three apps on the same framework](#three-apps-on-the-same-framework)
 - [The plugin problem](#the-plugin-problem)
-- [Target package layout](#target-package-layout)
+- [The package layout that shipped](#the-package-layout-that-shipped)
 - [Rules for changing carina](#rules-for-changing-carina)
 
 ## What carina is
@@ -216,10 +216,10 @@ Three things the diagram is saying:
    chassis only — eight files, all under `lib/src/bootstrap/`.
 2. **The app is above everything.** No file in `lib/src/` imports an app, and
    no file in `lib/src/` names an app's vocabulary. A test fails if one does.
-3. **Dashed arrows are adapters.** `opds` and `observability_firebase`
-   implement interfaces the core declares. They are the model for every
-   backend: if you want Sentry instead of Crashlytics, you write the four
-   methods and the core never notices.
+3. **Dashed arrows are adapters.** `carina_firebase` and `carina_iap`
+   implement interfaces the core declares, from their own packages. They are
+   the model for every backend: if you want Sentry instead of Crashlytics,
+   you write the four methods and the core never notices.
 
 ## What you write, and what you get
 
@@ -512,8 +512,9 @@ show the framework's range: a recipe app whose items are *not files*.
 
 ## The plugin problem
 
-Carina currently breaks its own opt-in rule, and this section exists so nobody
-has to rediscover why.
+Carina used to break its own opt-in rule. This section records what the
+problem was, what the rule is now, and what removing the two worst offenders
+actually bought, so nobody has to rediscover any of it.
 
 Dart tree-shaking removes unused **code**. It does not remove a **plugin**.
 Flutter generates `GeneratedPluginRegistrant` from the dependency graph, not
@@ -522,62 +523,109 @@ natively inside every app that depends on carina — whether or not a single
 Dart line references it. Its Android manifest entries merge in. Its
 permissions merge in. Its iOS pods link. Its privacy manifest is filed.
 
-Twelve plugins are in the core today:
+The rule that came out of it:
 
-| Plugin | Used by | Dart files using it |
+> A plugin that binds a **vendor** or a **business model** ships as a separate
+> package. A plugin that binds the **platform** stays in core.
+
+The distinction is whether a reasonable app could want a different answer.
+There is no single right crash reporter: Crashlytics, Sentry, Bugsnag and
+"none" are all defensible, and the choice depends on the app's budget, its
+privacy posture and what its team already runs. There is no single right
+billing path either, and an app that sells nothing should link no billing SDK
+at all. Against that, there is one right way to read the documents directory
+and one right way to open a URL, so carina picks `path_provider` and
+`url_launcher` and an app inherits that choice without thinking about it.
+
+Carina shipped eight plugins. Two bound a vendor and a business model, and
+they left:
+
+| Left as | Plugins | What a consumer paid for them |
 |---|---|---|
-| `firebase_core`, `firebase_crashlytics`, `firebase_performance`, `firebase_analytics`, `firebase_remote_config` | the Firebase observability adapters | 5 |
-| `in_app_purchase` | monetization | 3 |
-| `url_launcher` | help and catalog links | 7 |
-| `shared_preferences` | theme, sort, guidance, entitlement | 6 |
-| `path_provider` | image cache | 2 |
-| `connectivity_plus` | connectivity service | 1 |
-| `device_info_plus` | storage permission | 1 |
-| `permission_handler` | storage permission | 1 |
+| `carina_firebase` | `firebase_core`, `firebase_crashlytics`, `firebase_performance`, `firebase_analytics`, `firebase_remote_config` | Play Services AARs, CocoaPods, privacy manifests, and a `google-services.json` made mandatory at init |
+| `carina_iap` | `in_app_purchase` | the Play Billing library and StoreKit |
 
-The worst of these is `firebase_analytics`. It pulls in
-`play-services-ads-identifier`, which puts `AD_ID` and `ACCESS_ADSERVICES_AD_ID`
-into the merged Android manifest and `GoogleAdsOnDeviceConversion` into the iOS
-binary. A reading app that collects nothing then has to declare an advertising
-identifier to two app stores, or strip the permissions by hand — which is what
-both migrated apps do today, with manifest overrides and
-`firebase_analytics_collection_enabled` turned off. That is a workaround in
-every consumer for a decision carina made.
+Six bind the platform and stay, each with the reason it is not a vendor
+choice. The list is not prose: it is
+`platformPlugins` in `test/pubspec_plugin_policy_test.dart`, and the reasons
+below are its values.
 
-The rule, stated so it can be enforced:
+| Plugin | Why it stays | What it merges into a consumer |
+|---|---|---|
+| `path_provider` | one right way to find the OS cache and documents dirs | nothing |
+| `shared_preferences` | one right way to keep a handful of small settings | nothing |
+| `url_launcher` | one right way to hand a URL to the platform browser | one `WebViewActivity` component |
+| `connectivity_plus` | one right way to ask which interfaces are up | one `ACCESS_NETWORK_STATE` permission |
+| `device_info_plus` | the Android SDK level decides which permission to ask for | nothing |
+| `permission_handler` | one right way to raise the OS permission prompt | nothing |
 
-> Carina's core may depend on Flutter and on pure-Dart packages. It may not
-> depend on a plugin. Any capability that needs one is an interface in the
-> core and an implementation in a separate package the app chooses.
+The two removed were also the two with real cost. The other six merge one
+permission and one component between them.
 
-Pure-Dart dependencies are fine and stay: `intl`, `logger`, `image`, `crypto`,
-`http`, `path`, `xml`, `sqflite_common`, `flutter_localized_locales`. None of
-them register natively, and unused ones are tree-shaken away.
+**The rule is a test, not a convention.** `test/pubspec_plugin_policy_test.dart`
+resolves every direct dependency through `.dart_tool/package_config.json` and
+reads its pubspec: a `flutter: plugin:` block makes it a plugin, which catches
+a federated one such as `in_app_purchase` that ships no platform directory of
+its own and names implementation packages instead. A plugin that is not on the
+list fails the suite with the package, the platforms it registers on, and the
+rule above. The list is pinned both ways — every entry must still be a
+dependency — so it cannot rot into a graveyard of reasons for plugins nobody
+ships.
 
-## Target package layout
+**What it bought.** The reference app in `example/`, built twice as a release
+APK for `android-arm64`: once at the commit before the split, once after it.
 
-![Target package layout: a plugin-free core holding the interfaces, with five adapter packages below it and the two build-time tools beside them](carina-target-packages.svg)
+| | before | after | change |
+|---|---:|---:|---:|
+| APK | 24,061,566 B | 23,409,691 B | −651,875 B (−2.7%) |
+| `classes.dex`, uncompressed | 2,787,592 B | 1,496,748 B | −1,290,844 B (−46%) |
+| `lib/arm64-v8a/libapp.so` | 7,209,904 B | 7,275,440 B | +65,536 B |
+
+The dex column is the real number: that 1.23 MiB of Java and Kotlin is the
+Firebase and Play Services classes leaving the binary. The APK shrinks by
+less because dex compresses well. `libapp.so` grows by exactly 64 KiB, and
+that growth is the price of the seam: `PurchaseStore` now speaks carina's own
+types, so the adapter in `carina_iap` carries a mapping layer that the version
+calling `in_app_purchase` directly did not need.
+
+Five permissions left the merged Android manifest with Firebase:
+
+```
+android.permission.ACCESS_ADSERVICES_AD_ID
+android.permission.ACCESS_ADSERVICES_ATTRIBUTION
+android.permission.WAKE_LOCK
+com.google.android.gms.permission.AD_ID
+com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE
+```
+
+Both migrated apps used to strip those by hand, with manifest overrides and
+`firebase_analytics_collection_enabled` turned off — a workaround in every
+consumer for a decision carina had made. The example app keeps
+`com.android.vending.BILLING`, because it sells a lifetime unlock and adds
+`carina_iap` on purpose; an app that sells nothing now links no billing SDK at
+all.
+
+Pure-Dart dependencies were never the problem and stay: `intl`, `logger`,
+`image`, `crypto`, `http`, `path`, `xml`, `sqflite_common`,
+`flutter_localized_locales`. None of them register natively, and unused ones
+are tree-shaken away.
+
+## The package layout that shipped
+
+![The package layout that shipped: a core holding the interfaces and six platform plugins, with two adapter packages and two build-time tools beside it](carina-target-packages.svg)
 
 
-The three starred interfaces do not exist yet. Each is two methods:
-`KeyValueStore` has 6 call sites to move behind it, `LinkLauncher` 7, and
-`FileSystemPaths` 2.
+Four packages sit beside `carina` in this repo. Two are adapters an app adds
+when it wants what they bind: `carina_firebase` implements the four
+observability interfaces, `carina_iap` implements `PurchaseStore`. Two are
+build-time tools that never link into an app at all: `carina_cli` and
+`carina_shots`.
 
-**Migration order.** Each step ships on its own:
-
-1. `carina_firebase` — moves five plugins out, ends the manifest workaround in
-   both apps. Each app changes one dependency line and one import.
-2. `carina_iap` — moves the billing SDK out. The paywall, the entitlement and
-   the purchase state machine stay in the core.
-3. `KeyValueStore`, `FileSystemPaths` and `LinkLauncher`, with
-   `carina_platform` behind them. Fifteen call sites; the largest step.
-4. `carina_files` — permissions and device info out of
-   `acquisition/storage_permission.dart`.
-5. **A test that fails when a dependency ships an `android/` or `ios/`
-   directory.** This is the step that makes the rule stick. Without it, the
-   first convenient import undoes step 1.
-
-Tracked as `carina-nt8`.
+Everything else stayed in the core, including the paywall, the entitlement and
+the purchase state machine — `carina_iap` is the store call and the type
+mapping, nothing more. See
+[../04-development/dependencies.md](../04-development/dependencies.md) for
+each package's own graph and its licences.
 
 ## Rules for changing carina
 
@@ -590,7 +638,10 @@ Tracked as `carina-nt8`.
    chassis. The chassis may use the foundation. Nothing imports upward, and no
    surface imports another surface. `test/*/..._facet_boundary_test.dart`
    enforces this per facet.
-4. **No plugin in the core.** See [the plugin problem](#the-plugin-problem).
+4. **No vendor plugin in the core.** A plugin that binds a vendor or a
+   business model ships as a separate package; a plugin that binds the
+   platform goes on the list in `test/pubspec_plugin_policy_test.dart` with
+   its reason. See [the plugin problem](#the-plugin-problem).
 5. **A seam over a fork.** When an app needs different behaviour, add a
    parameter or an interface. Both migrated apps found roughly a dozen of
    these; every one became a constructor argument rather than a copy of the

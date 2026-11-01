@@ -64,6 +64,69 @@ they bring) was linked into every consumer's binary whether or not that app
 ever built a `Monetization`. An import boundary cannot reach that; a package
 boundary does, and `carina_iap` is it.
 
+## Which plugins carina may take
+
+A plugin is not an ordinary dependency. Flutter builds
+`GeneratedPluginRegistrant` from the dependency graph, not from the import
+graph, so a plugin in carina's pubspec registers natively in every app that
+depends on carina, and its manifest entries, permissions, pods and privacy
+manifest come with it. Tree-shaking never reaches any of that.
+
+The rule:
+
+> A plugin that binds a **vendor** or a **business model** ships as a separate
+> package. A plugin that binds the **platform** stays in core.
+
+Six plugins bind the platform and stay. Each row is an entry in
+`platformPlugins` in `test/pubspec_plugin_policy_test.dart`, with its reason,
+and the suite fails on any direct dependency that is a plugin and is not
+listed — it reads each dependency's own pubspec for a `flutter: plugin:`
+block, so a federated plugin that ships no platform directory is caught too.
+The list is pinned the other way as well: an entry that is no longer a
+dependency fails the same suite, so it cannot become a graveyard of reasons.
+
+| Plugin | Why it stays | What it merges into a consumer |
+|---|---|---|
+| `path_provider` | one right way to find the OS cache and documents dirs | nothing |
+| `shared_preferences` | one right way to keep a handful of small settings | nothing |
+| `url_launcher` | one right way to hand a URL to the platform browser | one `WebViewActivity` component |
+| `connectivity_plus` | one right way to ask which interfaces are up | one `ACCESS_NETWORK_STATE` permission |
+| `device_info_plus` | the Android SDK level decides which permission to ask for | nothing |
+| `permission_handler` | one right way to raise the OS permission prompt | nothing |
+
+Two left, and they were the two with real cost: the five `firebase_*` plugins
+into [`carina_firebase`](#firebase-adapters), `in_app_purchase` into
+[`carina_iap`](#store-adapter). Adding a plugin to the core means adding a row
+above with a reason that survives the question *could a reasonable app want a
+different answer?* — and if it could, the plugin belongs in a package of its
+own instead.
+
+### What the split measured
+
+The reference app in `example/` built as a release APK for `android-arm64`,
+once at the commit before the split and once after:
+
+| | before | after | change |
+|---|---:|---:|---:|
+| APK | 24,061,566 B | 23,409,691 B | −651,875 B (−2.7%) |
+| `classes.dex`, uncompressed | 2,787,592 B | 1,496,748 B | −1,290,844 B (−46%) |
+| `lib/arm64-v8a/libapp.so` | 7,209,904 B | 7,275,440 B | +65,536 B |
+
+The dex column is where Firebase lived: 1.23 MiB of Java and Kotlin, mostly
+Play Services, left the binary. The APK figure is smaller because dex
+compresses well. `libapp.so` grew by 64 KiB, which is the seam's price —
+`PurchaseStore` speaks carina's own types now, so `carina_iap` carries a
+mapping layer the old direct `in_app_purchase` calls did not need.
+
+Five permissions left the merged Android manifest with Firebase:
+`ACCESS_ADSERVICES_AD_ID`, `ACCESS_ADSERVICES_ATTRIBUTION`, `WAKE_LOCK`,
+`com.google.android.gms.permission.AD_ID` and
+`com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE`. What
+remains is `INTERNET`, `ACCESS_NETWORK_STATE`, `BIND_JOB_SERVICE`, `DUMP` and
+`com.android.vending.BILLING` — the last because the example app sells a
+lifetime unlock and adds `carina_iap` on purpose. An app that sells nothing
+has no billing permission and no billing SDK.
+
 ## Development
 
 | Package | Constraint | Resolved | Licence | Used by |

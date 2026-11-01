@@ -259,6 +259,7 @@ extension being correct, not drift.
 | `lib/carina.g.dart` exists | error — fix: `carina generate` |
 | its `// Digest:` line is the sha256 of the current `carina.yaml` | error — fix: `carina generate` |
 | each enabled subsystem's packages are in `dependencies:` | error — fix: `flutter pub add <package>` |
+| an adapter package `lib/` imports is in `dependencies:` | error — fix: `flutter pub add <package>` |
 | with `l10n` on, some file under `lib/` names `CarinaLocalizations.localizationsDelegates` or `CarinaLocalizations.delegate` | error — carina's own strings would render in English in all 51 locales, silently |
 | with `l10n` on, `pubspec.yaml` sets `flutter: generate: true` | error |
 | `pubspec.yaml`'s `flutter_launcher_icons` and `flutter_native_splash` blocks hold what `carina.yaml` projects into them | warning when they differ — fix: `carina sync` |
@@ -282,14 +283,29 @@ itself:
 | `items` | `sqflite`, `path` |
 | `images` | `image` |
 | `services` | `http`, `connectivity_plus`, `internet_connection_checker_plus`, `url_launcher` |
-| `observability` | `firebase_core`, `firebase_crashlytics`, `firebase_performance` |
 | `l10n` | `flutter_localizations`, `intl`, `flutter_localized_locales` |
 | `debug` | `sensors_plus` |
 | `acquisition` | `file_picker`, `path_provider`, `permission_handler` |
-| `monetization` | `in_app_purchase` |
+| `monetization` | `carina_iap` |
 | `catalog`, `opds` | `http`, `xml` |
 
 `collection`, `viewer`, `guidance` and `help` need nothing beyond `carina`.
+`observability` needs nothing either: its four interfaces have working no-op
+defaults, and which reporter sits behind them is the app's choice.
+
+### Adapter package checks
+
+| Checks | When it fails |
+|---|---|
+| something under `lib/` imports `package:carina_firebase/` | error unless `carina_firebase` is in `dependencies:` |
+| something under `lib/` imports `package:carina_iap/` | error unless `carina_iap` is in `dependencies:` |
+
+This is the failure the package split introduces. An app's code that imports
+an adapter it never declared compiles for as long as something else in its
+graph happens to carry that package, and stops the day that changes — a
+transitive dependency is not a contract. The check keys on the import, not on
+a subsystem: an app that enables `observability` and reports to Sentry
+imports nothing of carina's and is told nothing.
 
 ## `carina sync`
 
