@@ -1,13 +1,12 @@
 import 'dart:async';
 
-import 'package:in_app_purchase/in_app_purchase.dart';
-
 import '../utils/carina_logger.dart';
 import 'entitlement.dart';
 import 'monetization_config.dart';
 import 'purchase_product_loader.dart';
 import 'purchase_state.dart';
 import 'purchase_store.dart';
+import 'purchase_types.dart';
 
 /// Runs the store lifecycle for the products an app configured.
 ///
@@ -35,8 +34,8 @@ class CarinaPurchaseService {
   final MonetizationConfig _config;
   final _stateController = StreamController<PurchaseState>.broadcast();
 
-  StreamSubscription<List<PurchaseDetails>>? _subscription;
-  List<ProductDetails> _products = const [];
+  StreamSubscription<List<CarinaPurchase>>? _subscription;
+  List<CarinaProduct> _products = const [];
   PurchaseState _state = PurchaseState.idle;
   Completer<RestoreOutcome>? _restoreCompleter;
 
@@ -55,7 +54,7 @@ class CarinaPurchaseService {
   /// Carina supplies no title, description or price of its own: an override
   /// with no loaded product behind it leaves those empty rather than inventing
   /// an app's wording.
-  ProductDetails? get productDetails {
+  CarinaProduct? get productDetails {
     if (_config.storeAvailableOverride == false) return null;
     final base = _products.isEmpty ? null : _products.first;
     final overridden =
@@ -63,14 +62,13 @@ class CarinaPurchaseService {
         _config.productPriceOverride != null ||
         _config.productIdOverride != null;
     if (!overridden) return base;
-    return ProductDetails(
+    return CarinaProduct(
       id: _config.productIdOverride ?? base?.id ?? '',
       title: base?.title ?? '',
       description: base?.description ?? '',
       price: _config.productPriceOverride ?? base?.price ?? '',
       rawPrice: base?.rawPrice ?? 0,
       currencyCode: base?.currencyCode ?? '',
-      currencySymbol: base?.currencySymbol ?? '',
     );
   }
 
@@ -126,9 +124,7 @@ class CarinaPurchaseService {
     if (product == null) return false;
     _setState(PurchaseState.purchasing);
     try {
-      final launched = await _store.buyNonConsumable(
-        purchaseParam: PurchaseParam(productDetails: product),
-      );
+      final launched = await _store.buy(product);
       if (!launched) {
         // The platform never opened the billing sheet, so no purchase update
         // is coming. Staying in `purchasing` spins the paywall's buy button
@@ -142,7 +138,7 @@ class CarinaPurchaseService {
       return launched;
     } on Object catch (error, stack) {
       CarinaLogger.error(
-        'buyNonConsumable threw',
+        'buy threw',
         channel: monetizationLogChannel,
         error: error,
         stackTrace: stack,
@@ -229,17 +225,17 @@ class CarinaPurchaseService {
     if (!_stateController.isClosed) _stateController.close();
   }
 
-  Future<void> _handlePurchaseUpdates(List<PurchaseDetails> purchases) async {
+  Future<void> _handlePurchaseUpdates(List<CarinaPurchase> purchases) async {
     for (final purchase in purchases) {
       if (!_isOurs(purchase)) continue;
       switch (purchase.status) {
-        case PurchaseStatus.pending:
+        case CarinaPurchaseStatus.pending:
           _setState(PurchaseState.purchasing);
-        case PurchaseStatus.purchased:
+        case CarinaPurchaseStatus.purchased:
           await _grantAndComplete(purchase, PurchaseState.purchased);
-        case PurchaseStatus.restored:
+        case CarinaPurchaseStatus.restored:
           await _grantAndComplete(purchase, PurchaseState.restored);
-        case PurchaseStatus.error:
+        case CarinaPurchaseStatus.error:
           CarinaLogger.error(
             'purchase failed: ${purchase.error?.message}',
             channel: monetizationLogChannel,
@@ -247,7 +243,7 @@ class CarinaPurchaseService {
           );
           _completeRestore(RestoreOutcome.failed);
           _setState(PurchaseState.error);
-        case PurchaseStatus.canceled:
+        case CarinaPurchaseStatus.canceled:
           _completeRestore(RestoreOutcome.canceled);
           _setState(PurchaseState.idle);
       }
@@ -257,17 +253,17 @@ class CarinaPurchaseService {
   /// Whether [purchase] is one of ours.
   ///
   /// Google Play delivers canceled and failed updates with an empty
-  /// `productID`. Those are treated as ours so the state machine can recover;
+  /// `productId`. Those are treated as ours so the state machine can recover;
   /// an update naming somebody else's product is not.
-  bool _isOurs(PurchaseDetails purchase) {
-    if (_config.resolvedProductIds.contains(purchase.productID)) return true;
-    return purchase.productID.isEmpty &&
-        (purchase.status == PurchaseStatus.canceled ||
-            purchase.status == PurchaseStatus.error);
+  bool _isOurs(CarinaPurchase purchase) {
+    if (_config.resolvedProductIds.contains(purchase.productId)) return true;
+    return purchase.productId.isEmpty &&
+        (purchase.status == CarinaPurchaseStatus.canceled ||
+            purchase.status == CarinaPurchaseStatus.error);
   }
 
   Future<void> _grantAndComplete(
-    PurchaseDetails purchase,
+    CarinaPurchase purchase,
     PurchaseState successState,
   ) async {
     await _entitlement.grant();

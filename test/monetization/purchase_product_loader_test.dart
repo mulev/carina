@@ -4,7 +4,6 @@
 import 'package:carina/monetization.dart';
 import 'package:carina/utils.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:in_app_purchase/in_app_purchase.dart';
 
 import 'purchase_service_test_harness.dart';
 
@@ -17,7 +16,7 @@ void main() {
     late FakePurchaseStore store;
     late List<PurchaseState> states;
 
-    Future<List<ProductDetails>> load({
+    Future<List<CarinaProduct>> load({
       Set<String> productIds = const {testProductId},
     }) => loadMonetizationProducts(
       store: store,
@@ -48,8 +47,7 @@ void main() {
     });
 
     test('a platform error on the query reports an error', () async {
-      store.queryError = IAPError(
-        source: 'app_store',
+      store.queryError = const CarinaStoreError(
         code: 'storekit_failed',
         message: 'StoreKit: Failed to get response from platform.',
       );

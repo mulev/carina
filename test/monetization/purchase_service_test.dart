@@ -6,7 +6,6 @@ import 'package:carina/monetization.dart';
 import 'package:carina/utils.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'purchase_service_test_harness.dart';
@@ -79,11 +78,9 @@ void main() {
     });
 
     test(
-      'initialize sets error state when queryProductDetails returns platform '
-      'error',
+      'initialize sets error state when queryProducts returns platform error',
       () async {
-        store.queryError = IAPError(
-          source: 'app_store',
+        store.queryError = const CarinaStoreError(
           code: 'storekit_failed',
           message: 'StoreKit: Failed to get response from platform.',
         );

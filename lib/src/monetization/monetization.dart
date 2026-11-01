@@ -1,4 +1,5 @@
 import 'entitlement.dart';
+import 'in_app_purchase_store.dart';
 import 'monetization_config.dart';
 import 'purchase_service.dart';
 import 'purchase_store.dart';
@@ -9,7 +10,7 @@ import 'stored_entitlement.dart';
 /// The only place a strategy turns into objects: an app builds this in its
 /// `CarinaConfig.onReady`, or registers it as a `CarinaRegistration`, and
 /// hands [entitlement] to whatever gates. An app whose config carries no
-/// monetization never builds it, so `in_app_purchase` is never referenced from
+/// monetization never builds it, so no billing plugin is ever referenced from
 /// its tree.
 class Monetization {
   Monetization._(this.entitlement, this.purchases);

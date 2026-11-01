@@ -4,7 +4,6 @@
 import 'dart:async';
 
 import 'package:carina/monetization.dart';
-import 'package:in_app_purchase/in_app_purchase.dart';
 
 /// The product the suites configure. An app's real id never reaches carina.
 const testProductId = 'test_unlock';
@@ -13,23 +12,22 @@ const testProductId = 'test_unlock';
 const testSubscriptionId = 'test_subscription';
 
 /// A loaded store product, priced so an assertion can look for the price.
-ProductDetails purchaseProduct({
+CarinaProduct purchaseProduct({
   String id = testProductId,
   String price = r'$9.99',
-}) => ProductDetails(
+}) => CarinaProduct(
   id: id,
   title: 'Test unlock',
   description: 'Everything, forever',
   price: price,
   rawPrice: 9.99,
   currencyCode: 'USD',
-  currencySymbol: r'$',
 );
 
 /// A [PurchaseStore] whose every answer the test sets, and whose purchase
 /// stream the test emits into.
 class FakePurchaseStore implements PurchaseStore {
-  final _controller = StreamController<List<PurchaseDetails>>.broadcast();
+  final _controller = StreamController<List<CarinaPurchase>>.broadcast();
 
   /// What [isAvailable] answers.
   bool available = true;
@@ -37,16 +35,16 @@ class FakePurchaseStore implements PurchaseStore {
   /// Thrown by [isAvailable] when set.
   Object? availabilityError;
 
-  /// What [queryProductDetails] returns.
-  List<ProductDetails> products = [];
+  /// What [queryProducts] returns.
+  List<CarinaProduct> products = [];
 
   /// Carried in the query response when set.
-  IAPError? queryError;
+  CarinaStoreError? queryError;
 
   /// The ids the service last asked for.
   Set<String> queriedProductIds = {};
 
-  /// The id of the product [buyNonConsumable] was last called with.
+  /// The id of the product [buy] was last called with.
   String? purchasedProductId;
 
   /// How many purchases were started.
@@ -56,23 +54,23 @@ class FakePurchaseStore implements PurchaseStore {
   int restoreCount = 0;
 
   /// The purchases the service acknowledged.
-  List<PurchaseDetails> completedPurchases = [];
+  List<CarinaPurchase> completedPurchases = [];
 
   /// Run inside [restorePurchases], for emitting the restore's own updates.
   void Function()? onRestore;
 
-  /// Thrown by [buyNonConsumable] when set.
+  /// Thrown by [buy] when set.
   Object? buyError;
 
-  /// What [buyNonConsumable] answers: false is a store that declined to open
-  /// the billing sheet, so no purchase update will ever follow.
+  /// What [buy] answers: false is a store that declined to open the billing
+  /// sheet, so no purchase update will ever follow.
   bool buyLaunches = true;
 
   /// Thrown by [restorePurchases] when set.
   Object? restoreError;
 
   @override
-  Stream<List<PurchaseDetails>> get purchaseStream => _controller.stream;
+  Stream<List<CarinaPurchase>> get purchaseStream => _controller.stream;
 
   @override
   Future<bool> isAvailable() async {
@@ -82,13 +80,11 @@ class FakePurchaseStore implements PurchaseStore {
   }
 
   @override
-  Future<ProductDetailsResponse> queryProductDetails(
-    Set<String> identifiers,
-  ) async {
+  Future<CarinaProductQuery> queryProducts(Set<String> identifiers) async {
     queriedProductIds = identifiers;
-    return ProductDetailsResponse(
-      productDetails: products,
-      notFoundIDs: identifiers
+    return CarinaProductQuery(
+      products: products,
+      notFoundIds: identifiers
           .where((id) => products.every((p) => p.id != id))
           .toList(),
       error: queryError,
@@ -96,11 +92,11 @@ class FakePurchaseStore implements PurchaseStore {
   }
 
   @override
-  Future<bool> buyNonConsumable({required PurchaseParam purchaseParam}) async {
+  Future<bool> buy(CarinaProduct product) async {
     final error = buyError;
     if (error != null) throw error;
     buyCount += 1;
-    purchasedProductId = purchaseParam.productDetails.id;
+    purchasedProductId = product.id;
     return buyLaunches;
   }
 
@@ -113,30 +109,30 @@ class FakePurchaseStore implements PurchaseStore {
   }
 
   @override
-  Future<void> completePurchase(PurchaseDetails purchase) async {
+  Future<void> completePurchase(CarinaPurchase purchase) async {
     completedPurchases.add(purchase);
   }
 
   /// Emits a purchased update for [productID].
   void emitPurchased({bool pendingComplete = true}) =>
-      _emit(PurchaseStatus.purchased, pendingComplete: pendingComplete);
+      _emit(CarinaPurchaseStatus.purchased, pendingComplete: pendingComplete);
 
   /// Emits a restored update.
   void emitRestored({bool pendingComplete = true}) =>
-      _emit(PurchaseStatus.restored, pendingComplete: pendingComplete);
+      _emit(CarinaPurchaseStatus.restored, pendingComplete: pendingComplete);
 
   /// Emits a failed update.
-  void emitError() => _emit(PurchaseStatus.error);
+  void emitError() => _emit(CarinaPurchaseStatus.error);
 
   /// Emits a canceled update, optionally under a foreign [productID].
   void emitCanceled({String? productID}) =>
-      _emit(PurchaseStatus.canceled, productID: productID);
+      _emit(CarinaPurchaseStatus.canceled, productID: productID);
 
   /// Emits a pending update.
-  void emitPending() => _emit(PurchaseStatus.pending);
+  void emitPending() => _emit(CarinaPurchaseStatus.pending);
 
   /// Errors the purchase stream itself, the way a platform channel failure
-  /// arrives: no [PurchaseDetails], straight to the subscription's `onError`.
+  /// arrives: no update at all, straight to the subscription's `onError`.
   void emitStreamError() =>
       _controller.addError(StateError('purchase stream failed'));
 
@@ -144,20 +140,15 @@ class FakePurchaseStore implements PurchaseStore {
   Future<void> dispose() => _controller.close();
 
   void _emit(
-    PurchaseStatus status, {
+    CarinaPurchaseStatus status, {
     bool pendingComplete = false,
     String? productID,
   }) => _controller.add([
-    PurchaseDetails(
-      purchaseID: 'purchase-1',
-      productID: productID ?? testProductId,
-      verificationData: PurchaseVerificationData(
-        localVerificationData: 'local',
-        serverVerificationData: 'server',
-        source: 'test',
-      ),
-      transactionDate: '2026-04-30',
+    CarinaPurchase(
+      purchaseId: 'purchase-1',
+      productId: productID ?? testProductId,
       status: status,
-    )..pendingCompletePurchase = pendingComplete,
+      pendingCompletePurchase: pendingComplete,
+    ),
   ]);
 }

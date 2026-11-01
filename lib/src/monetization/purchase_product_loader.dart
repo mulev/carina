@@ -1,8 +1,7 @@
-import 'package:in_app_purchase/in_app_purchase.dart';
-
 import '../utils/carina_logger.dart';
 import 'purchase_state.dart';
 import 'purchase_store.dart';
+import 'purchase_types.dart';
 
 /// The log channel every line in this facet carries.
 const monetizationLogChannel = 'Monetization';
@@ -14,23 +13,23 @@ const monetizationLogChannel = 'Monetization';
 /// which is the "nothing to sell" case the caller already handles. Ids the
 /// store does not know are logged by name and dropped — that is a
 /// misconfigured product id, and naming it is the only way anyone finds out.
-Future<List<ProductDetails>> loadMonetizationProducts({
+Future<List<CarinaProduct>> loadMonetizationProducts({
   required PurchaseStore store,
   required Set<String> productIds,
   required void Function(PurchaseState) onStateChange,
 }) async {
   if (!await _isAvailable(store, onStateChange)) return const [];
 
-  final response = await _query(store, productIds, onStateChange);
-  if (response == null) return const [];
+  final query = await _query(store, productIds, onStateChange);
+  if (query == null) return const [];
 
-  final found = response.productDetails
+  final found = query.products
       .where((product) => productIds.contains(product.id))
       .toList();
   if (found.length < productIds.length) {
     CarinaLogger.info(
-      'queryProductDetails — asked for $productIds, got '
-      '${found.map((p) => p.id).toList()}, notFoundIDs=${response.notFoundIDs}',
+      'queryProducts — asked for $productIds, got '
+      '${found.map((p) => p.id).toList()}, notFoundIds=${query.notFoundIds}',
       channel: monetizationLogChannel,
     );
   }
@@ -61,17 +60,17 @@ Future<bool> _isAvailable(
   return false;
 }
 
-Future<ProductDetailsResponse?> _query(
+Future<CarinaProductQuery?> _query(
   PurchaseStore store,
   Set<String> productIds,
   void Function(PurchaseState) onStateChange,
 ) async {
   try {
-    final response = await store.queryProductDetails(productIds);
+    final response = await store.queryProducts(productIds);
     final error = response.error;
     if (error != null) {
       CarinaLogger.error(
-        'queryProductDetails refused: ${error.message}',
+        'queryProducts refused: ${error.message}',
         channel: monetizationLogChannel,
         error: error,
       );
@@ -81,7 +80,7 @@ Future<ProductDetailsResponse?> _query(
     return response;
   } on Object catch (error, stack) {
     CarinaLogger.error(
-      'queryProductDetails threw',
+      'queryProducts threw',
       channel: monetizationLogChannel,
       error: error,
       stackTrace: stack,

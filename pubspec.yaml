@@ -89,6 +89,12 @@ dev_dependencies:
   # Declared directly because the fake imports it directly; path_provider itself
   # is a runtime dependency of the images facet above.
   path_provider_platform_interface: ^2.1.0
+  # Test-only: the fake store platform test/monetization/in_app_purchase_store_test.dart
+  # drives InAppPurchaseStore through, the way the plugin's own suite does.
+  # Declared directly because the suite imports it directly; in_app_purchase
+  # itself is the runtime dependency behind that adapter.
+  # BSD-3-Clause, The Flutter Authors.
+  in_app_purchase_platform_interface: ^1.4.0
   # Test-only: interaction mocks for types carina does not own. mockito is
   # Apache-2.0, build_runner BSD-3-Clause — both permissive. Each spec lives
   # in the test file that needs it — see docs/05-testing/test-harness.md.

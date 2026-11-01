@@ -11,6 +11,7 @@
 library;
 
 export 'src/monetization/entitlement.dart';
+export 'src/monetization/in_app_purchase_store.dart';
 export 'src/monetization/monetization.dart';
 export 'src/monetization/monetization_config.dart';
 export 'src/monetization/monetization_settings_sheet.dart';
@@ -20,5 +21,6 @@ export 'src/monetization/purchase_product_loader.dart';
 export 'src/monetization/purchase_service.dart';
 export 'src/monetization/purchase_state.dart';
 export 'src/monetization/purchase_store.dart';
+export 'src/monetization/purchase_types.dart';
 export 'src/monetization/stored_entitlement.dart';
 export 'src/monetization/unlock_nudge.dart';
