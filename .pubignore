@@ -29,6 +29,7 @@ example/ledger
 # test/package/publishable_test.dart, which checks them from a `git archive`.
 carina_cli/
 carina_firebase/
+carina_iap/
 carina_shots/
 
 # Issue tracker and agent instructions — repo-only

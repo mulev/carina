@@ -1,14 +1,12 @@
+import 'package:carina/monetization.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
-
-import 'purchase_store.dart';
-import 'purchase_types.dart';
 
 /// [PurchaseStore] over the real `in_app_purchase` plugin.
 ///
-/// The only file in carina that names the plugin. Everything it hands back is
-/// carina's own type, and the plugin objects those types were made from stay
-/// here: [buy] and [completePurchase] need the store's own object, so the
-/// adapter keeps the two it has seen behind the ids it published.
+/// The whole of this package. Everything it hands back is carina's own type,
+/// and the plugin objects those types were made from stay here: [buy] and
+/// [completePurchase] need the store's own object, so the adapter keeps the
+/// two it has seen behind the ids it published.
 class InAppPurchaseStore implements PurchaseStore {
   final InAppPurchase _iap = InAppPurchase.instance;
 

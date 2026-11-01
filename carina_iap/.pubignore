@@ -1,0 +1,4 @@
+# Tooling and build output
+.dart_tool/
+build/
+coverage/

@@ -71,3 +71,18 @@ jobs:
         working-directory: carina_firebase
       - run: flutter test
         working-directory: carina_firebase
+
+  iap:
+    name: carina_iap
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+      - run: flutter pub get
+        working-directory: carina_iap
+      - run: flutter test
+        working-directory: carina_iap

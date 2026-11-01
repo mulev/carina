@@ -11,7 +11,6 @@
 library;
 
 export 'src/monetization/entitlement.dart';
-export 'src/monetization/in_app_purchase_store.dart';
 export 'src/monetization/monetization.dart';
 export 'src/monetization/monetization_config.dart';
 export 'src/monetization/monetization_settings_sheet.dart';

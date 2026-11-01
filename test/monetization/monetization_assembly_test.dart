@@ -46,6 +46,24 @@ void main() {
       expect(monetization.purchases, isNull);
     });
 
+    test('a strategy that sells needs a store, and says which package', () {
+      expect(
+        () => Monetization.fromConfig(
+          const MonetizationConfig(
+            strategy: MonetizationStrategy.lifetimeUnlock,
+            productIds: {testProductId},
+          ),
+        ),
+        throwsA(
+          isA<ArgumentError>().having(
+            (e) => e.message,
+            'message',
+            contains('carina_iap'),
+          ),
+        ),
+      );
+    });
+
     test('a lifetime unlock gets a stored entitlement and a service', () {
       final monetization = build(MonetizationStrategy.lifetimeUnlock);
 

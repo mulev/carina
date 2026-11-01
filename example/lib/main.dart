@@ -3,6 +3,7 @@ import 'package:carina/debug.dart';
 import 'package:carina/l10n.dart';
 import 'package:carina/monetization.dart';
 import 'package:carina/utils.dart';
+import 'package:carina_iap/carina_iap.dart';
 
 import 'collection_screen.dart';
 import 'garden.dart';
@@ -16,13 +17,15 @@ import 'plant_store.dart';
 /// `MonetizationStrategy.none` would ship an app that charges for nothing;
 /// `lifetimeUnlock` with one product id is the smallest configuration that
 /// actually sells something. Replace the product id with the one your store
-/// listing carries, and pass your own `entitlement:` rule when "is this user
-/// entitled" is more than "did they buy it".
+/// listing carries, pass your own `entitlement:` rule when "is this user
+/// entitled" is more than "did they buy it", and pass whatever `PurchaseStore`
+/// your store needs — `carina_iap`'s covers Apple's and Google's.
 final appMonetization = Monetization.fromConfig(
   const MonetizationConfig(
     strategy: MonetizationStrategy.lifetimeUnlock,
     productIds: {'dev.madbunnies.carinaexample.unlock'},
   ),
+  store: InAppPurchaseStore(),
 );
 
 /// The shelf this app shows, seeded with [sampleGarden] and persisted once

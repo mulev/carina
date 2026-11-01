@@ -1,6 +1,7 @@
-# stage=phase-exit conf=3455370916-1024 commit=40cfb08 dirty=yes started=2026-11-01T12:39:26Z finished=2026-11-01T12:43:54Z finished_epoch=1793537034 rows=static,tests,cli,shots,firebase
-static	PASS	2026-11-01T12:39:40Z	No issues found!
-tests	PASS	2026-11-01T12:42:22Z	02:22 +4007 ~1: /Users/mulev/Documents/projects/carina/test/services/http_service_override_test.dart: setInstanceForTest
-cli	PASS	2026-11-01T12:43:42Z	01:15 +268: All tests passed!
-shots	PASS	2026-11-01T12:43:48Z	00:00 +0: loading /Users/mulev/Documents/projects/carina/carina_shots/test/shot_driver_test.dart                        
-firebase	PASS	2026-11-01T12:43:54Z	00:00 +0: loading /Users/mulev/Documents/projects/carina/carina_firebase/test/carina_firebase_exports_test.dart         
+# stage=phase-exit conf=4001369466-1140 commit=2e8437c dirty=yes started=2026-11-01T13:19:32Z finished=2026-11-01T13:23:43Z finished_epoch=1793539423 rows=static,tests,cli,shots,firebase,iap
+static	PASS	2026-11-01T13:19:45Z	No issues found!
+tests	PASS	2026-11-01T13:22:12Z	02:10 +3993 ~1: /Users/mulev/Documents/projects/carina/test/package/publishable_test.dart: (suite)                      
+cli	PASS	2026-11-01T13:23:24Z	01:08 +268: All tests passed!
+shots	PASS	2026-11-01T13:23:31Z	00:00 +0: loading /Users/mulev/Documents/projects/carina/carina_shots/test/shot_driver_test.dart                        
+firebase	PASS	2026-11-01T13:23:39Z	00:00 +0: loading /Users/mulev/Documents/projects/carina/carina_firebase/test/carina_firebase_exports_test.dart         
+iap	PASS	2026-11-01T13:23:43Z	00:00 +0: loading /Users/mulev/Documents/projects/carina/carina_iap/test/in_app_purchase_store_test.dart                

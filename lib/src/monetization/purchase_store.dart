@@ -4,8 +4,9 @@ import 'purchase_types.dart';
 ///
 /// Six methods, written in carina's own types: an app implementing this seam
 /// names nothing from a billing plugin, and carina's core links none. The real
-/// store arrives as an adapter — `InAppPurchaseStore` for the Apple and Google
-/// stores — and an app on a store carina has never heard of writes its own.
+/// store arrives as an adapter — `InAppPurchaseStore` from `carina_iap` for
+/// the Apple and Google stores — and an app on a store carina has never heard
+/// of writes its own.
 abstract interface class PurchaseStore {
   /// Updates the store pushes: purchases, restores, failures.
   Stream<List<CarinaPurchase>> get purchaseStream;

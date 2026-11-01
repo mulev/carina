@@ -1,10 +1,10 @@
-// The one file in carina that still names `in_app_purchase`, and the only
-// place the plugin's value objects are turned into carina's own. The suite
-// drives the real adapter through a fake platform, the way the plugin's own
-// tests do.
+// The only place the plugin's value objects are turned into carina's own.
+// The suite drives the real adapter through a fake platform, the way the
+// plugin's own tests do.
 import 'dart:async';
 
 import 'package:carina/monetization.dart';
+import 'package:carina_iap/carina_iap.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:in_app_purchase_platform_interface/in_app_purchase_platform_interface.dart';
