@@ -94,6 +94,21 @@ void main() {
     await dryRun(export('HEAD:carina_cli'));
   }, timeout: const Timeout(Duration(minutes: 10)));
 
+  // The two adapter packages take the long route. `export('HEAD:carina_iap')`
+  // is the shorter idiom and does not work: each one carries a
+  // `dependency_overrides: carina: path: ..` that an export of the package
+  // directory alone leaves pointing outside itself, so version solving fails
+  // before validation starts. Publishing from inside this checkout fails too,
+  // because the root `.pubignore` applies to a subdirectory package root and
+  // hides its pubspec and its LICENSE. Exporting the whole repo and
+  // publishing from the package directory is the route a release takes — see
+  // docs/04-development/dependencies.md.
+  for (final package in ['carina_firebase', 'carina_iap']) {
+    test('$package publishes clean', () async {
+      await dryRun(Directory('${export('HEAD').path}/$package'));
+    }, timeout: const Timeout(Duration(minutes: 10)));
+  }
+
   test(
     'the archive carries the example and not its platform projects',
     () async {
