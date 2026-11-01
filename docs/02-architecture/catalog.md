@@ -186,8 +186,15 @@ widget that held it.
 ## Marking what you already have
 
 ```dart
-Future<List<OwnedItemMatch?>> lookup(List<CatalogEntry> rows) async =>
-    myCollection.matchAll([for (final r in rows) (r.title, r.author)]);
+Future<List<OwnedItemMatch?>> lookup(List<CatalogEntry> rows) async => [
+  for (final match in await myCollection.matchAll([
+    for (final r in rows) (r.title, r.author),
+  ]))
+    if (match == null)
+      null
+    else
+      OwnedItemMatch(item: match.item, score: match.score),
+];
 ```
 
 `OwnedItems` runs that lookup **once per load**, never once per row, and again

@@ -85,6 +85,11 @@ again here rather than continuing from it.
   schemes as leftovers. A `<flavor>.xcscheme` whose `Debug-<flavor>` build
   configuration the Xcode project still declares is the app being correct;
   a scheme named for an app this one is not is still reported.
+- **Breaking.** `OwnedItemMatch` is a final class with a `const` constructor
+  and named parameters, where it was an anonymous record. An
+  `OwnedItemLookup` now answers with `OwnedItemMatch(item: …, score: …)`
+  instead of a `(item: …, score: …)` literal, so carina can add a field to
+  the match without breaking every app's lookup at compile time.
 
 ## 0.0.1
 
