@@ -12,7 +12,7 @@ import 'package:carina/opds.dart';
 | Entry point | What it is |
 |---|---|
 | `OpdsCatalogSource` | The `CatalogSource` an app registers to browse OPDS |
-| `OpdsEntryDialect` / `StandardEntryDialect` / `GutenbergEntryDialect` | The three per-catalog readings, and the two carina ships |
+| `OpdsEntryDialect` / `StandardEntryDialect` / `GutenbergEntryDialect` | The three per-catalog readings — `OpdsTitleReading`, `OpdsAuthorReading`, `OpdsDescriptionReading` — and the two dialects carina ships |
 | `OpdsFeedParser` | One Atom document into one `CatalogFeed` |
 | `parseOpdsFeed` / `OpdsFeedParseRequest` | The same parse, on a background isolate |
 | `OpdsSearchTemplate` | An OpenSearch description, reconciled with the catalog's own origin |
@@ -51,12 +51,12 @@ Everything else is the protocol, and the protocol is the same everywhere.
 
 ```dart
 abstract interface class OpdsEntryDialect {
-  ({String title, String? languageCode}) readTitle(String rawTitle);
-  ({String? author, bool contentIsAuthor}) readAuthor({
+  OpdsTitleReading readTitle(String rawTitle);
+  OpdsAuthorReading readAuthor({
     required String? authorName,
     required String? content,
   });
-  ({String? lead, String? details}) splitDescription(String markup);
+  OpdsDescriptionReading splitDescription(String markup);
 }
 ```
 
@@ -85,19 +85,19 @@ class MyLibraryDialect implements OpdsEntryDialect {
   const MyLibraryDialect();
 
   @override
-  ({String title, String? languageCode}) readTitle(String rawTitle) =>
-      (title: rawTitle.replaceAll(RegExp(r'\s*\[\d+\]$'), ''),
-       languageCode: null);
+  OpdsTitleReading readTitle(String rawTitle) => OpdsTitleReading(
+    title: rawTitle.replaceAll(RegExp(r'\s*\[\d+\]$'), ''),
+  );
 
   @override
-  ({String? author, bool contentIsAuthor}) readAuthor({
+  OpdsAuthorReading readAuthor({
     required String? authorName,
     required String? content,
-  }) => (author: authorName, contentIsAuthor: false);
+  }) => OpdsAuthorReading(author: authorName);
 
   @override
-  ({String? lead, String? details}) splitDescription(String markup) =>
-      (lead: markup, details: null);
+  OpdsDescriptionReading splitDescription(String markup) =>
+      OpdsDescriptionReading(lead: markup);
 }
 
 final source = OpdsCatalogSource(
@@ -108,6 +108,11 @@ final source = OpdsCatalogSource(
 );
 ```
 
+A dialect names only the readings it has an answer for: this one never
+discloses a language, never claims the content as the author and never files
+details, so it says none of them. Carina can add a fourth field to any of the
+three readings without touching this example.
+
 The key is yours to choose. It is what `CatalogCapabilities.sourceDialect`
 stores, and carina never reads it — the facet is the only code that interprets
 it.
@@ -116,7 +121,9 @@ it.
 copies the request record, dialect included, so the object must be sendable: no
 platform channels, no open sockets, no captured `BuildContext`. A `const`
 instance whose only state is `static` — both of carina's — is the intended
-shape.
+shape. The three readings never cross: the parser produces them inside the
+isolate and only the finished `CatalogFeed` comes back, so the constraint is on
+the dialect's own state, not on what it answers with.
 
 ## Selection comes from the record, never from the address
 
