@@ -175,7 +175,9 @@ extension _CatalogItemHost on _CatalogViewState {
       feed: view.feed,
       sourceName: _frontPage.sourceTitle,
       ownedItems: _spec.controllers.ownedItems,
-      status: _spec.acquisition?.statusOf(view.entry) ?? catalogNotAcquiring,
+      status:
+          _spec.acquisition?.statusOf(view.entry) ??
+          const CatalogAcquisitionStatus(),
       labelOf: _spec.labelOf,
       kindOf: _spec.linkKindOf,
       preferredLink: _spec.preferredLink,
@@ -199,7 +201,7 @@ extension _CatalogItemHost on _CatalogViewState {
     required String title,
     required Widget Function(ScrollController? scrollController) body,
   }) {
-    final opened = _item.show((title: title, body: body));
+    final opened = _item.show(CatalogItemPageSpec(title: title, body: body));
     syncItemSheet();
     _stateListener();
     return opened;

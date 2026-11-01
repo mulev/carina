@@ -50,7 +50,7 @@ class CatalogItemPage extends StatelessWidget {
     required this.onNavigate,
     super.key,
     this.ownedItems,
-    this.status = catalogNotAcquiring,
+    this.status = const CatalogAcquisitionStatus(),
     this.kindOf,
     this.preferredLink,
     this.imageCache,

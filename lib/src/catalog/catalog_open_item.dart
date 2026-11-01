@@ -4,10 +4,18 @@ import 'package:flutter/widgets.dart';
 
 /// What a surface needs to draw one open item: its title and the page itself,
 /// built against whichever scroll controller the host gives it.
-typedef CatalogItemPageSpec = ({
-  String title,
-  Widget Function(ScrollController? scrollController) body,
-});
+@immutable
+final class CatalogItemPageSpec {
+  /// One open item, as the host describes it.
+  const CatalogItemPageSpec({required this.title, required this.body});
+
+  /// What the open item is called, for the trail's crumb and the sheet's head.
+  final String title;
+
+  /// Builds the page against the host's scroll controller, or against null
+  /// where the host has none.
+  final Widget Function(ScrollController? scrollController) body;
+}
 
 /// The item a surface has open: which one, how far into it the reader has
 /// read, and the completer an acquire awaits until it closes.

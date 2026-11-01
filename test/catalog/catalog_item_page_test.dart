@@ -36,7 +36,7 @@ void main() {
     CatalogFeed? feed,
     OwnedItems? ownedItems,
     CatalogPreferredLink? preferredLink,
-    CatalogAcquisitionStatus status = catalogNotAcquiring,
+    CatalogAcquisitionStatus status = const CatalogAcquisitionStatus(),
   }) async {
     final acquired = <String>[];
     final opened = <String>[];

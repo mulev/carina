@@ -374,7 +374,7 @@ class _CatalogBodyState extends State<CatalogBody> {
       isOwned: widget.ownedItems?.contains(entry) ?? false,
       ownedLabel: widget.ownedLabel,
       kind: widget.kindOf?.call(entry),
-      status: acquisition?.statusOf(entry) ?? catalogNotAcquiring,
+      status: acquisition?.statusOf(entry) ?? const CatalogAcquisitionStatus(),
       onRetry: acquisition?.onRetry == null
           ? null
           : () => acquisition!.onRetry!(entry),

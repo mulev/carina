@@ -33,7 +33,7 @@ void main() {
     bool isLinkOut = false,
     bool isOwned = false,
     String? ownedLabel = 'In your collection',
-    CatalogAcquisitionStatus status = catalogNotAcquiring,
+    CatalogAcquisitionStatus status = const CatalogAcquisitionStatus(),
     void Function(CatalogEntry)? onOpenItem,
     void Function(CatalogEntry)? onOpenLevel,
     void Function(CatalogLink)? onWayOut,
@@ -197,6 +197,22 @@ void main() {
 
       await tester.tap(find.byIcon(Icons.refresh_rounded));
       expect(retried, 1);
+    });
+
+    testWidgets('a status names only the fields the case cares about', (
+      tester,
+    ) async {
+      await pumpRow(
+        tester,
+        item('1'),
+        status: const CatalogAcquisitionStatus(
+          progress: 0.5,
+          isAcquiring: true,
+        ),
+      );
+
+      expect(find.text('50%'), findsOneWidget);
+      expect(find.byIcon(Icons.refresh_rounded), findsNothing);
     });
   });
 

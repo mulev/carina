@@ -14,34 +14,35 @@ import 'catalog_link.dart';
 
 /// What one row's acquisition looks like at this moment.
 ///
-/// A record and not an object: the app's own download manager answers it per
-/// row, and carina draws the answer. Phase 19's `ItemDownloadManager` carries
-/// every field under its own name.
-typedef CatalogAcquisitionStatus = ({
+/// The app's own download manager answers it per row and carina draws the
+/// answer. Everything defaults to nothing in flight, so a surface with no
+/// acquisition wired in says `const CatalogAcquisitionStatus()`.
+@immutable
+final class CatalogAcquisitionStatus {
+  /// A transfer in whatever state the app's download manager reports.
+  const CatalogAcquisitionStatus({
+    this.isAcquiring = false,
+    this.progress = 0,
+    this.failed = false,
+    this.canCancel = false,
+  });
+
   /// Whether a transfer for this row is running.
-  bool isAcquiring,
+  final bool isAcquiring;
 
   /// How far it has got, 0.0 to 1.0.
-  double progress,
+  final double progress;
 
   /// Whether it ended in a failure the reader can retry or dismiss.
-  bool failed,
+  final bool failed;
 
   /// Whether this transfer registered a cancel hook.
-  bool canCancel,
-});
+  final bool canCancel;
+}
 
 /// Reads the acquisition state of one row.
 typedef CatalogAcquisitionStatusOf =
     CatalogAcquisitionStatus Function(CatalogEntry entry);
-
-/// Nothing in flight — what a surface with no acquisition wired in answers.
-const CatalogAcquisitionStatus catalogNotAcquiring = (
-  isAcquiring: false,
-  progress: 0,
-  failed: false,
-  canCancel: false,
-);
 
 /// One entry as a list row carrying its acquisition state.
 ///
@@ -59,7 +60,7 @@ class CatalogEntryRow extends StatelessWidget {
     this.isOwned = false,
     this.ownedLabel,
     this.kind,
-    this.status = catalogNotAcquiring,
+    this.status = const CatalogAcquisitionStatus(),
     this.onRetry,
     this.onDismiss,
     this.onCancel,

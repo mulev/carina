@@ -54,7 +54,7 @@ Future<void> pumpChrome(
 
 /// One acquisition answer for every row, with the callbacks a case records.
 CatalogRowAcquisition acquisitionOf({
-  CatalogAcquisitionStatus status = catalogNotAcquiring,
+  CatalogAcquisitionStatus status = const CatalogAcquisitionStatus(),
   void Function(CatalogEntry entry)? onRetry,
   void Function(CatalogEntry entry)? onDismiss,
   void Function(CatalogEntry entry)? onCancel,
@@ -69,20 +69,14 @@ CatalogRowAcquisition acquisitionOf({
 
 /// A transfer in flight at [progress].
 CatalogAcquisitionStatus acquiring(double progress, {bool canCancel = false}) =>
-    (
+    CatalogAcquisitionStatus(
       isAcquiring: true,
       progress: progress,
-      failed: false,
       canCancel: canCancel,
     );
 
 /// A transfer that failed.
-const CatalogAcquisitionStatus acquireFailed = (
-  isAcquiring: false,
-  progress: 0,
-  failed: true,
-  canCancel: false,
-);
+const acquireFailed = CatalogAcquisitionStatus(failed: true);
 
 /// A session's controllers over a lookup that answers [matches].
 CatalogBrowseControllers controllersFor({

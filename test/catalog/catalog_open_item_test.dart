@@ -7,7 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   CatalogItemPageSpec page(String title) =>
-      (title: title, body: (_) => Text(title));
+      CatalogItemPageSpec(title: title, body: (_) => Text(title));
 
   test('nothing is open until something is shown', () {
     final open = CatalogOpenItem();
