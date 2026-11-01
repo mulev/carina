@@ -108,9 +108,10 @@ final source = OpdsCatalogSource(
 );
 ```
 
-A dialect names only the readings it has an answer for: this one never
-discloses a language, never claims the content as the author and never files
-details, so it says none of them. Carina can add a fourth field to any of the
+A dialect answers all three readings — the interface requires every one — and
+leaves out the fields it has no answer for: this one never discloses a
+language, never claims the content as the author and never files details, so
+it names none of those fields. Carina can add a third field to any of the
 three readings without touching this example.
 
 The key is yours to choose. It is what `CatalogCapabilities.sourceDialect`
@@ -118,12 +119,12 @@ stores, and carina never reads it — the facet is the only code that interprets
 it.
 
 **An implementation crosses an isolate boundary with every parse.** `compute`
-copies the request record, dialect included, so the object must be sendable: no
-platform channels, no open sockets, no captured `BuildContext`. A `const`
-instance whose only state is `static` — both of carina's — is the intended
-shape. The three readings never cross: the parser produces them inside the
-isolate and only the finished `CatalogFeed` comes back, so the constraint is on
-the dialect's own state, not on what it answers with.
+copies the `OpdsFeedParseRequest`, dialect included, so the object must be
+sendable: no platform channels, no open sockets, no captured `BuildContext`.
+A `const` instance whose only state is `static` — both of carina's — is the
+intended shape. The three readings never cross: the parser produces them
+inside the isolate and only the finished `CatalogFeed` comes back, so the
+constraint is on the dialect's own state, not on what it answers with.
 
 ## Selection comes from the record, never from the address
 

@@ -190,10 +190,6 @@ Each event you push is a `PageThumbnail`:
 controller.add(PageThumbnail(unitIndex: index, path: file.path));
 ```
 
-It is a `final class` with a `const` constructor, not a record — which means
-carina can add an optional field to it later without breaking the code you just
-wrote.
-
 The strip magnifies under the finger the way the macOS dock does, and the lens
 is the part worth not touching. Two properties the suite pins:
 `pageDockLensTransforms` materialises only a ~3σ window, so a 5,000-unit item
