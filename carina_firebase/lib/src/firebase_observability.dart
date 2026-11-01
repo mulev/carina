@@ -1,7 +1,6 @@
+import 'package:carina/observability.dart';
+import 'package:carina/utils.dart';
 import 'package:firebase_core/firebase_core.dart';
-
-import '../../utils/carina_logger.dart';
-import '../observability_bootstrap.dart';
 
 /// Brings Firebase up with the app's [options] and registers whatever
 /// [buildServices] returns, carrying on without observability when the backend

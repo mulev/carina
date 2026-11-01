@@ -1,6 +1,5 @@
+import 'package:carina/observability.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
-
-import '../analytics_service.dart';
 
 /// Adapts [FirebaseAnalytics] to the [AnalyticsService] contract.
 class FirebaseAnalyticsService implements AnalyticsService {

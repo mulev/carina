@@ -1,7 +1,6 @@
+import 'package:carina/observability.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
-
-import '../crash_reporter.dart';
 
 /// Adapts [FirebaseCrashlytics] to the [CrashReporter] contract.
 class FirebaseCrashReporter implements CrashReporter {

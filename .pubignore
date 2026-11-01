@@ -23,11 +23,12 @@ example/test_logs/
 example/ledger
 
 # The sibling packages. Each is published on its own, from its own directory,
-# so neither has any business inside this archive. Publishing one of them from
+# so none has any business inside this archive. Publishing one of them from
 # this checkout needs an export — `dart pub publish` applies this file to a
-# subdirectory too, which is exactly what the line below does to it. See
-# test/package/publishable_test.dart, which checks both from a `git archive`.
+# subdirectory too, which is exactly what the lines below do to it. See
+# test/package/publishable_test.dart, which checks them from a `git archive`.
 carina_cli/
+carina_firebase/
 carina_shots/
 
 # Issue tracker and agent instructions — repo-only

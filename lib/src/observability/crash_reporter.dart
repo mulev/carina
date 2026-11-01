@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 
 /// The crash-reporting contract an app's backend adapter implements.
 ///
-/// Carina never names a backend. `observability_firebase.dart` ships a
+/// Carina never names a backend. `package:carina_firebase` ships a
 /// Crashlytics-backed implementation; an app with another vendor writes its own
 /// and hands it to `Observability.initialize`.
 abstract class CrashReporter {

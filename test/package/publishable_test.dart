@@ -108,6 +108,7 @@ void main() {
         'example/build',
         'example/.dart_tool',
         'carina_cli',
+        'carina_firebase',
         'carina_shots',
       ]) {
         expect(

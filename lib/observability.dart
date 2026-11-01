@@ -7,8 +7,9 @@
 /// backend is unreachable. `bootstrapObservability` registers all four behind
 /// one guard and rolls back to the no-ops if any part fails.
 ///
-/// The Firebase-backed adapters live in `package:carina/observability_firebase.dart`,
-/// a separate import so an app that never uses them never compiles them in.
+/// The Firebase-backed adapters live in their own package,
+/// `package:carina_firebase/carina_firebase.dart`, so an app that never uses
+/// them links none of the five Firebase plugins.
 library;
 
 export 'src/observability/crash_reporter_log_sink.dart';

@@ -1,4 +1,4 @@
-import 'package:carina/observability_firebase.dart';
+import 'package:carina_firebase/carina_firebase.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';

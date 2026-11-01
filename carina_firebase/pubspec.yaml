@@ -1,0 +1,62 @@
+name: carina_firebase
+description: >-
+  Firebase-backed implementations of carina's observability interfaces:
+  Crashlytics, Performance, Analytics and Remote Config.
+version: 0.1.0
+homepage: https://madbunnies.dev
+repository: https://github.com/mulev/carina
+issue_tracker: https://github.com/mulev/carina/issues
+topics:
+  - firebase
+  - observability
+  - crash-reporting
+  - analytics
+  - carina
+
+environment:
+  sdk: ^3.10.4
+  flutter: ">=3.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # The four interfaces these adapters implement and the guarded bootstrap
+  # they hand their services to.
+  carina: ^0.1.0
+  # The five backends this package adapts. They live here rather than in
+  # carina because a plugin in a package's pubspec is registered in every app
+  # that depends on it, whatever that app imports.
+  # All five BSD-3-Clause (Google LLC / The Chromium Authors) — no copyleft.
+  firebase_core: ^3.12.1
+  firebase_crashlytics: ^4.3.2
+  firebase_performance: ^0.10.0+12
+  firebase_analytics: ^11.4.2
+  firebase_remote_config: ^5.3.2
+
+dependency_overrides:
+  # Both packages are developed together in this repo, and the `carina 0.0.1`
+  # on pub.dev is an unrelated placeholder. A path entry under `dependencies`
+  # would make this package unpublishable; an override resolves it locally and
+  # is ignored by anyone who depends on this package.
+  carina:
+    path: ..
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  # Test-only: interaction mocks for the Firebase SDK types the adapters wrap.
+  # mockito is Apache-2.0, build_runner BSD-3-Clause — both permissive. Each
+  # spec lives in the test file that needs it — see docs/05-testing/test-harness.md.
+  mockito: ^5.6.1
+  # Pinned below 2.11 for the reason recorded in carina's own pubspec: from
+  # 2.11 the build script is AOT-compiled, and `dart compile` refuses any
+  # package graph carrying a build hook.
+  build_runner: ">=2.10.4 <2.11.0"
+  # Test-only: the three platform interfaces mockito's generated `.mocks.dart`
+  # files import directly. They arrive transitively with the Firebase packages
+  # above, but a package that imports one has to declare it — `dart pub
+  # publish` refuses otherwise. BSD-3-Clause, Google.
+  firebase_analytics_platform_interface: ^4.4.3
+  firebase_performance_platform_interface: ^0.1.5+10
+  firebase_remote_config_platform_interface: ^2.0.0

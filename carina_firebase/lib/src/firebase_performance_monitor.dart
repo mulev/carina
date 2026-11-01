@@ -1,6 +1,5 @@
+import 'package:carina/observability.dart';
 import 'package:firebase_performance/firebase_performance.dart';
-
-import '../performance_monitor.dart';
 
 /// Adapts [FirebasePerformance] to the [PerformanceMonitor] contract.
 class FirebasePerformanceMonitor implements PerformanceMonitor {

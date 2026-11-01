@@ -1,6 +1,5 @@
+import 'package:carina/observability.dart';
 import 'package:firebase_remote_config/firebase_remote_config.dart';
-
-import '../remote_config_service.dart';
 
 /// Adapts [FirebaseRemoteConfig] to the [RemoteConfigService] contract.
 class FirebaseRemoteConfigService implements RemoteConfigService {
