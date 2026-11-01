@@ -1,5 +1,5 @@
-# stage=phase-exit conf=1808507613-887 commit=af34b5e dirty=no started=2026-10-28T09:07:07Z finished=2026-10-28T09:10:54Z finished_epoch=1793178655 rows=static,tests,cli,shots
-static	PASS	2026-10-28T09:07:20Z	No issues found!
-tests	PASS	2026-10-28T09:09:39Z	02:04 +4025 ~1: /Users/mulev/Documents/projects/carina/test/package/publishable_test.dart: (suite)                      
-cli	PASS	2026-10-28T09:10:48Z	01:06 +268: All tests passed!
-shots	PASS	2026-10-28T09:10:54Z	00:00 +0: loading /Users/mulev/Documents/projects/carina/carina_shots/test/shot_driver_test.dart                        
+# stage=phase-exit conf=1808507613-887 commit=7a5975a dirty=no started=2026-11-01T11:04:57Z finished=2026-11-01T11:08:51Z finished_epoch=1793531332 rows=static,tests,cli,shots
+static	PASS	2026-11-01T11:05:12Z	No issues found!
+tests	PASS	2026-11-01T11:07:33Z	01:59 +4025 ~1: /Users/mulev/Documents/projects/carina/test/package/publishable_test.dart: (suite)                      
+cli	PASS	2026-11-01T11:08:45Z	01:08 +268: All tests passed!
+shots	PASS	2026-11-01T11:08:51Z	00:00 +0: loading /Users/mulev/Documents/projects/carina/carina_shots/test/shot_driver_test.dart                        
