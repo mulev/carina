@@ -36,7 +36,7 @@ class _FakeRemoteConfigService extends NoOpRemoteConfigService {
 void main() {
   late _RecordingCrashReporter reporter;
 
-  ObservabilityServices buildServices() => (
+  ObservabilityServices buildServices() => ObservabilityServices(
     crashReporter: reporter,
     performanceMonitor: _FakePerformanceMonitor(),
     analytics: _FakeAnalyticsService(),

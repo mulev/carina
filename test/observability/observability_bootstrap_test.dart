@@ -44,7 +44,7 @@ ObservabilityServices _services({
   PerformanceMonitor? performanceMonitor,
   AnalyticsService? analytics,
   RemoteConfigService? remoteConfig,
-}) => (
+}) => ObservabilityServices(
   crashReporter: crashReporter ?? _FakeCrashReporter(),
   performanceMonitor: performanceMonitor ?? _FakePerformanceMonitor(),
   analytics: analytics ?? _FakeAnalyticsService(),
@@ -60,6 +60,25 @@ void _expectAllNoOp() {
 
 void main() {
   tearDown(Observability.reset);
+
+  group('ObservabilityServices', () {
+    test('leaves the slots a caller omits null', () {
+      final services = ObservabilityServices(
+        crashReporter: _FakeCrashReporter(),
+      );
+
+      expect(services.crashReporter, isNotNull);
+      expect(services.performanceMonitor, isNull);
+      expect(services.analytics, isNull);
+      expect(services.remoteConfig, isNull);
+    });
+
+    test('is const-constructible with no services at all', () {
+      const services = ObservabilityServices();
+
+      expect(services.crashReporter, isNull);
+    });
+  });
 
   group('bootstrapObservability - backend available', () {
     test('registers every service and reports success', () async {
@@ -80,12 +99,8 @@ void main() {
       // rest stay off rather than being faked into place.
       final ok = await bootstrapObservability(
         initializeBackend: () async {},
-        buildServices: () => (
-          crashReporter: _FakeCrashReporter(),
-          performanceMonitor: null,
-          analytics: null,
-          remoteConfig: null,
-        ),
+        buildServices: () =>
+            ObservabilityServices(crashReporter: _FakeCrashReporter()),
       );
 
       expect(ok, isTrue);

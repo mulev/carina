@@ -5,12 +5,27 @@ import 'observability.dart';
 ///
 /// Every field is optional, mirroring [Observability.initialize]: a service
 /// left out keeps its no-op default rather than being registered.
-typedef ObservabilityServices = ({
-  CrashReporter? crashReporter,
-  PerformanceMonitor? performanceMonitor,
-  AnalyticsService? analytics,
-  RemoteConfigService? remoteConfig,
-});
+final class ObservabilityServices {
+  /// Names the services to register; every slot left out stays a no-op.
+  const ObservabilityServices({
+    this.crashReporter,
+    this.performanceMonitor,
+    this.analytics,
+    this.remoteConfig,
+  });
+
+  /// Registered as the crash reporter, or null to keep the no-op.
+  final CrashReporter? crashReporter;
+
+  /// Registered as the performance monitor, or null to keep the no-op.
+  final PerformanceMonitor? performanceMonitor;
+
+  /// Registered as the analytics service, or null to keep the no-op.
+  final AnalyticsService? analytics;
+
+  /// Registered as the remote config service, or null to keep the no-op.
+  final RemoteConfigService? remoteConfig;
+}
 
 /// Brings the platform backend up and registers the observability services,
 /// falling back to the no-op implementations if any part of that fails.
