@@ -19,7 +19,10 @@ void main() {
   group('ItemProcessorRegistry', () {
     test('resolves a registered kind to its processors', () {
       const registry = ItemProcessorRegistry({
-        _epub: (background: blankProcessor, rootIsolate: rootBoundProcessor),
+        _epub: KindProcessors(
+          background: blankProcessor,
+          rootIsolate: rootBoundProcessor,
+        ),
       });
 
       final processors = registry.processorsFor(_epub);
@@ -30,15 +33,15 @@ void main() {
 
     test('resolves an unregistered kind to null', () {
       const registry = ItemProcessorRegistry({
-        _epub: (background: blankProcessor, rootIsolate: null),
+        _epub: KindProcessors(background: blankProcessor),
       });
 
       expect(registry.processorsFor(_plant), isNull);
     });
 
-    test('a kind registered without a continuation reports null', () {
+    test('builds a kind pair without a root-isolate continuation', () {
       const registry = ItemProcessorRegistry({
-        _epub: (background: blankProcessor, rootIsolate: null),
+        _epub: KindProcessors(background: blankProcessor),
       });
 
       expect(registry.processorsFor(_epub)?.rootIsolate, isNull);

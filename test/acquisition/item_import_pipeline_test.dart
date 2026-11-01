@@ -91,9 +91,16 @@ void main() {
 
   tearDown(() => tempDir.deleteSync(recursive: true));
 
+  test('an admitted verdict carries no reason', () {
+    const verdict = AdmissionVerdict(admitted: true);
+
+    expect(verdict.reason, isNull);
+  });
+
   test('a refused admission does no work at all', () async {
     final pipeline = pipelineWith(
-      admission: (count) async => (admitted: false, reason: 'Not right now'),
+      admission: (count) async =>
+          const AdmissionVerdict(admitted: false, reason: 'Not right now'),
     );
 
     final result = await pipeline.importFile('/tmp/book.epub', _epub);
@@ -115,7 +122,7 @@ void main() {
     final pipeline = pipelineWith(
       admission: (count) async {
         counts.add(count);
-        return (admitted: true, reason: null);
+        return const AdmissionVerdict(admitted: true);
       },
     );
 

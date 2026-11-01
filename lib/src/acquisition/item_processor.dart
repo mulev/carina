@@ -11,10 +11,17 @@ typedef ItemProcessor =
     Future<ProcessingOutcome> Function(ProcessingRequest request);
 
 /// A kind's background processor and its optional root-isolate continuation.
-typedef KindProcessors = ({
-  ItemProcessor background,
-  ItemProcessor? rootIsolate,
-});
+final class KindProcessors {
+  /// Registers [background] for a kind, with [rootIsolate] when the kind has a
+  /// plugin-bound pass that can only finish on the root isolate.
+  const KindProcessors({required this.background, this.rootIsolate});
+
+  /// Runs on a pooled worker isolate. Must be a top-level or static function.
+  final ItemProcessor background;
+
+  /// Runs on the root isolate when [background] returns `NeedsRootIsolate`.
+  final ItemProcessor? rootIsolate;
+}
 
 /// Everything a processor is given about the file it is reading.
 final class ProcessingRequest {

@@ -57,7 +57,7 @@ void main() {
     );
     runner = ItemProcessingRunner(
       registry: const ItemProcessorRegistry({
-        testItemKind: (background: fixtureProcessor, rootIsolate: null),
+        testItemKind: KindProcessors(background: fixtureProcessor),
       }),
       documentsPath: documentsPath,
       poolSize: 1,
@@ -155,7 +155,8 @@ void main() {
         fingerprintOf: (item) => ItemFingerprint(contentHash: item.fileHash),
       ),
       persist: (draft) async => throw StateError('must not be called'),
-      admission: (count) async => (admitted: false, reason: 'Not right now'),
+      admission: (count) async =>
+          const AdmissionVerdict(admitted: false, reason: 'Not right now'),
     );
 
     final result = await gated.importFile(source, testItemKind);

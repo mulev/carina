@@ -223,7 +223,8 @@ void main() {
       final gated = ItemDownloadManager<TestItem>(
         downloads: downloads,
         pipeline: pipeline,
-        admission: (count) async => (admitted: false, reason: 'Not right now'),
+        admission: (count) async =>
+            const AdmissionVerdict(admitted: false, reason: 'Not right now'),
       );
       addTearDown(gated.dispose);
       String? error;

@@ -12,16 +12,28 @@ import 'item_fingerprint.dart';
 import 'item_processing_runner.dart';
 import 'item_processor.dart';
 
+/// Whether more items may be acquired right now, and why not.
+final class AdmissionVerdict {
+  /// Admits or refuses; [reason] is the app's own already-localized sentence,
+  /// read only when [admitted] is false.
+  const AdmissionVerdict({required this.admitted, this.reason});
+
+  /// Whether the acquisition may proceed.
+  final bool admitted;
+
+  /// Why it may not, surfaced as `ItemImportRefused.reason`.
+  final String? reason;
+}
+
 /// Decides whether [count] more items may be acquired right now.
 ///
-/// Returning `admitted: false` with a `reason` makes the pipeline stop before
-/// any work happens — nothing is downloaded, nothing is copied.
+/// Returning a refused [AdmissionVerdict] with a `reason` makes the pipeline
+/// stop before any work happens — nothing is downloaded, nothing is copied.
 ///
 /// Carina ships no implementation and no policy beyond admitting everything.
 /// An app with a subscription rule, an offline rule or a storage-quota rule
 /// supplies its own; the rule itself never crosses into the framework.
-typedef AdmissionCheck =
-    Future<({bool admitted, String? reason})> Function(int count);
+typedef AdmissionCheck = Future<AdmissionVerdict> Function(int count);
 
 /// Everything carina knows about an item it is about to store.
 ///

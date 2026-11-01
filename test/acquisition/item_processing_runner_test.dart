@@ -104,7 +104,7 @@ void main() {
     () async {
       final source = writeSource('book.epub', 'Frankenstein');
       final runner = runnerWith({
-        _epub: (background: titleFromFileProcessor, rootIsolate: null),
+        _epub: KindProcessors(background: titleFromFileProcessor),
       });
 
       final processed = await runner.process('1', source, _epub);
@@ -122,7 +122,7 @@ void main() {
   test('the stored copy is hashed with SHA-256', () async {
     final source = writeSource('book.epub', 'Frankenstein');
     final runner = runnerWith({
-      _epub: (background: titleFromFileProcessor, rootIsolate: null),
+      _epub: KindProcessors(background: titleFromFileProcessor),
     });
 
     final processed = await runner.process('1', source, _epub);
@@ -136,7 +136,7 @@ void main() {
   test('the processor reads the stored copy and reports metadata', () async {
     final source = writeSource('book.epub', 'Frankenstein');
     final runner = runnerWith({
-      _epub: (background: titleFromFileProcessor, rootIsolate: null),
+      _epub: KindProcessors(background: titleFromFileProcessor),
     });
 
     final processed = await runner.process('1', source, _epub);
@@ -168,7 +168,7 @@ void main() {
   test('a processor that throws leaves no copy behind', () async {
     final source = writeSource('book.epub', 'Frankenstein');
     final runner = runnerWith({
-      _epub: (background: throwingProcessor, rootIsolate: null),
+      _epub: KindProcessors(background: throwingProcessor),
     });
 
     final processed = await runner.process('1', source, _epub);
@@ -183,7 +183,7 @@ void main() {
   test('a processor that reports failure leaves no copy behind', () async {
     final source = writeSource('book.epub', 'Frankenstein');
     final runner = runnerWith({
-      _epub: (background: failingProcessor, rootIsolate: null),
+      _epub: KindProcessors(background: failingProcessor),
     });
 
     final processed = await runner.process('1', source, _epub);
@@ -198,7 +198,10 @@ void main() {
   test('a root-isolate hand-back runs the registered continuation', () async {
     final source = writeSource('book.epub', 'Frankenstein');
     final runner = runnerWith({
-      _epub: (background: rootBoundProcessor, rootIsolate: rootContinuation),
+      _epub: KindProcessors(
+        background: rootBoundProcessor,
+        rootIsolate: rootContinuation,
+      ),
     });
 
     final processed = await runner.process('1', source, _epub);
@@ -215,7 +218,7 @@ void main() {
     () async {
       final source = writeSource('book.epub', 'Frankenstein');
       final runner = runnerWith({
-        _epub: (background: rootBoundProcessor, rootIsolate: null),
+        _epub: KindProcessors(background: rootBoundProcessor),
       });
 
       final processed = await runner.process('1', source, _epub);
@@ -247,7 +250,10 @@ void main() {
     });
     final source = writeSource('book.epub', 'Frankenstein');
     final runner = runnerWith({
-      _epub: (background: rootBoundProcessor, rootIsolate: rootContinuation),
+      _epub: KindProcessors(
+        background: rootBoundProcessor,
+        rootIsolate: rootContinuation,
+      ),
     });
 
     await runner.process('1', source, _epub);
@@ -258,7 +264,7 @@ void main() {
   test('two calls with the same id share one future', () async {
     final source = writeSource('book.epub', 'Frankenstein');
     final runner = runnerWith({
-      _epub: (background: slowProcessor, rootIsolate: null),
+      _epub: KindProcessors(background: slowProcessor),
     });
 
     final first = runner.process('1', source, _epub);
@@ -275,7 +281,7 @@ void main() {
   test('an id is reusable once its processing finished', () async {
     final source = writeSource('book.epub', 'Frankenstein');
     final runner = runnerWith({
-      _epub: (background: titleFromFileProcessor, rootIsolate: null),
+      _epub: KindProcessors(background: titleFromFileProcessor),
     });
 
     final first = await runner.process('1', source, _epub);
@@ -288,7 +294,7 @@ void main() {
   test('a failed id leaves the in-flight set', () async {
     final source = writeSource('book.epub', 'Frankenstein');
     final runner = runnerWith({
-      _epub: (background: throwingProcessor, rootIsolate: null),
+      _epub: KindProcessors(background: throwingProcessor),
     });
 
     await runner.process('1', source, _epub);
@@ -299,7 +305,7 @@ void main() {
   test('dispose rejects later submissions', () async {
     final source = writeSource('book.epub', 'Frankenstein');
     final runner = runnerWith({
-      _epub: (background: titleFromFileProcessor, rootIsolate: null),
+      _epub: KindProcessors(background: titleFromFileProcessor),
     });
     await runner.process('1', source, _epub);
 
