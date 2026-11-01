@@ -85,15 +85,46 @@ slot, reading whatever its entitlement exposes.
 | `subscription` | `StoredEntitlement` | yes | yes |
 
 An injected entitlement always wins over the default, including under a free
-strategy. Both store strategies buy through `buyNonConsumable` —
-`in_app_purchase` routes auto-renewing subscriptions the same way.
+strategy. Both store strategies buy through `PurchaseStore.buy` — the stores
+route auto-renewing subscriptions the same way.
+
+## The store seam
+
+Six methods, every one of them in a type carina owns:
+
+```dart
+abstract interface class PurchaseStore {
+  Stream<List<CarinaPurchase>> get purchaseStream;
+  Future<bool> isAvailable();
+  Future<CarinaProductQuery> queryProducts(Set<String> identifiers);
+  Future<bool> buy(CarinaProduct product);
+  Future<void> restorePurchases();
+  Future<void> completePurchase(CarinaPurchase purchase);
+}
+```
+
+`CarinaProduct`, `CarinaPurchase`, `CarinaPurchaseStatus`, `CarinaStoreError`
+and `CarinaProductQuery` live in `purchase_types.dart` and carry what a store
+tells an app: a price both formatted and raw, where a purchase got to, and why
+a call failed. An app implementing this seam names nothing from a billing
+plugin, and neither does any signature `package:carina/monetization.dart`
+publishes.
+
+`InAppPurchaseStore` is the adapter over `in_app_purchase` and the only file in
+carina that names it. Two store calls need the store's own objects —
+`buyNonConsumable` takes a `ProductDetails` the plugin issued, `completePurchase`
+takes the `PurchaseDetails` it delivered — so the adapter keeps both behind the
+ids it published instead of letting either cross the seam. A product no query
+returned cannot be bought, which is the store's rule, not carina's. A purchase
+that arrives with no `purchaseID`, as some Android pending purchases do, is
+keyed by its product id: one product has at most one live purchase.
 
 ## Purchase lifecycle
 
 `CarinaPurchaseService` subscribes to the store's update stream once, and maps
 each update onto one observable state:
 
-| Store status | `PurchaseState` | Effect |
+| `CarinaPurchaseStatus` | `PurchaseState` | Effect |
 |---|---|---|
 | `pending` | `purchasing` | Keep the purchase UI in progress. |
 | `purchased` | `purchased` | Grant, then acknowledge the transaction. |
@@ -102,7 +133,7 @@ each update onto one observable state:
 | `canceled` | `idle` | Grant nothing. |
 
 An update naming another product is ignored, with one exception: Google Play
-delivers canceled and failed updates with an empty `productID`, and those are
+delivers canceled and failed updates with an empty `productId`, and those are
 treated as ours so the state machine can leave `purchasing`.
 
 A restore resolves through a single completer. A second tap waits on the first
@@ -170,8 +201,9 @@ seam the count rule and the format rule go through.
    `CarinaBottomSheet`, `CarinaDialog` and `CarinaToast`, so
    `CarinaThemeOverrides` restyles the paywall without touching it.
 3. **Swap an implementation** — pass your own `CarinaEntitlement` to
-   `Monetization.fromConfig`, or your own `PurchaseStore` for a platform
-   `in_app_purchase` does not cover.
+   `Monetization.fromConfig`, or your own `PurchaseStore` for a store
+   `InAppPurchaseStore` does not cover. The seam is written in carina's own
+   types, so implementing it adds no billing plugin to your app.
 4. **Replace the surface** — register a builder in `CarinaSlots.paywall` and
    pass those slots to `CarinaPaywall.show` or `guard`. Your widget is shown
    instead of carina's sheet, and whatever it pops is the answer.
@@ -228,6 +260,7 @@ recorded with its licence in
 It is a plugin, so every consumer links its platform code: the Android and
 StoreKit implementations ship in the app binary whether or not monetization is
 initialised. What an app that never calls this facet does *not* pay is Dart-side
-— nothing reachable from `carina.dart` names `in_app_purchase`, so the tree
-shaker drops the service, the loader and the surfaces. The binary cost of the
-plugin itself is measured in Phase 31.
+— only `InAppPurchaseStore` names `in_app_purchase`, and nothing reachable
+from `carina.dart` names that, so the tree shaker drops the adapter, the
+service, the loader and the surfaces. The binary cost of the plugin itself is
+measured in Phase 31.
