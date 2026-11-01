@@ -33,6 +33,18 @@ jobs:
           channel: 'stable'
           cache: true
       - run: flutter pub get
+      # `flutter analyze` walks the whole checkout, and each sibling package is
+      # its own analysis context: without its own resolution every import in it
+      # is an unresolved-URI error. The root `pub get` reaches only carina and
+      # its example.
+      - run: dart pub get
+        working-directory: carina_cli
+      - run: flutter pub get
+        working-directory: carina_shots
+      - run: flutter pub get
+        working-directory: carina_firebase
+      - run: flutter pub get
+        working-directory: carina_iap
       - run: flutter analyze --fatal-infos --fatal-warnings
 
   pub-score:
