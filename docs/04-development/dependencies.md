@@ -58,19 +58,19 @@ shaker drops the parser from an app that browses something else.
 
 `in_app_purchase` left this table for the same reason the Firebase packages
 did. On the Dart side it was opt-in exactly like `xml` — nothing reachable
-from `carina.dart` named it — but it is a *plugin*, so its platform code (the
-Play Billing and StoreKit implementations, plus the three federated packages
-they bring) was linked into every consumer's binary whether or not that app
-ever built a `Monetization`. An import boundary cannot reach that; a package
-boundary does, and `carina_iap` is it.
+from `carina.dart` named it — but it is a *plugin*, and a plugin registers
+natively in every app that depends on the package declaring it. The
+mechanism, once, is
+[overview.md § The plugin problem](../02-architecture/overview.md#the-plugin-problem);
+`carina_iap` is what it buys here.
 
 ## Which plugins carina may take
 
-A plugin is not an ordinary dependency. Flutter builds
-`GeneratedPluginRegistrant` from the dependency graph, not from the import
-graph, so a plugin in carina's pubspec registers natively in every app that
-depends on carina, and its manifest entries, permissions, pods and privacy
-manifest come with it. Tree-shaking never reaches any of that.
+A plugin is not an ordinary dependency: Flutter builds
+`GeneratedPluginRegistrant` from the dependency graph rather than from the
+import graph, so tree-shaking never reaches it. See
+[overview.md § The plugin problem](../02-architecture/overview.md#the-plugin-problem)
+for why that is, and what it cost.
 
 The rule:
 
@@ -83,7 +83,7 @@ and the suite fails on any direct dependency that is a plugin and is not
 listed — it reads each dependency's own pubspec for a `flutter: plugin:`
 block, so a federated plugin that ships no platform directory is caught too.
 The list is pinned the other way as well: an entry that is no longer a
-dependency fails the same suite, so it cannot become a graveyard of reasons.
+dependency fails the same suite.
 
 | Plugin | Why it stays | What it merges into a consumer |
 |---|---|---|
@@ -94,8 +94,8 @@ dependency fails the same suite, so it cannot become a graveyard of reasons.
 | `device_info_plus` | the Android SDK level decides which permission to ask for | nothing |
 | `permission_handler` | one right way to raise the OS permission prompt | nothing |
 
-Two left, and they were the two with real cost: the five `firebase_*` plugins
-into [`carina_firebase`](#firebase-adapters), `in_app_purchase` into
+Six left, and they were the ones with real cost: the five `firebase_*`
+plugins into [`carina_firebase`](#firebase-adapters), `in_app_purchase` into
 [`carina_iap`](#store-adapter). Adding a plugin to the core means adding a row
 above with a reason that survives the question *could a reasonable app want a
 different answer?* — and if it could, the plugin belongs in a package of its
@@ -110,13 +110,16 @@ once at the commit before the split and once after:
 |---|---:|---:|---:|
 | APK | 24,061,566 B | 23,409,691 B | −651,875 B (−2.7%) |
 | `classes.dex`, uncompressed | 2,787,592 B | 1,496,748 B | −1,290,844 B (−46%) |
-| `lib/arm64-v8a/libapp.so` | 7,209,904 B | 7,275,440 B | +65,536 B |
+| `lib/arm64-v8a/libapp.so` | 7,209,904 B | 7,275,440 B | +65,536 B (+0.9%) |
 
 The dex column is where Firebase lived: 1.23 MiB of Java and Kotlin, mostly
 Play Services, left the binary. The APK figure is smaller because dex
-compresses well. `libapp.so` grew by 64 KiB, which is the seam's price —
+compresses well. `libapp.so` grew by 65,536 B, which is four 16 KiB pages —
+one padding step of an arm64 load segment, and the smallest growth these two
+measurements can resolve. The seam is what that step pays for:
 `PurchaseStore` speaks carina's own types now, so `carina_iap` carries a
-mapping layer the old direct `in_app_purchase` calls did not need.
+mapping layer the old direct `in_app_purchase` calls did not need. Its real
+size is bounded by that figure rather than equal to it.
 
 Five permissions left the merged Android manifest with Firebase:
 `ACCESS_ADSERVICES_AD_ID`, `ACCESS_ADSERVICES_ATTRIBUTION`, `WAKE_LOCK`,
@@ -194,8 +197,10 @@ talks to — `flutter_driver` and `integration_test` — is the app's
 
 ## Firebase adapters
 
-`carina_firebase/` is the fourth published package in this repo. An app that
-reports to Firebase adds it by name; an app that does not links none of these.
+`carina_firebase/` is the fourth publishable package in this repo, and is not
+on pub.dev yet — see [Releasing the sibling packages](#releasing-the-sibling-packages)
+for how to depend on it today. An app that reports to Firebase adds it by
+name; an app that does not links none of these.
 
 | Package | Constraint | Resolved | Licence | Used by |
 |---|---|---|---|---|
@@ -213,20 +218,20 @@ reports to Firebase adds it by name; an app that does not links none of these.
 | `firebase_performance_platform_interface` | `^0.1.5+10` | 0.1.5+10 | BSD-3-Clause | the same, for performance — firebase-only, dev |
 | `firebase_remote_config_platform_interface` | `^2.0.0` | 2.0.0 | BSD-3-Clause | the same, for remote config — firebase-only, dev |
 
-**Why these five are not in `carina`.** A plugin in a package's pubspec is
-registered through `GeneratedPluginRegistrant` in every app that depends on
-it, whatever that app imports. An import boundary — nothing reachable from
-`observability.dart` naming a `firebase_*` package — kept the Dart adapters
-out of an app that never used them, and did nothing about the five native
-plugins, their Play Services AARs, their CocoaPods or the
-`google-services.json` Firebase requires at init. A package boundary does.
-See [observability.md](../02-architecture/observability.md).
+**Why these five are not in `carina`.** A plugin registers natively in every
+app that depends on the package declaring it, so an import boundary —
+nothing reachable from `observability.dart` naming a `firebase_*` package —
+did nothing about the five native plugins, their Play Services AARs, their
+CocoaPods or the `google-services.json` Firebase requires at init. A package
+boundary does. See
+[overview.md § The plugin problem](../02-architecture/overview.md#the-plugin-problem)
+and [observability.md](../02-architecture/observability.md).
 
 ## Store adapter
 
-`carina_iap/` is the fifth published package in this repo. An app that sells
-something adds it by name; an app that does not links neither Play Billing nor
-StoreKit.
+`carina_iap/` is the fifth publishable package in this repo, and is not on
+pub.dev yet either. An app that sells something adds it by name; an app that
+does not links neither Play Billing nor StoreKit.
 
 | Package | Constraint | Resolved | Licence | Used by |
 |---|---|---|---|---|
@@ -241,6 +246,59 @@ brings the Play Billing library and `in_app_purchase_storekit` (0.4.13) brings
 StoreKit, both BSD-3-Clause and both arriving transitively. That native half
 is the reason this package exists — see
 [monetization.md](../02-architecture/monetization.md).
+
+## Releasing the sibling packages
+
+Neither adapter is on pub.dev. Both resolve `carina: ^0.1.0`, and the `carina`
+on pub.dev today is `0.0.1`, an unrelated stub — so **`carina 0.1.0` has to be
+published first**, and until it is, nothing that depends on either adapter
+resolves for anyone outside this repo. Each adapter's own
+`dependency_overrides: carina: path: ..` is what makes it build here, and an
+override in a dependency is ignored by the app that depends on it.
+
+Until carina publishes, an app takes both by path and overrides `carina` to
+the same checkout, because a package resolves from one source only:
+
+```yaml
+dependencies:
+  carina:
+    path: ../carina
+  carina_iap:
+    path: ../carina/carina_iap
+
+dependency_overrides:
+  carina:
+    path: ../carina
+```
+
+`example/`, komiro and fablum all do exactly this, and `carina new
+--monetization --carina-path <checkout>` generates it.
+
+The release itself runs from a whole-repo export, never from the checkout and
+never from a per-package export:
+
+```sh
+git archive HEAD | tar -x -C "$(mktemp -d)"   # the export
+cd <export>/carina_firebase && dart pub publish
+```
+
+Both shorter routes fail, and the error does not say why:
+
+- `dart pub publish` inside this checkout reports *"The pubspec is hidden,
+  probably by .gitignore or pubignore"* and a missing LICENSE. The root
+  `.pubignore` excludes `carina_firebase/` to keep it out of carina's own
+  archive, and pub applies that file to a subdirectory package root too.
+- `git archive HEAD:carina_firebase` fails version solving: the package's
+  `dependency_overrides` points at `..`, which an export of the package
+  directory alone does not contain.
+
+`test/package/publishable_test.dart` runs the working route as a dry run for
+all four publishable packages, so a change that breaks it fails a suite rather
+than a release.
+
+Release order: `carina`, then `carina_cli` and `carina_shots` and the two
+adapters in any order, each with its `dependency_overrides` block deleted once
+the constraint it works around resolves from pub.dev.
 
 ## Constraints worth knowing
 

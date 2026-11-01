@@ -64,7 +64,7 @@ ignored — a renderer for a subsystem that is off is a typo, not a preference.
 
 | Flag | Files added | Wiring |
 |---|---|---|
-| `--monetization` | none | one import, one `Monetization` value, one `services:` entry in `main.dart` |
+| `--monetization` | none | `carina_iap` in `dependencies:`, two imports, one `Monetization` value holding an `InAppPurchaseStore`, one `services:` entry in `main.dart` |
 | `--guidance` | `lib/guidance_lessons.dart` | the `guidanceOverlay` slot, and a `GlobalKey` on the grid's first cell for a lesson to point at |
 | `--catalog` | `lib/catalog_screen.dart` | an app-bar action on the collection |
 | `--viewer` | `lib/viewer_screen.dart` | what opening an item does |
@@ -95,6 +95,7 @@ lib/collection_screen.dart
 lib/l10n/app_en.arb     this app's strings; carina's are a separate set
 scripts/build_number.sh
 scripts/run_all_tests.sh
+test/app_config_test.dart    builds appConfig, so a boot that throws fails here
 test/collection_screen_test.dart
 ```
 
@@ -112,7 +113,7 @@ also arrives as a derived boolean — `platform_ios`, `guidance_spotlight`,
 | Identity | `app_name`, `display_name`, `description`, `org`, `organization`, `bundle_id`, `application_id`, `channel_prefix`, `user_agent`, `support_email`, `homepage`, `repository`, `has_repository` |
 | Vocabulary | `item_label`, `item_noun`, `item_noun_plural` |
 | Licensing | `licence`, `licence_mit`, `copyright_holder`, `copyright_year` |
-| Dependency | `carina_dependency` |
+| Dependency | `carina_dependency`, `carina_shots_dependency`, `carina_iap_dependency`, `carina_override` |
 | Platforms | `platform_ios`, `platform_android`, `platform_macos`, `platform_windows`, `platform_linux`, `platform_web` |
 | Subsystems | `monetization`, `guidance`, `guidance_spotlight`, `catalog`, `viewer`, `store`, `debug_overlay`, `has_services`, `integration_tests` |
 

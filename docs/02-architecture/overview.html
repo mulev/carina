@@ -513,7 +513,7 @@ show the framework's range: a recipe app whose items are *not files*.
 ## The plugin problem
 
 Carina used to break its own opt-in rule. This section records what the
-problem was, what the rule is now, and what removing the two worst offenders
+problem was, what the rule is now, and what moving the vendor plugins out
 actually bought, so nobody has to rediscover any of it.
 
 Dart tree-shaking removes unused **code**. It does not remove a **plugin**.
@@ -537,8 +537,8 @@ at all. Against that, there is one right way to read the documents directory
 and one right way to open a URL, so carina picks `path_provider` and
 `url_launcher` and an app inherits that choice without thinking about it.
 
-Carina shipped eight plugins. Two bound a vendor and a business model, and
-they left:
+Carina shipped twelve plugins. Six of them bound a vendor or a business
+model, and those six left in two packages:
 
 | Left as | Plugins | What a consumer paid for them |
 |---|---|---|
@@ -559,7 +559,7 @@ below are its values.
 | `device_info_plus` | the Android SDK level decides which permission to ask for | nothing |
 | `permission_handler` | one right way to raise the OS permission prompt | nothing |
 
-The two removed were also the two with real cost. The other six merge one
+The six that left were the ones with real cost. The six that stay merge one
 permission and one component between them.
 
 **The rule is a test, not a convention.** `test/pubspec_plugin_policy_test.dart`
@@ -579,14 +579,16 @@ APK for `android-arm64`: once at the commit before the split, once after it.
 |---|---:|---:|---:|
 | APK | 24,061,566 B | 23,409,691 B | −651,875 B (−2.7%) |
 | `classes.dex`, uncompressed | 2,787,592 B | 1,496,748 B | −1,290,844 B (−46%) |
-| `lib/arm64-v8a/libapp.so` | 7,209,904 B | 7,275,440 B | +65,536 B |
+| `lib/arm64-v8a/libapp.so` | 7,209,904 B | 7,275,440 B | +65,536 B (+0.9%) |
 
 The dex column is the real number: that 1.23 MiB of Java and Kotlin is the
 Firebase and Play Services classes leaving the binary. The APK shrinks by
-less because dex compresses well. `libapp.so` grows by exactly 64 KiB, and
-that growth is the price of the seam: `PurchaseStore` now speaks carina's own
-types, so the adapter in `carina_iap` carries a mapping layer that the version
-calling `in_app_purchase` directly did not need.
+less because dex compresses well. `libapp.so` grows by 65,536 bytes, which is
+four 16 KiB pages — one padding step of an arm64 load segment, and so the
+smallest growth two APK measurements can resolve. Phase 2's mapping layer,
+where `PurchaseStore` speaks carina's own types rather than the plugin's, is
+what that step is paying for; its real size is bounded by the figure rather
+than equal to it.
 
 Five permissions left the merged Android manifest with Firebase:
 
@@ -598,12 +600,15 @@ com.google.android.gms.permission.AD_ID
 com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE
 ```
 
-Both migrated apps used to strip those by hand, with manifest overrides and
-`firebase_analytics_collection_enabled` turned off — a workaround in every
-consumer for a decision carina had made. The example app keeps
-`com.android.vending.BILLING`, because it sells a lifetime unlock and adds
-`carina_iap` on purpose; an app that sells nothing now links no billing SDK at
-all.
+Those are the example app's numbers, and the example app adds no adapter.
+Both migrated apps do add `carina_firebase`, which depends on
+`firebase_analytics`, so both still strip `com.google.android.gms.permission.AD_ID`
+and `android.permission.ACCESS_ADSERVICES_AD_ID` in their own manifests and
+still turn `firebase_analytics_collection_enabled` off. The split changed who
+chooses Firebase, not what Firebase merges into an app that chose it. The
+example app keeps `com.android.vending.BILLING`, because it sells a lifetime
+unlock and adds `carina_iap` on purpose; an app that sells nothing now links
+no billing SDK at all.
 
 Pure-Dart dependencies were never the problem and stay: `intl`, `logger`,
 `image`, `crypto`, `http`, `path`, `xml`, `sqflite_common`,

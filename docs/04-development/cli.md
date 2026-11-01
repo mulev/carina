@@ -286,19 +286,22 @@ itself:
 | `l10n` | `flutter_localizations`, `intl`, `flutter_localized_locales` |
 | `debug` | `sensors_plus` |
 | `acquisition` | `file_picker`, `path_provider`, `permission_handler` |
-| `monetization` | `carina_iap` |
 | `catalog`, `opds` | `http`, `xml` |
 
 `collection`, `viewer`, `guidance` and `help` need nothing beyond `carina`.
-`observability` needs nothing either: its four interfaces have working no-op
-defaults, and which reporter sits behind them is the app's choice.
+`observability` and `monetization` need nothing either, for the same reason:
+each is a seam whose implementation the app chooses. Which reporter sits
+behind the four observability interfaces is the app's call, and so is which
+`PurchaseStore` sits behind the billing seam — `carina_iap` for the two
+stores it covers, the app's own class anywhere else. An adapter the app's
+code imports without declaring is the next check's business, not this one's.
 
 ### Adapter package checks
 
 | Checks | When it fails |
 |---|---|
-| something under `lib/` imports `package:carina_firebase/` | error unless `carina_firebase` is in `dependencies:` |
-| something under `lib/` imports `package:carina_iap/` | error unless `carina_iap` is in `dependencies:` |
+| a file under `lib/` has an `import`/`export` of `package:carina_firebase/` | error unless the pubspec names `carina_firebase` in any dependency block |
+| a file under `lib/` has an `import`/`export` of `package:carina_iap/` | error unless the pubspec names `carina_iap` in any dependency block |
 
 This is the failure the package split introduces. An app's code that imports
 an adapter it never declared compiles for as long as something else in its
@@ -306,6 +309,12 @@ graph happens to carry that package, and stops the day that changes — a
 transitive dependency is not a contract. The check keys on the import, not on
 a subsystem: an app that enables `observability` and reports to Sentry
 imports nothing of carina's and is told nothing.
+
+Both halves are read narrowly on purpose. A directive, not the package name
+anywhere in the file, so a commented-out import or a doc-comment example is
+not a finding. And all three dependency blocks count as declaring, because a
+harness that takes an adapter as a `dev_dependency` and a checkout that pins
+one through `dependency_overrides` both have it.
 
 ## `carina sync`
 

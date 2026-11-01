@@ -10,6 +10,10 @@ dependencies:
   carina_firebase: ^0.1.0
 ```
 
+Not on pub.dev yet: it resolves `carina: ^0.1.0`, so `carina 0.1.0` publishes
+first. Until then an app takes both from a checkout by path and overrides
+`carina` to the same one.
+
 **A separate package on purpose.** A plugin in a package's pubspec is
 registered through `GeneratedPluginRegistrant` in every app that depends on
 it, whatever that app imports. Holding the five `firebase_*` plugins here

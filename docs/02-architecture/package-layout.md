@@ -75,12 +75,10 @@ Three notes a later phase needs:
   holds named cross-cutting contracts, each in its own file under its own
   domain name. It must never become a catch-all.
 - `carina_firebase/` and `carina_iap/` are sibling packages rather than two
-  more barrels here. The Firebase adapters cost five plugins and the store
-  adapter costs one, and a plugin in a package's pubspec is registered in
-  every app that depends on it, whatever that app imports, so no import
-  boundary could keep them out of an app that never used them. A package
-  boundary can — see [observability.md](observability.md) and
-  [monetization.md](monetization.md).
+  more barrels here. A barrel is an import boundary, and the six plugins
+  these two carry register natively in every app that depends on the package
+  declaring them — see
+  [overview.md § The plugin problem](overview.md#the-plugin-problem).
 
 ## Test layout
 

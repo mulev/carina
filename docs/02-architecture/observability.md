@@ -125,20 +125,28 @@ reverse.
 ## The Firebase adapters
 
 They are not in this package. They live in `carina_firebase`, a sibling
-package an app adds by name:
+package an app adds by name. Neither it nor `carina 0.1.0` is on pub.dev yet,
+so today that means a path entry plus an override — the adapter asks for
+`carina: ^0.1.0`, and a package resolves from one source only:
 
 ```yaml
 dependencies:
-  carina_firebase: ^0.1.0
+  carina_firebase:
+    path: ../carina/carina_firebase
+
+dependency_overrides:
+  carina:
+    path: ../carina
 ```
 
-That is what makes Firebase opt-in. A plugin in a package's pubspec is
-registered through `GeneratedPluginRegistrant` in every app that depends on
-it, whatever that app imports, so the five `firebase_*` plugins reached every
-app built on carina while they sat in carina's own pubspec. Dart tree-shaking
-removes the adapter classes an app never imports; it does not remove a native
-plugin registration, which is why the import boundary was not enough and the
-package boundary is.
+[../04-development/dependencies.md § Releasing the sibling packages](../04-development/dependencies.md#releasing-the-sibling-packages)
+records the release order that ends the override and turns this into
+`carina_firebase: ^0.1.0`.
+
+That is what makes Firebase opt-in. The five `firebase_*` plugins register
+natively in every app that depends on the package declaring them, so the
+import boundary was never enough and the package boundary is — see
+[overview.md § The plugin problem](overview.md#the-plugin-problem).
 
 ```dart
 await registerFirebaseObservability(

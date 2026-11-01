@@ -65,10 +65,11 @@ That claim is measured, not asserted. `example/` is a working garden app —
 subsystem registered and once with none, and fails if a facet the second build
 never named contributes a byte to its Dart snapshot.
 
-A vendor plugin ships outside carina for the same reason, since imports
-cannot carry it: a plugin in a package's pubspec is registered in every app
-that depends on it, whatever that app imports. So the Firebase-backed
-observability adapters are a package of their own,
+A vendor plugin ships outside carina, because no import boundary can hold one
+back: a plugin registers natively in every app that depends on the package
+declaring it
+([why](docs/02-architecture/overview.md#the-plugin-problem)). So the
+Firebase-backed observability adapters are a package of their own,
 [`carina_firebase`](carina_firebase/README.md), added by name by the apps that
 report to Firebase, and the `in_app_purchase`-backed store adapter is
 [`carina_iap`](carina_iap/README.md), added by name by the apps that sell

@@ -265,11 +265,10 @@ name, and `in_app_purchase: ^3.3.0` (resolved 3.3.1), BSD-3-Clause, The Flutter
 Authors, is recorded with its licence there and in
 [dependencies.md](../04-development/dependencies.md).
 
-It had to leave carina because it is a *plugin*: a plugin in a package's
-pubspec is registered through `GeneratedPluginRegistrant` in every app that
-depends on it, whatever that app imports, so the Play Billing and StoreKit
-implementations shipped in every carina app's binary — including the ones
-that sell nothing. An import boundary could not help, because nothing was
-importing it. A package boundary can. An app that sells something adds
-`carina_iap` and pays what it was always going to pay; an app that does not
-now pays nothing at all.
+It had to leave carina because it is a *plugin*, and a plugin registers
+natively in every app that depends on the package declaring it, imported or
+not — see
+[overview.md § The plugin problem](overview.md#the-plugin-problem). So the
+Play Billing and StoreKit implementations used to ship inside every carina
+app's binary, including the ones that sell nothing. An app that sells
+something adds `carina_iap`; an app that does not links neither.

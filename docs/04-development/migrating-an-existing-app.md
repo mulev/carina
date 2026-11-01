@@ -172,6 +172,12 @@ that sells something adds `carina_iap` and imports
 the four observability contracts, the paywall, the entitlement, the purchase
 state machine — stays in `carina` and needs nothing extra.
 
+Neither is on pub.dev yet, and both resolve `carina: ^0.1.0`, so until carina
+publishes an app takes the adapter by path and overrides `carina` to the same
+checkout — a package resolves from one source only. The shape, and the
+release order that ends it, are in
+[dependencies.md § Releasing the sibling packages](dependencies.md#releasing-the-sibling-packages).
+
 Declare them even if the app's graph already happens to carry them. A
 transitive dependency is not a contract, and the day the graph changes the
 import stops resolving; `carina doctor` reports exactly this case.
