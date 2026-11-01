@@ -30,7 +30,7 @@ import 'package:carina/catalog.dart';
 | `CatalogBrowseSpec` | Everything one browsing session is configured with |
 | `CatalogView` / `CatalogPage` / `CatalogSheet` | The session, and the two hosts it is mounted in |
 | `CatalogBody` / `CatalogEntryList` / `CatalogEntryRow` / `CatalogEntryTile` | One level, in the shape the window calls for |
-| `CatalogItemPage` / `CatalogAcquisitionController` | One row's own page, and the acquire it starts |
+| `CatalogItemPage` / `CatalogAcquisitionController` / `CatalogAcquisitionStatus` | One row's own page, the acquire it starts, and the transfer the app answers per row |
 | `CatalogSwitcher` / `CatalogSwitcherList` / `AddCatalogSourceDialog` | The saved sources, and the address that joins them |
 
 ## The source seam
@@ -250,6 +250,9 @@ below it, a sheet over the list. Moving between the two is not navigation —
 swap, and nothing refetches. Beside a pane the grid stays live, so opening a
 second item while the first is up is ordinary interaction: the newest page owns
 the trail's crumb, and the first one's `await` returns when it closes.
+
+The host hands `CatalogOpenItem.show` a `CatalogItemPageSpec`: the title the
+crumb wears and a builder taking the host's scroll controller.
 
 ### Five places to change what you see
 
