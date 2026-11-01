@@ -78,11 +78,9 @@ registration runs inside one guard that reports success rather than throwing:
 ```dart
 final live = await bootstrapObservability(
   initializeBackend: () => MyBackend.start(),
-  buildServices: () => (
+  buildServices: () => ObservabilityServices(
     crashReporter: MyCrashReporter(),
-    performanceMonitor: null, // a slot left out stays a no-op
-    analytics: null,
-    remoteConfig: null,
+    // the other three are left out, so they stay no-ops
   ),
   onError: (error, stack) => CarinaLogger.error('no observability', error: error),
 );
@@ -151,7 +149,7 @@ import boundary was never enough and the package boundary is — see
 ```dart
 await registerFirebaseObservability(
   options: DefaultFirebaseOptions.currentPlatform, // the app's generated file
-  buildServices: () => (
+  buildServices: () => ObservabilityServices(
     crashReporter: FirebaseCrashReporter(),
     performanceMonitor: FirebasePerformanceMonitor(),
     analytics: FirebaseAnalyticsService(),

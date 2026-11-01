@@ -41,11 +41,11 @@ import 'package:carina_firebase/carina_firebase.dart';
 
 await registerFirebaseObservability(
   options: DefaultFirebaseOptions.currentPlatform, // the app's generated file
-  buildServices: () => (
+  buildServices: () => ObservabilityServices(
     crashReporter: FirebaseCrashReporter(),
     performanceMonitor: FirebasePerformanceMonitor(),
     analytics: FirebaseAnalyticsService(),
-    remoteConfig: null, // a slot left out stays a no-op
+    // remoteConfig is left out, so it stays a no-op
   ),
 );
 ```

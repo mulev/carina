@@ -103,11 +103,9 @@ CarinaConfig(
       id: 'observability',
       apply: () => bootstrapObservability(
         initializeBackend: () => Firebase.initializeApp(),
-        buildServices: () => (
+        buildServices: () => ObservabilityServices(
           crashReporter: FirebaseCrashReporter(),
           performanceMonitor: FirebasePerformanceMonitor(),
-          analytics: null,
-          remoteConfig: null,
         ),
       ),
       rollback: Observability.reset,
