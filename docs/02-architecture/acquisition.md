@@ -16,7 +16,7 @@ import 'package:carina/acquisition.dart';
 | `ItemProcessingRunner` / `hashFileStreamed` | Copy, hash, process — on a pooled isolate |
 | `IsolateWorkerPool<J, R>` / `JobHandle<R>` | The bounded pool underneath it |
 | `ItemFingerprint` / `DuplicateScan<T>` / `DuplicateMatch<T>` | Recognising a file you already have |
-| `ItemImportPipeline<T>` / `ImportDraft` / `AdmissionCheck` | The four steps in order |
+| `ItemImportPipeline<T>` / `ImportDraft` / `AdmissionCheck` / `AdmissionVerdict` | The four steps in order |
 
 The outcome type is `ItemImportResult<T>` from
 [`items.dart`](item-contract.md#import-results), where it lives with the item
@@ -43,7 +43,7 @@ Future<ProcessingOutcome> readEpub(ProcessingRequest request) async {
 }
 
 const processors = ItemProcessorRegistry({
-  epubKind: (background: readEpub, rootIsolate: null),
+  epubKind: KindProcessors(background: readEpub),
 });
 ```
 
@@ -74,7 +74,10 @@ Future<ProcessingOutcome> readPdfOnRoot(ProcessingRequest request) async =>
     ProcessedMetadata(title: await MyPdfPlugin().titleOf(request.storedPath));
 
 const processors = ItemProcessorRegistry({
-  pdfKind: (background: readPdfBackground, rootIsolate: readPdfOnRoot),
+  pdfKind: KindProcessors(
+    background: readPdfBackground,
+    rootIsolate: readPdfOnRoot,
+  ),
 });
 ```
 
@@ -100,9 +103,18 @@ future completes, however it completed.
 ## Admission: carina ships no policy
 
 ```dart
-typedef AdmissionCheck =
-    Future<({bool admitted, String? reason})> Function(int count);
+final class AdmissionVerdict {
+  const AdmissionVerdict({required this.admitted, this.reason});
+
+  final bool admitted;
+  final String? reason;
+}
+
+typedef AdmissionCheck = Future<AdmissionVerdict> Function(int count);
 ```
+
+A verdict that admits names no reason — `reason` is optional and read only
+when `admitted` is false.
 
 The predicate is yours. A subscription, a storage quota, an offline rule — all
 of them are app rules, and none of them belong in a framework. Carina's
