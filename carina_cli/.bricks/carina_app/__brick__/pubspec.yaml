@@ -24,7 +24,11 @@ dependencies:
   sqflite: ^2.3.0
   # Path joins for the database file.
   path: ^1.9.0
-{{/store}}
+{{/store}}{{#monetization}}  # The PurchaseStore the lifetime unlock below buys through. Carina links no
+  # billing plugin, so an app that sells something adds this one by name and
+  # hands it to Monetization.fromConfig.
+  carina_iap: {{{carina_iap_dependency}}}
+{{/monetization}}
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -39,6 +43,13 @@ dev_dependencies:
   flutter_driver:
     sdk: flutter
 {{/integration_tests}}
+{{#carina_override}}dependency_overrides:
+  # carina_iap depends on carina from pub.dev, this app depends on it by path,
+  # and a package resolves from one source only. The override makes the
+  # checkout win for both. Drop it once this app takes carina_iap from pub.dev.
+  carina: {{{carina_dependency}}}
+
+{{/carina_override}}
 flutter:
   # Runs gen-l10n from l10n.yaml on every build and test.
   generate: true

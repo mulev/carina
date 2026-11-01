@@ -2,6 +2,7 @@ import 'package:carina/carina.dart';
 import 'package:carina/l10n.dart';
 import 'package:carina/utils.dart';
 {{#monetization}}import 'package:carina/monetization.dart';
+import 'package:carina_iap/carina_iap.dart';
 {{/monetization}}{{#debug_overlay}}import 'package:carina/debug.dart';
 {{/debug_overlay}}
 import 'collection_screen.dart';
@@ -21,6 +22,11 @@ final appMonetization = Monetization.fromConfig(
     strategy: MonetizationStrategy.lifetimeUnlock,
     productIds: {'{{{bundle_id}}}.unlock'},
   ),
+  // The store behind the seam. Carina links no billing plugin, so a selling
+  // strategy with no store is an error rather than a silent no-op: pass your
+  // own `PurchaseStore` here if you sell somewhere `carina_iap` does not
+  // reach.
+  store: InAppPurchaseStore(),
 );
 
 {{/monetization}}/// What {{{display_name}}} hands carina at boot.

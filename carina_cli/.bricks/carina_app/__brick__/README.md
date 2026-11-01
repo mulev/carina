@@ -57,7 +57,11 @@ carina's `docs/04-development/new.md`.
 
 ## Crash reporting, and selling something
 
-Carina links no vendor plugin, so neither comes with it. Add `carina_firebase`
-to report crashes, performance, analytics or remote config to Firebase; add
-`carina_iap` to sell through the app stores. `carina doctor` reports either
-one this app's code imports without declaring.
+Carina links no vendor plugin, so neither comes with it. Add
+`carina_firebase` to report crashes, performance, analytics or remote config
+to Firebase. {{#monetization}}`carina_iap` is already declared, because this
+app sells a lifetime unlock and `Monetization.fromConfig` needs a store:
+replace `InAppPurchaseStore()` in `lib/main.dart` with your own
+`PurchaseStore` if you sell somewhere it does not reach.{{/monetization}}{{^monetization}}Add
+`carina_iap` to sell through the app stores.{{/monetization}} `carina doctor`
+reports either one this app's code imports without declaring.

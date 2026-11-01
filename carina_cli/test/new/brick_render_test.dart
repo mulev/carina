@@ -23,6 +23,7 @@ const _unconditional = {
   'lib/main.dart',
   'scripts/build_number.sh',
   'scripts/run_all_tests.sh',
+  'test/app_config_test.dart',
   'test/collection_screen_test.dart',
 };
 
@@ -155,6 +156,54 @@ void main() {
       filesIn(await renderBrick(['demo_app'])),
       isNot(contains('lib/item_store.dart')),
     );
+  });
+
+  group('--monetization wires a store', () {
+    // Regression: the template composed `Monetization.fromConfig` with no
+    // `store:` and declared no adapter, so every generated selling app threw
+    // an ArgumentError the moment `runCarina` read `appConfig`.
+    test('from pub.dev by default', () async {
+      final app = await renderBrick(['demo_app', '--monetization']);
+      final pubspec =
+          loadYaml(File('${app.path}/pubspec.yaml').readAsStringSync())
+              as YamlMap;
+
+      expect((pubspec['dependencies'] as YamlMap)['carina_iap'], '^0.1.0');
+      expect(pubspec['dependency_overrides'], isNull);
+      expect(
+        File('${app.path}/lib/main.dart').readAsStringSync(),
+        contains('store: InAppPurchaseStore()'),
+      );
+    });
+
+    test('from the checkout, with carina overridden to match', () async {
+      final app = await renderBrick([
+        'demo_app',
+        '--monetization',
+        '--carina-path',
+        '/checkout',
+      ]);
+      final pubspec =
+          loadYaml(File('${app.path}/pubspec.yaml').readAsStringSync())
+              as YamlMap;
+
+      // carina_iap depends on carina from pub.dev; without the override the
+      // app asks for carina from two sources and does not resolve at all.
+      expect((pubspec['dependencies'] as YamlMap)['carina_iap'], {
+        'path': '/checkout/carina_iap',
+      });
+      expect((pubspec['dependency_overrides'] as YamlMap)['carina'], {
+        'path': '/checkout',
+      });
+    });
+
+    test('and an app that sells nothing declares neither', () async {
+      final app = await renderBrick(['demo_app', '--carina-path', '/checkout']);
+      final pubspec = File('${app.path}/pubspec.yaml').readAsStringSync();
+
+      expect(pubspec, isNot(contains('carina_iap')));
+      expect(pubspec, isNot(contains('dependency_overrides')));
+    });
   });
 
   test('the LICENSE carries the body the SPDX id names', () async {

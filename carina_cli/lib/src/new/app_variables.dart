@@ -102,6 +102,15 @@ class AppVariables {
       'carina_shots_dependency': carinaPath == null
           ? '^$_publishedCarinaShotsVersion'
           : '\n    path: $carinaPath/carina_shots',
+      // The store adapter a selling app hands `Monetization.fromConfig`.
+      // Carina links no billing plugin, so without this package the generated
+      // app has no store to pass and throws at composition.
+      'carina_iap_dependency': carinaPath == null
+          ? '^$_publishedCarinaIapVersion'
+          : '\n    path: $carinaPath/carina_iap',
+      // carina_iap depends on carina from pub.dev while a --carina-path app
+      // depends on it by path, and a package resolves from one source only.
+      'carina_override': monetization && carinaPath != null,
       for (final platform in AppPlatform.values)
         'platform_${platform.name}': platforms.contains(platform),
       'monetization': monetization,
@@ -216,6 +225,10 @@ class AppVariables {
   /// The version constraint a generated pubspec depends on the capture rig
   /// with. Its own package, so its own version.
   static const _publishedCarinaShotsVersion = '0.1.0';
+
+  /// The version constraint a generated pubspec depends on the store adapter
+  /// with. Its own package, so its own version.
+  static const _publishedCarinaIapVersion = '0.1.0';
 
   final Map<String, Object?> _values;
 
