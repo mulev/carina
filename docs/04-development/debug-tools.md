@@ -82,7 +82,9 @@ For an accelerometer, adapt the app's own plugin stream and hand it to
 CarinaDebugOverlay(
   triggers: [
     carinaShakeTrigger(
-      accelerometerEventStream().map((e) => (x: e.x, y: e.y, z: e.z)),
+      accelerometerEventStream().map(
+        (e) => CarinaAcceleration(x: e.x, y: e.y, z: e.z),
+      ),
     ),
   ],
   // ...
@@ -165,9 +167,12 @@ Panels are ordinary widgets. Three chrome primitives keep them looking alike:
 
 | Widget | Renders |
 |---|---|
-| `CarinaDebugButtonRow` | A row of equal-width buttons from `CarinaDebugButtonSpec` records |
+| `CarinaDebugButtonRow` | A row of equal-width buttons from `CarinaDebugButtonSpec` specs |
 | `CarinaDebugSectionHeader` | An uppercase section label |
 | `CarinaDebugMetricRow` | A label opposite a value |
+
+`CarinaDebugButtonSpec.primary` defaults to `false`, so an outlined button
+names only its label and its handler.
 
 A panel that wants to close its own sheet calls `Navigator.pop(context)`, as
 the fire-toasts panel does before firing.

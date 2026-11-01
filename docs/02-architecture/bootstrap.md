@@ -285,7 +285,9 @@ CarinaConfig(
   debugActions: (context) => CarinaDebugActions.builtIn,
   debugTriggers: () => [
     carinaShakeTrigger(
-      accelerometerEventStream().map((e) => (x: e.x, y: e.y, z: e.z)),
+      accelerometerEventStream().map(
+        (e) => CarinaAcceleration(x: e.x, y: e.y, z: e.z),
+      ),
     ),
   ],
 );
