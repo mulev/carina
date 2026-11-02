@@ -504,6 +504,30 @@ reaches a release. Both carry the locale and the key, and the mismatch row
 carries both sorted token sets. Neither is a failure: both modes exit 0
 whatever they find, and a caller reads `skippedCount` to see the refusals.
 
+## `carina l10n ios`
+
+```
+$ carina l10n ios --dry-run
+project.pbxproj unchanged
+```
+
+Provisions the app's `ios/Runner`: it reads `CFBundleLocalizations` from
+`Info.plist`, creates an empty `<locale>.lproj/InfoPlist.strings` and
+`<locale>.lproj/Localizable.strings` for every locale but `en`, and wires both
+into `project.pbxproj` — `knownRegions`, one file reference per locale, a
+variant group per resource, the Runner group and the Resources build phase. A
+strings file that already has content is never rewritten; the app owns what
+goes in it.
+
+`--dry-run` writes nothing and prints either `project.pbxproj would change` or
+`project.pbxproj unchanged`, exiting 0 either way. A real run prints nothing
+and writes `project.pbxproj` only when the bytes moved.
+
+`--seed` is the UUID seed the project's ids derive from, defaulting to
+`ios.lproj_seed` in [`carina_l10n.yaml`](#carina_l10nyaml). It must be the one
+the app provisioned under: a different seed derives different ids, and the
+references it appends belong to no object in the project.
+
 ## Working on carina_cli
 
 ```sh
