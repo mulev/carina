@@ -2,10 +2,12 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:carina_cli/src/doctor/target_app.dart';
+import 'package:carina_cli/src/l10n/arb_layout.dart';
 import 'package:crypto/crypto.dart';
 import 'package:test/test.dart';
 
 import 'helpers/sample_app.dart';
+import 'l10n/l10n_fixture.dart';
 
 String _digestOf(TargetApp app) => sha256
     .convert(utf8.encode(File(app.carinaYaml).readAsStringSync()))
@@ -104,6 +106,68 @@ void main() {
       await runCarina(['generate', '--root', app.root]);
 
       expect(File(app.generatedConfig).readAsStringSync(), first);
+    });
+  });
+
+  group('carina l10n update twice', () {
+    test('an update then the same update again changes nothing', () async {
+      final app = appWithArbs();
+      final arbs = ArbLayout.of(app).arbFiles();
+      final payload = writePayload(app, {
+        'de': {'commonError': 'Fehler'},
+        'fr': {'commonError': 'Erreur'},
+      });
+
+      final first = await runCarina([
+        'l10n',
+        'update',
+        '--root',
+        app.root,
+        payload,
+      ]);
+      expect(first.code, 0);
+      final written = {
+        for (final path in arbs) path: File(path).readAsStringSync(),
+      };
+
+      final second = await runCarina([
+        'l10n',
+        'update',
+        '--root',
+        app.root,
+        payload,
+      ]);
+
+      expect(second.code, 0);
+      expect(second.out, contains('Done — 0 added, 0 updated, 2 unchanged.'));
+      written.forEach((path, bytes) {
+        expect(File(path).readAsStringSync(), bytes);
+      });
+
+      final keys = writePayload(app, {
+        'keys': ['commonError'],
+      });
+      final removed = await runCarina([
+        'l10n',
+        'update',
+        '--delete',
+        '--root',
+        app.root,
+        keys,
+      ]);
+      expect(removed.code, 0);
+      expect(removed.out, contains('Done — 2 removed.'));
+
+      final again = await runCarina([
+        'l10n',
+        'update',
+        '--delete',
+        '--root',
+        app.root,
+        keys,
+      ]);
+      expect(again.code, 0);
+      expect(again.out, contains('Done — 0 removed.'));
     });
   });
 }

@@ -1,0 +1,19 @@
+import 'package:args/command_runner.dart';
+
+import 'l10n_update_command.dart';
+
+/// Groups the locale subcommands under one `l10n` verb.
+class L10nCommand extends Command<int> {
+  /// Registers every `l10n` subcommand.
+  L10nCommand() {
+    addSubcommand(L10nUpdateCommand());
+  }
+
+  @override
+  String get name => 'l10n';
+
+  @override
+  String get description =>
+      'The localization pipeline: ARB updates, translation review, iOS '
+      'locale wiring.';
+}
