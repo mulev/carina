@@ -448,6 +448,37 @@ Exit 2 means the run stopped before touching any ARB: no payload argument, no
 `l10n.yaml` or a malformed one, a payload file that does not exist, a payload
 that is not JSON, or a payload of the wrong shape. The message names which.
 
+## `carina l10n review`
+
+```
+$ carina l10n review --list
+{
+  "pending": [
+    "ar",
+    "be"
+  ],
+  "done": [],
+  "pendingCount": 2,
+  "doneCount": 0
+}
+```
+
+Reports which locales still need a translation review. A locale is done once
+`l10n_reviews/<locale>.json` exists; `--force` ignores those files and
+`--only de,fr` narrows the run. A locale with no ARB is reported on stderr as
+`MISSING-ARB` and counted in neither bucket, so the JSON on stdout stays
+parseable. `--list` reads the tree and writes nothing to it.
+
+`--prompt de` prints the brief for one language: the English strings, their
+descriptions from the template ARB, the German translation, and the absolute
+path to write the verdict to — `<app root>/l10n_reviews/de.json`, a directory
+the command creates once the brief has rendered. The product-specific lines in
+that brief come from `carina_l10n.yaml`; everything else is the same text in
+every app. Exit 1 means the brief was not printed: the locale has no ARB, or
+it has one and no entry in the language table, which is how a typo in a
+filename is caught before an agent spends a session on it. Passing both modes,
+or neither, is a usage error and exits 64.
+
 ## Working on carina_cli
 
 ```sh
