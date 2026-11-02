@@ -525,8 +525,17 @@ and writes `project.pbxproj` only when the bytes moved.
 
 `--seed` is the UUID seed the project's ids derive from, defaulting to
 `ios.lproj_seed` in [`carina_l10n.yaml`](#carina_l10nyaml). It must be the one
-the app provisioned under: a different seed derives different ids, and the
-references it appends belong to no object in the project.
+the app provisioned under. A seed that does not reproduce the ids the project
+already carries is refused before anything is written: the run exits 2 and
+prints, per mismatched object, the UUID on disk and the UUID the seed computes.
+Nothing recovers the real seed from a UUID — an id is an md5 prefix — so the
+fix is to set `ios.lproj_seed` to the seed the app provisioned under, or to
+pass `--seed`.
+
+Adding a locale to `CFBundleLocalizations` and running again wires that locale
+everywhere, variant groups included, so the new strings files are built. Children
+already in a group keep the order Xcode left them in, and a locale dropped from
+`CFBundleLocalizations` is never removed from the project.
 
 ## Working on carina_cli
 
