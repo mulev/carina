@@ -73,6 +73,17 @@ class TargetApp {
   /// The web app manifest, which holds the installable app's names.
   String get webManifest => p.join(root, 'web', 'manifest.json');
 
+  /// Flutter's gen-l10n configuration, which declares where the ARB files
+  /// live and which of them is the English template.
+  String get l10nYaml => p.join(root, 'l10n.yaml');
+
+  /// The app's locale-review configuration, which `flutter gen-l10n` must
+  /// never see: it rejects keys it does not know.
+  String get carinaL10nYaml => p.join(root, 'carina_l10n.yaml');
+
+  /// The iOS bundle directory, which holds every `<locale>.lproj`.
+  String get iosRunnerDir => p.join(root, 'ios', 'Runner');
+
   /// Every `ios/Runner/<locale>.lproj` directory that exists.
   ///
   /// Only directories the app already has, because creating one registers a

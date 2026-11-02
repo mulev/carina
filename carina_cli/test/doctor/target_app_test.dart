@@ -76,6 +76,14 @@ void main() {
       expect(absent.iosLprojDirs, isEmpty);
     });
 
+    test('joins the locale paths under a root that does not exist', () {
+      final absent = TargetApp.at(p.join('home', 'dev', 'no_such_app'));
+
+      expect(absent.l10nYaml, p.join(absent.root, 'l10n.yaml'));
+      expect(absent.carinaL10nYaml, p.join(absent.root, 'carina_l10n.yaml'));
+      expect(absent.iosRunnerDir, p.join(absent.root, 'ios', 'Runner'));
+    });
+
     test('lists every .lproj directory the iOS runner has', () {
       final tree = copyAppTree();
 
