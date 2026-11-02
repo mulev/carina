@@ -407,6 +407,47 @@ package `carina_shots` as a `dev_dependency`. The contract format, the six
 seams of the capture loop and every flag are in
 [store-assets.md](store-assets.md).
 
+## `carina l10n update`
+
+```
+$ carina l10n update translations.json
+  MISSING  app_zz.arb
+        OK  app_de.arb: +1 added, ~1 updated
+        OK  app_fr.arb: =1 unchanged
+
+Done — 1 added, 1 updated, 1 unchanged.
+```
+
+Upserts translated strings into the app's locale ARB files. The payload is
+`{"de": {"keyName": "translated value"}}` — one object per locale, one entry
+per key — read from the file named on the command line, or from stdin when
+that argument is `-`. A key the ARB already holds with the same value is left
+alone, a key holding something else is overwritten where it sits so key order
+survives, and a key that is absent is appended at the end. Where the files
+live and what they are called comes from the app's `l10n.yaml`, so the same
+command serves a `carina_`-prefixed tree and an `app_`-prefixed one with no
+flag to say which.
+
+`--delete` switches the payload to `{"keys": ["keyName"]}` and removes every
+key it lists from every ARB under the ARB directory, the English template
+included — a key retired from the app is retired everywhere, which is the
+point of the mode. A key listed twice is removed once and counted once.
+
+`--dry-run` reports the same counts under a `DRY-RUN` label and writes
+nothing. It exits 0 whether or not anything would move, unlike
+`carina sync --dry-run`: this previews a payload an operator is about to
+apply, so a non-zero exit means the run failed, not that it found work.
+
+A file is written only when its content actually moved, so a payload that is
+already current leaves the bytes — indentation included — exactly as they
+were. A locale with no ARB file on disk prints `  MISSING  <filename>` and is
+skipped rather than created: adding a locale is a project decision, not one a
+translation payload gets to make.
+
+Exit 2 means the run stopped before touching any ARB: no payload argument, no
+`l10n.yaml` or a malformed one, a payload file that does not exist, a payload
+that is not JSON, or a payload of the wrong shape. The message names which.
+
 ## Working on carina_cli
 
 ```sh
