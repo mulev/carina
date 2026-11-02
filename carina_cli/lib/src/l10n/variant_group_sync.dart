@@ -27,6 +27,23 @@ _PbxBlock? _existingVariantGroup(String pbxproj, String resource) {
   return null;
 }
 
+/// The id [locale]'s `<locale>.lproj/<resource>` reference has in [pbxproj],
+/// falling back to the one [seed] makes for a reference `addFileRefs` is
+/// about to write.
+///
+/// The two steps have to agree: `addFileRefs` skips a locale whose path the
+/// project already names, so keying the child on the computed id instead
+/// would point the variant group at an object nothing created.
+String _childUuid(
+  String pbxproj,
+  String locale,
+  String seed,
+  String resource,
+  String fileRefSlot,
+) =>
+    pbxFileRefUuid(pbxproj, '$locale.lproj/$resource') ??
+    uuidFor(seed, fileRefSlot, locale);
+
 /// Creates the `PBXVariantGroup` for [resource] with a child per locale.
 String _createVariantGroup(
   String pbxproj,
@@ -37,7 +54,11 @@ String _createVariantGroup(
 ) {
   final groupUuid = uuidFor(seed, variantGroupSlot, resource);
   final children = locales
-      .map((l) => '\t\t\t\t${uuidFor(seed, fileRefSlot, l)} /* $l */,\n')
+      .map(
+        (l) =>
+            '\t\t\t\t${_childUuid(pbxproj, l, seed, resource, fileRefSlot)} '
+            '/* $l */,\n',
+      )
       .join();
   return insertBeforeSectionEnd(pbxproj, 'PBXVariantGroup', [
     '\t\t$groupUuid /* $resource */ = {\n',
@@ -65,6 +86,7 @@ String _addMissingChildren(
   _PbxBlock group,
   List<String> locales,
   String seed,
+  String resource,
   String fileRefSlot,
 ) {
   final children = childrenBlock.firstMatch(group.text);
@@ -76,7 +98,7 @@ String _addMissingChildren(
   final indent = entryIndent(body, '\t\t\t\t');
   final missing = StringBuffer();
   for (final locale in locales) {
-    final uuid = uuidFor(seed, fileRefSlot, locale);
+    final uuid = _childUuid(pbxproj, locale, seed, resource, fileRefSlot);
     if (body.contains(uuid)) continue;
     missing.write('$indent$uuid /* $locale */,\n');
   }
@@ -100,7 +122,14 @@ String syncVariantGroup(
   final existing = _existingVariantGroup(pbxproj, resource);
   return existing == null
       ? _createVariantGroup(pbxproj, locales, seed, resource, fileRefSlot)
-      : _addMissingChildren(pbxproj, existing, locales, seed, fileRefSlot);
+      : _addMissingChildren(
+          pbxproj,
+          existing,
+          locales,
+          seed,
+          resource,
+          fileRefSlot,
+        );
 }
 
 /// One provisioning object whose UUID the configured seed does not reproduce.

@@ -108,6 +108,28 @@ void main() {
         swapped,
       );
     });
+
+    test('a locale whose file reference carries an id the seed never made', () {
+      // Xcode's own "Localize…" mints the id for the file reference and puts
+      // that id in the variant group. The seed cannot reproduce it, and the
+      // file reference exists, so neither step may write anything.
+      const xcodeMinted = 'A1B2C3D4E5F60718293A4B5C';
+      final localizedInXcode = mutatePbxproj(pbxprojFixture, [
+        'de',
+        'fr',
+      ], _seed).replaceAll(uuidFor(_seed, fileRefSlot, 'de'), xcodeMinted);
+
+      expect(
+        syncVariantGroup(
+          localizedInXcode,
+          ['de', 'fr'],
+          _seed,
+          _resource,
+          fileRefSlot,
+        ),
+        localizedInXcode,
+      );
+    });
   });
 
   group('findSeedMismatches', () {

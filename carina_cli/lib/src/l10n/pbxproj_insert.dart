@@ -58,6 +58,21 @@ String entryIndent(String body, String fallback) {
 bool hasPbxPath(String pbxproj, String path) =>
     pbxproj.contains('path = $path;') || pbxproj.contains('path = "$path";');
 
+/// The id of the `PBXFileReference` whose path is [path], or null when the
+/// project has none.
+///
+/// Xcode's own "Localize…" mints an id no seed reproduces, so the id a locale
+/// has on disk is a question only the project can answer.
+String? pbxFileRefUuid(String pbxproj, String path) {
+  final quoted = RegExp.escape(path);
+  final entry = RegExp(
+    '^\t*([0-9A-F]{24}) /\\* [^\n]*? \\*/ = \\{isa = PBXFileReference;'
+    '[^\n]*?path = (?:$quoted|"$quoted");',
+    multiLine: true,
+  );
+  return entry.firstMatch(pbxproj)?.group(1);
+}
+
 /// Splices [lines] in just before [section]'s end marker.
 ///
 /// Nothing to insert returns [pbxproj] untouched, which is why a project

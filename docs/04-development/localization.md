@@ -148,7 +148,7 @@ dart run carina_cli/bin/carina.dart --root . l10n update translations.json
 # 3. review each locale, one at a time, and apply what you accept
 dart run carina_cli/bin/carina.dart --root . l10n review --list
 dart run carina_cli/bin/carina.dart --root . l10n review --prompt de
-dart run carina_cli/bin/carina.dart --root . l10n review --apply-suggested
+dart run carina_cli/bin/carina.dart --root . l10n review --apply
 dart run carina_cli/bin/carina.dart --root . l10n review --summary
 
 # 4. regenerate and test
@@ -158,7 +158,7 @@ flutter test test/l10n
 
 `--prompt` prints a review brief for one language; the reviewer writes its
 verdict to `l10n_reviews/{locale}.json` at the repo root, a directory `--prompt`
-creates, and `--apply-suggested` merges the accepted rewrites back. A rewrite
+creates, and `--apply` merges the accepted rewrites back. A rewrite
 that drops an ICU placeholder is skipped with `placeholder_mismatch` rather than
 applied, because that one is the mistake that silently breaks a string at
 runtime. What the brief says about this particular app — what is under review,
