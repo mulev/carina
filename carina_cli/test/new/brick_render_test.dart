@@ -13,6 +13,7 @@ const _unconditional = {
   'README.md',
   'analysis_options.yaml',
   'carina.yaml',
+  'carina_l10n.yaml',
   'l10n.yaml',
   'pubspec.yaml',
   'validate',
