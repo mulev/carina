@@ -7,6 +7,7 @@ import '../schema/carina_yaml.dart';
 import 'l10n_config.dart';
 import 'lproj_wiring.dart';
 import 'pbxproj_insert.dart';
+import 'variant_group_sync.dart';
 
 /// Binds the `l10n ios` subcommand's flags to one provisioning run.
 class L10nIosCommand extends Command<int> {
@@ -70,8 +71,13 @@ class L10nIosCommand extends Command<int> {
     final String updated;
     try {
       final locales = parseLocales(infoPlist.readAsStringSync());
-      if (!dryRun) provisionLprojFiles(app.iosRunnerDir, locales);
+      // Mutating first is what makes a refusal leave nothing behind: the
+      // mutation reads nothing the provisioning writes.
       updated = mutatePbxproj(original, locales, seed);
+      if (!dryRun) provisionLprojFiles(app.iosRunnerDir, locales);
+    } on SeedMismatchException catch (error) {
+      print('  ✗ $error');
+      return 2;
     } on PbxprojFailure catch (error) {
       print('  ✗ $error');
       return 1;

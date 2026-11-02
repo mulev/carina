@@ -15,6 +15,12 @@ const _seed = 'fablum-lproj-2026';
 Set<String> _lprojNames(TargetApp app) =>
     app.iosLprojDirs.map((d) => p.basename(d.path)).toSet();
 
+/// The text of the `PBXVariantGroup` named [resource].
+String _variantGroup(String pbxproj, String resource) {
+  final start = pbxproj.indexOf('/* $resource */ = {\n');
+  return pbxproj.substring(start, pbxproj.indexOf('\n\t\t};\n', start));
+}
+
 void main() {
   group('carina l10n ios', () {
     test('a dry run on a provisioned app prints unchanged and writes '
@@ -223,6 +229,92 @@ void main() {
 
       expect(run.code, 1);
       expect(run.out, contains('knownRegions block not found'));
+    });
+
+    test('a locale added to the app reaches both variant groups', () async {
+      final app = copyAppTree();
+      editFile(
+        app.iosInfoPlist,
+        '\t\t\t<string>zh-TW</string>\n',
+        '\t\t\t<string>zh-TW</string>\n\t\t\t<string>af</string>\n',
+      );
+
+      final run = await runCarina([
+        'l10n',
+        'ios',
+        '--root',
+        app.root,
+        '--seed',
+        _seed,
+      ]);
+
+      expect(run.code, 0);
+      final pbxproj = File(app.iosPbxproj).readAsStringSync();
+      for (final (resource, slot) in resources) {
+        final child = '${uuidFor(_seed, slot, 'af')} /* af */,';
+        expect(child.allMatches(pbxproj), hasLength(1), reason: resource);
+        expect(
+          _variantGroup(pbxproj, resource),
+          contains(child),
+          reason: resource,
+        );
+      }
+      expect(
+        File(
+          p.join(app.iosRunnerDir, 'af.lproj', 'InfoPlist.strings'),
+        ).readAsStringSync(),
+        isEmpty,
+      );
+    });
+
+    test('a second run after adding a locale changes nothing', () async {
+      final app = copyAppTree();
+      editFile(
+        app.iosInfoPlist,
+        '\t\t\t<string>zh-TW</string>\n',
+        '\t\t\t<string>zh-TW</string>\n\t\t\t<string>af</string>\n',
+      );
+      await runCarina(['l10n', 'ios', '--root', app.root, '--seed', _seed]);
+      final once = File(app.iosPbxproj).readAsStringSync();
+
+      final run = await runCarina([
+        'l10n',
+        'ios',
+        '--root',
+        app.root,
+        '--seed',
+        _seed,
+      ]);
+
+      expect(run.code, 0);
+      expect(File(app.iosPbxproj).readAsStringSync(), once);
+    });
+
+    test('a seed the project was not provisioned with exits 2 and writes '
+        'nothing', () async {
+      final app = copyAppTree();
+      final before = File(app.iosPbxproj).readAsStringSync();
+      final lprojs = _lprojNames(app);
+
+      final run = await runCarina([
+        'l10n',
+        'ios',
+        '--root',
+        app.root,
+        '--seed',
+        'wrong-seed',
+      ]);
+
+      expect(run.code, 2);
+      expect(run.out, contains('B57DDEDD2FE24CD1B01CE054'));
+      expect(run.out, contains('38254E109CA2D0E8C4B3DCE7'));
+      expect(
+        run.out,
+        contains(uuidFor('wrong-seed', variantGroupSlot, 'InfoPlist.strings')),
+      );
+      expect(run.out, contains('wrong-seed'));
+      expect(File(app.iosPbxproj).readAsStringSync(), before);
+      expect(_lprojNames(app), lprojs);
     });
 
     test('--help lists --seed and --dry-run', () async {

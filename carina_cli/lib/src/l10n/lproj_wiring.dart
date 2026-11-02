@@ -5,6 +5,7 @@ import 'package:crypto/crypto.dart';
 import 'package:path/path.dart' as p;
 
 import 'pbxproj_insert.dart';
+import 'variant_group_sync.dart';
 
 /// The Resources build phase UUID every Flutter template ships with.
 ///
@@ -45,11 +46,6 @@ final _knownRegions = RegExp(
 
 final _runnerBlocks = RegExp(
   r'\t\t[A-F0-9]+ /\* Runner \*/ = \{\n(?<body>.*?)\n\t\t\};',
-  dotAll: true,
-);
-
-final _childrenBlock = RegExp(
-  r'(?<header>\t\t\tchildren = \(\n)(?<body>.*?)(?<close>\t\t\t\);\n)',
   dotAll: true,
 );
 
@@ -131,34 +127,6 @@ String addFileRefs(
   return insertBeforeSectionEnd(pbxproj, 'PBXFileReference', lines);
 }
 
-/// Builds the `PBXVariantGroup` for [resource] when [pbxproj] has none.
-String buildVariantGroup(
-  String pbxproj,
-  List<String> locales,
-  String seed,
-  String resource,
-  String fileRefSlot,
-) {
-  if (RegExp('name = ${RegExp.escape(resource)};').hasMatch(pbxproj)) {
-    return pbxproj;
-  }
-
-  final groupUuid = uuidFor(seed, variantGroupSlot, resource);
-  final children = locales
-      .map((l) => '\t\t\t\t${uuidFor(seed, fileRefSlot, l)} /* $l */,\n')
-      .join();
-  return insertBeforeSectionEnd(pbxproj, 'PBXVariantGroup', [
-    '\t\t$groupUuid /* $resource */ = {\n',
-    '\t\t\tisa = PBXVariantGroup;\n',
-    '\t\t\tchildren = (\n',
-    children,
-    '\t\t\t);\n',
-    '\t\t\tname = $resource;\n',
-    '\t\t\tsourceTree = "<group>";\n',
-    '\t\t};\n',
-  ]);
-}
-
 /// Adds [groupUuid] to the Runner group's children.
 String addVariantGroupToRunnerGroup(
   String pbxproj,
@@ -172,7 +140,7 @@ String addVariantGroupToRunnerGroup(
     final block = match[0]!;
     if (!block.contains('\n\t\t\tpath = Runner;\n')) continue;
 
-    final children = _childrenBlock.firstMatch(block);
+    final children = childrenBlock.firstMatch(block);
     if (children == null) {
       throw const PbxprojFailure('Runner PBXGroup has no children block');
     }
@@ -245,14 +213,19 @@ String addToResourcesPhase(
 /// Returns [pbxproj] with every provisioning step applied, writing nothing.
 ///
 /// This is the whole of `--dry-run`: it touches no file, which is why a dry
-/// run costs nothing and cannot half-provision a project.
+/// run costs nothing and cannot half-provision a project. A project whose
+/// ids [seed] does not reproduce is refused before any step runs: the two
+/// UUID-keyed steps would otherwise append references nothing owns.
 String mutatePbxproj(String pbxproj, List<String> locales, String seed) {
+  final mismatches = findSeedMismatches(pbxproj, seed);
+  if (mismatches.isNotEmpty) throw SeedMismatchException(seed, mismatches);
+
   var updated = addKnownRegions(pbxproj, locales);
   for (final (resource, slot) in resources) {
     final groupUuid = uuidFor(seed, variantGroupSlot, resource);
     final buildUuid = uuidFor(seed, buildFileSlot, resource);
     updated = addFileRefs(updated, locales, seed, resource, slot);
-    updated = buildVariantGroup(updated, locales, seed, resource, slot);
+    updated = syncVariantGroup(updated, locales, seed, resource, slot);
     updated = addVariantGroupToRunnerGroup(updated, groupUuid, resource);
     updated = addToResourcesPhase(updated, groupUuid, buildUuid, resource);
   }

@@ -17,6 +17,12 @@ class PbxprojFailure implements Exception {
 final _unsafeTokenChar = RegExp(r'[^A-Za-z0-9_./]');
 final _leadingIndent = RegExp(r'^[ \t]*');
 
+/// A `children = ( … );` list, split into contiguous header, body and close.
+final childrenBlock = RegExp(
+  r'(?<header>\t\t\tchildren = \(\n)(?<body>.*?)(?<close>\t\t\t\);\n)',
+  dotAll: true,
+);
+
 /// Quotes [value] when it holds a character Xcode would not leave bare.
 ///
 /// `de` and `pt_BR` stay bare — the underscore is in the safe class — while

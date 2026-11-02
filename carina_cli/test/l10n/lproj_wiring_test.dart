@@ -2,63 +2,11 @@ import 'dart:io';
 
 import 'package:carina_cli/src/l10n/lproj_wiring.dart';
 import 'package:carina_cli/src/l10n/pbxproj_insert.dart';
+import 'package:carina_cli/src/l10n/variant_group_sync.dart';
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
-/// A Runner project trimmed to the five places the wiring writes into.
-///
-/// `@` stands in for a tab, the way `test_l10n_scripts.py` wrote it, so the
-/// indentation survives a copy-paste. The Resources phase keeps the UUID every
-/// Flutter template ships with, because the wiring finds the phase by it.
-final _pbxprojFixture =
-    r'''
-// !$*UTF8*$!
-{
-/* Begin PBXBuildFile section */
-@@97C146FC1CF9000F007C117D /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FA1CF9000F007C117D /* Main.storyboard */; };
-/* End PBXBuildFile section */
-
-/* Begin PBXFileReference section */
-@@97C146FA1CF9000F007C117D /* Main.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Main.storyboard; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
-/* End PBXFileReference section */
-
-/* Begin PBXGroup section */
-@@97C146F01CF9000F007C117D /* Runner */ = {
-@@@isa = PBXGroup;
-@@@children = (
-@@@@97C146FA1CF9000F007C117D /* Main.storyboard */,
-@@@);
-@@@path = Runner;
-@@@sourceTree = "<group>";
-@@};
-/* End PBXGroup section */
-
-/* Begin PBXResourcesBuildPhase section */
-@@97C146EC1CF9000F007C117D /* Resources */ = {
-@@@isa = PBXResourcesBuildPhase;
-@@@buildActionMask = 2147483647;
-@@@files = (
-@@@@97C146FC1CF9000F007C117D /* Main.storyboard in Resources */,
-@@@);
-@@@runOnlyForDeploymentPostprocessing = 0;
-@@};
-/* End PBXResourcesBuildPhase section */
-
-/* Begin PBXVariantGroup section */
-/* End PBXVariantGroup section */
-
-/* Begin XCConfigurationList section */
-@@97C146E91CF9000F007C117D /* Build configuration list */ = {
-@@@isa = XCConfigurationList;
-@@@knownRegions = (
-@@@@en,
-@@@@Base,
-@@@);
-@@};
-/* End XCConfigurationList section */
-}
-'''
-        .replaceAll('@', '\t');
+import 'pbxproj_fixture.dart';
 
 /// The `Info.plist` the from-scratch cases read their locales from.
 final _infoPlistFixture =
@@ -102,7 +50,7 @@ Matcher _failsWith(String message) => throwsA(
 void _refuses(String name, String Function(String) damage, String message) {
   test(name, () {
     expect(
-      () => mutatePbxproj(damage(_pbxprojFixture), ['de'], _scratchSeed),
+      () => mutatePbxproj(damage(pbxprojFixture), ['de'], _scratchSeed),
       _failsWith(message),
     );
   });
@@ -146,7 +94,7 @@ void main() {
   group('mutatePbxproj', () {
     test('wires both resources into a project from scratch', () {
       final result = mutatePbxproj(
-        _pbxprojFixture,
+        pbxprojFixture,
         _scratchLocales,
         _scratchSeed,
       );
@@ -173,7 +121,7 @@ void main() {
 
     test('provisions InfoPlist.strings before Localizable.strings', () {
       final result = mutatePbxproj(
-        _pbxprojFixture,
+        pbxprojFixture,
         _scratchLocales,
         _scratchSeed,
       );
@@ -192,11 +140,7 @@ void main() {
     });
 
     test('a second run changes nothing', () {
-      final once = mutatePbxproj(
-        _pbxprojFixture,
-        _scratchLocales,
-        _scratchSeed,
-      );
+      final once = mutatePbxproj(pbxprojFixture, _scratchLocales, _scratchSeed);
 
       expect(mutatePbxproj(once, _scratchLocales, _scratchSeed), once);
     });
@@ -209,32 +153,38 @@ void main() {
       expect(mutatePbxproj(pbx, locales, _fablumSeed), pbx);
     });
 
-    test('a locale added to an already-provisioned project never reaches the '
+    test('a locale added to an already-provisioned project reaches the '
         'variant group', () {
       final pbx = _fablumPbxproj();
+      final locales = [..._fablumLocales(), 'xh'];
 
-      final result = mutatePbxproj(pbx, [
-        ..._fablumLocales(),
-        'xh',
-      ], _fablumSeed);
+      final result = mutatePbxproj(pbx, locales, _fablumSeed);
 
       expect(result, contains('path = xh.lproj/InfoPlist.strings;'));
-      expect(
-        result,
-        isNot(contains('${uuidFor(_fablumSeed, fileRefSlot, 'xh')} /* xh */,')),
-      );
+      for (final (resource, slot) in resources) {
+        final child = '${uuidFor(_fablumSeed, slot, 'xh')} /* xh */,';
+        expect(child.allMatches(result), hasLength(1), reason: resource);
+      }
+      expect(mutatePbxproj(result, locales, _fablumSeed), result);
     });
 
-    test('a mismatched seed appends dangling group and phase entries', () {
+    test('refuses a seed the project was not provisioned with', () {
       final pbx = _fablumPbxproj();
-      const seed = 'komiro-lproj-2026';
-      final groupUuid = uuidFor(seed, variantGroupSlot, 'InfoPlist.strings');
 
-      final result = mutatePbxproj(pbx, _fablumLocales(), seed);
-
-      expect(result, isNot(pbx));
-      expect(result, contains('$groupUuid /* InfoPlist.strings */,'));
-      expect(result, isNot(contains('$groupUuid /* InfoPlist.strings */ = {')));
+      expect(
+        () => mutatePbxproj(pbx, _fablumLocales(), 'komiro-lproj-2026'),
+        throwsA(
+          isA<SeedMismatchException>().having(
+            (e) => e.toString(),
+            'toString',
+            allOf(
+              contains('B57DDEDD2FE24CD1B01CE054'),
+              contains('38254E109CA2D0E8C4B3DCE7'),
+              contains('komiro-lproj-2026'),
+            ),
+          ),
+        ),
+      );
     });
   });
 
@@ -342,12 +292,12 @@ void main() {
     );
 
     test('a Resources phase without a closing brace', () {
-      final phaseStart = _pbxprojFixture.indexOf(
+      final phaseStart = pbxprojFixture.indexOf(
         '\t\t$resourcesPhaseUuid /* Resources */ = {',
       );
-      final truncated = _pbxprojFixture.substring(
+      final truncated = pbxprojFixture.substring(
         0,
-        _pbxprojFixture.indexOf('\n\t\t};', phaseStart),
+        pbxprojFixture.indexOf('\n\t\t};', phaseStart),
       );
 
       expect(
