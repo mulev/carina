@@ -1,0 +1,22 @@
+review:
+  product: Fablum's UI strings
+  register: reader app
+  keep_untranslated:
+    - Fablum
+    - EPUB
+    - PDF
+    - TTS
+    - OPDS
+    - FB2
+    - DJVU
+    - URL
+    - PIN
+    - Project Gutenberg
+    - Files (the iOS app name)
+  example: |
+    <inputs>
+    "homeWelcomeTitle": EN "Welcome to Fablum" / DE "Willkommen bei Fablum"
+    </inputs>
+  next_step: regenerate AppLocalizations (VS Code does this on save) and re-run flutter test
+ios:
+  lproj_seed: fablum-lproj-2026

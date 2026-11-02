@@ -1,7 +1,8 @@
 import 'package:yaml/yaml.dart';
 
-/// Raised when `carina.yaml` is missing a key, or holds a value the schema
-/// does not accept.
+/// Raised when a config file this CLI parses — `carina.yaml`, `l10n.yaml`,
+/// `carina_l10n.yaml` — is missing a key, or holds a value the schema does
+/// not accept.
 ///
 /// Carries the key and the file so the message a developer reads names the
 /// line to edit rather than a type that failed to cast.
