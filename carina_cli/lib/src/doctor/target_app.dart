@@ -25,6 +25,12 @@ class TargetApp {
   /// The file `carina generate` writes.
   String get generatedConfig => p.join(root, 'lib', 'carina.g.dart');
 
+  /// Where `carina l10n review` keeps one JSON verdict per locale.
+  String get l10nReviewsDir => p.join(root, 'l10n_reviews');
+
+  /// The review file for [locale].
+  String l10nReviewFor(String locale) => p.join(l10nReviewsDir, '$locale.json');
+
   /// The Android module's build script, which holds the `applicationId`.
   String get androidGradle =>
       p.join(root, 'android', 'app', 'build.gradle.kts');

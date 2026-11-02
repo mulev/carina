@@ -1,12 +1,14 @@
 import 'package:args/command_runner.dart';
 
 import 'l10n_update_command.dart';
+import 'review_command.dart';
 
 /// Groups the locale subcommands under one `l10n` verb.
 class L10nCommand extends Command<int> {
   /// Registers every `l10n` subcommand.
   L10nCommand() {
     addSubcommand(L10nUpdateCommand());
+    addSubcommand(L10nReviewCommand());
   }
 
   @override
