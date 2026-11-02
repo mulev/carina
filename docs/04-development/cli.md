@@ -476,8 +476,33 @@ the command creates once the brief has rendered. The product-specific lines in
 that brief come from `carina_l10n.yaml`; everything else is the same text in
 every app. Exit 1 means the brief was not printed: the locale has no ARB, or
 it has one and no entry in the language table, which is how a typo in a
-filename is caught before an agent spends a session on it. Passing both modes,
-or neither, is a usage error and exits 64.
+filename is caught before an agent spends a session on it. Passing two modes,
+or none, is a usage error and exits 64.
+
+`--summary` rolls the review files up into one JSON object on stdout:
+`reviewed`, `ship_ready` and a `locales` list with one row per locale. It
+reads `l10n_reviews/<locale>.json` and no ARB, so a locale whose review exists
+and whose ARB does not still gets a row. A locale with no review file reads
+`{"locale": "fr", "status": "missing"}`, and a review that is not valid JSON
+reads `status: "parse_error"` with the error text beside it. `reviewed` counts
+the locales whose verdict is not null — a `false` verdict was still reviewed —
+and `ship_ready` counts only the ones that are literally `true`.
+
+`--apply` merges the accepted rewrites from those reviews into each locale's
+ARB and reports what moved: `appliedCount`, `applied`, `skippedCount`,
+`skipped` and the `next_step` string from the app's `carina_l10n.yaml`. A file
+is written only when a value actually changed, so a second run reports zeroes
+and leaves the bytes alone. Key order, `@@locale` and every `@key` metadata
+block survive the merge untouched.
+
+Two refusals are reported rather than written. `key_not_in_arb` means the
+review suggested a key that locale's ARB does not hold — usually a key renamed
+or retired since the brief was generated. `placeholder_mismatch` means the
+suggestion opens a different set of `{placeholder}` tokens than the English
+source does, which is how a rewrite that drops `{title}` is caught before it
+reaches a release. Both carry the locale and the key, and the mismatch row
+carries both sorted token sets. Neither is a failure: both modes exit 0
+whatever they find, and a caller reads `skippedCount` to see the refusals.
 
 ## Working on carina_cli
 
