@@ -13,14 +13,16 @@ ledger
 # The reference app: `example/lib/`, its pubspec, its carina.yaml and its
 # README stay in the archive, because pub.dev's Example tab reads
 # `example/lib/main.dart` and an empty tab costs the package 10 points. Its
-# native projects do not: `carina sync` regenerates them, and shipping them
-# would put a Gradle wrapper and an Xcode project into every download.
+# native projects and its runners do not: `carina sync` regenerates the
+# projects, and a consumer reading the Example tab has no use for a test
+# runner or a build-number counter.
 example/android/
 example/ios/
 example/build/
 example/.dart_tool/
 example/test_logs/
 example/ledger
+example/scripts/
 
 # The sibling packages. Each is published on its own, from its own directory,
 # so none has any business inside this archive. Publishing one of them from
@@ -39,11 +41,6 @@ AGENTS.md
 # Documentation source: available in the repo, not in the package archive
 docs/
 CONTRIBUTING.md
-
-# Locale pipeline: operated in the repo, not from a consumer's pub cache. An
-# app migrating to carina runs add_ios_lproj.py from a checkout, the same way
-# it reads docs/04-development/localization.md.
-scripts/
 
 # Doc tooling: writes docs/02-architecture/overview.html in the repo, and docs/
 # is not published.

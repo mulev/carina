@@ -122,6 +122,7 @@ void main() {
         'example/ios',
         'example/build',
         'example/.dart_tool',
+        'example/scripts',
         'carina_cli',
         'carina_firebase',
         'carina_iap',
