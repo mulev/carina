@@ -135,6 +135,41 @@ would pass it. It is **not** emitted into the generated config: an unused
 subsystem is removed by tree-shaking because nothing calls its initialiser, not
 by a runtime flag. The doctor reads it to check the app's dependencies.
 
+## `carina_l10n.yaml`
+
+An optional file at the app root, beside `carina.yaml`. It holds the prose the
+locale review needs and the seed the iOS locale step derives its UUIDs from —
+the handful of values that differ between one app and the next.
+
+It is a file of its own for two reasons. `l10n.yaml` belongs to
+`flutter gen-l10n`, which rejects keys it does not know, so none of this can
+live there. And none of it is app identity: nothing here reaches
+`lib/carina.g.dart`, which is why it is not a block in `carina.yaml` either.
+
+Every key is optional, and so is the file. An app that ships none gets the
+defaults below. A key outside the set is a schema error, so `next-step` fails
+the parse rather than reading as `next_step` and silently taking its default.
+
+| Key | Default | Must be | Is |
+|---|---|---|---|
+| `review.product` | `this app's UI strings` | a string | the noun phrase naming what the review judges |
+| `review.register` | `consumer app` | a string | the register a translation is judged against |
+| `review.keep_untranslated` | `[]` | a list of strings | the tokens that stay in English in every locale — product names, formats, the iOS app names |
+| `review.genericity_rule` | none | a string | an extra rule for framework strings, which must read as no app's in particular. Absent leaves the bullet out |
+| `review.example` | none | a string | a worked example, quoted verbatim. Absent leaves the whole example block out |
+| `review.next_step` | `regenerate localizations and re-run flutter test` | a string | what the operator does once a review is merged |
+| `ios.lproj_seed` | none | a string | the seed every `ios/Runner/<locale>.lproj` UUID derives from. Absent means the seed must be passed on the command line |
+
+```yaml
+review:
+  product: Fablum's UI strings
+  register: reader app
+  keep_untranslated: [Fablum, EPUB, PDF, URL, PIN]
+  next_step: regenerate AppLocalizations (VS Code does this on save) and re-run flutter test
+ios:
+  lproj_seed: fablum-lproj-2026
+```
+
 ## The generated config
 
 `carina generate` writes the app's `lib/carina.g.dart` — and never writes
