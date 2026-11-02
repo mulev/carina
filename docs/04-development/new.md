@@ -85,6 +85,7 @@ Makefile                make ios|android dev|prod, build-number, install-hooks
 README.md
 analysis_options.yaml   package:flutter_lints/flutter.yaml
 carina.yaml             identity, platforms, the subsystem list
+carina_l10n.yaml        the review prose and the iOS lproj seed
 l10n.yaml               gen-l10n, output beside the ARBs
 pubspec.yaml
 validate                the generic runner, byte-identical to carina's own

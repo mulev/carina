@@ -70,13 +70,16 @@ and never left asserting against a vendored copy. A test that still pins code
 which moved into the framework is a second source of truth, which is the thing
 the migration exists to remove.
 
-Two rows resolved the other way, and both are worth checking in your own app
+Locale tooling was the one row that moved after the migration rather than
+during it. `carina l10n` now covers the whole pipeline — upserting
+translations, running the per-locale review, wiring iOS `.lproj` resources —
+and it reads the ARB directory and the filename prefix from the app's own
+`l10n.yaml`, so it points at komiro's 51 ARBs with no flag between them.
+Komiro's five scripts went with the port.
+
+One row resolved the other way, and it is worth checking in your own app
 rather than assuming:
 
-- **Locale tooling stays with the app.** Carina's `scripts/update_locales.py`
-  hardcodes its own ARB directory and filename pattern, so it cannot be pointed
-  at a consumer's ARBs, and no CLI command covers l10n. Komiro kept its five
-  scripts, which drive its 51 ARBs.
 - **The release pipeline stays with the app.** Komiro's `Makefile` builds IPAs
   and app bundles per environment, injects dart-defines and verifies with
   `strings` that they landed in the binary. Carina ships nothing equivalent, so

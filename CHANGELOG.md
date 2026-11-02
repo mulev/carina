@@ -115,6 +115,17 @@ again here rather than continuing from it.
   `CatalogItemView` and `CatalogEntryDetail.fetch`. Reading a field by name
   does not care how many other fields exist, which is why those stay records
   and the thirteen above could not.
+- Added the `carina l10n` commands and moved the locale pipeline into
+  `carina_cli`. `l10n update` upserts translations into ARB files, `l10n
+  review` runs the per-locale review and merges the rewrites it accepts, and
+  `l10n ios` wires per-locale `.lproj` resources into an iOS project. All
+  three read the ARB directory and the filename prefix from the app's
+  `l10n.yaml`, so one copy serves every app instead of a fork per repo. The
+  review prose and the iOS UUID seed live in a new `carina_l10n.yaml` at the
+  app's root, and `carina new` writes one. The three Python scripts they
+  replace — `scripts/update_locales.py`, `scripts/validate_l10n.py` and
+  `scripts/add_ios_lproj.py` — are gone, along with their test file and the
+  `scripts/` exclusion in `.pubignore`.
 
 ## 0.0.1
 

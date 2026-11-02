@@ -170,6 +170,12 @@ ios:
   lproj_seed: fablum-lproj-2026
 ```
 
+`carina new` writes one into every app it generates: the display name filled
+in, and the `ios:` block only when the app has an iOS project to provision.
+Carina keeps its own copy at the root of this repo, which is what
+`carina l10n review --prompt` renders when the commands are pointed at carina
+itself.
+
 ## The generated config
 
 `carina generate` writes the app's `lib/carina.g.dart` — and never writes
@@ -377,7 +383,7 @@ the three stale detectors are in [sync.md](sync.md).
 
 ```
 $ carina new reading_room --org dev.example --store --viewer
-Created reading_room: 20 files from the carina_app brick, on top of flutter create.
+Created reading_room: 22 files from the carina_app brick, on top of flutter create.
   cd reading_room && ./validate run phase-exit
 ```
 

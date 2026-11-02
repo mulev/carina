@@ -142,14 +142,14 @@ cd /path/to/carina
 
 # 1. edit lib/l10n/carina_en.arb by hand — English is the baseline
 # 2. upsert the other 50 from a {locale: {key: value}} payload
-python3 scripts/update_locales.py --dry-run translations.json
-python3 scripts/update_locales.py translations.json
+dart run carina_cli/bin/carina.dart --root . l10n update --dry-run translations.json
+dart run carina_cli/bin/carina.dart --root . l10n update translations.json
 
 # 3. review each locale, one at a time, and apply what you accept
-python3 scripts/validate_l10n.py --list
-python3 scripts/validate_l10n.py --prompt de
-python3 scripts/validate_l10n.py --apply-suggested
-python3 scripts/validate_l10n.py --summary
+dart run carina_cli/bin/carina.dart --root . l10n review --list
+dart run carina_cli/bin/carina.dart --root . l10n review --prompt de
+dart run carina_cli/bin/carina.dart --root . l10n review --apply-suggested
+dart run carina_cli/bin/carina.dart --root . l10n review --summary
 
 # 4. regenerate and test
 flutter gen-l10n
@@ -157,33 +157,35 @@ flutter test test/l10n
 ```
 
 `--prompt` prints a review brief for one language; the reviewer writes its
-verdict to `scripts/l10n_reviews/{locale}.json`, and `--apply-suggested` merges
-the accepted rewrites back. A rewrite that drops an ICU placeholder is skipped
-with `placeholder_mismatch` rather than applied, because that one is the
-mistake that silently breaks a string at runtime.
+verdict to `l10n_reviews/{locale}.json` at the repo root, a directory `--prompt`
+creates, and `--apply-suggested` merges the accepted rewrites back. A rewrite
+that drops an ICU placeholder is skipped with `placeholder_mismatch` rather than
+applied, because that one is the mistake that silently breaks a string at
+runtime. What the brief says about this particular app — what is under review,
+which tokens stay English, the worked example — comes from `carina_l10n.yaml`
+at the root of whatever `--root` points at.
 
 For every non-English locale, write as a native speaker of that language.
 Never translate word for word from English.
 
-Consumer apps that ship iOS need per-locale `.lproj` resources, which is a
-separate script and an app-side concern:
+Consumer apps that ship iOS need per-locale `.lproj` resources. That is an
+app-side concern, and the third subcommand is what wires them:
 
 ```sh
-python3 scripts/add_ios_lproj.py \
-  --info-plist <app>/ios/Runner/Info.plist \
-  --pbxproj <app>/ios/Runner.xcodeproj/project.pbxproj \
-  --runner-dir <app>/ios/Runner \
-  --seed <app-specific-seed>
+dart run carina_cli/bin/carina.dart --root /path/to/app l10n ios --dry-run
+dart run carina_cli/bin/carina.dart --root /path/to/app l10n ios
 ```
 
-Every path is required and so is the seed. The seed decides the generated
-UUIDs, so an app that has already run this must pass the same one again or it
-rewrites its own project file. Pass `--dry-run` to see whether anything would
-change. The script creates empty strings files and never overwrites one that
-has content.
+The seed lives in the app's own `carina_l10n.yaml` under `ios.lproj_seed`
+rather than on the command line. It decides the generated UUIDs, so an app that
+has already run this has to keep the same seed or it rewrites its own project
+file. `--dry-run` says whether anything would change. The command creates empty
+strings files and never overwrites one that has content. Carina has no iOS
+project of its own, so this one is for apps: run it inside carina and it stops
+with `no Info.plist at ./ios/Runner/Info.plist`.
 
-`python3 scripts/test_l10n_scripts.py` is the self-check for all three scripts.
-Run it after touching any of them.
+The pipeline's own tests are Dart now, and they run in the `cli` row of
+`./validate run phase-exit`.
 
 ## The gates
 
