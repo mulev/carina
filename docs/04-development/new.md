@@ -107,7 +107,8 @@ Plus, per subsystem, the files in the table above.
 `carina new` resolves every value before rendering; nothing is prompted for.
 Mustache has no string comparison and no list-membership test, so each choice
 also arrives as a derived boolean — `platform_ios`, `guidance_spotlight`,
-`has_services`, `has_repository`.
+`has_services`, `has_repository`, and `native_tests`, which is true when the
+app declares `ios` or `android`.
 
 | Group | Variables |
 |---|---|
@@ -115,7 +116,7 @@ also arrives as a derived boolean — `platform_ios`, `guidance_spotlight`,
 | Vocabulary | `item_label`, `item_noun`, `item_noun_plural` |
 | Licensing | `licence`, `licence_mit`, `copyright_holder`, `copyright_year` |
 | Dependency | `carina_dependency`, `carina_shots_dependency`, `carina_iap_dependency`, `carina_override` |
-| Platforms | `platform_ios`, `platform_android`, `platform_macos`, `platform_windows`, `platform_linux`, `platform_web` |
+| Platforms | `platform_ios`, `platform_android`, `platform_macos`, `platform_windows`, `platform_linux`, `platform_web`, `native_tests` |
 | Subsystems | `monetization`, `guidance`, `guidance_spotlight`, `catalog`, `viewer`, `store`, `debug_overlay`, `has_services`, `integration_tests` |
 
 The brick lives at `carina_cli/.bricks/carina_app/` and is carried in the

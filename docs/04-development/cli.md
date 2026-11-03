@@ -52,6 +52,8 @@ app:
 
 platforms: [ios, android, macos, windows, linux, web]
 
+scripts: [runners, native]
+
 icons:
   android: "launcher_icon"
   ios: true
@@ -117,11 +119,18 @@ subsystems:
 | `organization` | yes | a non-empty string, and not `com.example` | the publishing organisation, as a copyright line spells it |
 | `previous_names` | no, defaults to `[]` | non-empty names, none equal to `name` | names this app has shipped under, for the leftover scan |
 
-### `platforms:`, `icons:`, `splash:`, `subsystems:`
+### `platforms:`, `scripts:`, `icons:`, `splash:`, `subsystems:`
 
 `platforms:` lists the native projects this app ships. Every entry must be one
 of `ios`, `android`, `macos`, `windows`, `linux`, `web`. The doctor checks only
 the platforms listed here; one listed whose directory is missing is an error.
+
+`scripts:` is optional and lists the test-rig facets carina owns here:
+`runners` is the script set and `validate`, `native` is the Kotlin and XCTest
+scaffolding, `integration` is the device-bound rig. An entry outside that set
+is a schema error. **An absent key means carina owns nothing**: it writes no
+script and reports no drift, so an existing app keeps its own runners until it
+opts in.
 
 `icons:` and `splash:` are the `flutter_launcher_icons` and
 `flutter_native_splash` blocks, verbatim. They are carried untyped on purpose:
