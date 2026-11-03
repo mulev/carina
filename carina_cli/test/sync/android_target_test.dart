@@ -5,6 +5,10 @@ import 'package:test/test.dart';
 
 import '../helpers/sample_app.dart';
 
+/// The JUnit entry the fixture already declares, removed by the cases that
+/// need to watch the writer add it back.
+const _junitLine = '    testImplementation("junit:junit:4.13.2")\n';
+
 void main() {
   group('AndroidTarget', () {
     const target = AndroidTarget();
@@ -49,6 +53,48 @@ void main() {
         File(app.androidGradle).readAsStringSync().split('\n'),
         contains(placeholder),
       );
+    });
+
+    test('the junit line joins the identity rewrite, in one change', () {
+      final app = copyAppTree();
+      renameToKomiro(app);
+      declareFacets(app, 'runners, native');
+      editFile(app.androidGradle, _junitLine, '');
+
+      final changes = target.apply(app, configOf(app));
+
+      final gradle = changes.singleWhere((c) => c.path == app.androidGradle);
+      expect(gradle.after, contains('junit:junit'));
+      expect(gradle.after, contains('applicationId = "dev.madbunnies.komiro"'));
+    });
+
+    test(
+      'without the native facet the gradle change carries identity only',
+      () {
+        final app = copyAppTree();
+        renameToKomiro(app);
+        editFile(app.androidGradle, _junitLine, '');
+
+        final changes = target.apply(app, configOf(app));
+
+        final gradle = changes.singleWhere((c) => c.path == app.androidGradle);
+        expect(gradle.after, isNot(contains('junit:junit')));
+        expect(
+          gradle.after,
+          contains('applicationId = "dev.madbunnies.komiro"'),
+        );
+      },
+    );
+
+    test('a second run produces no writes with native declared', () {
+      final app = copyAppTree();
+      renameToKomiro(app);
+      declareFacets(app, 'runners, native');
+      editFile(app.androidGradle, _junitLine, '');
+
+      applyChanges(target.apply(app, configOf(app)));
+
+      expect(target.apply(app, configOf(app)).where((c) => c.isWrite), isEmpty);
     });
 
     test('a second run produces no writes', () {

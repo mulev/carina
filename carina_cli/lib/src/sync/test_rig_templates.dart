@@ -6,13 +6,6 @@ import 'package:path/path.dart' as p;
 import '../new/carina_app_bundle.dart';
 import '../schema/carina_yaml.dart';
 
-/// The JVM unit test the `native` facet renders into an Android module.
-///
-/// Named because the JUnit dependency `TestRigTarget` writes into the module's
-/// build script exists to compile exactly this file: an app that renders no
-/// Kotlin test needs no JUnit.
-const kotlinUnitTest = 'android/app/src/test/kotlin/MainActivityTest.kt';
-
 /// The rendered files each `scripts:` facet puts carina in charge of, as
 /// brick-relative POSIX paths.
 ///
@@ -36,7 +29,7 @@ const testRigFacets = <String, List<String>>{
   ],
   'native': [
     'ios/RunnerTests/RunnerTests.swift',
-    kotlinUnitTest,
+    'android/app/src/test/kotlin/MainActivityTest.kt',
     'scripts/run_native_unit_tests.sh',
     'scripts/selftest_native_runner.sh',
   ],

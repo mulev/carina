@@ -184,5 +184,34 @@ void main() {
         expect(_digests(app), afterFirst);
       },
     );
+
+    test('a renamed app keeps the junit line the native facet needs', () async {
+      final app = copyAppTree();
+      renameToKomiro(app);
+      declareFacets(app, 'runners, native');
+      final gradle = File(_at(app, ['android', 'app', 'build.gradle.kts']));
+      editFile(
+        gradle.path,
+        '    testImplementation("junit:junit:4.13.2")\n',
+        '',
+      );
+
+      final first = await runCarina(['sync', '--root', app.root]);
+
+      expect(first.code, 0);
+      final source = gradle.readAsStringSync();
+      expect(
+        source,
+        contains('junit:junit'),
+        reason: 'the identity rewrite must not drop the test dependency',
+      );
+      expect(source, contains('applicationId = "dev.madbunnies.komiro"'));
+
+      final afterFirst = _digests(app);
+      final second = await runCarina(['sync', '--root', app.root]);
+
+      expect(second.code, 0);
+      expect(_digests(app), afterFirst);
+    });
   });
 }

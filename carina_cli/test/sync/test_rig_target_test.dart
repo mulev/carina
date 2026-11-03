@@ -102,32 +102,23 @@ void main() {
   });
 
   group('the native facet', () {
-    test(
-      'writes both sources, both scripts and the JUnit dependency',
-      () async {
-        final app = copySampleApp();
-        declareFacets(app, 'native');
+    test('writes both sources and both scripts', () async {
+      final app = copySampleApp();
+      declareFacets(app, 'native');
 
-        final changes = await nativeChanges(app);
+      final changes = await nativeChanges(app);
 
-        expect(changes.map((change) => change.path), [
-          app.testRigFile(_swift),
-          app.testRigFile(_kotlin),
-          app.testRigFile(_runner),
-          app.testRigFile(_selftest),
-          app.androidGradle,
-        ]);
-        expect(
-          changes.last.after,
-          contains('testImplementation("junit:junit:4.13.2")'),
-        );
-        expect(changes.last.before, isNotEmpty);
-        expect(
-          changes.where((change) => change.executable).map((c) => c.path),
-          [app.testRigFile(_runner), app.testRigFile(_selftest)],
-        );
-      },
-    );
+      expect(changes.map((change) => change.path), [
+        app.testRigFile(_swift),
+        app.testRigFile(_kotlin),
+        app.testRigFile(_runner),
+        app.testRigFile(_selftest),
+      ]);
+      expect(changes.where((change) => change.executable).map((c) => c.path), [
+        app.testRigFile(_runner),
+        app.testRigFile(_selftest),
+      ]);
+    });
 
     test('writes nothing on a second sync', () async {
       final app = copySampleApp();
@@ -149,7 +140,6 @@ void main() {
 
       expect(paths, isNot(contains(app.testRigFile(_swift))));
       expect(paths, isNot(contains(app.testRigFile(_kotlin))));
-      expect(paths, isNot(contains(app.androidGradle)));
     });
 
     test('an iOS-only app gets the Swift source and no Kotlin one', () async {
@@ -179,7 +169,6 @@ void main() {
           app.testRigFile(_kotlin),
           app.testRigFile(_runner),
           app.testRigFile(_selftest),
-          app.androidGradle,
         ]);
       },
     );

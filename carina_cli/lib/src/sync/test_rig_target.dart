@@ -2,8 +2,6 @@ import 'dart:io';
 
 import '../doctor/target_app.dart';
 import '../schema/carina_yaml.dart';
-import 'file_edit.dart';
-import 'gradle_test_dependencies.dart';
 import 'sync_report.dart';
 import 'sync_target.dart';
 import 'test_rig_templates.dart';
@@ -54,24 +52,6 @@ class TestRigTarget implements SyncTarget {
         ),
       );
     }
-    return [...changes, ?_junitDependency(app)];
-  }
-
-  /// The JUnit line the rendered Kotlin unit test needs to compile.
-  ///
-  /// Gated on that test being rendered, which is both halves of the question:
-  /// an app that does not declare `native` renders it not at all, and one that
-  /// declares no Android platform renders it out of a false section.
-  ///
-  /// Not a rendered template: `android/app/build.gradle.kts` belongs to the
-  /// app and carries its own namespace, applicationId and signing config, so
-  /// this adds one line to what is there instead of replacing it. A file that
-  /// is not there yields no change, which is how an app with no `android/`
-  /// directory needs no presence check here.
-  SyncChange? _junitDependency(TargetApp app) {
-    if (!rendered.containsKey(kotlinUnitTest)) return null;
-    final gradle = FileEdit(app.androidGradle)
-      ..set('testImplementation junit', addJunitTestDependency);
-    return gradle.change;
+    return changes;
   }
 }
