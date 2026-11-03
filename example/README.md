@@ -9,8 +9,30 @@ Built on [carina](https://github.com/mulev/carina), scaffolded with
 
 ```sh
 flutter pub get
-flutter run
+flutter run --flavor prod
 ```
+
+## Build flavors
+
+Two flavors, `prod` and `fixtures`, on both platforms. Same code, same identity,
+same signing — the difference is what rides along. `pubspec.yaml` gates
+`integration_test/fixtures/sample_plant.json` behind `fixtures`, so a `prod`
+build has no way to carry test data.
+
+```sh
+flutter run --flavor prod                  # the app, as it ships
+flutter build appbundle --flavor prod      # what `make android` runs
+./scripts/run_integration_tests.sh         # names --flavor fixtures itself
+```
+
+Declare a product flavor on Android and Gradle stops emitting a flavorless
+variant, so every `flutter build`, `flutter run` and on-device `flutter test`
+has to name one. iOS keeps its plain `Debug`/`Release`/`Profile` configurations
+and the `Runner` scheme, so it would still build without a flavor. Name one
+anyway and the same command works on both platforms.
+
+Host `flutter test` takes no flavor. It runs on `flutter_tester`, which picks no
+Gradle variant and no Xcode configuration, and needs none of the gated assets.
 
 ## Checking it
 
