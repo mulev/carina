@@ -30,6 +30,12 @@ void main() {
       });
     });
 
+    test('unescapes the control escapes a value can carry', () {
+      expect(parseStringsTable(r'"k" = "one\ntwo\ttab\rcr";'), {
+        'k': 'one\ntwo\ttab\rcr',
+      });
+    });
+
     test('unescapes quotes and backslashes', () {
       expect(parseStringsTable(r'"say \"hi\"" = "a\\b";'), {
         'say "hi"': r'a\b',
@@ -60,6 +66,22 @@ void main() {
         r'"a\\b" = "say \"hi\"";'
         '\n',
       );
+    });
+  });
+
+  group('renderStringsTable escapes', () {
+    test('a newline, so the pair stays on one line and survives a reread', () {
+      final rendered = renderStringsTable({'k': 'one\ntwo'});
+
+      expect(rendered, '"k" = "one\\ntwo";\n');
+      expect(parseStringsTable(rendered), {'k': 'one\ntwo'});
+    });
+
+    test('a carriage return and a tab the same way', () {
+      final rendered = renderStringsTable({'k': 'a\rb\tc'});
+
+      expect(rendered.split('\n'), hasLength(2));
+      expect(parseStringsTable(rendered), {'k': 'a\rb\tc'});
     });
   });
 
@@ -117,6 +139,18 @@ void main() {
         updated: 0,
       ));
       expect(_table(runner, 'fr').readAsStringSync(), original);
+    });
+
+    test('writes a non-ASCII value as UTF-8 and reads it back', () {
+      final runner = _runnerDir();
+
+      upsertIosStrings(runner, {
+        'zh-Hans': {'Chapters': '章节'},
+      }, dryRun: false);
+
+      expect(parseStringsTable(_table(runner, 'zh-Hans').readAsStringSync()), {
+        'Chapters': '章节',
+      });
     });
 
     test('a dry run counts what would move and writes nothing', () {

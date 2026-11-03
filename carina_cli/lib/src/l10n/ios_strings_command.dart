@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:args/command_runner.dart';
 
 import '../doctor/target_app.dart';
@@ -43,6 +45,14 @@ class L10nIosStringsCommand extends Command<int> {
     }
 
     final app = TargetApp.at(globalResults!['root']! as String);
+    if (!Directory(app.iosRunnerDir).existsSync()) {
+      // Without this the run would create the whole tree somewhere a wrong
+      // --root points at, report every locale as written, and exit 0 while
+      // the real tables never moved.
+      print('  ✗ no ios/Runner at ${app.iosRunnerDir}');
+      return 2;
+    }
+
     final Map<String, Map<String, String>> updates;
     try {
       updates = localeUpdates(payloadFrom(argResults!.rest.first, readStdin));

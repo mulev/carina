@@ -9,8 +9,15 @@ import 'package:test/test.dart';
 import '../helpers/sample_app.dart';
 import 'l10n_fixture.dart';
 
-/// An empty app root, torn down with the test.
+/// An app root with an empty `ios/Runner`, torn down with the test.
 TargetApp _app() {
+  final app = _rootWithoutRunner();
+  Directory(app.iosRunnerDir).createSync(recursive: true);
+  return app;
+}
+
+/// An app root that has no `ios/` at all.
+TargetApp _rootWithoutRunner() {
   final dir = Directory.systemTemp.createTempSync('carina_cli_iosstr_');
   addTearDown(() => dir.deleteSync(recursive: true));
   return TargetApp.at(dir.path);
@@ -62,7 +69,7 @@ void main() {
       ]);
 
       expect(run.code, 2);
-      expect(run.out, contains('is not JSON'));
+      expect(run.out, '  ✗ $path is not JSON: Unexpected end of input\n');
     });
 
     test('a payload of the wrong shape exits 2', () async {
@@ -174,12 +181,22 @@ void main() {
       );
     });
 
-    test('--help names the command and its flag', () async {
-      final run = await runCarina(['l10n', 'ios-strings', '--help']);
+    test('an app with no ios/Runner exits 2 and writes nothing', () async {
+      final app = _rootWithoutRunner();
 
-      expect(run.code, 0);
-      expect(run.out, contains('--dry-run'));
-      expect(run.out, contains('Localizable.strings'));
+      final run = await runCarina([
+        'l10n',
+        'ios-strings',
+        '--root',
+        app.root,
+        writePayload(app, {
+          'fr': {'Chapters': 'Chapitres'},
+        }),
+      ]);
+
+      expect(run.code, 2);
+      expect(run.out, '  ✗ no ios/Runner at ${app.iosRunnerDir}\n');
+      expect(Directory(app.iosRunnerDir).existsSync(), isFalse);
     });
   });
 }

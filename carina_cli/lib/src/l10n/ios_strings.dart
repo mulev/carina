@@ -10,11 +10,49 @@ final _pair = RegExp(
   r'^\s*"((?:[^"\\]|\\.)*)"\s*=\s*"((?:[^"\\]|\\.)*)"\s*;\s*$',
 );
 
-String _unescape(String value) =>
-    value.replaceAll(r'\"', '"').replaceAll(r'\\', r'\');
+/// What a literal character becomes inside a quoted value. Applied per
+/// character, so `\` carries no ordering hazard.
+const _escapes = {
+  '\\': r'\\',
+  '"': r'\"',
+  '\n': r'\n',
+  '\r': r'\r',
+  '\t': r'\t',
+};
 
-String _escape(String value) =>
-    value.replaceAll(r'\', r'\\').replaceAll('"', r'\"');
+String _unescape(String value) {
+  final buffer = StringBuffer();
+  for (var i = 0; i < value.length; i++) {
+    if (value[i] != r'\' || i + 1 == value.length) {
+      buffer.write(value[i]);
+      continue;
+    }
+    final escaped = value[++i];
+    buffer.write(switch (escaped) {
+      'n' => '\n',
+      'r' => '\r',
+      't' => '\t',
+      _ => escaped,
+    });
+  }
+  return buffer.toString();
+}
+
+/// Escapes [value] so the whole pair stays on one line.
+///
+/// A raw newline would end the line mid-value: the pair stops matching
+/// [_pair], so the key vanishes on the next rewrite, and Apple's parser
+/// rejects the malformed table wholesale, which costs the locale every key it
+/// holds. The Python this replaces escaped only `\` and `"` and had that
+/// defect; the four CarPlay values it ever wrote are single-line, so nothing
+/// on disk depends on the old behaviour.
+String _escape(String value) {
+  final buffer = StringBuffer();
+  for (final rune in value.split('')) {
+    buffer.write(_escapes[rune] ?? rune);
+  }
+  return buffer.toString();
+}
 
 /// Reads a `"key" = "value";` table into a map.
 ///
