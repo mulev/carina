@@ -61,6 +61,18 @@ String _validate(String appRoot) {
   return ledger;
 }
 
+/// Runs `carina doctor` over [appRoot] and requires it to find nothing.
+///
+/// `carina new` owns the state it leaves behind: an app whose own doctor fails
+/// the moment it is generated is broken output, not a step the developer still
+/// has to take.
+Future<void> _doctorIsClean(String appRoot) async {
+  final doctor = await runCarina(['doctor', '--root', appRoot]);
+
+  expect(doctor.code, 0, reason: doctor.out);
+  expect(doctor.out, contains('no problems found'));
+}
+
 void main() {
   test('carina --help lists every subcommand', () async {
     final help = await runCarina(['--help']);
@@ -94,6 +106,7 @@ void main() {
     expect(ledger, contains('static\tPASS'));
     expect(ledger, contains('suites\tPASS'));
     expect(_run('./validate', ['verify', 'phase-exit'], appRoot).exitCode, 0);
+    await _doctorIsClean(appRoot);
   });
 
   test('an app with every subsystem on validates itself', () async {
@@ -132,5 +145,6 @@ void main() {
     // without a device: stubbed flutter, no network, no app.
     _run('./scripts/selftest_integration_runner.sh', [], appRoot);
     expect(_run('./validate', ['verify', 'phase-exit'], appRoot).exitCode, 0);
+    await _doctorIsClean(appRoot);
   });
 }

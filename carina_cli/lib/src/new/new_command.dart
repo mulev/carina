@@ -5,6 +5,7 @@ import 'package:mason/mason.dart';
 import 'package:path/path.dart' as p;
 
 import '../doctor/target_app.dart';
+import '../generate/generated_config_file.dart';
 import '../schema/carina_yaml.dart';
 import '../sync/identity_sync.dart';
 import 'app_variables.dart';
@@ -13,11 +14,15 @@ import 'flutter_toolchain.dart';
 
 /// Binds `carina new`'s argv to one generation run.
 ///
-/// Generation is three steps in this order: `flutter create` for the platform
+/// Generation is four steps in this order: `flutter create` for the platform
 /// projects Flutter owns, the brick rendered over the top — which is why it
-/// overwrites — and then the toolchain pass that leaves the tree resolved and
-/// formatted, because the generated app's first validator row is a format
-/// check.
+/// overwrites — then the identity and generated-config writes that leave the
+/// tree consistent with its own `carina.yaml`, and finally the toolchain pass
+/// that leaves it resolved and formatted, because the generated app's first
+/// validator row is a format check.
+///
+/// The command owns the state it leaves behind: the app it hands back passes
+/// `carina doctor` and `./validate run phase-exit` with no further step.
 class NewCommand extends Command<int> {
   /// Registers the option surface. [toolchain] is injectable so a suite can
   /// drive the command without a Flutter SDK.
@@ -78,6 +83,12 @@ class NewCommand extends Command<int> {
       // rule rejects for an underscored name, so the native projects are
       // written from carina.yaml rather than left to drift on day one.
       _syncIdentity(app);
+      // The brick writes carina.yaml; nothing else writes lib/carina.g.dart,
+      // and `carina doctor`'s first check is that the file exists. Leaving it
+      // to the developer meant every freshly generated app failed its own
+      // doctor, so `carina new` emits it here — before format, which the
+      // generated file is then held to like any other source.
+      writeGeneratedConfig(app);
       await _toolchain.pubGet(app.root);
       await _toolchain.format(app.root);
       print(
