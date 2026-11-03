@@ -138,6 +138,15 @@ again here rather than continuing from it.
   `l10n update`, upserts each locale's keys and rewrites a table only when a
   value actually moved. This replaces fablum's `scripts/update_ios_strings.py`,
   the last locale script any app still owned.
+- Fixed `carina doctor` reporting six errors on every app `carina new`
+  generates. Run with `--all`, it demanded `flutter_localized_locales` for
+  `l10n`, `http` and `xml` twice over for `catalog` and `opds`, and
+  `sensors_plus` for `debug` — packages carina already links, or in the
+  sensor's case deliberately does not link. The facet→packages table behind
+  those errors is gone and nothing replaces it: a facet is a seam and mandates
+  no package, because the implementation behind it is the app's choice. The
+  only dependency the doctor still reads off a facet is the
+  `flutter_localizations` + `intl` pair the app's own gen-l10n output imports.
 
 ## 0.0.1
 

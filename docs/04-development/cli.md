@@ -299,7 +299,7 @@ extension being correct, not drift.
 |---|---|
 | `lib/carina.g.dart` exists | error — fix: `carina generate` |
 | its `// Digest:` line is the sha256 of the current `carina.yaml` | error — fix: `carina generate` |
-| each enabled subsystem's packages are in `dependencies:` | error — fix: `flutter pub add <package>` |
+| with `l10n` on, `flutter_localizations` and `intl` are in `dependencies:` | error — the app's own generated `AppLocalizations` imports both |
 | an adapter package `lib/` imports is in `dependencies:` | error — fix: `flutter pub add <package>` |
 | with `l10n` on, some file under `lib/` names `CarinaLocalizations.localizationsDelegates` or `CarinaLocalizations.delegate` | error — carina's own strings would render in English in all 51 locales, silently |
 | with `l10n` on, `pubspec.yaml` sets `flutter: generate: true` | error |
@@ -316,26 +316,21 @@ presence told developers to delete what the tool had just written, and both
 migrations hit it. A block `carina.yaml` leaves empty is silent for the other
 reason: sync never writes it, so carina does not own it.
 
-Subsystem dependencies, one row per facet that needs anything beyond carina
-itself:
+Carina's facets are seams, so no facet requires a package. What sits behind a
+seam is the app's choice — `sqflite` or `sqflite_common_ffi` behind the item
+store (`docs/02-architecture/item-store.md`), `carina_iap` or the app's own
+`PurchaseStore` behind billing, a native `EventChannel` or a sensor plugin
+behind the shake trigger (`docs/04-development/debug-tools.md`), the app's own
+picker or `file_picker` for acquisition. A check that names a package per facet
+reports one of those supported configurations as an error, so the doctor keeps
+no such table.
 
-| Subsystem | Requires in the app's `dependencies:` |
-|---|---|
-| `items` | `sqflite`, `path` |
-| `images` | `image` |
-| `services` | `http`, `connectivity_plus`, `internet_connection_checker_plus`, `url_launcher` |
-| `l10n` | `flutter_localizations`, `intl`, `flutter_localized_locales` |
-| `debug` | `sensors_plus` |
-| `acquisition` | `file_picker`, `path_provider`, `permission_handler` |
-| `catalog`, `opds` | `http`, `xml` |
-
-`collection`, `viewer`, `guidance` and `help` need nothing beyond `carina`.
-`observability` and `monetization` need nothing either, for the same reason:
-each is a seam whose implementation the app chooses. Which reporter sits
-behind the four observability interfaces is the app's call, and so is which
-`PurchaseStore` sits behind the billing seam — `carina_iap` for the two
-stores it covers, the app's own class anywhere else. An adapter the app's
-code imports without declaring is the next check's business, not this one's.
+The `l10n` row above is the one exception, and it is not a seam.
+`flutter gen-l10n` writes `lib/l10n/app_localizations.dart` with an import of
+`flutter_localizations` and one of `intl`, so a pubspec naming neither fails to
+analyse whatever carina does. That is Flutter tooling the app runs on its own
+files. A package the app's code imports without declaring is the next check's
+business.
 
 ### Adapter package checks
 
