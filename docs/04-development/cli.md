@@ -372,6 +372,26 @@ covers.
 
 One finding per undeclared package, sorted by name.
 
+### Test-rig checks
+
+| Checks | When it fails |
+|---|---|
+| every file the `scripts:` facets own carries what carina renders now | warning per file — fix: `carina sync` |
+
+Warning, not error, and the exit code stays 0. An app may keep a customised
+runner on purpose, and a carina release that re-renders one line of a script
+would otherwise turn `carina doctor` red for every app that has not re-synced
+— a red the app did nothing to earn is a red people stop reading. The same
+reasoning the icon and splash row above applies to a block `carina sync` owns.
+
+The fix is always `carina sync`: the files are rendered from the brick, so
+there is nothing to hand-edit back into shape. A file the app does not have at
+all is reported the same way, as the facet declaring something that is not on
+disk.
+
+An app whose `carina.yaml` has no `scripts:` key is silent here — carina owns
+no script in it, so it has nothing to say.
+
 ## `carina sync`
 
 ```
