@@ -18,3 +18,9 @@ __pycache__/
 
 # Locale review verdicts written by `carina l10n review --prompt`.
 l10n_reviews/
+
+# FVM version cache (.fvmrc itself is tracked)
+.fvm/
+
+# direnv local cache (.envrc itself is tracked)
+.direnv/

@@ -5,7 +5,8 @@ version: 0.1.0+1
 {{#has_repository}}repository: {{{repository}}}
 {{/has_repository}}
 environment:
-  sdk: ^3.10.4
+  sdk: ^3.12.0
+  flutter: ">=3.44.7"
 
 dependencies:
   flutter:

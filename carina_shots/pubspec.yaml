@@ -13,8 +13,8 @@ topics:
   - carina
 
 environment:
-  sdk: ^3.10.4
-  flutter: ">=3.0.0"
+  sdk: ^3.12.0
+  flutter: ">=3.44.7"
 
 dependencies:
   flutter:
