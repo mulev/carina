@@ -22,12 +22,10 @@ import 'purchase_types.dart';
 class CarinaPurchaseService {
   /// Charges for [config]'s products through [store], granting [entitlement].
   CarinaPurchaseService({
-    required PurchaseStore store,
-    required CarinaEntitlement entitlement,
-    required MonetizationConfig config,
-  }) : _store = store,
-       _entitlement = entitlement,
-       _config = config;
+    required this._store,
+    required this._entitlement,
+    required this._config,
+  });
 
   final PurchaseStore _store;
   final CarinaEntitlement _entitlement;

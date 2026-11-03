@@ -32,12 +32,10 @@ class StoredEntitlement extends ChangeNotifier implements CarinaEntitlement {
   /// ask them to buy again. It stays private, so a test fake or an adopter's
   /// subclass that `implements` this class grows no member for it.
   StoredEntitlement({
-    EntitlementRule? rule,
-    Future<bool> Function()? grantOnFirstRun,
-    String key = 'carina_entitled',
-  }) : _rule = rule,
-       _grantOnFirstRun = grantOnFirstRun,
-       _key = key;
+    this._rule,
+    this._grantOnFirstRun,
+    this._key = 'carina_entitled',
+  });
 
   final String _key;
   final EntitlementRule? _rule;

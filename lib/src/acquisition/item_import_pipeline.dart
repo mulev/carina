@@ -95,9 +95,9 @@ class ItemImportPipeline<T extends CarinaItem> {
   ItemImportPipeline({
     required this.runner,
     required this.duplicates,
-    required Future<T> Function(ImportDraft draft) persist,
+    required this._persist,
     this.admission,
-  }) : _persist = persist;
+  });
 
   /// Copies, hashes and processes incoming files.
   final ItemProcessingRunner runner;

@@ -14,11 +14,8 @@ const _table = 'carina_item_progress';
 /// foreign key and the migration that builds this table live there.
 class ItemProgressStore {
   /// Writes through [database], deciding what to drop with [coalescer].
-  ItemProgressStore({
-    required DatabaseExecutor database,
-    ItemWriteCoalescer? coalescer,
-  }) : _database = database,
-       _coalescer = coalescer ?? ItemWriteCoalescer();
+  ItemProgressStore({required this._database, ItemWriteCoalescer? coalescer})
+    : _coalescer = coalescer ?? ItemWriteCoalescer();
 
   /// The schema step this store needs, for the app's
   /// `SqfliteItemStore(migrations: [ItemProgressStore.migration])`.

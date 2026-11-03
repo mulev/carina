@@ -133,7 +133,7 @@ void main() {
 
     expect(
       tester.getSemantics(find.byType(CatalogItemDescription)),
-      containsSemantics(hasImplicitScrolling: false),
+      isSemantics(hasImplicitScrolling: false),
     );
   });
 }

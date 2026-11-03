@@ -20,7 +20,6 @@ linter:
     # ------ Disabled ------ #
     always_use_package_imports: false
     lines_longer_than_80_chars: false
-    prefer_final_parameters: false
 
     # ------ Enabled ------ #
     always_put_required_named_parameters_first: true

@@ -35,7 +35,7 @@ void main() {
 
     expect(
       tester.getSemantics(find.byType(CatalogTitle)),
-      containsSemantics(label: 'A source, Catalogs', isButton: true),
+      isSemantics(label: 'A source, Catalogs', isButton: true),
     );
   });
 

@@ -15,9 +15,7 @@ class Garden extends ChangeNotifier {
   ///
   /// A resolver rather than the store itself: the database is opened by a
   /// carina registration during boot, which is after this object exists.
-  Garden(Iterable<Plant> plants, {CarinaItemStore<Plant>? Function()? store})
-    : _plants = [...plants],
-      _store = store;
+  Garden(Iterable<Plant> plants, {this._store}) : _plants = [...plants];
 
   final List<Plant> _plants;
   final CarinaItemStore<Plant>? Function()? _store;

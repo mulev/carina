@@ -99,7 +99,7 @@ void main() {
 
       expect(
         tester.getSemantics(find.bySemanticsLabel(noteMessage)),
-        containsSemantics(label: noteMessage, isLiveRegion: true),
+        isSemantics(label: noteMessage, isLiveRegion: true),
       );
 
       handle.dispose();

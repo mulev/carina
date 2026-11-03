@@ -77,10 +77,7 @@ void main() {
         tester.getSemantics(
           find.bySemanticsLabel('Tap here to open the contents'),
         ),
-        containsSemantics(
-          label: 'Tap here to open the contents',
-          isLiveRegion: true,
-        ),
+        isSemantics(label: 'Tap here to open the contents', isLiveRegion: true),
       );
 
       handle.dispose();

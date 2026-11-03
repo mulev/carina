@@ -512,11 +512,11 @@ void main() {
         expect(fields, findsNWidgets(2));
         expect(
           tester.getSemantics(fields.first),
-          containsSemantics(isTextField: true),
+          isSemantics(isTextField: true),
         );
         expect(
           tester.getSemantics(fields.last),
-          containsSemantics(isTextField: true),
+          isSemantics(isTextField: true),
         );
         handle.dispose();
       });

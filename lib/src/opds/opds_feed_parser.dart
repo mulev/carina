@@ -15,8 +15,7 @@ import 'opds_subject_vocabulary.dart';
 /// the address the feed arrived from.
 class OpdsFeedParser {
   /// Reads every entry with [dialect].
-  const OpdsFeedParser({required OpdsEntryDialect dialect})
-    : _dialect = dialect;
+  const OpdsFeedParser({required this._dialect});
 
   /// How this catalog spells the fields Atom leaves to it. Chosen once, from
   /// the catalog's record, and applied to every entry without a question asked

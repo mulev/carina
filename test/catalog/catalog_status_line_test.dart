@@ -133,7 +133,7 @@ void main() {
     expect(find.text("Popular · the catalog's own order"), findsOneWidget);
     expect(
       tester.getSemantics(find.byType(CatalogStatusLine)),
-      containsSemantics(isLiveRegion: true),
+      isSemantics(isLiveRegion: true),
     );
   });
 

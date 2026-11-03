@@ -16,8 +16,8 @@ class FakeViewerNavigator implements ViewerNavigator {
     this.unitCount = 40,
     this.hasSections = true,
     this.sectionLabel,
-    int unitIndex = 0,
-  }) : _unitIndex = unitIndex {
+    this._unitIndex = 0,
+  }) {
     _position = _at(_unitIndex);
   }
 

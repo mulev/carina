@@ -42,7 +42,7 @@ void main() {
     expect(find.byIcon(Icons.home_outlined), findsOneWidget);
     expect(
       tester.getSemantics(find.byIcon(Icons.home_outlined)),
-      containsSemantics(label: 'A source front page', isButton: true),
+      isSemantics(label: 'A source front page', isButton: true),
     );
   });
 
@@ -69,7 +69,7 @@ void main() {
     expect(tapped, isEmpty);
     expect(
       tester.getSemantics(find.text('Austen, Jane')),
-      containsSemantics(isSelected: true),
+      isSemantics(isSelected: true),
     );
   });
 

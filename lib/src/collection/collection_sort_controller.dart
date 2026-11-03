@@ -13,13 +13,12 @@ class CollectionSortController extends ChangeNotifier {
   /// Sorts a collection over [fields], starting on the first of them.
   CollectionSortController({
     required List<CollectionSortField> fields,
-    CollectionSortPreferences preferences = const CollectionSortPreferences(),
+    this._preferences = const CollectionSortPreferences(),
   }) : assert(
          fields.isNotEmpty,
          'a collection declares at least one sort field',
        ),
        _fields = List.unmodifiable(fields),
-       _preferences = preferences,
        _spec = CollectionSortSpec(fields.first, fields.first.defaultDirection);
 
   final List<CollectionSortField> _fields;

@@ -65,10 +65,9 @@ class ItemDownloadService {
   /// [temporaryDirectory] defaults to the platform temp directory.
   ItemDownloadService({
     required this.acceptance,
-    HttpService? httpService,
+    this._httpService,
     Future<Directory> Function()? temporaryDirectory,
-  }) : _httpService = httpService,
-       _temporaryDirectory = temporaryDirectory ?? getTemporaryDirectory;
+  }) : _temporaryDirectory = temporaryDirectory ?? getTemporaryDirectory;
 
   /// How many times one URL is attempted before the failure is reported.
   static const maxAttempts = 2;

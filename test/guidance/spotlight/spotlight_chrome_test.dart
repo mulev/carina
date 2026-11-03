@@ -81,7 +81,7 @@ void main() {
       for (final label in const ['Next', 'Back', 'Skip']) {
         expect(
           tester.getSemantics(find.bySemanticsLabel(label)),
-          containsSemantics(label: label, isButton: true),
+          isSemantics(label: label, isButton: true),
           reason: '"$label" is not a button a reader can name',
         );
       }

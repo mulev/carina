@@ -83,7 +83,7 @@ void main() {
 
     expect(
       tester.getSemantics(find.text('By Austen, Jane…')),
-      containsSemantics(isButton: true, hasTapAction: true),
+      isSemantics(isButton: true, hasTapAction: true),
     );
     expect(opened, isEmpty);
   });

@@ -31,11 +31,10 @@ final class DuplicateScan<T extends CarinaItem> {
   /// [compareTitles] off leaves hash and identifier as the only passes, for a
   /// collection where two items may legitimately share a title.
   const DuplicateScan({
-    required Future<List<T>> Function() loadExisting,
-    required ItemFingerprint Function(T item) fingerprintOf,
+    required this._loadExisting,
+    required this._fingerprintOf,
     this.compareTitles = true,
-  }) : _loadExisting = loadExisting,
-       _fingerprintOf = fingerprintOf;
+  });
 
   final Future<List<T>> Function() _loadExisting;
   final ItemFingerprint Function(T item) _fingerprintOf;

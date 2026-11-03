@@ -25,12 +25,10 @@ class OpdsCatalogSource implements CatalogSource {
   /// request.
   OpdsCatalogSource({
     HttpService? http,
-    Map<String, OpdsEntryDialect> dialects = defaultDialects,
-    Duration cacheTtl = _defaultCacheTtl,
+    this._dialects = defaultDialects,
+    this._cacheTtl = _defaultCacheTtl,
     this.onCapabilitiesRefreshed,
-  }) : _http = http ?? HttpService.instance,
-       _dialects = dialects,
-       _cacheTtl = cacheTtl;
+  }) : _http = http ?? HttpService.instance;
 
   /// Called when a successful fetch widened the record it was given.
   ///

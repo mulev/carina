@@ -214,7 +214,7 @@ void main() {
         expect(semanticsLabelsInTraversalOrder(node), [
           'Test Item, Test Author, Audiobook, Dutch',
         ]);
-        expect(node, containsSemantics(isButton: true, isEnabled: true));
+        expect(node, isSemantics(isButton: true, isEnabled: true));
         handle.dispose();
       });
 
@@ -299,7 +299,7 @@ void main() {
         );
         expect(
           tester.getSemantics(find.bySemanticsLabel('Love stories')),
-          containsSemantics(isButton: true),
+          isSemantics(isButton: true),
         );
         handle.dispose();
       });

@@ -146,12 +146,12 @@ void main() {
         ),
       );
 
-      // `isSemantics` was removed from flutter_test after the donor was
-      // written; `containsSemantics` is its non-exhaustive successor and
-      // checks the same two properties.
+      // `isSemantics` is the partial matcher: it checks the properties named
+      // here and ignores the rest. `matchesSemantics` would assert every
+      // other property against its default, which this row does not promise.
       expect(
         tester.getSemantics(find.byType(Switch)),
-        containsSemantics(
+        isSemantics(
           label: 'Pitch correction\nKeeps voices natural at higher speeds',
           isToggled: true,
         ),

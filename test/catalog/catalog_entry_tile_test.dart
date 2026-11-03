@@ -88,7 +88,7 @@ void main() {
 
     expect(
       tester.getSemantics(find.byType(CatalogEntryTile)),
-      isNot(containsSemantics(isButton: true)),
+      isNot(isSemantics(isButton: true)),
     );
   });
 

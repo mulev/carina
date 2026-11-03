@@ -18,8 +18,7 @@ import '../helpers/donor_item_kinds.dart';
 /// fablum's rule, in fablum: a free user adds five items, then pays.
 class BookQuotaEntitlement extends ChangeNotifier implements CarinaEntitlement {
   /// Counts against [_stored]'s flag, starting from [lifetimeCount].
-  BookQuotaEntitlement(this._stored, {int lifetimeCount = 0})
-    : _lifetimeCount = lifetimeCount {
+  BookQuotaEntitlement(this._stored, {this._lifetimeCount = 0}) {
     _stored.addListener(notifyListeners);
   }
 

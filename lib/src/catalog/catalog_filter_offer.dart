@@ -34,10 +34,9 @@ class CatalogFilterOffer {
     required this.kinds,
     required this.kindMechanism,
     required this.kindsAreRecorded,
-    required Map<String, String> kindQueryTokens,
-    required Set<String> rowKinds,
-  }) : _kindQueryTokens = kindQueryTokens,
-       _rowKinds = rowKinds;
+    required this._kindQueryTokens,
+    required this._rowKinds,
+  });
 
   /// Reads one source's record over the rows on screen.
   ///

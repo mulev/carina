@@ -53,12 +53,10 @@ class GuidanceLedger {
   /// second time. All three stay private, so a test fake or an adopter's
   /// subclass that `implements` this class grows no member for them.
   GuidanceLedger({
-    String offeredPrefix = 'carina_guidance_offered_',
-    String shownPrefix = 'carina_guidance_shown_',
-    String retiredPrefix = 'carina_guidance_retired_',
-  }) : _offeredPrefix = offeredPrefix,
-       _shownPrefix = shownPrefix,
-       _retiredPrefix = retiredPrefix;
+    this._offeredPrefix = 'carina_guidance_offered_',
+    this._shownPrefix = 'carina_guidance_shown_',
+    this._retiredPrefix = 'carina_guidance_retired_',
+  });
 
   final String _offeredPrefix;
   final String _shownPrefix;

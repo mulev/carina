@@ -153,7 +153,7 @@ void main() {
       expect(taps, 1);
       expect(
         tester.getSemantics(find.bySemanticsLabel('Love stories')),
-        containsSemantics(isButton: true),
+        isSemantics(isButton: true),
       );
       handle.dispose();
     });

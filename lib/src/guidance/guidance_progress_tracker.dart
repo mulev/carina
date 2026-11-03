@@ -36,12 +36,10 @@ class GuidanceProgressTracker {
   /// numbers, so nothing could tell which one a key belongs to, and [reset]
   /// would clear the state it exists to keep.
   GuidanceProgressTracker({
-    String counterPrefix = 'carina_guidance_counter_',
-    String statePrefix = 'carina_guidance_state_',
-    String usedPrefix = 'carina_guidance_used_',
-  }) : _counterPrefix = counterPrefix,
-       _statePrefix = statePrefix,
-       _usedPrefix = usedPrefix;
+    this._counterPrefix = 'carina_guidance_counter_',
+    this._statePrefix = 'carina_guidance_state_',
+    this._usedPrefix = 'carina_guidance_used_',
+  });
 
   final String _counterPrefix;
   final String _statePrefix;

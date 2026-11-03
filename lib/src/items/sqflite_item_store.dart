@@ -24,16 +24,13 @@ class SqfliteItemStore<T extends CarinaItem> implements CarinaItemStore<T> {
   /// Carina's baseline is prepended to [migrations], so an app's own first
   /// migration is version 2.
   SqfliteItemStore({
-    required DatabaseFactory factory,
-    required String path,
+    required this._factory,
+    required this._path,
     required ItemSchema schema,
-    required ItemRowCodec<T> codec,
+    required this._codec,
     List<ItemMigration> migrations = const [],
     ItemWriteCoalescer? coalescer,
-  }) : _factory = factory,
-       _path = path,
-       _schema = schema,
-       _codec = codec,
+  }) : _schema = schema,
        _coalescer = coalescer ?? ItemWriteCoalescer(),
        _runner = ItemMigrationRunner([
          ItemMigration(1, schema.create),

@@ -104,7 +104,7 @@ void main() {
 
     expect(
       tester.getSemantics(find.text('Subject')),
-      containsSemantics(isSelected: true),
+      isSemantics(isSelected: true),
     );
   });
 

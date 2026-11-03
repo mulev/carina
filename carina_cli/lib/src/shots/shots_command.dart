@@ -25,7 +25,7 @@ import 'shot_status_bar.dart';
 class ShotsCommand extends Command<int> {
   /// Registers the option surface. [run] is injectable so a suite can drive
   /// the whole command without a device.
-  ShotsCommand({ProcessRunner run = Process.run}) : _run = run {
+  ShotsCommand({this._run = Process.run}) {
     argParser
       ..addOption(
         'locales',

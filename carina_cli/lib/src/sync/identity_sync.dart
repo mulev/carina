@@ -47,12 +47,10 @@ class IdentitySync {
     this.config, {
     List<SyncTarget>? platformTargets,
     SyncTarget? pubspecTarget,
-    SyncTarget? testRigTarget,
-    StaleIdentityScan scan = const StaleIdentityScan(),
+    this._testRigTarget,
+    this._scan = const StaleIdentityScan(),
   }) : _platformTargets = platformTargets ?? _defaultTargets,
-       _pubspecTarget = pubspecTarget ?? const PubspecTarget(),
-       _testRigTarget = testRigTarget,
-       _scan = scan;
+       _pubspecTarget = pubspecTarget ?? const PubspecTarget();
 
   /// The app being synced.
   final TargetApp app;

@@ -81,11 +81,7 @@ void main() {
 
     expect(
       tester.getSemantics(find.text('Visit A source')),
-      containsSemantics(
-        label: 'Visit A source',
-        isButton: true,
-        hasTapAction: true,
-      ),
+      isSemantics(label: 'Visit A source', isButton: true, hasTapAction: true),
     );
   });
 }

@@ -29,8 +29,7 @@ import 'flutter_toolchain.dart';
 class NewCommand extends Command<int> {
   /// Registers the option surface. [toolchain] is injectable so a suite can
   /// drive the command without a Flutter SDK.
-  NewCommand({FlutterToolchain toolchain = const FlutterToolchain()})
-    : _toolchain = toolchain {
+  NewCommand({this._toolchain = const FlutterToolchain()}) {
     AppVariables.declare(argParser);
   }
 
