@@ -12,12 +12,21 @@ Everyone taking part is held to the [Code of Conduct](CODE_OF_CONDUCT.md).
 ```bash
 git clone https://github.com/mulev/carina.git
 cd carina
-flutter pub get
-flutter test
+dart pub global activate fvm   # once per machine
+fvm install                    # reads .fvmrc: Flutter 3.44.7 / Dart 3.12.2
+direnv allow                   # optional: drops the `fvm` prefix
+fvm flutter pub get
+fvm flutter test
 ```
 
-Carina is a single Flutter package at the repository root. There is nothing
-else to resolve.
+Carina pins its Flutter version in `.fvmrc`, and every command has to go
+through that pin. [`docs/04-development/toolchain.md`](docs/04-development/toolchain.md)
+explains how the pin, the `environment:` floors and `./validate` fit together.
+
+The repo holds six pubspecs pub can resolve: the root package, `carina_cli`,
+`carina_shots`, `carina_firebase`, `carina_iap` and `example/`. The last
+command above resolves the root and the example; the four siblings each need
+their own `pub get` when their dependencies move.
 
 ## Project Structure
 

@@ -166,6 +166,12 @@ again here rather than continuing from it.
   app, and the docs listed that as a step the developer still had to take.
   `new` now writes the file itself, before the formatter runs over it, and
   both `carina new` scenarios in the suite assert the doctor is clean.
+- Raised the SDK floor. `environment.sdk` is now `^3.12.0` and
+  `environment.flutter` is now `>=3.44.7`, in every carina package and in the
+  app template `carina new` renders. This is a breaking change for an app on
+  an older Dart or Flutter: it will no longer resolve carina. The repository
+  itself builds against the version `.fvmrc` names, which
+  `docs/04-development/toolchain.md` explains.
 
 ## 0.0.1
 

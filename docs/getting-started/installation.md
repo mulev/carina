@@ -5,14 +5,14 @@ Two things get installed: the Flutter SDK, which you probably already have, and
 
 ## Flutter
 
-Carina needs Dart `^3.10.4` and Flutter `>=3.0.0` (`pubspec.yaml`). Check what
+Carina needs Dart `^3.12.0` and Flutter `>=3.44.7` (`pubspec.yaml`). Check what
 you have:
 
 ```sh
 flutter --version
 ```
 
-If the Dart line is older than 3.10.4, upgrade before going further — carina
+If the Dart line is older than 3.12.0, upgrade before going further — carina
 uses language features that simply will not parse on an older SDK, and the
 error you get says nothing useful about why.
 
