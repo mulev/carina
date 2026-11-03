@@ -48,15 +48,25 @@ void main() {
       expect(findings.single.title, contains('stale'));
     });
 
-    test('reports a subsystem whose dependency is missing', () async {
+    test('reports a pubspec with no flutter_localizations', () async {
       final app = await _generatedSampleApp();
-      editFile(app.pubspec, '  sensors_plus: ^7.0.0\n', '');
+      editFile(app.pubspec, '  flutter_localizations:\n    sdk: flutter\n', '');
 
       final findings = checkWiring(_yamlOf(app), app);
 
       expect(findings, hasLength(1));
-      expect(findings.single.title, contains('debug'));
-      expect(findings.single.fix, 'flutter pub add sensors_plus');
+      expect(findings.single.title, contains('flutter_localizations'));
+      expect(findings.single.fix, contains('sdk: flutter'));
+    });
+
+    test('reports a pubspec with no intl', () async {
+      final app = await _generatedSampleApp();
+      editFile(app.pubspec, '  intl: any\n', '');
+
+      final findings = checkWiring(_yamlOf(app), app);
+
+      expect(findings, hasLength(1));
+      expect(findings.single.fix, 'flutter pub add intl');
     });
 
     test('says nothing about an app that writes its own store', () async {
@@ -156,17 +166,14 @@ void main() {
       expect(checkWiring(_yamlOf(app), app), isEmpty);
     });
 
-    test('checks no dependency when every subsystem is off', () async {
+    test('says nothing about gen-l10n packages when l10n is off', () async {
       final app = await _generatedSampleApp();
-      editFile(app.pubspec, '  sensors_plus: ^7.0.0\n', '');
+      editFile(app.pubspec, '  intl: any\n', '');
       editFile(app.carinaYaml, ': true', ': false');
 
       final findings = checkWiring(_yamlOf(app), app);
 
-      expect(
-        findings.where((f) => f.fix.startsWith('flutter pub add')),
-        isEmpty,
-      );
+      expect(findings.where((f) => f.fix.contains('intl')), isEmpty);
     });
   });
 }

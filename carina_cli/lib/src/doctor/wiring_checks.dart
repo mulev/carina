@@ -14,40 +14,11 @@ List<DoctorFinding> checkWiring(CarinaYaml yaml, TargetApp app) {
   final pubspec = pubspecOf(app);
   return [
     ..._generatedConfigFindings(app),
-    if (pubspec != null) ..._dependencyFindings(yaml, pubspec),
     if (pubspec != null && yaml.subsystems.contains('l10n'))
       ..._localizationFindings(app, pubspec),
     if (pubspec != null) ..._projectedBlockFindings(yaml, pubspec),
   ];
 }
-
-/// What each facet needs in the consuming app's `dependencies:`. Every entry
-/// is a package both donor apps already declare; a facet that needs nothing
-/// beyond `carina` itself carries no row.
-///
-/// `observability` and `monetization` carry no row for that reason. Each one
-/// is a seam with an implementation the app chooses: a reporter behind the
-/// four observability interfaces — Crashlytics through `carina_firebase`,
-/// Sentry, or none — and a `PurchaseStore` behind the billing seam, which is
-/// `carina_iap` for the two stores it covers and the app's own class
-/// anywhere else. Requiring the carina package named here would make the
-/// supported alternative an error. An adapter the app's code does import but
-/// has not declared is `checkAdapterPackages`'s business.
-const _subsystemDependencies = <String, List<String>>{
-  'items': ['sqflite', 'path'],
-  'images': ['image'],
-  'services': [
-    'http',
-    'connectivity_plus',
-    'internet_connection_checker_plus',
-    'url_launcher',
-  ],
-  'l10n': ['flutter_localizations', 'intl', 'flutter_localized_locales'],
-  'debug': ['sensors_plus'],
-  'acquisition': ['file_picker', 'path_provider', 'permission_handler'],
-  'catalog': ['http', 'xml'],
-  'opds': ['http', 'xml'],
-};
 
 /// The symbols an app may hand `localizationsDelegates`, or carina's own
 /// strings render in English in every locale, silently.
@@ -96,25 +67,38 @@ List<DoctorFinding> _generatedConfigFindings(TargetApp app) {
   ];
 }
 
-List<DoctorFinding> _dependencyFindings(CarinaYaml yaml, YamlMap pubspec) {
-  final declared = declaredDependencies(pubspec);
-  return [
-    for (final subsystem in yaml.subsystems)
-      for (final package in _subsystemDependencies[subsystem] ?? const [])
-        if (!declared.contains(package))
-          DoctorFinding.error(
-            'Subsystem "$subsystem" is enabled but $package is not a '
-            'dependency',
-            detail: 'pubspec.yaml declares no $package',
-            fix: 'flutter pub add $package',
-          ),
-  ];
-}
-
+/// With `l10n` on, the app's own gen-l10n output must resolve.
+///
+/// The two packages below are the only facet-conditional dependencies the
+/// doctor still checks, and neither is a carina seam: `flutter gen-l10n`
+/// writes `lib/l10n/app_localizations.dart` with an import of each, so a
+/// pubspec that names neither fails to analyse whatever carina does. Every
+/// other package a facet might use is the app's own choice — see
+/// `docs/04-development/cli.md`.
 List<DoctorFinding> _localizationFindings(TargetApp app, YamlMap pubspec) {
   final flutter = pubspec['flutter'];
   final generates = flutter is YamlMap && flutter['generate'] == true;
+  final declared = declaredDependencies(pubspec);
   return [
+    if (!declared.contains('flutter_localizations'))
+      const DoctorFinding.error(
+        'The l10n subsystem is enabled but flutter_localizations is not a '
+        'dependency',
+        detail:
+            'pubspec.yaml declares no flutter_localizations, which the '
+            'generated AppLocalizations imports',
+        fix:
+            'add flutter_localizations with sdk: flutter under dependencies: '
+            'in pubspec.yaml',
+      ),
+    if (!declared.contains('intl'))
+      const DoctorFinding.error(
+        'The l10n subsystem is enabled but intl is not a dependency',
+        detail:
+            'pubspec.yaml declares no intl, which the generated '
+            'AppLocalizations imports',
+        fix: 'flutter pub add intl',
+      ),
     if (!_delegates.any((symbol) => libMentions(app, symbol)))
       DoctorFinding.error(
         'No widget hands Localizations carina\'s delegates',
