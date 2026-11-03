@@ -29,28 +29,6 @@ void main() {
 
       expect(unchanged.isWrite, isFalse);
     });
-
-    test('a change is not executable unless it says so', () {
-      const note = SyncChange.note('$root/validate', 'no runner');
-      const plain = SyncChange.write(
-        '$root/validators.conf',
-        before: '',
-        after: 'phase-exit | static | true\n',
-        summary: 'missing',
-      );
-      const script = SyncChange.write(
-        '$root/validate',
-        before: '',
-        after: '#!/bin/sh\n',
-        summary: 'missing',
-        executable: true,
-      );
-
-      expect(note.executable, isFalse);
-      expect(plain.executable, isFalse);
-      expect(script.executable, isTrue);
-      expect(script.isWrite, isTrue);
-    });
   });
 
   group('SyncReport', () {

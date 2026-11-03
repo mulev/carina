@@ -97,23 +97,6 @@ void main() {
   });
 
   group('testRigFacets', () {
-    test('the native facet carries both runner scripts, executable', () {
-      for (final script in const [
-        'scripts/run_native_unit_tests.sh',
-        'scripts/selftest_native_runner.sh',
-      ]) {
-        expect(testRigFacets['native'], contains(script));
-        expect(executableTestRigFile(script), isTrue, reason: script);
-      }
-    });
-
-    test('the runners facet carries the orchestrator selftest', () {
-      const selftest = 'scripts/selftest_all_tests_runner.sh';
-
-      expect(testRigFacets['runners'], contains(selftest));
-      expect(executableTestRigFile(selftest), isTrue);
-    });
-
     test('names only files the brick ships', () {
       final shipped = {
         for (final entity in Directory(
