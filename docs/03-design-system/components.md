@@ -10,8 +10,8 @@ import 'package:carina/design_system.dart';
 ```
 
 Mount them under `CarinaTheme.light()` or `CarinaTheme.dark()`. Every one of
-them reads `context.colors`, which throws rather than falling back to Material
-defaults when the theme was built without carina's extension.
+them reads `context.carinaColors`, which throws rather than falling back to
+Material defaults when the theme was built without carina's extension.
 
 The bottom edge is shared ground between toasts, docked app content and a
 floating action button; [bottom-edge-contract.md](bottom-edge-contract.md)

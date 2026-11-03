@@ -101,17 +101,21 @@ soft black shadow on a black background is not a shadow.
 Container(
   padding: const EdgeInsets.all(CarinaSpacing.md),
   decoration: BoxDecoration(
-    color: context.colors.secondaryBackground,
+    color: context.carinaColors.secondaryBackground,
     borderRadius: CarinaRadii.mdAll,
-    boxShadow: context.shadows.card,
+    boxShadow: context.carinaShadows.card,
   ),
 );
 ```
 
-`context.colors` and `context.shadows` pull their scheme off the enclosing
-`ThemeData`. When the theme was built without the extension, both throw a
-`StateError` that names the missing scheme and the entry point that installs
-it:
+`context.carinaColors` and `context.carinaShadows` pull their scheme off the
+enclosing `ThemeData`. The names carry the package prefix on purpose: `colors`
+is the most common `BuildContext` getter apps write for themselves, and two
+extension members of the same name in scope are an ambiguous extension member
+access at every call site. Your own `context.colors` keeps working.
+
+When the theme was built without the extension, both throw a `StateError` that
+names the missing scheme and the entry point that installs it:
 
 ```
 No CarinaColorScheme in the widget tree. The enclosing ThemeData was built
@@ -176,7 +180,7 @@ call site instead.
 `scaffoldBackgroundColor`, `appBarTheme`, `dialogTheme`, `popupMenuTheme`,
 `snackBarTheme`, `dividerTheme`, `progressIndicatorTheme`, and a 15-slot
 `textTheme`. Both schemes also go into `ThemeData.extensions`, which is what
-`context.colors` and `context.shadows` read.
+`context.carinaColors` and `context.carinaShadows` read.
 
 The app bar's `systemOverlayStyle` sets the status bar, the navigation bar and
 its divider all transparent, with icon brightness inverted per theme. That is

@@ -53,6 +53,12 @@ again here rather than continuing from it.
   individual control rather than the subtree around it, and
   `CarinaFab.forceExpanded` shows the action rows with no user tap. All four
   are optional; every existing call site behaves as before.
+- The theme's context getters are `context.carinaColors` and
+  `context.carinaShadows`, not `colors` and `shadows`. `colors` is the most
+  common `BuildContext` getter an app writes for itself, and two extension
+  members of the same name in scope are an ambiguous extension member access
+  at every call site. The l10n layer already named its getter `carinaL10n`
+  for this reason; the theme layer now matches it.
 - Added `CarinaConfig.debugTriggers`, so an app that boots through
   `runCarina` wires its own debug-overlay triggers — `carinaShakeTrigger`,
   for one — into the overlay the shell hosts, instead of mounting an overlay
