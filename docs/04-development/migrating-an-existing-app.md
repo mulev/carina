@@ -291,19 +291,32 @@ it was worked around by keeping an app-side copy.
 | `carina-nwm` | sort preferences and startup migrations could not read a shipping app's keys | `CollectionSortPreferences(fieldKey:, directionKey:)`, `CarinaMigration(alreadyRan:)` |
 | `carina-0d2` | the entitlement flag and the whole guidance ledger were hardcoded keys | `StoredEntitlement(key:)`, `GuidanceLedger(...)`, `GuidanceProgressTracker(...)` |
 | `carina-t31` | `carina doctor` warns about the pubspec blocks `carina sync` just wrote, and the stale scan reports Flutter's own flavor schemes as donor leftovers | in progress |
+| `carina-6ds` | the runner scripts were rendered by `carina new` and only by `carina new`, so an existing app had no supported path to adopt them | `scripts:` in `carina.yaml`, written by `carina sync` and reported by `carina doctor` |
 
-Two gaps are still open, and both mean the same thing for you: **keep your own
-scripts.**
+One gap is still open:
 
-- `carina-6ds` — `carina sync` has no script target and the doctor has no
-  template-drift check. The runner scripts are rendered by `carina new` and
-  only by `carina new`, so there is no supported path for an existing app to
-  adopt them. Fablum measured the brick's runner against its own and found it
-  ships no iOS or Kotlin row and rejects the two flags its validator config
-  passes. Adopting it would have traded four suites for two.
 - `carina-0b9` — the locale pipeline hardcodes carina's own ARB directory and
   filename pattern, so it cannot be pointed at a consumer. Both apps kept their
   own locale scripts.
+
+The scripts were the other one, and they are not a gap any more. Declare the
+facets carina owns in `carina.yaml`:
+
+```yaml
+scripts: [runners, native]
+```
+
+Then sync, and read what the doctor says about it afterwards:
+
+```sh
+carina sync      # writes the runners, the native test sources and ./validate
+carina doctor    # names every one that has drifted since — fix: carina sync
+```
+
+`validators.conf` stays yours. Carina writes the runner your rows call, never
+the rows that decide when they run. A second `carina sync` on a synced tree
+writes nothing, and a facet you do not declare is a file carina never touches:
+an app that keeps its own runners omits the key.
 
 ## Checklist
 

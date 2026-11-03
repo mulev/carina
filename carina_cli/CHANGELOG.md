@@ -23,3 +23,16 @@
   expected but the run did not produce. `carina new --integration-tests` now
   scaffolds the two entrypoints, a starter contract and the dev dependency
   the capture needs.
+- The test rig an existing app can adopt. `carina.yaml` takes a `scripts:`
+  key naming the facets carina owns: `runners`, `native` and `integration`.
+  `carina sync` writes exactly those files from the templates `carina new`
+  renders, leaves them executable, and adds the JUnit line the rendered
+  Kotlin test needs to its Gradle module. `validators.conf` is never one of
+  them — the runner is carina's, and the rows that decide when it runs are
+  the repo's. `carina doctor` reports one warning per file that no longer
+  matches, each with `fix: carina sync`. A second sync writes nothing. An
+  app with no `scripts:` key keeps every script it already has, which is
+  what makes the key an opt-in rather than a migration. The orchestrator
+  those runners call understands `--skip-native`, `--native-only`,
+  `--skip-android`, `--skip-ios`, `--android-device`, `--ios-device`,
+  `--ios-class`, `--no-rerun`, `--clean` and `--parallel`.

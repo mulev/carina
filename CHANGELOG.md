@@ -17,6 +17,13 @@ again here rather than continuing from it.
   `carina generate`, `carina sync` and `carina doctor`. It is published
   separately and ships no Flutter dependency; `docs/04-development/cli.md`,
   `docs/04-development/new.md` and `docs/04-development/sync.md` document it.
+- Added the test rig an existing app can adopt. A `scripts:` key in
+  `carina.yaml` names the facets carina owns: the runner scripts, the native
+  Kotlin and XCTest sources, the device-bound integration rig. `carina sync`
+  writes them into an app that has none, and `carina doctor` names the ones
+  that have drifted since. `validators.conf` stays the repo's own;
+  `docs/04-development/sync.md` and
+  `docs/04-development/migrating-an-existing-app.md` document both halves.
 - Added the `carina_shots` companion package and the `carina shots` command:
   a store-asset capture rig that photographs an app on a device in every
   locale it ships. Carina owns the scene contract, the capture loop, the
