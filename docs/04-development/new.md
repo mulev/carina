@@ -90,6 +90,8 @@ l10n.yaml               gen-l10n, output beside the ARBs
 pubspec.yaml
 validate                the generic runner, byte-identical to carina's own
 validators.conf         static + suites (phase-exit), all (finalize)
+android/app/src/test/kotlin/MainActivityTest.kt   JVM unit test; `:app:testDebugUnitTest` runs it
+ios/RunnerTests/RunnerTests.swift   XCTest case, replacing flutter's placeholder
 lib/main.dart           the whole boot
 lib/<item>.dart         your item: carina's seven members plus your fields
 lib/collection_screen.dart
@@ -158,10 +160,6 @@ which is why the generated `.gitignore` leaves it alone.
 - **No icons and no splash artwork.** A generated app has none, so
   `carina.yaml`'s `icons:` and `splash:` blocks are rendered empty. Fill them
   in once you have the files; the key map is in [cli.md](cli.md).
-- **No native test targets.** `flutter create` produces neither a Robolectric
-  JVM suite nor an XCTest target, so a native row would be a check that cannot
-  run. An app that adds native code adds the runner for it; fablum's
-  `scripts/run_native_unit_tests.sh` is the worked example.
 - **No store assets.** Screenshots, listings and the capture rig are their own
   tooling.
 - **No CI workflow.** The checks are in `validators.conf`; wiring them to a CI
