@@ -10,11 +10,12 @@ listing.
 dart pub global activate carina_cli
 carina new my_app
 cd my_app
-carina generate
-carina sync
 carina doctor
 carina shots --locales en,de
 ```
+
+`new` already ran `generate` and `sync` on the tree it wrote, so the doctor
+finds nothing there. You run them again when you edit `carina.yaml`.
 
 It is a **separate package**, at `carina_cli/` in this repo. Carina itself
 declares `flutter: sdk: flutter`, so a `bin/` inside it would make

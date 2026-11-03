@@ -26,9 +26,11 @@ the current directory. `carina new` creates its app inside that directory.
 ```sh
 carina new my_app
 cd my_app
-carina generate
 carina doctor
 ```
+
+`new` leaves the app generated, synced and formatted, so the doctor has
+nothing to report on the tree it hands back.
 
 ## carina.yaml
 

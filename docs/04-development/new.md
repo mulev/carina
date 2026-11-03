@@ -165,8 +165,12 @@ which is why the generated `.gitignore` leaves it alone.
   tooling.
 - **No CI workflow.** The checks are in `validators.conf`; wiring them to a CI
   provider is one `./validate run finalize` step, and which provider is yours.
-- **No `carina generate` run.** The generated app has no `lib/carina.g.dart`
-  until you ask for one; `carina generate` writes it from `carina.yaml`.
+
+`carina generate` used to be on that list, and it was wrong there: the app it
+produced failed its own `carina doctor` on the first check, which is broken
+output rather than a step left to the reader. `new` writes `lib/carina.g.dart`
+itself, before the formatter runs over it. You run `carina generate` again when
+you edit `carina.yaml`.
 
 ## Identity, and why `new` syncs it
 

@@ -153,6 +153,12 @@ again here rather than continuing from it.
   `carina_iap` are instances of the rule rather than a hardcoded pair — an
   app's own item-store or picker package is held to it too, and the app's own
   package name is never reported.
+- Fixed `carina new` leaving an app that fails its own `carina doctor`. It
+  wrote `carina.yaml` and never `lib/carina.g.dart`, so the doctor's first
+  check — the generated config exists — failed on every freshly scaffolded
+  app, and the docs listed that as a step the developer still had to take.
+  `new` now writes the file itself, before the formatter runs over it, and
+  both `carina new` scenarios in the suite assert the doctor is clean.
 
 ## 0.0.1
 
