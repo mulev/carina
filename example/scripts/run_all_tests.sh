@@ -91,6 +91,8 @@ summary_and_exit() {
   exit "$OVERALL"
 }
 
+# Deliberately flavorless: flutter_tester selects no Gradle variant and no Xcode
+# configuration, and these suites need none of the assets `fixtures` gates.
 [ "$SKIP_UNIT" = true ] || run_suite "unit / widget" unit.log flutter test
 
 if [ "$SKIP_INTEGRATION" != true ]; then

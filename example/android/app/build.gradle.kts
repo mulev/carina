@@ -30,6 +30,23 @@ android {
         versionName = flutter.versionName
     }
 
+    // Two flavors, identical configuration. Their only job is to give the
+    // integration-test fixtures a name to be excluded from: pubspec's
+    // `flavors: [fixtures]` keeps an asset out of every build that does not
+    // name `fixtures`. Nothing here may diverge — same applicationId, same
+    // signing, same manifest — so a `prod` build is the build this app
+    // produced before any flavor existed.
+    flavorDimensions += "fixtures"
+
+    productFlavors {
+        create("prod") {
+            dimension = "fixtures"
+        }
+        create("fixtures") {
+            dimension = "fixtures"
+        }
+    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.

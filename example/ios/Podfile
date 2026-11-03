@@ -4,10 +4,19 @@
 # CocoaPods analytics sends network stats synchronously affecting flutter build latency.
 ENV['COCOAPODS_DISABLE_STATS'] = 'true'
 
+# Every build configuration the project declares, including the flavored ones.
+# CocoaPods writes one xcconfig per configuration listed here; a configuration
+# it is not told about gets no Pods settings and the link step fails.
 project 'Runner', {
   'Debug' => :debug,
   'Profile' => :release,
   'Release' => :release,
+  'Debug-prod' => :debug,
+  'Profile-prod' => :release,
+  'Release-prod' => :release,
+  'Debug-fixtures' => :debug,
+  'Profile-fixtures' => :release,
+  'Release-fixtures' => :release,
 }
 
 def flutter_root

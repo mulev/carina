@@ -7,6 +7,9 @@ SHELL := /bin/bash
 #   make build-number   the number the next build would carry
 #   make install-hooks  point git at .githooks
 #
+# Store builds name the `prod` flavor — see README.md. That is a different axis
+# from the `dev`/`prod` env below: `make android dev` still builds `prod`.
+#
 # API keys, if this app ever needs any, are loaded from
 # dart_defines.<env>.json — gitignored, and skipped when the file is absent.
 #
@@ -42,7 +45,7 @@ endif
 	flutter clean
 	flutter pub get
 	cd ios && pod install
-	flutter build ipa --build-number=$(BUILD_NUMBER) $(call defines-flag)
+	flutter build ipa --flavor prod --build-number=$(BUILD_NUMBER) $(call defines-flag)
 	@mkdir -p $(ARCHIVE_DIR)
 	@cp build/ios/ipa/*.ipa $(ARCHIVE_DIR)/carina_example-$(VERSION)-ios-$(ENV).ipa
 	@echo "Archived → $(ARCHIVE_DIR)/carina_example-$(VERSION)-ios-$(ENV).ipa"
@@ -54,9 +57,9 @@ ifeq ($(ENV),prod)
 endif
 	flutter clean
 	flutter pub get
-	flutter build appbundle --build-number=$(BUILD_NUMBER) $(call defines-flag)
+	flutter build appbundle --flavor prod --build-number=$(BUILD_NUMBER) $(call defines-flag)
 	@mkdir -p $(ARCHIVE_DIR)
-	@cp build/app/outputs/bundle/release/app-release.aab \
+	@cp build/app/outputs/bundle/prodRelease/app-prod-release.aab \
 		$(ARCHIVE_DIR)/carina_example-$(VERSION)-android-$(ENV).aab
 	@echo "Archived → $(ARCHIVE_DIR)/carina_example-$(VERSION)-android-$(ENV).aab"
 
