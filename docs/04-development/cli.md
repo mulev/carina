@@ -543,6 +543,40 @@ everywhere, variant groups included, so the new strings files are built. Childre
 already in a group keep the order Xcode left them in, and a locale dropped from
 `CFBundleLocalizations` is never removed from the project.
 
+## `carina l10n ios-strings`
+
+```
+$ carina l10n ios-strings --dry-run car_strings.json
+  DRY-RUN  de.lproj/Localizable.strings: +0 added, ~1 updated
+  DRY-RUN  fr.lproj/Localizable.strings: +0 added, ~0 updated
+
+[dry run] Done — 0 added, 1 updated.
+```
+
+Fills in the tables `carina l10n ios` creates empty. It takes the same
+`{"locale": {"key": "value"}}` payload `l10n update` takes, from a file or from
+`-` for stdin, and upserts each locale's keys into
+`ios/Runner/<locale>.lproj/Localizable.strings`. These are the strings native
+code reads through `NSLocalizedString` — a CarPlay or widget surface that runs
+before Flutter does — not the ARB strings the Dart UI uses.
+
+Keys are matched exactly: a key the table does not have is added, a key holding
+a different value is updated, a key already holding the requested value is
+neither. A table nothing moved in is left on disk byte for byte. A table that is
+rewritten comes back key-sorted, one `"key" = "value";` per line, and anything
+that was not a pair — a comment, a blank line — is dropped, because the parser
+only reads pairs.
+
+The locale is the `.lproj` directory name, which is not always the ARB locale
+code: iOS writes `zh-Hans` where the ARB is `zh`. Payloads come from the app,
+which is where that mapping belongs. English is the development region and
+resolves to the `NSLocalizedString` key itself, so a payload normally carries no
+`en` block; one that does is written like any other locale.
+
+`--dry-run` counts the same way and writes nothing. Both modes exit 0; the
+failures are a payload that is missing, is not JSON, or is not shaped
+`{"locale": {"key": "value"}}`, each of which prints one line and exits 2.
+
 ## Working on carina_cli
 
 ```sh

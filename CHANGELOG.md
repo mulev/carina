@@ -126,6 +126,12 @@ again here rather than continuing from it.
   replace — `scripts/update_locales.py`, `scripts/validate_l10n.py` and
   `scripts/add_ios_lproj.py` — are gone, along with their test file and the
   `scripts/` exclusion in `.pubignore`.
+- Added `carina l10n ios-strings`, which fills in the
+  `ios/Runner/<locale>.lproj/Localizable.strings` tables `carina l10n ios`
+  creates empty. It takes the same `{"locale": {"key": "value"}}` payload as
+  `l10n update`, upserts each locale's keys and rewrites a table only when a
+  value actually moved. This replaces fablum's `scripts/update_ios_strings.py`,
+  the last locale script any app still owned.
 
 ## 0.0.1
 
