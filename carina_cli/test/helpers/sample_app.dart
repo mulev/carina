@@ -76,7 +76,9 @@ void declareFacets(TargetApp app, String facets) {
 /// target twice and assert the second run is a no-op.
 void applyChanges(List<SyncChange> changes) {
   for (final change in changes.where((c) => c.isWrite)) {
-    File(change.path).writeAsStringSync(change.after);
+    final file = File(change.path);
+    file.parent.createSync(recursive: true);
+    file.writeAsStringSync(change.after);
   }
 }
 

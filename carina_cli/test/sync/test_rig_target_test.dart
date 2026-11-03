@@ -1,9 +1,21 @@
 import 'dart:io';
 
+import 'package:carina_cli/src/doctor/target_app.dart';
+import 'package:carina_cli/src/sync/sync_report.dart';
 import 'package:carina_cli/src/sync/test_rig_target.dart';
 import 'package:test/test.dart';
 
 import '../helpers/sample_app.dart';
+
+/// Where the native facet's two sources land in an app.
+const _swift = 'ios/RunnerTests/RunnerTests.swift';
+const _kotlin = 'android/app/src/test/kotlin/MainActivityTest.kt';
+
+/// The rendered test-rig writes for [app], as the sync command makes them.
+Future<List<SyncChange>> nativeChanges(TargetApp app) async {
+  final config = configOf(app);
+  return (await TestRigTarget.render(config)).apply(app, config);
+}
 
 void main() {
   const runner = '#!/bin/sh\nexec ./scripts/run_all_tests.sh\n';
@@ -84,5 +96,77 @@ void main() {
       expect(File(app.validateRunner).existsSync(), isFalse);
       expect(Directory(app.scriptsDir).existsSync(), isFalse);
     });
+  });
+
+  group('the native facet', () {
+    test('writes both sources and the JUnit dependency', () async {
+      final app = copySampleApp();
+      declareFacets(app, 'native');
+
+      final changes = await nativeChanges(app);
+
+      expect(changes.map((change) => change.path), [
+        app.testRigFile(_swift),
+        app.testRigFile(_kotlin),
+        app.androidGradle,
+      ]);
+      expect(
+        changes.last.after,
+        contains('testImplementation("junit:junit:4.13.2")'),
+      );
+      expect(changes.last.before, isNotEmpty);
+      expect(changes.every((change) => change.executable), isFalse);
+    });
+
+    test('writes nothing on a second sync', () async {
+      final app = copySampleApp();
+      declareFacets(app, 'native');
+
+      applyChanges(await nativeChanges(app));
+
+      expect(
+        (await nativeChanges(app)).where((change) => change.isWrite),
+        isEmpty,
+      );
+    });
+
+    test('is not written for an app declaring only runners', () async {
+      final app = copySampleApp();
+      declareFacets(app, 'runners');
+
+      final paths = (await nativeChanges(app)).map((c) => c.path);
+
+      expect(paths, isNot(contains(app.testRigFile(_swift))));
+      expect(paths, isNot(contains(app.testRigFile(_kotlin))));
+      expect(paths, isNot(contains(app.androidGradle)));
+    });
+
+    test('an iOS-only app gets the Swift source and no Kotlin one', () async {
+      final app = copySampleApp();
+      declareFacets(app, 'native');
+      editFile(app.carinaYaml, 'platforms: [ios, android]', 'platforms: [ios]');
+
+      expect((await nativeChanges(app)).map((change) => change.path), [
+        app.testRigFile(_swift),
+      ]);
+    });
+
+    test(
+      'an Android-only app gets the Kotlin source and no Swift one',
+      () async {
+        final app = copySampleApp();
+        declareFacets(app, 'native');
+        editFile(
+          app.carinaYaml,
+          'platforms: [ios, android]',
+          'platforms: [android]',
+        );
+
+        expect((await nativeChanges(app)).map((change) => change.path), [
+          app.testRigFile(_kotlin),
+          app.androidGradle,
+        ]);
+      },
+    );
   });
 }

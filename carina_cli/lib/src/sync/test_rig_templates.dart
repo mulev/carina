@@ -6,6 +6,13 @@ import 'package:path/path.dart' as p;
 import '../new/carina_app_bundle.dart';
 import '../schema/carina_yaml.dart';
 
+/// The JVM unit test the `native` facet renders into an Android module.
+///
+/// Named because the JUnit dependency `TestRigTarget` writes into the module's
+/// build script exists to compile exactly this file: an app that renders no
+/// Kotlin test needs no JUnit.
+const kotlinUnitTest = 'android/app/src/test/kotlin/MainActivityTest.kt';
+
 /// The rendered files each `scripts:` facet puts carina in charge of, as
 /// brick-relative POSIX paths.
 ///
@@ -14,12 +21,18 @@ import '../schema/carina_yaml.dart';
 /// stage is the app's decision, and sync overwriting it would take that
 /// decision away. `carina new` still renders it once, into a repo that has
 /// none.
+///
+/// The paths are the names the templates render to, not the names they carry
+/// in the brick: `native`'s two sources sit under a `{{#platform_ios}}` and a
+/// `{{#platform_android}}` directory, so an app that declares neither platform
+/// renders neither file and the facet owns nothing on disk.
 const testRigFacets = <String, List<String>>{
   'runners': [
     'validate',
     'scripts/run_all_tests.sh',
     'scripts/build_number.sh',
   ],
+  'native': ['ios/RunnerTests/RunnerTests.swift', kotlinUnitTest],
   'integration': [
     'scripts/run_integration_tests.sh',
     'scripts/selftest_integration_runner.sh',

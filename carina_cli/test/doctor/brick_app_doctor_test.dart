@@ -25,9 +25,9 @@ import '../helpers/render_brick.dart';
 /// Brick plus `generate`, not the whole of `carina new`: that command also
 /// runs `flutter create`, `pub get` and the formatter, none of which this
 /// suite needs or can reach offline. The missing half is why `checkIdentity`
-/// is not called below — there is no `android/` or `ios/` tree for it to read,
-/// and adding it here would report platform directories the brick never
-/// writes.
+/// is not called below — the brick writes two native test sources and nothing
+/// else under `android/` or `ios/`, so there is no manifest, no `Info.plist`
+/// and no `project.pbxproj` for that check to read.
 Future<TargetApp> _generatedApp(List<String> argv) async {
   final rendered = await renderBrick(argv);
   final app = TargetApp.at(rendered.path);

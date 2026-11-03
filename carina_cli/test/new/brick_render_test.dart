@@ -5,7 +5,9 @@ import 'package:yaml/yaml.dart';
 
 import '../helpers/render_brick.dart';
 
-const _unconditional = {
+/// Every file a default `carina new` renders. The two native test sources are
+/// platform-gated and present because `--platforms` defaults to `ios,android`.
+const _defaultTree = {
   '.gitignore',
   'CHANGELOG.md',
   'LICENSE',
@@ -18,6 +20,8 @@ const _unconditional = {
   'pubspec.yaml',
   'validate',
   'validators.conf',
+  'android/app/src/test/kotlin/MainActivityTest.kt',
+  'ios/RunnerTests/RunnerTests.swift',
   'lib/collection_screen.dart',
   'lib/item.dart',
   'lib/l10n/app_en.arb',
@@ -42,10 +46,18 @@ const _facetImport = {
 };
 
 void main() {
-  test('default generation writes exactly the unconditional tree', () async {
+  test('default generation writes exactly the default tree', () async {
     final app = await renderBrick(['demo_app']);
 
-    expect(filesIn(app).toSet(), _unconditional);
+    expect(filesIn(app).toSet(), _defaultTree);
+  });
+
+  test('a web-only app carries neither native test source', () async {
+    final app = await renderBrick(['demo_app', '--platforms', 'web']);
+
+    final rendered = filesIn(app);
+    expect(rendered, isNot(contains(endsWith('.swift'))));
+    expect(rendered, isNot(contains(endsWith('.kt'))));
   });
 
   test('no rendered file carries an unsubstituted mustache tag', () async {
