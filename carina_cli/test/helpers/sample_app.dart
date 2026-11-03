@@ -65,6 +65,15 @@ void renameToKomiro(TargetApp app) {
   );
 }
 
+/// Declares the `scripts:` [facets] in [app]'s `carina.yaml`, which ships the
+/// key absent — the opt-in default every other suite relies on.
+void declareFacets(TargetApp app, String facets) => editFile(
+  app.carinaYaml,
+  'platforms: [ios, android, macos, windows, linux, web]',
+  'platforms: [ios, android, macos, windows, linux, web]\n\n'
+      'scripts: [$facets]',
+);
+
 /// Performs [changes] the way `IdentitySync` does, so a case can run one
 /// target twice and assert the second run is a no-op.
 void applyChanges(List<SyncChange> changes) {

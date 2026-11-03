@@ -6,6 +6,7 @@ import '../doctor/target_app.dart';
 import '../schema/carina_yaml.dart';
 import 'identity_sync.dart';
 import 'sync_report.dart';
+import 'test_rig_target.dart';
 
 /// Binds the `sync` subcommand's flags to one sync run.
 ///
@@ -37,7 +38,7 @@ class SyncCommand extends Command<int> {
       "Write carina.yaml's identity into every native project.";
 
   @override
-  int run() {
+  Future<int> run() async {
     final app = TargetApp.at(globalResults!['root']! as String);
     final source = File(app.carinaYaml);
     if (!source.existsSync()) {
@@ -65,6 +66,7 @@ class SyncCommand extends Command<int> {
       report = IdentitySync(
         app,
         config,
+        testRigTarget: await TestRigTarget.render(config),
       ).run(dryRun: dryRun, staleCheck: argResults!.flag('stale-check'));
     } on MissingPlatformException catch (error) {
       print('  ✗ $error');

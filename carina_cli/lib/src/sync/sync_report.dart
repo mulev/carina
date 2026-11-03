@@ -12,10 +12,14 @@ class SyncChange {
     required this.before,
     required this.after,
     required this.summary,
+    this.executable = false,
   });
 
   /// Records something sync found at [path] and does not write.
-  const SyncChange.note(this.path, this.summary) : before = '', after = '';
+  const SyncChange.note(this.path, this.summary)
+    : before = '',
+      after = '',
+      executable = false;
 
   /// The absolute path of the file this change is about.
   final String path;
@@ -28,6 +32,12 @@ class SyncChange {
 
   /// The keys this change moves, or why nothing moved.
   final String summary;
+
+  /// Whether the file must be left runnable once the bytes land.
+  ///
+  /// Nothing in a file's contents says so, and a `./validate` that is not
+  /// executable fails at the app's first command.
+  final bool executable;
 
   /// Whether performing this change would alter the file.
   bool get isWrite => before != after;

@@ -7,7 +7,10 @@ import 'package:path/path.dart' as p;
 import '../doctor/target_app.dart';
 import '../generate/generated_config_file.dart';
 import '../schema/carina_yaml.dart';
+import '../sync/executable_bit.dart';
 import '../sync/identity_sync.dart';
+import '../sync/test_rig_target.dart';
+import '../sync/test_rig_templates.dart';
 import 'app_variables.dart';
 import 'carina_app_bundle.dart';
 import 'flutter_toolchain.dart';
@@ -31,13 +34,11 @@ class NewCommand extends Command<int> {
     AppVariables.declare(argParser);
   }
 
-  /// The files the brick renders over `flutter create`'s own output.
-  static const _executables = [
-    'validate',
-    'scripts/run_all_tests.sh',
-    'scripts/build_number.sh',
-    'scripts/run_integration_tests.sh',
-    'scripts/selftest_integration_runner.sh',
+  /// The rendered files a shell has to be able to execute.
+  static final _executables = [
+    for (final paths in testRigFacets.values)
+      for (final path in paths)
+        if (executableTestRigFile(path)) path,
   ];
 
   final FlutterToolchain _toolchain;
@@ -74,7 +75,11 @@ class NewCommand extends Command<int> {
       );
       // A bundle carries no file mode, and an app whose ./validate is not
       // runnable fails at its first command.
-      await _restoreExecutableBits(app.root);
+      makeExecutable([
+        for (final relative in _executables)
+          if (File(app.testRigFile(relative)).existsSync())
+            app.testRigFile(relative),
+      ]);
       // `flutter create` leaves a widget test for the counter app it wrote;
       // the brick replaced that app, so the test no longer compiles.
       final placeholder = File(p.join(app.root, 'test', 'widget_test.dart'));
@@ -82,7 +87,7 @@ class NewCommand extends Command<int> {
       // `flutter create --org` derives an identifier carina.yaml's reverse-DNS
       // rule rejects for an underscored name, so the native projects are
       // written from carina.yaml rather than left to drift on day one.
-      _syncIdentity(app);
+      await _syncIdentity(app);
       // The brick writes carina.yaml; nothing else writes lib/carina.g.dart,
       // and `carina doctor`'s first check is that the file exists. Leaving it
       // to the developer meant every freshly generated app failed its own
@@ -103,19 +108,15 @@ class NewCommand extends Command<int> {
     }
   }
 
-  Future<void> _restoreExecutableBits(String appRoot) async {
-    final present = [
-      for (final relative in _executables)
-        if (File(p.join(appRoot, relative)).existsSync()) relative,
-    ];
-    await Process.run('chmod', ['+x', ...present], workingDirectory: appRoot);
-  }
-
-  void _syncIdentity(TargetApp app) {
+  Future<void> _syncIdentity(TargetApp app) async {
     final config = CarinaYaml.parse(
       File(app.carinaYaml).readAsStringSync(),
       path: app.carinaYaml,
     );
-    IdentitySync(app, config).run(staleCheck: false);
+    IdentitySync(
+      app,
+      config,
+      testRigTarget: await TestRigTarget.render(config),
+    ).run(staleCheck: false);
   }
 }

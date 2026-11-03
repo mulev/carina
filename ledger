@@ -1,7 +1,7 @@
-# stage=phase-exit conf=4001369466-1140 commit=aa697f4 dirty=yes started=2026-11-03T13:51:28Z finished=2026-11-03T13:55:23Z finished_epoch=1793714124 rows=static,tests,cli,shots,firebase,iap
-static	PASS	2026-11-03T13:51:41Z	No issues found!
-tests	PASS	2026-11-03T13:53:51Z	01:56 +4013 ~1: /Users/mulev/Documents/projects/carina/test/package/publishable_test.dart: (suite)                      
-cli	PASS	2026-11-03T13:55:06Z	01:11 +486: All tests passed!
-shots	PASS	2026-11-03T13:55:13Z	00:00 +0: loading /Users/mulev/Documents/projects/carina/carina_shots/test/shot_driver_test.dart                        
-firebase	PASS	2026-11-03T13:55:19Z	00:00 +0: loading /Users/mulev/Documents/projects/carina/carina_firebase/test/carina_firebase_exports_test.dart         
-iap	PASS	2026-11-03T13:55:23Z	00:00 +0: loading /Users/mulev/Documents/projects/carina/carina_iap/test/in_app_purchase_store_test.dart                
+# stage=phase-exit conf=4001369466-1140 commit=61c16b9 dirty=yes started=2026-11-03T14:06:28Z finished=2026-11-03T14:10:17Z finished_epoch=1793715017 rows=static,tests,cli,shots,firebase,iap
+static	PASS	2026-11-03T14:06:38Z	No issues found!
+tests	PASS	2026-11-03T14:08:46Z	01:53 +4015 ~1: /Users/mulev/Documents/projects/carina/test/package/publishable_test.dart: (suite)                      
+cli	PASS	2026-11-03T14:09:59Z	01:10 +507: All tests passed!
+shots	PASS	2026-11-03T14:10:06Z	00:00 +0: loading /Users/mulev/Documents/projects/carina/carina_shots/test/shot_driver_test.dart                        
+firebase	PASS	2026-11-03T14:10:12Z	00:00 +0: loading /Users/mulev/Documents/projects/carina/carina_firebase/test/carina_firebase_exports_test.dart         
+iap	PASS	2026-11-03T14:10:17Z	00:00 +0: loading /Users/mulev/Documents/projects/carina/carina_iap/test/in_app_purchase_store_test.dart                

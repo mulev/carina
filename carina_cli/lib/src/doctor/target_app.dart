@@ -105,4 +105,16 @@ class TargetApp {
 
   /// The directory a declared [platform]'s native project lives in.
   String platformDir(String platform) => p.join(root, platform);
+
+  /// The absolute path of the test-rig file at [relative], which is a
+  /// brick-relative POSIX path such as `validate` or
+  /// `scripts/run_all_tests.sh`.
+  String testRigFile(String relative) =>
+      p.joinAll([root, ...p.posix.split(relative)]);
+
+  /// The validator runner at the app root.
+  String get validateRunner => testRigFile('validate');
+
+  /// Where the app's runner scripts live.
+  String get scriptsDir => testRigFile('scripts');
 }

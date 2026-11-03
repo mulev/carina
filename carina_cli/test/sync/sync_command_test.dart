@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
 import '../helpers/sample_app.dart';
@@ -101,6 +102,40 @@ void main() {
 
       expect(run.out, contains('--dry-run'));
       expect(run.out, contains('--[no-]stale-check'));
+    });
+
+    test('a dry run names the declared test rig and writes none', () async {
+      final app = copyAppTree();
+      declareFacets(app, 'runners');
+
+      final run = await runCarina(['sync', '--root', app.root, '--dry-run']);
+
+      expect(run.code, 1);
+      expect(run.out, contains('validate'));
+      expect(run.out, contains('scripts/run_all_tests.sh'));
+      expect(File(app.validateRunner).existsSync(), isFalse);
+      expect(Directory(app.scriptsDir).existsSync(), isFalse);
+    });
+
+    test('writes the declared test rig once, executable', () async {
+      final app = copyAppTree();
+      declareFacets(app, 'runners');
+
+      final run = await runCarina(['sync', '--root', app.root]);
+
+      expect(run.code, 0);
+      expect(File(app.validateRunner).statSync().modeString(), contains('x'));
+      expect(
+        Directory(
+          app.scriptsDir,
+        ).listSync().map((entity) => p.basename(entity.path)).toSet(),
+        {'run_all_tests.sh', 'build_number.sh'},
+      );
+
+      final again = await runCarina(['sync', '--root', app.root]);
+
+      expect(again.code, 0);
+      expect(again.out, contains('already in sync'));
     });
   });
 }

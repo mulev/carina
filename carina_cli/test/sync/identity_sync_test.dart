@@ -126,6 +126,80 @@ void main() {
       expect(calls, ['pubspec']);
     });
 
+    test('applies the test rig ungated, after the pubspec', () {
+      final app = copyAppTree();
+      editFile(
+        app.carinaYaml,
+        'platforms: [ios, android, macos, windows, linux, web]',
+        'platforms: []',
+      );
+      final calls = <String>[];
+
+      IdentitySync(
+        app,
+        configOf(app),
+        pubspecTarget: _FakeTarget('pubspec', calls),
+        testRigTarget: _FakeTarget('scripts', calls),
+        platformTargets: [_FakeTarget('ios', calls)],
+        scan: _ExplodingScan(),
+      ).run(staleCheck: false);
+
+      expect(calls, ['pubspec', 'scripts']);
+    });
+
+    test('leaves an executable change runnable', () {
+      final app = copyAppTree();
+      final path = p.join(app.root, 'validate');
+
+      IdentitySync(
+        app,
+        configOf(app),
+        pubspecTarget: _FakeTarget(
+          'pubspec',
+          [],
+          changes: [
+            SyncChange.write(
+              path,
+              before: '',
+              after: '#!/bin/sh\nexit 0\n',
+              summary: 'missing',
+              executable: true,
+            ),
+          ],
+        ),
+        platformTargets: const [],
+        scan: _ExplodingScan(),
+      ).run(staleCheck: false);
+
+      expect(File(path).statSync().modeString(), contains('x'));
+    });
+
+    test('leaves a change that is not executable alone', () {
+      final app = copyAppTree();
+      final path = p.join(app.root, 'validators.conf');
+
+      IdentitySync(
+        app,
+        configOf(app),
+        pubspecTarget: _FakeTarget(
+          'pubspec',
+          [],
+          changes: [
+            SyncChange.write(
+              path,
+              before: '',
+              after: 'phase-exit | static | true\n',
+              summary: 'missing',
+            ),
+          ],
+        ),
+        platformTargets: const [],
+        scan: _ExplodingScan(),
+      ).run(staleCheck: false);
+
+      expect(File(path).statSync().modeString(), isNot(contains('x')));
+    });
+
     test('a dry run reports every change and writes none', () {
       final app = copyAppTree();
       final path = p.join(app.root, 'pubspec.yaml');

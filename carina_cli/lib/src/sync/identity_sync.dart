@@ -3,6 +3,7 @@ import 'dart:io';
 import '../doctor/target_app.dart';
 import '../schema/carina_yaml.dart';
 import 'android_target.dart';
+import 'executable_bit.dart';
 import 'ios_target.dart';
 import 'linux_target.dart';
 import 'macos_target.dart';
@@ -46,9 +47,11 @@ class IdentitySync {
     this.config, {
     List<SyncTarget>? platformTargets,
     SyncTarget? pubspecTarget,
+    SyncTarget? testRigTarget,
     StaleIdentityScan scan = const StaleIdentityScan(),
   }) : _platformTargets = platformTargets ?? _defaultTargets,
        _pubspecTarget = pubspecTarget ?? const PubspecTarget(),
+       _testRigTarget = testRigTarget,
        _scan = scan;
 
   /// The app being synced.
@@ -59,6 +62,7 @@ class IdentitySync {
 
   final List<SyncTarget> _platformTargets;
   final SyncTarget _pubspecTarget;
+  final SyncTarget? _testRigTarget;
   final StaleIdentityScan _scan;
 
   /// Computes every change, performs the ones that alter a file, and reports.
@@ -70,8 +74,13 @@ class IdentitySync {
     final skipped = <String>[];
     // pubspec.yaml is not a platform, so it is never gated and never skipped:
     // every Flutter app has one, and an app that declared no platforms at all
-    // would still need its name and description synced.
-    final changes = [..._pubspecTarget.apply(app, config)];
+    // would still need its name and description synced. The test rig is
+    // ungated for the same reason — what it writes is gated by `scripts:`,
+    // which the target reads itself.
+    final changes = [
+      ..._pubspecTarget.apply(app, config),
+      ...?_testRigTarget?.apply(app, config),
+    ];
     for (final target in _platformTargets) {
       if (!config.platforms.contains(target.id)) {
         skipped.add(target.id);
@@ -84,8 +93,16 @@ class IdentitySync {
     }
     if (!dryRun) {
       for (final change in changes.where((change) => change.isWrite)) {
-        File(change.path).writeAsStringSync(change.after);
+        final file = File(change.path);
+        // A declared test-rig facet can be the first thing to put a file in
+        // `scripts/`, which `flutter create` never made.
+        file.parent.createSync(recursive: true);
+        file.writeAsStringSync(change.after);
       }
+      makeExecutable([
+        for (final change in changes)
+          if (change.isWrite && change.executable) change.path,
+      ]);
     }
     return SyncReport(
       root: app.root,
