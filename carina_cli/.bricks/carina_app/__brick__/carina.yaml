@@ -24,6 +24,14 @@ platforms:
 {{/platform_linux}}{{#platform_web}}  - web
 {{/platform_web}}
 
+# The test-rig facets carina owns here. `carina sync` rewrites exactly these
+# files from carina's own templates; drop a facet and carina stops touching it.
+scripts:
+  - runners
+{{#native_tests}}  - native
+{{/native_tests}}{{#integration_tests}}  - integration
+{{/integration_tests}}
+
 # Artwork is yours: a freshly generated app has none, so there is nothing to
 # point these at yet. Fill them in once you have the files — the keys are
 # listed in carina/docs/04-development/new.md.

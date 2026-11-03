@@ -113,6 +113,12 @@ class AppVariables {
       'carina_override': monetization && carinaPath != null,
       for (final platform in AppPlatform.values)
         'platform_${platform.name}': platforms.contains(platform),
+      // Mustache has no OR, so "this app has a native project worth unit
+      // testing" arrives as one boolean rather than as a template expression
+      // over platform_ios and platform_android.
+      'native_tests':
+          platforms.contains(AppPlatform.ios) ||
+          platforms.contains(AppPlatform.android),
       'monetization': monetization,
       'guidance': guidance,
       'guidance_spotlight': guidance && spotlight,

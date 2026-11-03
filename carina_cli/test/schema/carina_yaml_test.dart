@@ -13,6 +13,7 @@ String _doc({
   String organizationLine = '  organization: Mad Bunnies',
   String previousNamesLine = '  previous_names: [epist]',
   String platforms = '[ios, android]',
+  String scriptsLine = '',
   String subsystems = '  items: true',
   String displayNames = '{}',
 }) =>
@@ -33,6 +34,7 @@ $organizationLine
 $previousNamesLine
 
 platforms: $platforms
+$scriptsLine
 
 icons:
   android: "launcher_icon"
@@ -67,6 +69,7 @@ void main() {
       expect(yaml.app.organization, 'Mad Bunnies');
       expect(yaml.app.previousNames, ['epist']);
       expect(yaml.platforms, {'ios', 'android'});
+      expect(yaml.scripts, isEmpty);
       expect(yaml.subsystems, contains('viewer'));
     });
 
@@ -127,6 +130,57 @@ void main() {
           path: 'carina.yaml',
         ),
         throwsA(isA<CarinaSchemaError>()),
+      );
+    });
+
+    test('reads a declared scripts list', () {
+      final yaml = CarinaYaml.parse(
+        _doc(scriptsLine: 'scripts: [runners, native]'),
+        path: 'carina.yaml',
+      );
+
+      expect(yaml.scripts, {'runners', 'native'});
+    });
+
+    test('an absent scripts key is the empty set', () {
+      final yaml = CarinaYaml.parse(_doc(), path: 'carina.yaml');
+
+      expect(yaml.scripts, isEmpty);
+    });
+
+    test('rejects an unknown script facet, naming the known set', () {
+      expect(
+        () => CarinaYaml.parse(
+          _doc(scriptsLine: 'scripts: [runnerz]'),
+          path: 'carina.yaml',
+        ),
+        throwsA(
+          isA<CarinaSchemaError>().having(
+            (e) => e.toString(),
+            'message',
+            allOf(
+              contains('scripts'),
+              contains('runnerz'),
+              contains('runners, native, integration'),
+            ),
+          ),
+        ),
+      );
+    });
+
+    test('rejects a scripts value that is not a list', () {
+      expect(
+        () => CarinaYaml.parse(
+          _doc(scriptsLine: 'scripts: runners'),
+          path: 'carina.yaml',
+        ),
+        throwsA(
+          isA<CarinaSchemaError>().having(
+            (e) => e.toString(),
+            'message',
+            contains('must be a list'),
+          ),
+        ),
       );
     });
 

@@ -272,6 +272,32 @@ void main() {
     expect((carinaYaml['app'] as YamlMap)['description'], description);
   });
 
+  group('the rendered carina.yaml declares its test-rig facets', () {
+    Future<Object?> scriptsOf(List<String> argv) async {
+      final app = await renderBrick(argv);
+      final carinaYaml =
+          loadYaml(File('${app.path}/carina.yaml').readAsStringSync())
+              as YamlMap;
+      return carinaYaml['scripts'];
+    }
+
+    test('a default render owns the runners and the native rig', () async {
+      expect(await scriptsOf(['demo_app']), ['runners', 'native']);
+    });
+
+    test('--integration-tests adds the integration rig', () async {
+      expect(await scriptsOf(['demo_app', '--integration-tests']), [
+        'runners',
+        'native',
+        'integration',
+      ]);
+    });
+
+    test('an app with no native project owns only the runners', () async {
+      expect(await scriptsOf(['demo_app', '--platforms', 'web']), ['runners']);
+    });
+  });
+
   test('every declared brick variable is wired into a template', () {
     final declared = declaredBrickVariables();
     final templates = Directory(

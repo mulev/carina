@@ -119,6 +119,32 @@ void main() {
     });
   });
 
+  group('native tests', () {
+    for (final platforms in ['ios', 'android', 'ios,android']) {
+      test('$platforms has a native project worth unit testing', () {
+        expect(
+          _map(['my_app', '--platforms', platforms])['native_tests'],
+          isTrue,
+        );
+      });
+    }
+
+    test('the default platform set is native', () {
+      expect(_map(['my_app'])['native_tests'], isTrue);
+    });
+
+    test('a web-only app has none', () {
+      expect(_map(['my_app', '--platforms', 'web'])['native_tests'], isFalse);
+    });
+
+    test('a desktop-only app has none', () {
+      expect(
+        _map(['my_app', '--platforms', 'macos,windows,linux'])['native_tests'],
+        isFalse,
+      );
+    });
+  });
+
   group('licence', () {
     test('BSD-3-Clause is the default', () {
       final vars = _map(['my_app']);

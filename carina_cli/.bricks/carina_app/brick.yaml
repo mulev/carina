@@ -130,6 +130,10 @@ vars:
     type: boolean
     description: Ship a web target.
     default: false
+  native_tests:
+    type: boolean
+    description: The app ships an Xcode or a Gradle project, so it has native unit tests.
+    default: false
   monetization:
     type: boolean
     description: Wire carina's purchase plumbing and paywall.

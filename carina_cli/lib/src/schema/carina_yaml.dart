@@ -90,6 +90,7 @@ class CarinaYaml {
   const CarinaYaml({
     required this.app,
     required this.platforms,
+    required this.scripts,
     required this.icons,
     required this.splash,
     required this.subsystems,
@@ -137,6 +138,9 @@ class CarinaYaml {
         previousNames: _previousNames(app, path, name),
       ),
       platforms: _declared(doc, 'platforms', knownPlatforms, path),
+      scripts: doc.containsKey('scripts')
+          ? _declared(doc, 'scripts', knownScripts, path)
+          : const <String>{},
       icons: _map(doc['icons'], 'icons', path),
       splash: _map(doc['splash'], 'splash', path),
       subsystems: _subsystems(doc, path),
@@ -172,11 +176,25 @@ class CarinaYaml {
     'web',
   };
 
+  /// The test-rig facets carina owns in an app that declares them.
+  ///
+  /// `runners` is the script set and `validate`; `native` is the Kotlin and
+  /// XCTest scaffolding; `integration` is the device-bound rig. A name outside
+  /// this set is a schema error, which catches a typo before `carina sync`
+  /// would silently write nothing.
+  static const knownScripts = <String>{'runners', 'native', 'integration'};
+
   /// Who this app is.
   final CarinaAppIdentity app;
 
   /// The native projects this app ships, from `platforms:`.
   final Set<String> platforms;
+
+  /// The test-rig facets carina owns, from `scripts:`.
+  ///
+  /// Empty when the key is absent, which is how an app says carina owns none
+  /// of its scripts — the opt-in default.
+  final Set<String> scripts;
 
   /// The `flutter_launcher_icons` block, verbatim.
   final Map<String, Object?> icons;
