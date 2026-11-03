@@ -1,0 +1,166 @@
+#!/usr/bin/env bash
+#
+# The native runner's own contract check: no JDK, no simulator, no Xcode.
+#
+# It builds a throwaway app tree, drops a copy of the runner into it, stubs
+# `flutter`, `xcodebuild`, `xcrun`, `uname` and `gradlew` on PATH, and asserts
+# every promise the runner makes:
+#   1. Gradle runs :app:testDebugUnitTest, and nothing is cleaned by default
+#   2. --rerun adds `clean` and --rerun-tasks
+#   3. xcodebuild runs -only-testing:RunnerTests after a simulator build
+#   4. --ios-class narrows that to RunnerTests/<Class>
+#   5. no JDK is a FAILURE that names --skip-android
+#   6. no simulator is a FAILURE that names --skip-ios
+#   7. --skip-ios with a working JDK exits 0 and runs only Gradle
+#
+# Each group is gated on the platform it is about, because the runner's own
+# sections are: an iOS-only app has no Gradle section to assert against.
+#
+# A runner that quietly skips its suite is the failure mode the validators
+# doctrine exists to stop, and it is invisible until something checks for it.
+# That is what this script is.
+#
+#   ./scripts/selftest_native_runner.sh
+
+set -uo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+RUNNER="$SCRIPT_DIR/run_native_unit_tests.sh"
+WORK="$(mktemp -d)"
+trap 'rm -rf "$WORK"' EXIT
+
+FAILURES=0
+
+check() { # description, expected-status, actual-status
+  if [ "$2" = "$3" ]; then
+    echo "  ✓ $1"
+  else
+    echo "  ✗ $1 — expected exit $2, got $3"
+    FAILURES=$((FAILURES + 1))
+  fi
+}
+
+contains() { # description, needle, file
+  if grep -qF -- "$2" "$3"; then
+    echo "  ✓ $1"
+  else
+    echo "  ✗ $1 — '$2' not in $(cat "$3")"
+    FAILURES=$((FAILURES + 1))
+  fi
+}
+
+absent() { # description, needle, file
+  if grep -qF -- "$2" "$3"; then
+    echo "  ✗ $1 — '$2' is in $(cat "$3")"
+    FAILURES=$((FAILURES + 1))
+  else
+    echo "  ✓ $1"
+  fi
+}
+
+# A throwaway copy of the tree the runner expects. It resolves PROJECT_DIR from
+# its own location, so the copy — never the real app — is what gets driven.
+# $1 is the device listing the xcrun stub replays; '' means no simulator.
+make_tree() { # simulator-listing
+  rm -rf "$WORK/app" "$WORK/bin" "$WORK/jdk"
+  mkdir -p "$WORK/app/scripts" "$WORK/app/android" "$WORK/app/ios" \
+           "$WORK/bin" "$WORK/jdk/bin"
+  cp "$RUNNER" "$WORK/app/scripts/run_native_unit_tests.sh"
+  chmod +x "$WORK/app/scripts/run_native_unit_tests.sh"
+  : >"$WORK/invocations.txt"
+
+  cat >"$WORK/app/android/gradlew" <<STUB
+#!/usr/bin/env bash
+printf 'gradlew %s\n' "\$*" >>"$WORK/invocations.txt"
+echo "BUILD SUCCESSFUL"
+STUB
+  chmod +x "$WORK/app/android/gradlew"
+
+  # A JDK the runner's own detection accepts: -version on stderr, 17 or newer.
+  cat >"$WORK/jdk/bin/java" <<'STUB'
+#!/usr/bin/env bash
+echo 'openjdk version "17.0.9" 2023-10-17' >&2
+STUB
+  chmod +x "$WORK/jdk/bin/java"
+
+  local tool
+  for tool in flutter xcodebuild; do
+    cat >"$WORK/bin/$tool" <<STUB
+#!/usr/bin/env bash
+printf '$tool %s\n' "\$*" >>"$WORK/invocations.txt"
+STUB
+    chmod +x "$WORK/bin/$tool"
+  done
+
+  # The host OS is irrelevant to this check, and the iOS branch asks.
+  printf '#!/usr/bin/env bash\necho Darwin\n' >"$WORK/bin/uname"
+  chmod +x "$WORK/bin/uname"
+
+  printf '%s\n' "$1" >"$WORK/devices.txt"
+  cat >"$WORK/bin/xcrun" <<STUB
+#!/usr/bin/env bash
+[ "\$1" = simctl ] && [ "\$2" = list ] && cat "$WORK/devices.txt"
+exit 0
+STUB
+  chmod +x "$WORK/bin/xcrun"
+}
+
+run_runner() { # runner args...
+  PATH="$WORK/bin:$PATH" "$WORK/app/scripts/run_native_unit_tests.sh" "$@" \
+    >"$WORK/out.txt" 2>&1
+}
+
+BOOTED='    iPhone 15 (A1B2C3D4-5E6F-4A8B-9C0D-1E2F3A4B5C6D) (Booted)'
+
+echo "selftest: a default run drives every suite this app ships"
+make_tree "$BOOTED"
+run_runner --java-home "$WORK/jdk"
+check "exits zero" 0 $?
+{{#platform_android}}
+contains "runs the flavorless Gradle task" ":app:testDebugUnitTest" "$WORK/invocations.txt"
+absent "cleans nothing by default" "clean" "$WORK/invocations.txt"
+{{/platform_android}}
+{{#platform_ios}}
+contains "builds for the simulator first" "build ios --simulator --debug" "$WORK/invocations.txt"
+contains "runs the XCTest target" "-only-testing:RunnerTests" "$WORK/invocations.txt"
+{{/platform_ios}}
+{{#platform_android}}
+
+echo "selftest: --rerun forces a clean rebuild"
+make_tree "$BOOTED"
+run_runner --java-home "$WORK/jdk" --skip-ios --rerun
+check "exits zero" 0 $?
+contains "cleans first" "gradlew clean :app:testDebugUnitTest" "$WORK/invocations.txt"
+contains "ignores task optimizations" "--rerun-tasks" "$WORK/invocations.txt"
+
+echo "selftest: --skip-ios is a skip the caller asked for"
+make_tree "$BOOTED"
+run_runner --java-home "$WORK/jdk" --skip-ios
+check "exits zero" 0 $?
+contains "still runs Gradle" ":app:testDebugUnitTest" "$WORK/invocations.txt"
+absent "runs no xcodebuild" "xcodebuild" "$WORK/invocations.txt"
+absent "builds no app" "flutter" "$WORK/invocations.txt"
+
+echo "selftest: no JDK is a failure, not a skip"
+make_tree "$BOOTED"
+run_runner --java-home "$WORK/not-a-jdk" --skip-ios
+check "exits non-zero" 1 $?
+contains "names the way out" "--skip-android" "$WORK/out.txt"
+{{/platform_android}}
+{{#platform_ios}}
+
+echo "selftest: --ios-class narrows the XCTest target"
+make_tree "$BOOTED"
+run_runner --skip-android --ios-class RunnerTests
+check "exits zero" 0 $?
+contains "narrows to the class" "-only-testing:RunnerTests/RunnerTests" "$WORK/invocations.txt"
+
+echo "selftest: no simulator is a failure, not a skip"
+make_tree ''
+run_runner --java-home "$WORK/jdk" --skip-android
+check "exits non-zero" 1 $?
+contains "names the way out" "--skip-ios" "$WORK/out.txt"
+{{/platform_ios}}
+
+[ "$FAILURES" -eq 0 ] || { echo "$FAILURES selftest check(s) failed" >&2; exit 1; }
+echo "selftest: all checks passed"

@@ -28,6 +28,8 @@ const _defaultTree = {
   'lib/main.dart',
   'scripts/build_number.sh',
   'scripts/run_all_tests.sh',
+  'scripts/run_native_unit_tests.sh',
+  'scripts/selftest_native_runner.sh',
   'test/app_config_test.dart',
   'test/collection_screen_test.dart',
 };
@@ -52,12 +54,14 @@ void main() {
     expect(filesIn(app).toSet(), _defaultTree);
   });
 
-  test('a web-only app carries neither native test source', () async {
+  test('a web-only app carries no part of the native rig', () async {
     final app = await renderBrick(['demo_app', '--platforms', 'web']);
 
     final rendered = filesIn(app);
     expect(rendered, isNot(contains(endsWith('.swift'))));
     expect(rendered, isNot(contains(endsWith('.kt'))));
+    expect(rendered, isNot(contains('scripts/run_native_unit_tests.sh')));
+    expect(rendered, isNot(contains('scripts/selftest_native_runner.sh')));
   });
 
   test('no rendered file carries an unsubstituted mustache tag', () async {

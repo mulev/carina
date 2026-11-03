@@ -23,16 +23,22 @@ const kotlinUnitTest = 'android/app/src/test/kotlin/MainActivityTest.kt';
 /// none.
 ///
 /// The paths are the names the templates render to, not the names they carry
-/// in the brick: `native`'s two sources sit under a `{{#platform_ios}}` and a
-/// `{{#platform_android}}` directory, so an app that declares neither platform
-/// renders neither file and the facet owns nothing on disk.
+/// in the brick: `native`'s two test sources sit under a `{{#platform_ios}}`
+/// and a `{{#platform_android}}` directory and its two scripts under a
+/// `{{#native_tests}}` one, so an app that declares neither platform renders
+/// nothing and the facet owns nothing on disk.
 const testRigFacets = <String, List<String>>{
   'runners': [
     'validate',
     'scripts/run_all_tests.sh',
     'scripts/build_number.sh',
   ],
-  'native': ['ios/RunnerTests/RunnerTests.swift', kotlinUnitTest],
+  'native': [
+    'ios/RunnerTests/RunnerTests.swift',
+    kotlinUnitTest,
+    'scripts/run_native_unit_tests.sh',
+    'scripts/selftest_native_runner.sh',
+  ],
   'integration': [
     'scripts/run_integration_tests.sh',
     'scripts/selftest_integration_runner.sh',

@@ -144,6 +144,9 @@ void main() {
     // The integration rig ships with its own contract check, which runs
     // without a device: stubbed flutter, no network, no app.
     _run('./scripts/selftest_integration_runner.sh', [], appRoot);
+    // The native rig ships one too: stubbed gradlew, xcodebuild and xcrun, so
+    // it proves the runner's contract with no JDK and no simulator involved.
+    _run('./scripts/selftest_native_runner.sh', [], appRoot);
     expect(_run('./validate', ['verify', 'phase-exit'], appRoot).exitCode, 0);
     await _doctorIsClean(appRoot);
   });

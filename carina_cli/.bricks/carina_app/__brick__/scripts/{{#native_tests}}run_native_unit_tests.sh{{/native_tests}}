@@ -1,0 +1,383 @@
+#!/bin/bash
+
+# Native unit test runner for {{{display_name}}}
+#
+# Runs the platform-native unit tests that live outside `flutter test`:
+#   - Android: Kotlin/JUnit JVM tests (:app:testDebugUnitTest)
+#   - iOS:     Swift/XCTest tests (RunnerTests)
+#
+# Both run sequentially, a failing one does not stop the other, and the
+# summary at the end names every log file.
+#
+# A suite that could not run is a FAILURE, not a skip: no JDK, no simulator
+# and no Gradle wrapper each exit non-zero with the flag that skips them on
+# purpose. Only a skip the caller asked for exits 0.
+#
+# Usage:
+#   ./scripts/run_native_unit_tests.sh [options]
+#
+# Options:
+#   --skip-android        Skip the Android suite (a skip you asked for: exit 0)
+#   --skip-ios            Skip the iOS suite (a skip you asked for: exit 0)
+#   --rerun               Force a clean rebuild of the Android suite: runs
+#                         `clean` and passes `--rerun-tasks`, so every task
+#                         recompiles and the tests run against a fresh build
+#                         instead of Gradle reporting UP-TO-DATE.
+#   --java-home <path>    Use this JDK instead of auto-detecting it
+#   --ios-device <udid>   Simulator to test on (auto-detected if omitted)
+#   --ios-class <Class>   Run one XCTest class, e.g. RunnerTests
+#   --verbose             Stream full tool output instead of the signal lines
+#   --help, -h            Show this help and exit
+
+# ── Colours ───────────────────────────────────────────────────────────────────
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+CYAN='\033[0;36m'
+NC='\033[0m'
+
+# ── Paths ─────────────────────────────────────────────────────────────────────
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+ANDROID_APP_DIR="$PROJECT_DIR/android"
+IOS_APP_DIR="$PROJECT_DIR/ios"
+LOG_BASE="$PROJECT_DIR/test_logs"
+MIN_JAVA_MAJOR=17
+
+# ── Defaults ──────────────────────────────────────────────────────────────────
+VERBOSE=false
+SKIP_ANDROID=false
+SKIP_IOS=false
+RERUN=false
+JAVA_HOME_OVERRIDE=""
+IOS_DEVICE=""
+IOS_CLASS=""
+BOOTED_BY_SCRIPT=""   # simulator UDID this script booted (shut down on exit)
+WAS_PREBOOTED=false   # target sim was already booted; re-boot after xcodebuild
+
+# ── Argument parsing ──────────────────────────────────────────────────────────
+# Reads the header block above rather than a fixed line range: the gated
+# sections below shift every number, and the block ends at the first blank
+# line because every line of it starts with '#'.
+usage() {
+  sed -n '3,/^$/p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+  exit 0
+}
+
+# Ungated on purpose: --skip-android on an iOS-only app is a no-op the caller
+# asked for, so the orchestrator forwards its flags without knowing which
+# platforms this app ships.
+while [[ $# -gt 0 ]]; do
+  case $1 in
+    --skip-android) SKIP_ANDROID=true; shift ;;
+    --skip-ios)     SKIP_IOS=true;     shift ;;
+    --rerun)        RERUN=true;        shift ;;
+    --java-home)    JAVA_HOME_OVERRIDE="$2"; shift 2 ;;
+    --ios-device)   IOS_DEVICE="$2";   shift 2 ;;
+    --ios-class)    IOS_CLASS="$2";    shift 2 ;;
+    --verbose)      VERBOSE=true;      shift ;;
+    --help|-h)      usage ;;
+    *)
+      printf "${RED}Unknown option: %s${NC}\n" "$1" >&2
+      echo "Run with --help for usage." >&2
+      exit 1
+      ;;
+  esac
+done
+
+# ── Log directory ─────────────────────────────────────────────────────────────
+# The PID keeps two concurrent invocations — the orchestrator runs one per
+# platform for --parallel — out of each other's logs.
+TIMESTAMP=$(date +%Y%m%d_%H%M%S)
+LOG_DIR="$LOG_BASE/native_run_${TIMESTAMP}_$$"
+mkdir -p "$LOG_DIR"
+SUMMARY_LOG="$LOG_DIR/summary.log"
+
+# ── Logging helper ────────────────────────────────────────────────────────────
+log() {
+  echo -e "$1" | tee -a "$SUMMARY_LOG"
+}
+
+# ── Cleanup ───────────────────────────────────────────────────────────────────
+cleanup() {
+  if [ -n "$BOOTED_BY_SCRIPT" ]; then
+    log "  Shutting down simulator booted by this script ($BOOTED_BY_SCRIPT)."
+    xcrun simctl shutdown "$BOOTED_BY_SCRIPT" 2>/dev/null || true
+  elif [ "$WAS_PREBOOTED" = true ] && [ -n "$IOS_DEVICE" ]; then
+    # xcodebuild tears down its test destination and can shut down a simulator it
+    # did not boot. Re-boot the one we found already running so we leave it as we
+    # found it. simctl boot is a no-op (errors harmlessly) if it is still up.
+    if ! xcrun simctl list devices 2>/dev/null | grep -q "$IOS_DEVICE.*Booted"; then
+      log "  Re-booting simulator xcodebuild shut down ($IOS_DEVICE)."
+      xcrun simctl boot "$IOS_DEVICE" 2>/dev/null || true
+      xcrun simctl bootstatus "$IOS_DEVICE" -b 2>/dev/null || true
+    fi
+  fi
+}
+trap cleanup EXIT
+trap 'exit 2' INT TERM
+
+# ── Test runner ───────────────────────────────────────────────────────────────
+# The full output always lands in the per-step log file; this only trims the
+# terminal view. Gradle and xcodebuild bury the result under build chatter
+# (UP-TO-DATE tasks, code signing, framework copying), so we keep the build/test
+# verdicts and anything that looks like a failure, and drop the rest.
+SIGNAL_FILTER='BUILD SUCCESSFUL|BUILD FAILED|BUILD SUCCEEDED|FAILURE:|Test Case |Test Suite |Executed [0-9]+ test|TEST (SUCCEEDED|FAILED)|\*\* TEST|tests? completed|> Task .*FAILED| > .*(PASSED|FAILED|SKIPPED)$|error:|[Ee]xception|AssertionError'
+
+# Streams to a per-step log. --verbose echoes everything; otherwise only the
+# signal lines above are shown live, and the failure tail is dumped on failure.
+run_test() {
+  local label="$1"
+  local logfile="$2"
+  shift 2
+
+  log ""
+  log "${BLUE}▶  $label${NC}"
+
+  local exit_code=0
+  if [ "$VERBOSE" = true ]; then
+    "$@" 2>&1 | tee "$logfile"
+    exit_code=${PIPESTATUS[0]}
+  else
+    "$@" 2>&1 | tee "$logfile" | grep --line-buffered -E "$SIGNAL_FILTER"
+    exit_code=${PIPESTATUS[0]}
+  fi
+
+  if [ $exit_code -eq 0 ]; then
+    log "${GREEN}   passed${NC}"
+    return 0
+  fi
+  log "${RED}   FAILED${NC}"
+  if [ "$VERBOSE" = false ]; then
+    log "   Last 40 lines of ${logfile}:"
+    tail -n 40 "$logfile" | tee -a "$SUMMARY_LOG"
+  else
+    log "   See $logfile"
+  fi
+  return 1
+}
+{{#platform_android}}
+
+# ── Java detection ────────────────────────────────────────────────────────────
+# Echoes the major version of the JDK at $1, or nothing if it can't be read.
+java_major_at() {
+  local home="$1"
+  [ -x "$home/bin/java" ] || return 0
+  local raw
+  raw=$("$home/bin/java" -version 2>&1 | head -1)
+  # Matches `"17.0.9"`, `"1.8.0_xxx"`, `"21"`; collapses old 1.x scheme to x.
+  local ver
+  ver=$(echo "$raw" | grep -oE '"[0-9._]+"' | tr -d '"')
+  case "$ver" in
+    1.*) echo "$ver" | cut -d. -f2 ;;
+    "")  : ;;
+    *)   echo "$ver" | cut -d. -f1 ;;
+  esac
+}
+
+# Validates a candidate JAVA_HOME against MIN_JAVA_MAJOR. Sets RESOLVED_JAVA_HOME
+# and returns 0 on success.
+RESOLVED_JAVA_HOME=""
+try_java_home() {
+  local home="$1"
+  [ -n "$home" ] || return 1
+  local major
+  major=$(java_major_at "$home")
+  [ -n "$major" ] || return 1
+  if (( major >= MIN_JAVA_MAJOR )); then
+    RESOLVED_JAVA_HOME="$home"
+    return 0
+  fi
+  return 1
+}
+
+# Resolves a JDK MIN_JAVA_MAJOR+ from the usual places. An explicit --java-home
+# is authoritative: when it does not point at a usable JDK the run fails there
+# rather than silently testing against some other JDK the machine happens to
+# have.
+detect_java() {
+  RESOLVED_JAVA_HOME=""
+
+  if [ -n "$JAVA_HOME_OVERRIDE" ]; then
+    try_java_home "$JAVA_HOME_OVERRIDE" && return 0
+    log "  --java-home is not a JDK ${MIN_JAVA_MAJOR}+: $JAVA_HOME_OVERRIDE"
+    return 1
+  fi
+
+  try_java_home "$JAVA_HOME" && return 0
+
+  if command -v /usr/libexec/java_home > /dev/null 2>&1; then
+    local mac_home
+    mac_home=$(/usr/libexec/java_home -v "${MIN_JAVA_MAJOR}+" 2>/dev/null || true)
+    try_java_home "$mac_home" && return 0
+  fi
+
+  local candidate
+  for candidate in \
+    /Applications/Android\ Studio*.app/Contents/jbr/Contents/Home \
+    "$HOME"/Applications/Android\ Studio*.app/Contents/jbr/Contents/Home \
+    /opt/android-studio*/jbr \
+    "$HOME"/android-studio*/jbr; do
+    try_java_home "$candidate" && return 0
+  done
+
+  if command -v java > /dev/null 2>&1; then
+    local bin home
+    bin=$(command -v java)
+    if command -v realpath > /dev/null 2>&1; then
+      bin=$(realpath "$bin")
+    fi
+    home=$(dirname "$(dirname "$bin")")
+    try_java_home "$home" && return 0
+  fi
+
+  return 1
+}
+{{/platform_android}}
+{{#platform_ios}}
+
+# ── iOS simulator detection ───────────────────────────────────────────────────
+# Uses a booted simulator; boots the first available iPhone when none is up.
+# Sets IOS_DEVICE. Booting a simulator is the runner's job — but no simulator
+# at all is a failure, because the suite the stage promised did not run.
+resolve_ios_simulator() {
+  if [ -n "$IOS_DEVICE" ]; then
+    xcrun simctl list devices 2>/dev/null | grep -q "$IOS_DEVICE.*Booted" && WAS_PREBOOTED=true
+    return 0
+  fi
+
+  local booted
+  booted=$(xcrun simctl list devices available 2>/dev/null \
+    | grep 'Booted' | grep -oE '[A-F0-9-]{36}' | head -1)
+  if [ -n "$booted" ]; then
+    IOS_DEVICE="$booted"
+    WAS_PREBOOTED=true
+    log "  Using booted simulator: $IOS_DEVICE"
+    return 0
+  fi
+
+  local first
+  first=$(xcrun simctl list devices available 2>/dev/null \
+    | grep -E 'iPhone' | grep -oE '[A-F0-9-]{36}' | head -1)
+  if [ -z "$first" ]; then
+    log "  ${RED}No iPhone simulators installed.${NC} Create one in Xcode, then re-run."
+    return 1
+  fi
+
+  IOS_DEVICE="$first"
+  log "  Booting simulator $IOS_DEVICE..."
+  xcrun simctl boot "$IOS_DEVICE" 2>/dev/null || true
+  BOOTED_BY_SCRIPT="$IOS_DEVICE"
+  xcrun simctl bootstatus "$IOS_DEVICE" -b 2>/dev/null || true
+  return 0
+}
+{{/platform_ios}}
+
+# ── Header ────────────────────────────────────────────────────────────────────
+log "${YELLOW}══════════════════════════════════════════════════════════════════${NC}"
+log "${YELLOW}  {{{display_name}}} Native Unit Test Runner${NC}"
+log "${YELLOW}══════════════════════════════════════════════════════════════════${NC}"
+log "Project: $PROJECT_DIR"
+log "Logs:    $LOG_DIR"
+log ""
+
+OVERALL_EXIT=0
+{{#platform_android}}
+
+# ── Android ───────────────────────────────────────────────────────────────────
+log "${CYAN}── Android (Kotlin/JUnit) ───────────────────────────────────────────${NC}"
+if [ "$SKIP_ANDROID" = false ]; then
+  if [ ! -x "$ANDROID_APP_DIR/gradlew" ]; then
+    log "  ${RED}NOT RUN — no Gradle wrapper at $ANDROID_APP_DIR/gradlew.${NC}"
+    log "  Run 'flutter pub get' in $PROJECT_DIR first, or pass --skip-android."
+    OVERALL_EXIT=1
+  elif ! detect_java; then
+    log "  ${RED}NOT RUN — no usable JDK ${MIN_JAVA_MAJOR}+.${NC}"
+    log "  Install one, pass --java-home <path>, or pass --skip-android."
+    OVERALL_EXIT=1
+  else
+    log "  JDK:    $RESOLVED_JAVA_HOME"
+    log "  Task:   :app:testDebugUnitTest"
+    # Default: run only the test task — Gradle reports UP-TO-DATE and executes
+    # nothing when the tree is unchanged. --rerun does a full clean rebuild:
+    # `clean` wipes the outputs and `--rerun-tasks` ignores every task
+    # optimization, so everything recompiles and the tests run fresh.
+    GRADLE_TASKS=( :app:testDebugUnitTest )
+    GRADLE_RERUN_FLAG=()
+    if [ "$RERUN" = true ]; then
+      GRADLE_TASKS=( clean :app:testDebugUnitTest )
+      GRADLE_RERUN_FLAG=( --rerun-tasks )
+      log "  Rerun:  forced clean rebuild (clean + --rerun-tasks)"
+    fi
+    if ! ( cd "$ANDROID_APP_DIR" && JAVA_HOME="$RESOLVED_JAVA_HOME" \
+        run_test \
+          "Android — :app:testDebugUnitTest" \
+          "$LOG_DIR/android.log" \
+          ./gradlew "${GRADLE_TASKS[@]}" "${GRADLE_RERUN_FLAG[@]}" --console=plain ); then
+      OVERALL_EXIT=1
+    fi
+  fi
+else
+  log "  Skipped (--skip-android)"
+fi
+{{/platform_android}}
+{{#platform_ios}}
+
+# ── iOS ───────────────────────────────────────────────────────────────────────
+log ""
+log "${CYAN}── iOS (Swift/XCTest) ───────────────────────────────────────────────${NC}"
+if [ "$SKIP_IOS" = false ]; then
+  if [ "$(uname)" != "Darwin" ]; then
+    log "  ${RED}NOT RUN — iOS tests require macOS.${NC} Pass --skip-ios to run without them."
+    OVERALL_EXIT=1
+  elif ! command -v xcrun > /dev/null 2>&1; then
+    log "  ${RED}NOT RUN — xcrun not found.${NC} Install Xcode's command-line tools, or pass --skip-ios."
+    OVERALL_EXIT=1
+  elif ! resolve_ios_simulator; then
+    log "  ${RED}NOT RUN — no simulator available.${NC} Boot one, or pass --skip-ios."
+    OVERALL_EXIT=1
+  else
+    # Mandatory: build before testing, or XCTest runs against a stale bundle.
+    log "  Building app for the simulator (required before XCTest)..."
+    if ! ( cd "$PROJECT_DIR" && \
+        run_test \
+          "iOS — flutter build ios --simulator --debug" \
+          "$LOG_DIR/ios_build.log" \
+          flutter build ios --simulator --debug ); then
+      log "  ${RED}Build failed — not running XCTest.${NC}"
+      OVERALL_EXIT=1
+    else
+      ONLY_TESTING="RunnerTests"
+      [ -n "$IOS_CLASS" ] && ONLY_TESTING="RunnerTests/$IOS_CLASS"
+      if ! ( cd "$IOS_APP_DIR" && \
+          run_test \
+            "iOS — xcodebuild test ($ONLY_TESTING)" \
+            "$LOG_DIR/ios_test.log" \
+            xcodebuild test \
+              -workspace Runner.xcworkspace \
+              -scheme Runner \
+              -configuration Debug \
+              -destination "id=$IOS_DEVICE" \
+              -only-testing:"$ONLY_TESTING" ); then
+        OVERALL_EXIT=1
+      fi
+    fi
+  fi
+else
+  log "  Skipped (--skip-ios)"
+fi
+{{/platform_ios}}
+
+# ── Summary ───────────────────────────────────────────────────────────────────
+log ""
+log "${CYAN}══════════════════════════════════════════════════════════════════${NC}"
+if [ $OVERALL_EXIT -eq 0 ]; then
+  log "${GREEN}  All native unit tests passed.${NC}"
+else
+  log "${RED}  Native unit tests failed, or a suite could not run.${NC}"
+fi
+log "Logs: $LOG_DIR/"
+log "${CYAN}══════════════════════════════════════════════════════════════════${NC}"
+
+exit $OVERALL_EXIT

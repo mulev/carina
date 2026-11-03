@@ -7,9 +7,12 @@ import 'package:test/test.dart';
 
 import '../helpers/sample_app.dart';
 
-/// Where the native facet's two sources land in an app.
+/// Where the native facet's files land in an app: two test sources, the
+/// runner that drives them, and the runner's own contract check.
 const _swift = 'ios/RunnerTests/RunnerTests.swift';
 const _kotlin = 'android/app/src/test/kotlin/MainActivityTest.kt';
+const _runner = 'scripts/run_native_unit_tests.sh';
+const _selftest = 'scripts/selftest_native_runner.sh';
 
 /// The rendered test-rig writes for [app], as the sync command makes them.
 Future<List<SyncChange>> nativeChanges(TargetApp app) async {
@@ -99,24 +102,32 @@ void main() {
   });
 
   group('the native facet', () {
-    test('writes both sources and the JUnit dependency', () async {
-      final app = copySampleApp();
-      declareFacets(app, 'native');
+    test(
+      'writes both sources, both scripts and the JUnit dependency',
+      () async {
+        final app = copySampleApp();
+        declareFacets(app, 'native');
 
-      final changes = await nativeChanges(app);
+        final changes = await nativeChanges(app);
 
-      expect(changes.map((change) => change.path), [
-        app.testRigFile(_swift),
-        app.testRigFile(_kotlin),
-        app.androidGradle,
-      ]);
-      expect(
-        changes.last.after,
-        contains('testImplementation("junit:junit:4.13.2")'),
-      );
-      expect(changes.last.before, isNotEmpty);
-      expect(changes.every((change) => change.executable), isFalse);
-    });
+        expect(changes.map((change) => change.path), [
+          app.testRigFile(_swift),
+          app.testRigFile(_kotlin),
+          app.testRigFile(_runner),
+          app.testRigFile(_selftest),
+          app.androidGradle,
+        ]);
+        expect(
+          changes.last.after,
+          contains('testImplementation("junit:junit:4.13.2")'),
+        );
+        expect(changes.last.before, isNotEmpty);
+        expect(
+          changes.where((change) => change.executable).map((c) => c.path),
+          [app.testRigFile(_runner), app.testRigFile(_selftest)],
+        );
+      },
+    );
 
     test('writes nothing on a second sync', () async {
       final app = copySampleApp();
@@ -148,6 +159,8 @@ void main() {
 
       expect((await nativeChanges(app)).map((change) => change.path), [
         app.testRigFile(_swift),
+        app.testRigFile(_runner),
+        app.testRigFile(_selftest),
       ]);
     });
 
@@ -164,6 +177,8 @@ void main() {
 
         expect((await nativeChanges(app)).map((change) => change.path), [
           app.testRigFile(_kotlin),
+          app.testRigFile(_runner),
+          app.testRigFile(_selftest),
           app.androidGradle,
         ]);
       },
