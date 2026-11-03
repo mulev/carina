@@ -3,10 +3,12 @@ import 'dart:io';
 import 'package:args/command_runner.dart';
 
 import '../schema/carina_yaml.dart';
+import '../sync/test_rig_target.dart';
 import 'declared_imports_checks.dart';
 import 'doctor_finding.dart';
 import 'identity_checks.dart';
 import 'target_app.dart';
+import 'test_rig_checks.dart';
 import 'wiring_checks.dart';
 
 /// Prints the collected findings and returns the process exit code.
@@ -19,7 +21,7 @@ class DoctorCommand extends Command<int> {
       'Report where the app disagrees with its carina.yaml.';
 
   @override
-  int run() {
+  Future<int> run() async {
     final app = TargetApp.at(globalResults!['root']! as String);
     print('Carina doctor — ${app.root}');
 
@@ -44,6 +46,7 @@ class DoctorCommand extends Command<int> {
       ...checkIdentity(yaml, app),
       ...checkWiring(yaml, app),
       ...checkDeclaredImports(app),
+      ...checkTestRig(await TestRigTarget.render(yaml), yaml, app),
     ]..sort((a, b) => a.severity.index.compareTo(b.severity.index));
     for (final finding in findings) {
       print('');

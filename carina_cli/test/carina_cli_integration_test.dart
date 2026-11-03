@@ -107,6 +107,28 @@ void main() {
 
       expect(File(app.generatedConfig).readAsStringSync(), first);
     });
+
+    test('warns about a drifted runner and still exits 0', () async {
+      final app = copySampleApp();
+      declareFacets(app, 'runners');
+      // generate after the edit, or the digest check reports a stale config
+      // and the exit code stops being this case's subject.
+      expect((await runCarina(['generate', '--root', app.root])).code, 0);
+      expect((await runCarina(['sync', '--root', app.root])).code, 0);
+      editFile(
+        app.testRigFile('scripts/run_all_tests.sh'),
+        '#!/usr/bin/env bash',
+        '#!/bin/bash',
+      );
+
+      final doctor = await runCarina(['doctor', '--root', app.root]);
+
+      expect(doctor.code, 0);
+      expect(doctor.out, isNot(contains('✗')));
+      expect(doctor.out, contains('scripts/run_all_tests.sh'));
+      expect(doctor.out, contains('fix: carina sync'));
+      expect(doctor.out, contains('0 errors, 1 warning'));
+    });
   });
 
   group('carina l10n update twice', () {

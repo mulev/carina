@@ -12,8 +12,10 @@ import 'dart:io';
 import 'package:carina_cli/src/carina_command_runner.dart';
 import 'package:carina_cli/src/doctor/declared_imports_checks.dart';
 import 'package:carina_cli/src/doctor/target_app.dart';
+import 'package:carina_cli/src/doctor/test_rig_checks.dart';
 import 'package:carina_cli/src/doctor/wiring_checks.dart';
 import 'package:carina_cli/src/schema/carina_yaml.dart';
+import 'package:carina_cli/src/sync/test_rig_target.dart';
 import 'package:test/test.dart';
 
 import '../helpers/render_brick.dart';
@@ -47,18 +49,37 @@ void main() {
   group('the doctor on brick output', () {
     test('a default app has nothing for the doctor to report', () async {
       final app = await _generatedApp(['demo_app']);
+      final config = _yamlOf(app);
 
-      expect(checkWiring(_yamlOf(app), app), isEmpty);
+      expect(checkWiring(config, app), isEmpty);
       expect(checkDeclaredImports(app), isEmpty);
+      expect(
+        config.scripts,
+        contains('runners'),
+        reason:
+            'carina new must declare the rig it renders, or the doctor can '
+            'never see a generated app drift from it',
+      );
+      expect(
+        checkTestRig(await TestRigTarget.render(config), config, app),
+        isEmpty,
+        reason: 'carina new and carina sync must write identical rig files',
+      );
     });
 
     test(
       'an app with every facet on has nothing for the doctor to report',
       () async {
         final app = await _generatedApp(['demo_app', '--all']);
+        final config = _yamlOf(app);
 
-        expect(checkWiring(_yamlOf(app), app), isEmpty);
+        expect(checkWiring(config, app), isEmpty);
         expect(checkDeclaredImports(app), isEmpty);
+        expect(
+          checkTestRig(await TestRigTarget.render(config), config, app),
+          isEmpty,
+          reason: 'carina new and carina sync must write identical rig files',
+        );
       },
     );
   });
