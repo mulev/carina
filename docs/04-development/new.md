@@ -99,6 +99,7 @@ lib/l10n/app_en.arb     this app's strings; carina's are a separate set
 scripts/build_number.sh
 scripts/run_all_tests.sh
 scripts/run_native_unit_tests.sh   Kotlin + XCTest suites; only with a native platform
+scripts/selftest_all_tests_runner.sh  proves the orchestrator parses the flags validators.conf passes
 scripts/selftest_native_runner.sh  proves that runner fails when it cannot run
 test/app_config_test.dart    builds appConfig, so a boot that throws fails here
 test/collection_screen_test.dart
@@ -143,8 +144,8 @@ row with it. `dart format` skips dotted directories; the analyzer does too.
 
 ```
 phase-exit | static | dart format --output=none --set-exit-if-changed . && flutter analyze
-phase-exit | suites | ./scripts/run_all_tests.sh
-finalize   | all    | ./scripts/run_all_tests.sh
+phase-exit | suites | ./scripts/run_all_tests.sh --no-rerun
+finalize   | all    | ./scripts/run_all_tests.sh --parallel
 ```
 
 With `--integration-tests`, the `suites` row gains `--skip-integration`: that
@@ -153,6 +154,35 @@ pass. `scripts/run_integration_tests.sh` holds that rule — no device means
 exit 1 and a message naming the flag that skips it on purpose — and
 `scripts/selftest_integration_runner.sh` proves the rule still holds, with a
 stubbed `flutter`, no device and no network.
+
+`--no-rerun` reuses Android's Gradle build cache for the per-phase runs, while
+`finalize` keeps the runner's clean-rebuild default and runs the two native
+platforms concurrently with `--parallel`. Without a native platform both flags
+are no-ops, and they are still rendered: the row keeps working when a platform
+is added later. `scripts/selftest_all_tests_runner.sh` runs every row of this
+repo's own `validators.conf` against stubbed delegates, so a flag the config
+passes and the runner does not parse fails there rather than mid-stage.
+
+The orchestrator parses every flag in every generated app and hands each one to
+the delegate that implements it:
+
+| Flag | Who implements it |
+|---|---|
+| `--skip-unit`, `--unit-only` | the orchestrator — the unit row is `flutter test` |
+| `--skip-native`, `--native-only` | the orchestrator; the row itself is `scripts/run_native_unit_tests.sh` |
+| `--skip-integration`, `--integration-only` | the orchestrator; the row is `scripts/run_integration_tests.sh` |
+| `--skip-android`, `--skip-ios`, `--ios-class <Class>` | forwarded to the native runner |
+| `--ios-device <udid>` | forwarded to the native runner, and names the integration device when no `--android-device` was given |
+| `--android-device <id>` | forwarded to the integration runner as its single `--device` |
+| `--no-rerun` | inverts the default: without it the native runner gets `--rerun`, a clean Gradle rebuild |
+| `--parallel` | forks the Android and iOS native branches; one device means one integration run, so nothing else forks |
+| `--clean` | deletes `test_logs/` before the run |
+| `--fail-fast` | stops after the first failing suite |
+| `--verbose` | forwarded to both delegates |
+| `--help`, `-h` | print the option list |
+
+A delegate script that is missing or not executable is a FAIL row naming it,
+not a shorter table.
 
 An app with a native platform also gets `scripts/run_native_unit_tests.sh`,
 which runs the Android Kotlin suite through `:app:testDebugUnitTest` and the
