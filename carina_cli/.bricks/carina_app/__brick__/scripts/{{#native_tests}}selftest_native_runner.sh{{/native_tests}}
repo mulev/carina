@@ -12,6 +12,7 @@
 #   5. no JDK is a FAILURE that names --skip-android
 #   6. no simulator is a FAILURE that names --skip-ios
 #   7. --skip-ios with a working JDK exits 0 and runs only Gradle
+#   8. a value-taking flag given no value exits 1 instead of looping
 #
 # Each group is gated on the platform it is about, because the runner's own
 # sections are: an iOS-only app has no Gradle section to assert against.
@@ -124,6 +125,14 @@ absent "cleans nothing by default" "clean" "$WORK/invocations.txt"
 contains "builds for the simulator first" "build ios --simulator --debug" "$WORK/invocations.txt"
 contains "runs the XCTest target" "-only-testing:RunnerTests" "$WORK/invocations.txt"
 {{/platform_ios}}
+
+# Ungated: the argument loop is the same on every platform, and a value-taking
+# flag given none must end the run rather than spin on a shift it cannot make.
+echo "selftest: a value-taking flag given no value fails instead of looping"
+make_tree "$BOOTED"
+run_runner --ios-device
+check "exits non-zero" 1 $?
+contains "names what it needed" "--ios-device needs a simulator udid" "$WORK/out.txt"
 {{#platform_android}}
 
 echo "selftest: --rerun forces a clean rebuild"

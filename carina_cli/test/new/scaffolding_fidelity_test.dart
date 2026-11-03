@@ -66,6 +66,27 @@ void main() {
     expect(result.exitCode, 0, reason: '${result.stdout}${result.stderr}');
   });
 
+  test('the orchestrator selftest fails when it checked no row', () async {
+    final app = await renderBrick(['demo_app']);
+    final conf = File('${app.path}/validators.conf');
+    conf.writeAsStringSync(
+      conf
+          .readAsLinesSync()
+          .where((line) => !line.contains('./scripts/run_all_tests.sh'))
+          .join('\n'),
+    );
+
+    final result = Process.runSync('bash', [
+      p.join(app.path, 'scripts', 'selftest_all_tests_runner.sh'),
+    ]);
+
+    expect(
+      result.exitCode,
+      isNot(0),
+      reason: 'zero rows checked is a failed check, not a pass',
+    );
+  });
+
   test(
     'the generated .gitignore keeps the ledger and drops the noise',
     () async {

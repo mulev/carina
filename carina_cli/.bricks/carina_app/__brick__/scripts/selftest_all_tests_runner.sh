@@ -10,7 +10,8 @@
 #   2. --skip-native skips exactly one row; --native-only runs exactly one
 #   3. an unknown flag still exits 1
 #   4. a delegate script that is missing FAILS the run instead of skipping it
-#   5. the command lines in this repo's own validators.conf run clean
+#   5. the command lines in this repo's own validators.conf run clean, and a
+#      config naming none of them fails this check instead of passing it
 #
 # A runner that quietly skips its suite is the failure mode the validators
 # doctrine exists to stop, and it is invisible until something checks for it.
@@ -135,8 +136,10 @@ check "exits non-zero" 1 $?
 contains "names the option" "Unknown option: --no-such-flag" "$WORK/out.txt"
 
 echo "selftest: every validators.conf row that calls this runner runs clean"
+ROWS_CHECKED=0
 while IFS= read -r row; do
   [ -n "$row" ] || continue
+  ROWS_CHECKED=$((ROWS_CHECKED + 1))
   stub_tree ${DELEGATES[@]+"${DELEGATES[@]}"}
   # The row verbatim, with only the runner's path redirected into the stub
   # tree: the flags are the repo's own, byte for byte.
@@ -149,6 +152,14 @@ $(grep -v '^#' "$PROJECT_ROOT/validators.conf" \
   | grep -F './scripts/run_all_tests.sh' \
   | cut -d'|' -f3- | sed 's/^ *//;s/ *$//')
 ROWS
+
+# Zero rows checked is a failed check, not a pass: a validators.conf that names
+# this runner nowhere means every promise above went unverified against the
+# flags the repo actually passes.
+if [ "$ROWS_CHECKED" -eq 0 ]; then
+  echo "  ✗ no validators.conf row calls ./scripts/run_all_tests.sh"
+  FAILURES=$((FAILURES + 1))
+fi
 
 [ "$FAILURES" -eq 0 ] || { echo "$FAILURES selftest check(s) failed" >&2; exit 1; }
 echo "selftest: all checks passed"

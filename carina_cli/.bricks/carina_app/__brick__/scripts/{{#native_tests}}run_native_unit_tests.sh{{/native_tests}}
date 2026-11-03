@@ -73,9 +73,9 @@ while [[ $# -gt 0 ]]; do
     --skip-android) SKIP_ANDROID=true; shift ;;
     --skip-ios)     SKIP_IOS=true;     shift ;;
     --rerun)        RERUN=true;        shift ;;
-    --java-home)    JAVA_HOME_OVERRIDE="$2"; shift 2 ;;
-    --ios-device)   IOS_DEVICE="$2";   shift 2 ;;
-    --ios-class)    IOS_CLASS="$2";    shift 2 ;;
+    --java-home)    JAVA_HOME_OVERRIDE="${2:?--java-home needs a path}"; shift 2 ;;
+    --ios-device)   IOS_DEVICE="${2:?--ios-device needs a simulator udid}"; shift 2 ;;
+    --ios-class)    IOS_CLASS="${2:?--ios-class needs a class name}"; shift 2 ;;
     --verbose)      VERBOSE=true;      shift ;;
     --help|-h)      usage ;;
     *)
