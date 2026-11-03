@@ -132,7 +132,7 @@ have no native-project home. The generated config carries them — see
 | File | Facet | From |
 |---|---|---|
 | `validate` | `runners` | the carina_app brick, verbatim |
-| `scripts/run_all_tests.sh` | `runners` | the brick, rendered from `app.display_name` |
+| `scripts/run_all_tests.sh` | `runners` | the brick, rendered from `app.display_name` and `scripts:` |
 | `scripts/selftest_all_tests_runner.sh` | `runners` | the brick, rendered from `scripts:` |
 | `scripts/build_number.sh` | `runners` | the brick, verbatim |
 | `ios/RunnerTests/RunnerTests.swift` | `native`, with `ios` in `platforms:` | the brick, verbatim |
