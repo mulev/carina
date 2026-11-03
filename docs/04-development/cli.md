@@ -299,7 +299,7 @@ extension being correct, not drift.
 |---|---|
 | `lib/carina.g.dart` exists | error — fix: `carina generate` |
 | its `// Digest:` line is the sha256 of the current `carina.yaml` | error — fix: `carina generate` |
-| with `l10n` on, `flutter_localizations` and `intl` are in `dependencies:` | error — the app's own generated `AppLocalizations` imports both |
+| with `l10n` on, `flutter_localizations` and `intl` are in `dependencies:`, unless `lib/` already imports them | error — the app's own generated `AppLocalizations` imports both |
 | with `l10n` on, some file under `lib/` names `CarinaLocalizations.localizationsDelegates` or `CarinaLocalizations.delegate` | error — carina's own strings would render in English in all 51 locales, silently |
 | with `l10n` on, `pubspec.yaml` sets `flutter: generate: true` | error |
 | `pubspec.yaml`'s `flutter_launcher_icons` and `flutter_native_splash` blocks hold what `carina.yaml` projects into them | warning when they differ — fix: `carina sync` |
@@ -328,8 +328,12 @@ The `l10n` row above is the one exception, and it is not a seam.
 `flutter gen-l10n` writes `lib/l10n/app_localizations.dart` with an import of
 `flutter_localizations` and one of `intl`, so a pubspec naming neither fails to
 analyse whatever carina does. That is Flutter tooling the app runs on its own
-files. A package the app's code imports without declaring is the next check's
-business.
+files. The row is narrowed to the case no other check can see: once gen-l10n
+has run, `lib/l10n/app_localizations.dart` is under `lib/` and the declared
+import check below reports an undeclared `intl` with the same fix line, so this
+row stands down rather than printing it twice. Before gen-l10n has run there is
+no such file, and this row is the only thing that catches it. A package the
+app's code imports without declaring is the next check's business.
 
 ### Declared import checks
 

@@ -87,10 +87,14 @@ files — `new.md` lists the keys.
 
 A record of which facets the app compiles in. It is documentation and a doctor
 input, not a switch: what actually decides whether `package:carina/viewer.dart`
-ends up in your binary is whether any file under `lib/` imports it. What the
-flag buys you is a check — `carina doctor` reports a subsystem switched on
-whose package dependency is missing, so `items: true` without `sqflite` in
-`pubspec.yaml` is a finding rather than a crash on first launch.
+ends up in your binary is whether any file under `lib/` imports it. The flag
+buys you a smaller check than it once did — `carina doctor` no longer demands a
+package per facet, because every facet is a seam whose implementation is yours
+to pick, and an item store opened through `sqflite_common_ffi` is as correct as
+one opened through `sqflite`. What it does check is the import: a package your
+`lib/` reaches for and your `pubspec.yaml` does not declare is a finding, and
+`l10n: true` additionally requires `flutter_localizations` and `intl`, which
+your own gen-l10n output imports. See `../04-development/cli.md`.
 
 That distinction is the framework's central bet, and it is measured rather than
 asserted: `example/test/opt_in_cost_test.dart` builds the reference app twice,
