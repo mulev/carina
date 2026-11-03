@@ -1,6 +1,7 @@
 import 'package:args/command_runner.dart';
 
 import 'ios_command.dart';
+import 'ios_strings_command.dart';
 import 'l10n_update_command.dart';
 import 'review_command.dart';
 
@@ -11,6 +12,7 @@ class L10nCommand extends Command<int> {
     addSubcommand(L10nUpdateCommand());
     addSubcommand(L10nReviewCommand());
     addSubcommand(L10nIosCommand());
+    addSubcommand(L10nIosStringsCommand());
   }
 
   @override

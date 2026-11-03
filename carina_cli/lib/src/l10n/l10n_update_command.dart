@@ -1,25 +1,10 @@
-import 'dart:convert';
-import 'dart:io';
-
 import 'package:args/command_runner.dart';
 
 import '../doctor/target_app.dart';
 import '../schema/carina_yaml.dart';
 import 'arb_layout.dart';
 import 'arb_update.dart';
-
-/// Reads all of stdin as UTF-8, which is what the `-` source means.
-String readAllStdin() {
-  final bytes = <int>[];
-  for (
-    var byte = stdin.readByteSync();
-    byte >= 0;
-    byte = stdin.readByteSync()
-  ) {
-    bytes.add(byte);
-  }
-  return utf8.decode(bytes);
-}
+import 'locale_payload.dart';
 
 /// Binds the `l10n update` flags to one ARB update run.
 class L10nUpdateCommand extends Command<int> {
@@ -76,24 +61,11 @@ class L10nUpdateCommand extends Command<int> {
       return 2;
     }
 
-    final source = argResults!.rest.first;
-    final String raw;
-    if (source == '-') {
-      raw = readStdin();
-    } else {
-      final file = File(source);
-      if (!file.existsSync()) {
-        print('  ✗ no payload at $source');
-        return 2;
-      }
-      raw = file.readAsStringSync();
-    }
-
     final Object? payload;
     try {
-      payload = jsonDecode(raw);
+      payload = payloadFrom(argResults!.rest.first, readStdin);
     } on FormatException catch (error) {
-      print('  ✗ $source is not JSON: ${error.message}');
+      print('  ✗ ${error.message}');
       return 2;
     }
 
@@ -127,7 +99,7 @@ class L10nUpdateCommand extends Command<int> {
   int _upsert(ArbUpdate update, Object? payload, {required bool dryRun}) {
     final Map<String, Map<String, String>> updates;
     try {
-      updates = _asUpdates(payload);
+      updates = localeUpdates(payload);
     } on FormatException catch (error) {
       print('  ✗ ${error.message}');
       return 2;
@@ -162,27 +134,4 @@ class L10nUpdateCommand extends Command<int> {
     );
     return 0;
   }
-}
-
-Map<String, Map<String, String>> _asUpdates(Object? payload) {
-  if (payload is! Map) {
-    throw const FormatException('payload must be {"locale": {"key": "value"}}');
-  }
-  final updates = <String, Map<String, String>>{};
-  for (final locale in payload.entries) {
-    final keys = locale.value;
-    if (keys is! Map) {
-      throw FormatException('${locale.key} must map keys to strings');
-    }
-    final values = <String, String>{};
-    for (final pair in keys.entries) {
-      final value = pair.value;
-      if (value is! String) {
-        throw FormatException('${locale.key}.${pair.key} must be a string');
-      }
-      values['${pair.key}'] = value;
-    }
-    updates['${locale.key}'] = values;
-  }
-  return updates;
 }

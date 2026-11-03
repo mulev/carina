@@ -4,7 +4,6 @@ import 'dart:io';
 
 import 'package:args/command_runner.dart';
 import 'package:carina_cli/src/doctor/target_app.dart';
-import 'package:carina_cli/src/l10n/l10n_update_command.dart';
 import 'package:path/path.dart' as p;
 
 import '../helpers/sample_app.dart';
@@ -57,19 +56,21 @@ TargetApp appWithArbs() {
   return app;
 }
 
-/// Runs `l10n update` with [payload] standing in for the process's stdin.
+/// Runs [build]'s subcommand with [payload] standing in for the process's
+/// stdin.
 ///
 /// `runCarina` builds its own `CarinaCommandRunner`, so there is no seam to
 /// inject through; this registers the subcommand on a throwaway runner that
 /// carries the same global `--root`.
-Future<({int code, String out})> runUpdateWithStdin(
+Future<({int code, String out})> runWithStdin(
+  Command<int> Function(String Function() readStdin) build,
   List<String> args,
   String payload,
 ) async {
   final printed = StringBuffer();
   final runner = CommandRunner<int>('carina', 'test harness')
     ..argParser.addOption('root', defaultsTo: '.')
-    ..addCommand(L10nUpdateCommand(readStdin: () => payload));
+    ..addCommand(build(() => payload));
   final code = await runZoned(
     () => runner.run(args),
     zoneSpecification: ZoneSpecification(

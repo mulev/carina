@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:carina_cli/src/doctor/target_app.dart';
 import 'package:carina_cli/src/l10n/arb_layout.dart';
+import 'package:carina_cli/src/l10n/l10n_update_command.dart';
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
@@ -165,12 +166,11 @@ void main() {
     test('a dash reads the payload from stdin', () async {
       final app = appWithArbs();
 
-      final run = await runUpdateWithStdin([
-        '--root',
-        app.root,
-        'update',
-        '-',
-      ], '{"de": {"commonError": "Fehler"}}');
+      final run = await runWithStdin(
+        (readStdin) => L10nUpdateCommand(readStdin: readStdin),
+        ['--root', app.root, 'update', '-'],
+        '{"de": {"commonError": "Fehler"}}',
+      );
 
       expect(run.code, 0);
       expect(_arb(app, 'de'), contains('Fehler'));
@@ -232,30 +232,17 @@ void main() {
     test(
       'a payload of the wrong shape exits 2 naming what was wrong',
       () async {
+        // The three rejection messages are `locale_payload_test.dart`'s; this
+        // proves the command prints one of them behind its `✗`.
         final app = appWithArbs();
 
-        final list = await _update(app, payload: writePayload(app, ['de']));
-        expect(list.code, 2);
+        final run = await _update(app, payload: writePayload(app, ['de']));
+
+        expect(run.code, 2);
         expect(
-          list.out,
+          run.out,
           contains('  ✗ payload must be {"locale": {"key": "value"}}'),
         );
-
-        final notAMap = await _update(
-          app,
-          payload: writePayload(app, {'de': 'Fehler'}),
-        );
-        expect(notAMap.code, 2);
-        expect(notAMap.out, contains('  ✗ de must map keys to strings'));
-
-        final notAString = await _update(
-          app,
-          payload: writePayload(app, {
-            'de': {'commonError': 1},
-          }),
-        );
-        expect(notAString.code, 2);
-        expect(notAString.out, contains('  ✗ de.commonError must be a string'));
       },
     );
 
