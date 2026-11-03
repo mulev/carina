@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:args/command_runner.dart';
 
 import '../schema/carina_yaml.dart';
-import 'adapter_package_checks.dart';
+import 'declared_imports_checks.dart';
 import 'doctor_finding.dart';
 import 'identity_checks.dart';
 import 'target_app.dart';
@@ -43,7 +43,7 @@ class DoctorCommand extends Command<int> {
     final findings = [
       ...checkIdentity(yaml, app),
       ...checkWiring(yaml, app),
-      ...checkAdapterPackages(app),
+      ...checkDeclaredImports(app),
     ]..sort((a, b) => a.severity.index.compareTo(b.severity.index));
     for (final finding in findings) {
       print('');

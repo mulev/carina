@@ -1,8 +1,9 @@
 import 'dart:io';
 
-import 'package:carina_cli/src/doctor/adapter_package_checks.dart';
+import 'package:carina_cli/src/doctor/declared_imports_checks.dart';
 import 'package:carina_cli/src/doctor/target_app.dart';
 import 'package:test/test.dart';
+import 'package:yaml/yaml.dart';
 
 import '../helpers/sample_app.dart';
 
@@ -16,18 +17,18 @@ void _import(TargetApp app, String package) {
 }
 
 /// Drops [package] from the app's `dependencies:`.
-void _undeclare(TargetApp app, String package) =>
-    editFile(app.pubspec, '  $package: ^0.1.0\n', '');
+void _undeclare(TargetApp app, String package, [String version = '^0.1.0']) =>
+    editFile(app.pubspec, '  $package: $version\n', '');
 
 void main() {
-  group('checkAdapterPackages', () {
+  group('checkDeclaredImports', () {
     for (final package in ['carina_firebase', 'carina_iap']) {
       test('$package imported but not declared is an error', () {
         final app = copySampleApp();
         _undeclare(app, package);
         _import(app, package);
 
-        final findings = checkAdapterPackages(app);
+        final findings = checkDeclaredImports(app);
 
         expect(findings, hasLength(1));
         expect(findings.single.title, contains(package));
@@ -39,14 +40,14 @@ void main() {
         final app = copySampleApp();
         _import(app, package);
 
-        expect(checkAdapterPackages(app), isEmpty);
+        expect(checkDeclaredImports(app), isEmpty);
       });
 
       test('$package neither imported nor declared is silent', () {
         final app = copySampleApp();
         _undeclare(app, package);
 
-        expect(checkAdapterPackages(app), isEmpty);
+        expect(checkDeclaredImports(app), isEmpty);
       });
     }
 
@@ -62,7 +63,7 @@ void main() {
         '${main.readAsStringSync()}',
       );
 
-      expect(checkAdapterPackages(app), isEmpty);
+      expect(checkDeclaredImports(app), isEmpty);
     });
 
     test('a dev_dependency counts as declared', () {
@@ -75,7 +76,7 @@ void main() {
       );
       _import(app, 'carina_firebase');
 
-      expect(checkAdapterPackages(app), isEmpty);
+      expect(checkDeclaredImports(app), isEmpty);
     });
 
     test('a dependency_overrides entry counts as declared', () {
@@ -89,14 +90,62 @@ void main() {
       );
       _import(app, 'carina_firebase');
 
-      expect(checkAdapterPackages(app), isEmpty);
+      expect(checkDeclaredImports(app), isEmpty);
     });
 
     test('an app with no lib directory reports nothing', () {
       final app = copySampleApp();
       Directory(app.libDir).deleteSync(recursive: true);
 
-      expect(checkAdapterPackages(app), isEmpty);
+      expect(checkDeclaredImports(app), isEmpty);
+    });
+
+    test('a package outside the adapter set is reported too', () {
+      final app = copySampleApp();
+      _undeclare(app, 'sqflite', '^2.3.0');
+      _import(app, 'sqflite');
+
+      final findings = checkDeclaredImports(app);
+
+      expect(findings, hasLength(1));
+      expect(findings.single.title, contains('sqflite'));
+      expect(findings.single.fix, 'flutter pub add sqflite');
+    });
+
+    test('the app importing itself is not a finding', () {
+      final app = copySampleApp();
+      // Read the fixture's own name rather than guessing it, and read it
+      // through yaml rather than through declaredName — a case that pins a
+      // reader must not be written in terms of that reader.
+      final own =
+          (loadYaml(File(app.pubspec).readAsStringSync()) as YamlMap)['name']
+              as String;
+      _import(app, own);
+
+      expect(checkDeclaredImports(app), isEmpty);
+    });
+
+    test('an sdk dependency counts as declared', () {
+      final app = copySampleApp();
+      final main = File('${app.libDir}/main.dart');
+      main.writeAsStringSync(
+        "import 'package:flutter/material.dart';\n${main.readAsStringSync()}",
+      );
+
+      expect(checkDeclaredImports(app), isEmpty);
+    });
+
+    test('two undeclared imports are reported in sorted order', () {
+      final app = copySampleApp();
+      for (final package in ['carina_iap', 'carina_firebase']) {
+        _undeclare(app, package);
+        _import(app, package);
+      }
+
+      expect(checkDeclaredImports(app).map((f) => f.title), [
+        contains('carina_firebase'),
+        contains('carina_iap'),
+      ]);
     });
   });
 }

@@ -10,7 +10,7 @@ library;
 import 'dart:io';
 
 import 'package:carina_cli/src/carina_command_runner.dart';
-import 'package:carina_cli/src/doctor/adapter_package_checks.dart';
+import 'package:carina_cli/src/doctor/declared_imports_checks.dart';
 import 'package:carina_cli/src/doctor/target_app.dart';
 import 'package:carina_cli/src/doctor/wiring_checks.dart';
 import 'package:carina_cli/src/schema/carina_yaml.dart';
@@ -38,7 +38,7 @@ void main() {
       final app = await _generatedApp(['demo_app']);
 
       expect(checkWiring(_yamlOf(app), app), isEmpty);
-      expect(checkAdapterPackages(app), isEmpty);
+      expect(checkDeclaredImports(app), isEmpty);
     });
 
     test(
@@ -47,7 +47,7 @@ void main() {
         final app = await _generatedApp(['demo_app', '--all']);
 
         expect(checkWiring(_yamlOf(app), app), isEmpty);
-        expect(checkAdapterPackages(app), isEmpty);
+        expect(checkDeclaredImports(app), isEmpty);
       },
     );
   });

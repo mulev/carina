@@ -55,19 +55,27 @@ Set<String> _names(YamlMap? pubspec, String block) {
 bool libMentions(TargetApp app, String text) =>
     _libFiles(app).any((source) => source.contains(text));
 
-/// Whether any Dart file under the app's `lib/` imports or exports a library
-/// whose URI starts with [uriPrefix].
+/// Every package a Dart file under the app's `lib/` imports or exports.
 ///
-/// A directive, not a substring: the package name turns up in commented-out
+/// Directives, not substrings: a package name turns up in commented-out
 /// imports, in doc-comment examples and in log lines, and reporting an app
 /// for code it does not compile is worse than reporting nothing.
-bool libImports(TargetApp app, String uriPrefix) {
-  final directive = RegExp(
-    '''^[ \\t]*(?:import|export)[ \\t]+['"]${RegExp.escape(uriPrefix)}''',
-    multiLine: true,
-  );
-  return _libFiles(app).any(directive.hasMatch);
-}
+Set<String> libImportedPackages(TargetApp app) => {
+  for (final source in _libFiles(app))
+    for (final match in _packageDirective.allMatches(source)) match.group(1)!,
+};
+
+final _packageDirective = RegExp(
+  '''^[ \\t]*(?:import|export)[ \\t]+['"]package:([a-zA-Z0-9_]+)/''',
+  multiLine: true,
+);
+
+/// The package name [pubspec] declares, or null when it names none.
+///
+/// A file under `lib/` reaching another file by `package:<own name>/` is the
+/// app importing itself, which no pubspec entry covers and no check should
+/// report.
+String? declaredName(YamlMap? pubspec) => pubspec?['name']?.toString();
 
 Iterable<String> _libFiles(TargetApp app) {
   final lib = Directory(app.libDir);
