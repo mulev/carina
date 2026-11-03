@@ -98,6 +98,8 @@ lib/collection_screen.dart
 lib/l10n/app_en.arb     this app's strings; carina's are a separate set
 scripts/build_number.sh
 scripts/run_all_tests.sh
+scripts/run_native_unit_tests.sh   Kotlin + XCTest suites; only with a native platform
+scripts/selftest_native_runner.sh  proves that runner fails when it cannot run
 test/app_config_test.dart    builds appConfig, so a boot that throws fails here
 test/collection_screen_test.dart
 ```
@@ -151,6 +153,26 @@ pass. `scripts/run_integration_tests.sh` holds that rule — no device means
 exit 1 and a message naming the flag that skips it on purpose — and
 `scripts/selftest_integration_runner.sh` proves the rule still holds, with a
 stubbed `flutter`, no device and no network.
+
+An app with a native platform also gets `scripts/run_native_unit_tests.sh`,
+which runs the Android Kotlin suite through `:app:testDebugUnitTest` and the
+iOS suite through `xcodebuild test -only-testing:RunnerTests`, building for
+the simulator first because XCTest otherwise tests a stale bundle. The same
+rule holds: no JDK, no simulator and no Gradle wrapper each exit non-zero
+naming the flag that skips that suite on purpose, and
+`scripts/selftest_native_runner.sh` proves it with `gradlew`, `xcodebuild`
+and `xcrun` stubbed out.
+
+| Flag | What it does |
+|---|---|
+| `--skip-android` | leave the Gradle suite out on purpose — exits 0 |
+| `--skip-ios` | leave the XCTest suite out on purpose — exits 0 |
+| `--rerun` | `clean` plus `--rerun-tasks`, so Gradle recompiles instead of reporting UP-TO-DATE |
+| `--java-home <path>` | use this JDK; a path that is not a JDK 17+ fails the run rather than falling back |
+| `--ios-device <udid>` | test on this simulator instead of the first booted one |
+| `--ios-class <Class>` | narrow to `-only-testing:RunnerTests/<Class>` |
+| `--verbose` | stream full tool output instead of the signal lines |
+| `--help`, `-h` | print the option list |
 
 `ledger` is written by `./validate run` and committed with the work it proves,
 which is why the generated `.gitignore` leaves it alone.
