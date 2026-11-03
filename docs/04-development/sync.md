@@ -133,7 +133,7 @@ have no native-project home. The generated config carries them — see
 |---|---|---|
 | `validate` | `runners` | the carina_app brick, verbatim |
 | `scripts/run_all_tests.sh` | `runners` | the brick, rendered from `app.display_name` |
-| `scripts/selftest_all_tests_runner.sh` | `runners` | the brick, verbatim |
+| `scripts/selftest_all_tests_runner.sh` | `runners` | the brick, rendered from `scripts:` |
 | `scripts/build_number.sh` | `runners` | the brick, verbatim |
 | `ios/RunnerTests/RunnerTests.swift` | `native`, with `ios` in `platforms:` | the brick, verbatim |
 | `android/app/src/test/kotlin/MainActivityTest.kt` | `native`, with `android` in `platforms:` | the brick, verbatim |
@@ -150,13 +150,15 @@ A facet writes only what `platforms:` allows. `native` on an iOS-only app
 writes the XCTest case and no Kotlin test, and the runner it writes drives the
 platforms it found.
 
-`native` also puts one line in `android/app/build.gradle.kts` — the JUnit test
-dependency the rendered Kotlin test compiles against. That file is the app's
-own, with its namespace, applicationId and signing config, so sync adds the
-line to the `dependencies` block that is there rather than rendering a
-replacement. A module that already names a `junit:junit` coordinate is left
-alone, whichever version it pinned, which is why the second sync writes
-nothing here either.
+Declaring `native` also puts one line in `android/app/build.gradle.kts` — the
+JUnit test dependency the rendered Kotlin test compiles against. The Android
+target writes it, alongside the namespace and applicationId, because two
+writers editing one file would each compute their change from the bytes before
+the other landed. That file is the app's own, with its namespace, applicationId
+and signing config, so sync adds the line to the `dependencies` block that is
+there rather than rendering a replacement. A module that already names a
+`junit:junit` coordinate is left alone, whichever version it pinned, which is
+why the second sync writes nothing here either.
 
 The written files are left executable. A mason bundle carries no file mode, so
 the bit is restored after the bytes land — an app whose `./validate` is not
