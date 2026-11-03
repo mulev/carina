@@ -389,10 +389,13 @@ stale, sync reports these and changes none:
 ```
 
 Writes the identity `carina.yaml` declares into `pubspec.yaml` and the six
-native projects, then reports the leftovers it cannot fix. Running it twice
-changes nothing the second time, and `--dry-run` exits 1 when a tree has
-drifted, which is what CI gates on. The full key map, the idempotency rule and
-the three stale detectors are in [sync.md](sync.md).
+native projects, then reports the leftovers it cannot fix. It also writes the
+test-rig files `scripts:` declares — `validate` and the runner scripts — and
+leaves them executable, while never writing `validators.conf`, whose rows are
+the repo's own decision. Running it twice changes nothing the second time, and
+`--dry-run` exits 1 when a tree has drifted, which is what CI gates on. The
+full key map, the test-rig facet table, the idempotency rule and the three
+stale detectors are in [sync.md](sync.md).
 
 ## `carina new`
 

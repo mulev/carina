@@ -127,6 +127,29 @@ comments and key order survive.
 have no native-project home. The generated config carries them — see
 [cli.md](cli.md).
 
+### Test rig
+
+| File | Facet | From |
+|---|---|---|
+| `validate` | `runners` | the carina_app brick, verbatim |
+| `scripts/run_all_tests.sh` | `runners` | the brick, rendered from `app.display_name` |
+| `scripts/build_number.sh` | `runners` | the brick, verbatim |
+| `scripts/run_integration_tests.sh` | `integration` | the brick, rendered from `app.display_name` |
+| `scripts/selftest_integration_runner.sh` | `integration` | the brick, verbatim |
+
+The key is opt-in. A `carina.yaml` with no `scripts:` key owns none of these
+files and sync writes none of them, which is why an existing app adopts the
+rig by declaring a facet rather than by running a migration.
+
+The written files are left executable. A mason bundle carries no file mode, so
+the bit is restored after the bytes land — an app whose `./validate` is not
+runnable fails at its first command.
+
+`validators.conf` is never written into an existing app. The runner is placed
+and never edited, but which rows run at which stage is the repo's own
+decision, and overwriting it would take that decision away. `carina new` still
+renders it once, into a repo that has none.
+
 ## Run it twice, nothing happens
 
 Run 1 changes the tree. Run 2 performs zero writes and leaves every
