@@ -147,6 +147,12 @@ again here rather than continuing from it.
   no package, because the implementation behind it is the app's choice. The
   only dependency the doctor still reads off a facet is the
   `flutter_localizations` + `intl` pair the app's own gen-l10n output imports.
+- Generalized the doctor's adapter-package check into a declared-import check.
+  It reports any `package:` import under an app's `lib/` that the pubspec
+  declares in none of its three dependency blocks, so `carina_firebase` and
+  `carina_iap` are instances of the rule rather than a hardcoded pair — an
+  app's own item-store or picker package is held to it too, and the app's own
+  package name is never reported.
 
 ## 0.0.1
 

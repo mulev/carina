@@ -300,7 +300,6 @@ extension being correct, not drift.
 | `lib/carina.g.dart` exists | error — fix: `carina generate` |
 | its `// Digest:` line is the sha256 of the current `carina.yaml` | error — fix: `carina generate` |
 | with `l10n` on, `flutter_localizations` and `intl` are in `dependencies:` | error — the app's own generated `AppLocalizations` imports both |
-| an adapter package `lib/` imports is in `dependencies:` | error — fix: `flutter pub add <package>` |
 | with `l10n` on, some file under `lib/` names `CarinaLocalizations.localizationsDelegates` or `CarinaLocalizations.delegate` | error — carina's own strings would render in English in all 51 locales, silently |
 | with `l10n` on, `pubspec.yaml` sets `flutter: generate: true` | error |
 | `pubspec.yaml`'s `flutter_launcher_icons` and `flutter_native_splash` blocks hold what `carina.yaml` projects into them | warning when they differ — fix: `carina sync` |
@@ -332,25 +331,32 @@ analyse whatever carina does. That is Flutter tooling the app runs on its own
 files. A package the app's code imports without declaring is the next check's
 business.
 
-### Adapter package checks
+### Declared import checks
 
 | Checks | When it fails |
 |---|---|
-| a file under `lib/` has an `import`/`export` of `package:carina_firebase/` | error unless the pubspec names `carina_firebase` in any dependency block |
-| a file under `lib/` has an `import`/`export` of `package:carina_iap/` | error unless the pubspec names `carina_iap` in any dependency block |
+| a file under `lib/` has an `import`/`export` of `package:<name>/` | error unless the pubspec names `<name>` in any dependency block |
 
-This is the failure the package split introduces. An app's code that imports
-an adapter it never declared compiles for as long as something else in its
-graph happens to carry that package, and stops the day that changes — a
-transitive dependency is not a contract. The check keys on the import, not on
-a subsystem: an app that enables `observability` and reports to Sentry
-imports nothing of carina's and is told nothing.
+An app's code that imports a package it never declared compiles for as long
+as something else in its graph happens to carry that package, and stops the
+day that changes — a transitive dependency is not a contract. The check keys
+on the import, never on a subsystem: a facet is a seam and requires no
+package, as the wiring checks above say, so an app that enables
+`observability` and reports to Sentry imports nothing of carina's and is told
+nothing. `carina_firebase` and `carina_iap` are ordinary instances of this
+rule rather than a pair the tool knows by name, and so is `sqflite` behind
+the item store.
 
 Both halves are read narrowly on purpose. A directive, not the package name
 anywhere in the file, so a commented-out import or a doc-comment example is
 not a finding. And all three dependency blocks count as declaring, because a
-harness that takes an adapter as a `dev_dependency` and a checkout that pins
-one through `dependency_overrides` both have it.
+harness that takes a package as a `dev_dependency` and a checkout that pins
+one through `dependency_overrides` both have it. The app's own package name
+is never reported: a file under `lib/` reaching another by
+`package:<own name>/` is the app importing itself, which no pubspec entry
+covers.
+
+One finding per undeclared package, sorted by name.
 
 ## `carina sync`
 
