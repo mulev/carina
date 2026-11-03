@@ -152,7 +152,7 @@ class DuplicateItemSheet extends StatelessWidget {
             Text(
               _body(l10n),
               style: CarinaTypography.body.copyWith(
-                color: context.colors.secondaryLabel,
+                color: context.carinaColors.secondaryLabel,
               ),
             ),
             const SizedBox(height: CarinaSpacing.lg),

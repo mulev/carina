@@ -104,7 +104,7 @@ class _CarinaSearchFieldState extends State<CarinaSearchField> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final colors = context.carinaColors;
     final strings = MaterialLocalizations.of(context);
     return Row(
       children: [

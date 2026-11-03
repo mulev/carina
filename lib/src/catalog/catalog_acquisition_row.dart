@@ -72,7 +72,7 @@ class CatalogAcquisitionRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final colors = context.carinaColors;
     final size = catalogLinkSize(link.length);
     final kind = kindOf?.call(link);
     // A Wrap, not a Row: two Flexible siblings split a row evenly however

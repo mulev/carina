@@ -239,12 +239,12 @@ class _CarinaFabState extends State<CarinaFab>
   }
 
   Widget _mainButton(BuildContext context) {
-    final colors = context.colors;
+    final colors = context.carinaColors;
     return DecoratedBox(
       key: widget.mainFabKey,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        boxShadow: context.shadows.elevated,
+        boxShadow: context.carinaShadows.elevated,
       ),
       child: Semantics(
         button: true,

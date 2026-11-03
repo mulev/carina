@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 /// Elevation shadow sets that adapt to light/dark mode.
 ///
-/// Access via `context.shadows.X`, which throws a descriptive [StateError]
+/// Access via `context.carinaShadows.X`, which throws a descriptive [StateError]
 /// when the extension is missing. Reading it off `Theme.of(context)` directly
 /// bypasses that guard.
 @immutable
@@ -63,9 +63,12 @@ class CarinaShadowScheme extends ThemeExtension<CarinaShadowScheme> {
 extension CarinaShadowSchemeExtension on BuildContext {
   /// The shadow set the enclosing [ThemeData] carries.
   ///
+  /// The getter is `carinaShadows`, not `shadows`, prefixed for the same
+  /// reason as [CarinaColorSchemeExtension.carinaColors].
+  ///
   /// Throws a [StateError] naming the missing extension when the theme was
   /// built without it.
-  CarinaShadowScheme get shadows {
+  CarinaShadowScheme get carinaShadows {
     final scheme = Theme.of(this).extension<CarinaShadowScheme>();
     if (scheme == null) {
       throw StateError(

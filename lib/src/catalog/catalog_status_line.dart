@@ -189,7 +189,7 @@ class CatalogStatusLine extends StatelessWidget {
     child: Text(
       spec?.text(context.carinaL10n) ?? '',
       style: CarinaTypography.footnote.copyWith(
-        color: context.colors.secondaryLabel,
+        color: context.carinaColors.secondaryLabel,
       ),
     ),
   );

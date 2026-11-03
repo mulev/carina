@@ -84,7 +84,7 @@ class _CollectionFilterSheetState<V> extends State<CollectionFilterSheet<V>> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final colors = context.carinaColors;
     final sorted = widget.dimension.sortedValues(context);
 
     return CarinaBottomSheet(
@@ -131,7 +131,7 @@ class _ValueRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final colors = context.carinaColors;
     return Material(
       color: Colors.transparent,
       child: InkWell(

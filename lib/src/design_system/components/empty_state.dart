@@ -93,7 +93,7 @@ class CarinaEmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final colors = context.carinaColors;
     return SafeArea(
       child: LayoutBuilder(
         // Scrollable so the action rows stay reachable at accessibility text

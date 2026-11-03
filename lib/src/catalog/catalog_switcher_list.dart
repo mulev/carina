@@ -101,7 +101,7 @@ class CatalogSwitcherList extends StatelessWidget {
 
   Widget _row(BuildContext context, CatalogSourceRecord record) {
     final l10n = context.carinaL10n;
-    final colors = context.colors;
+    final colors = context.carinaColors;
     final checking = record.isReachable == null;
     final unreachable = record.isReachable == false;
     final host = hostLabel(record.address);
@@ -112,7 +112,7 @@ class CatalogSwitcherList extends StatelessWidget {
       decoration: BoxDecoration(
         color: colors.secondaryBackground,
         borderRadius: CarinaRadii.mdAll,
-        boxShadow: context.shadows.card,
+        boxShadow: context.carinaShadows.card,
       ),
       child: Material(
         color: Colors.transparent,

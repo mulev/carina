@@ -34,7 +34,7 @@ class HelpNavigationRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final colors = context.carinaColors;
     return InkWell(
       onTap: onTap,
       child: SizedBox(

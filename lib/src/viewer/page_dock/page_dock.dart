@@ -144,7 +144,7 @@ class _PageDockState extends State<PageDock>
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final colors = context.carinaColors;
 
     return Stack(
       fit: StackFit.expand,

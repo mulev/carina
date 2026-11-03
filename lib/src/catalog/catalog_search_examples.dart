@@ -30,10 +30,12 @@ class CatalogSearchExamples extends StatelessWidget {
     itemBuilder: (context, index) {
       final example = examples[index];
       return ListTile(
-        leading: Icon(Icons.search, color: context.colors.secondaryLabel),
+        leading: Icon(Icons.search, color: context.carinaColors.secondaryLabel),
         title: Text(
           example,
-          style: CarinaTypography.body.copyWith(color: context.colors.label),
+          style: CarinaTypography.body.copyWith(
+            color: context.carinaColors.label,
+          ),
         ),
         onTap: () => onExampleTap(example),
       );

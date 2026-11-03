@@ -36,7 +36,7 @@ class HelpHubView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final colors = context.carinaColors;
     return SingleChildScrollView(
       controller: scrollController,
       padding: EdgeInsets.only(

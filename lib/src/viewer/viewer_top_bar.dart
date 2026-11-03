@@ -45,7 +45,7 @@ class ViewerTopBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final colors = context.carinaColors;
     final settingsTap = onSettingsTap;
 
     return ColoredBox(

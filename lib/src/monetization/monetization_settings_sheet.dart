@@ -88,7 +88,7 @@ class _SettingsContentState extends State<_SettingsContent> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.carinaL10n;
-    final colors = context.colors;
+    final colors = context.carinaColors;
     final entitled =
         widget.config.entitlementOverride ?? widget.entitlement.isEntitled;
 
@@ -186,7 +186,7 @@ class _FeatureItem extends StatelessWidget {
         Icon(
           Icons.check_circle_outline,
           size: 18,
-          color: context.colors.primary,
+          color: context.carinaColors.primary,
         ),
         const SizedBox(width: CarinaSpacing.sm),
         Expanded(child: Text(label, style: CarinaTypography.body)),

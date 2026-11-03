@@ -299,7 +299,7 @@ class _CarinaItemTileState extends State<CarinaItemTile> {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: CarinaTypography.footnote.copyWith(
-                color: context.colors.secondaryLabel,
+                color: context.carinaColors.secondaryLabel,
                 height: CarinaTypography.fixedLineHeight,
               ),
             ),
@@ -308,7 +308,7 @@ class _CarinaItemTileState extends State<CarinaItemTile> {
       );
 
   Widget _buildDeleteButton(BuildContext context) {
-    final colors = context.colors;
+    final colors = context.carinaColors;
     return SizedBox(
       width: CarinaSpacing.minTouchTarget,
       height: CarinaSpacing.minTouchTarget,

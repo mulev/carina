@@ -144,8 +144,8 @@ class CarinaItemRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final shadows = context.shadows;
+    final colors = context.carinaColors;
+    final shadows = context.carinaShadows;
     // The row says the source's words once, in the order the tile uses.
     // `fileType` and `categories` stay out on purpose: the kind's name already
     // says EPUB or Audiobook, and three category chips read as noise at the

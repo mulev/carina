@@ -34,7 +34,7 @@ class CatalogTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final colors = context.carinaColors;
     final label = Text(
       name,
       style: CarinaTypography.headline.copyWith(color: colors.label),

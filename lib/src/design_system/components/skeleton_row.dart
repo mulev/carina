@@ -17,14 +17,14 @@ class CarinaSkeletonRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final colors = context.carinaColors;
     return Padding(
       padding: const EdgeInsets.only(bottom: CarinaSpacing.sm),
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: colors.secondaryBackground,
           borderRadius: CarinaRadii.mdAll,
-          boxShadow: context.shadows.card,
+          boxShadow: context.carinaShadows.card,
         ),
         child: Padding(
           padding: const EdgeInsets.all(CarinaSpacing.md),

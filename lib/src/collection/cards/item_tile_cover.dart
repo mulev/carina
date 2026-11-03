@@ -57,8 +57,8 @@ class ItemTileCover extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final shadows = context.shadows;
+    final colors = context.carinaColors;
+    final shadows = context.carinaShadows;
     final path = cover is FileCover ? (cover! as FileCover).path : null;
     final fallback = ColoredBox(color: colors.fill);
 
@@ -130,7 +130,7 @@ class ItemTileCover extends StatelessWidget {
     child: FractionallySizedBox(
       alignment: Alignment.centerLeft,
       widthFactor: value.clamp(0.0, 1.0),
-      child: Container(color: context.colors.primary),
+      child: Container(color: context.carinaColors.primary),
     ),
   );
 }

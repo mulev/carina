@@ -149,7 +149,7 @@ class CollectionViewState<T extends CarinaItem>
               Positioned.fill(
                 child: IgnorePointer(
                   child: ColoredBox(
-                    color: context.colors.primary.withValues(alpha: 0.24),
+                    color: context.carinaColors.primary.withValues(alpha: 0.24),
                   ),
                 ),
               ),
@@ -158,7 +158,7 @@ class CollectionViewState<T extends CarinaItem>
                 right: CarinaSpacing.xs,
                 child: Icon(
                   CupertinoIcons.checkmark_circle_fill,
-                  color: context.colors.primary,
+                  color: context.carinaColors.primary,
                 ),
               ),
             ],

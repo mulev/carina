@@ -79,7 +79,7 @@ class CarinaTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final colors = context.carinaColors;
     final effectiveStyle =
         style ?? CarinaTypography.body.copyWith(color: colors.label);
     final effectiveHintStyle =

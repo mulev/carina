@@ -195,7 +195,7 @@ class CatalogEntryRow extends StatelessWidget {
             : Text(
                 mark,
                 style: CarinaTypography.caption1.copyWith(
-                  color: context.colors.tertiaryLabel,
+                  color: context.carinaColors.tertiaryLabel,
                 ),
               ),
         // Drawn as words and announced as part of the row, so the one label

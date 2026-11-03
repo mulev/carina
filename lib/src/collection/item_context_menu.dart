@@ -68,7 +68,7 @@ class ItemContextMenu extends StatelessWidget {
   /// menu, so a guidance overlay teaching the gesture shows the same thing the
   /// gesture produces.
   Widget _sheetOf(BuildContext context, List<Widget> rows) {
-    final border = context.colors.separator;
+    final border = context.carinaColors.separator;
     return ClipRRect(
       borderRadius: BorderRadius.circular(13),
       child: Column(

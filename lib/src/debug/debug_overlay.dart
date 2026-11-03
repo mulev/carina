@@ -191,7 +191,7 @@ class _DevBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Material(
-    color: context.colors.primary,
+    color: context.carinaColors.primary,
     borderRadius: CarinaRadii.smAll,
     elevation: 4,
     child: Padding(

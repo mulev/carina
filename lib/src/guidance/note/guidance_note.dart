@@ -92,7 +92,7 @@ class GuidanceNote extends StatelessWidget {
   /// The card: an opaque note anchored to the target's nearest free edge,
   /// which reflows above the obstructions rather than hiding behind them.
   Widget _card(BuildContext context, Size screen) {
-    final colors = context.colors;
+    final colors = context.carinaColors;
     final leftLimit = obstructions.left;
     final rightLimit = screen.width - obstructions.right;
     final roomBelow = screen.height - obstructions.bottom - target.bottom;
@@ -141,7 +141,7 @@ class GuidanceNote extends StatelessWidget {
       decoration: BoxDecoration(
         color: colors.tertiaryBackground,
         borderRadius: CarinaRadii.mdAll,
-        boxShadow: context.shadows.elevated,
+        boxShadow: context.carinaShadows.elevated,
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,

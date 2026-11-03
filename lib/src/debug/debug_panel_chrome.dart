@@ -70,7 +70,7 @@ class CarinaDebugSectionHeader extends StatelessWidget {
     child: Text(
       title.toUpperCase(),
       style: CarinaTypography.caption1.copyWith(
-        color: context.colors.secondaryLabel,
+        color: context.carinaColors.secondaryLabel,
         fontWeight: FontWeight.w600,
         letterSpacing: 0.5,
       ),

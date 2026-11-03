@@ -28,8 +28,8 @@ class CarinaFabActionRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final shadows = context.shadows;
+    final colors = context.carinaColors;
+    final shadows = context.carinaShadows;
     final disabled = action.onPressed == null && !action.isWarning;
     final background = action.isWarning
         ? colors.warning.withValues(alpha: 0.15)

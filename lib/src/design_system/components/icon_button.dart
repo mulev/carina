@@ -37,7 +37,7 @@ class CarinaIconButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final effectiveColor = color ?? context.colors.primary;
+    final effectiveColor = color ?? context.carinaColors.primary;
 
     final button = SizedBox(
       width: CarinaSpacing.minTouchTarget,

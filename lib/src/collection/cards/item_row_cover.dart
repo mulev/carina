@@ -120,7 +120,7 @@ class _ItemRowCoverState extends State<ItemRowCover> {
   /// The art itself. Announced by nothing — [build] excludes this subtree, and
   /// the surrounding row carries the item's name.
   Widget _buildCover(BuildContext context) {
-    final colors = context.colors;
+    final colors = context.carinaColors;
     // The slot's height in physical pixels — 160 for the default 80 at dpr 2.
     //
     // Height, not width, even though the 60x80 slot is wider (0.75) than a

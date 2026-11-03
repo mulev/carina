@@ -75,7 +75,7 @@ class CatalogWaysOutSection extends StatelessWidget {
                     child: Text(
                       label,
                       style: CarinaTypography.body.copyWith(
-                        color: context.colors.label,
+                        color: context.carinaColors.label,
                       ),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
@@ -84,7 +84,7 @@ class CatalogWaysOutSection extends StatelessWidget {
                   Icon(
                     Icons.chevron_right,
                     size: 20,
-                    color: context.colors.secondaryLabel,
+                    color: context.carinaColors.secondaryLabel,
                   ),
                 ],
               ),

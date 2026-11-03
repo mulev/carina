@@ -40,7 +40,7 @@ class CarinaSettingSwitchRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final colors = context.carinaColors;
     final enabled = onChanged != null;
     return MergeSemantics(
       child: Row(

@@ -53,7 +53,7 @@ class CatalogTrailBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final colors = context.carinaColors;
     // Everything after the front page is a word. The front page is a glyph: a
     // word of ours has no place in a line the source fills, and on a sheet
     // this glyph is the only way back to it, because a system back dismisses
@@ -137,7 +137,7 @@ class _Separator extends StatelessWidget {
       child: Text(
         '›',
         style: CarinaTypography.footnote.copyWith(
-          color: context.colors.tertiaryLabel,
+          color: context.carinaColors.tertiaryLabel,
         ),
       ),
     ),

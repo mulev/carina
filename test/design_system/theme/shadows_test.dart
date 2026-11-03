@@ -49,7 +49,7 @@ void main() {
           theme: CarinaTheme.dark(),
           home: Builder(
             builder: (context) {
-              shadows = context.shadows;
+              shadows = context.carinaShadows;
               return const SizedBox();
             },
           ),
@@ -66,7 +66,7 @@ void main() {
         MaterialApp(
           home: Builder(
             builder: (context) => DecoratedBox(
-              decoration: BoxDecoration(boxShadow: context.shadows.card),
+              decoration: BoxDecoration(boxShadow: context.carinaShadows.card),
             ),
           ),
         ),
@@ -88,7 +88,7 @@ void main() {
           theme: CarinaTheme.light(),
           home: Builder(
             builder: (context) {
-              resolved = context.shadows;
+              resolved = context.carinaShadows;
               return const SizedBox();
             },
           ),

@@ -151,7 +151,7 @@ class CatalogGroupedEntryList extends StatelessWidget {
         child: Text(
           '$label · ${group.entries.length}',
           style: CarinaTypography.footnote.copyWith(
-            color: context.colors.secondaryLabel,
+            color: context.carinaColors.secondaryLabel,
           ),
         ),
       ),

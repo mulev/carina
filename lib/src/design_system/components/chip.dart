@@ -71,7 +71,7 @@ class CarinaChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final colors = context.carinaColors;
     final (bg, fg, radius, hPad, weight) = _style(colors);
     return Container(
       padding: EdgeInsets.symmetric(

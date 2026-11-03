@@ -44,7 +44,7 @@ class CatalogFilterPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final colors = context.carinaColors;
     final answered = dropLabel != null && onDropped != null;
     return ConstrainedBox(
       constraints: const BoxConstraints(

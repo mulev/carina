@@ -91,7 +91,7 @@ class _ItemTileEditFieldsState extends State<ItemTileEditFields> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final colors = context.carinaColors;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

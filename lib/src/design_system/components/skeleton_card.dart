@@ -74,7 +74,7 @@ class CarinaSkeletonCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final colors = context.carinaColors;
     return Semantics(
       label: failed ? null : loadingLabel,
       child: Column(
@@ -82,7 +82,7 @@ class CarinaSkeletonCard extends StatelessWidget {
         children: [
           AspectRatio(
             aspectRatio: coverAspectRatio,
-            child: _cover(context, colors, context.shadows),
+            child: _cover(context, colors, context.carinaShadows),
           ),
           // A real card's strip starts with a metadata chip row. Reserving it
           // here keeps the bars level with the neighbouring cards' title and

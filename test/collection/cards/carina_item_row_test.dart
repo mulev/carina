@@ -321,7 +321,7 @@ void main() {
           ),
         );
 
-        final colors = tester.element(find.byType(CarinaItemRow)).colors;
+        final colors = tester.element(find.byType(CarinaItemRow)).carinaColors;
         final ring = tester.widget<CircularProgressIndicator>(
           find.byType(CircularProgressIndicator),
         );

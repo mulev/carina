@@ -87,7 +87,7 @@ class CarinaButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final effectiveOnPressed = isLoading ? null : onPressed;
-    final colors = context.colors;
+    final colors = context.carinaColors;
 
     return switch (variant) {
       CarinaButtonVariant.primary => _buildPrimary(colors, effectiveOnPressed),

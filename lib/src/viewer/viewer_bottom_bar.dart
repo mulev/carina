@@ -42,7 +42,7 @@ class ViewerBottomBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final colors = context.carinaColors;
     final progress = position?.progress ?? 0.0;
 
     return ColoredBox(

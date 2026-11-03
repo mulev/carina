@@ -69,7 +69,7 @@ class CatalogEntryTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scaler = MediaQuery.textScalerOf(context);
-    final colors = context.colors;
+    final colors = context.carinaColors;
     final titleLine = CarinaTypography.fixedLineHeightOf(
       CarinaTypography.subheadline,
       scaler,

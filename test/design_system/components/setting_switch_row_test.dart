@@ -63,7 +63,7 @@ void main() {
 
       final context = tester.element(find.byType(CarinaSettingSwitchRow));
       final title = tester.widget<Text>(find.text('Tap edges to turn'));
-      expect(title.style!.color, context.colors.tertiaryLabel);
+      expect(title.style!.color, context.carinaColors.tertiaryLabel);
     });
 
     testWidgets('an enabled row draws its title in the label colour', (
@@ -82,7 +82,7 @@ void main() {
 
       final context = tester.element(find.byType(CarinaSettingSwitchRow));
       final title = tester.widget<Text>(find.text('Tap edges to turn'));
-      expect(title.style!.color, context.colors.label);
+      expect(title.style!.color, context.carinaColors.label);
     });
 
     testWidgets('a title too wide for the row wraps instead of overflowing', (

@@ -221,7 +221,7 @@ class _CatalogItemDescriptionState extends State<CatalogItemDescription> {
   @override
   Widget build(BuildContext context) {
     if (_paragraphs.isEmpty) return const SizedBox.shrink();
-    final colors = context.colors;
+    final colors = context.carinaColors;
     final body = CarinaTypography.body.copyWith(color: colors.label);
     final link = body.copyWith(color: colors.primary);
 

@@ -42,7 +42,7 @@ class CatalogShell extends StatelessWidget {
     final divider = VerticalDivider(
       width: breakpoints.dividerWidth,
       thickness: breakpoints.dividerWidth,
-      color: context.colors.separator,
+      color: context.carinaColors.separator,
     );
     // Rail, grid, pane — a three-region traversal. Ordinal keys, not geometry:
     // an Arabic or Hebrew window mirrors the layout, and the rail is still

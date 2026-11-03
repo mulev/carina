@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 /// Semantic colour scheme that adapts to light/dark mode.
 ///
-/// Access via `context.colors.X`, which throws a descriptive [StateError]
+/// Access via `context.carinaColors.X`, which throws a descriptive [StateError]
 /// when the extension is missing. Reading it off `Theme.of(context)` directly
 /// bypasses that guard.
 @immutable
@@ -178,10 +178,17 @@ class CarinaColorScheme extends ThemeExtension<CarinaColorScheme> {
 extension CarinaColorSchemeExtension on BuildContext {
   /// The palette the enclosing [ThemeData] carries.
   ///
+  /// The getter is `carinaColors`, not `colors`. An app that defines its own
+  /// `extension on BuildContext { ... get colors }` and also imports carina
+  /// would have two extension members named `colors` in scope, which Dart
+  /// reports as an ambiguous extension member access at every call site.
+  /// `colors` is the most common app-level `BuildContext` helper there is, so
+  /// the prefix is not optional.
+  ///
   /// Throws a [StateError] naming the missing extension when the theme was
   /// built without it — a silent fallback to Material's own colours is harder
   /// to spot than a thrown error.
-  CarinaColorScheme get colors {
+  CarinaColorScheme get carinaColors {
     final scheme = Theme.of(this).extension<CarinaColorScheme>();
     if (scheme == null) {
       throw StateError(

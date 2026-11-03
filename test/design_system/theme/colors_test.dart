@@ -186,14 +186,15 @@ void main() {
     });
   });
 
-  group('context.colors', () {
+  group('context.carinaColors', () {
     testWidgets('throws a named StateError when the extension is missing', (
       tester,
     ) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Builder(
-            builder: (context) => Container(color: context.colors.primary),
+            builder: (context) =>
+                Container(color: context.carinaColors.primary),
           ),
         ),
       );
@@ -213,7 +214,7 @@ void main() {
           theme: CarinaTheme.light(),
           home: Builder(
             builder: (context) {
-              resolved = context.colors;
+              resolved = context.carinaColors;
               return const SizedBox();
             },
           ),

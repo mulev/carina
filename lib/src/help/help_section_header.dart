@@ -26,7 +26,7 @@ class HelpSectionHeader extends StatelessWidget {
     child: Text(
       title.toUpperCase(),
       style: CarinaTypography.caption1.copyWith(
-        color: context.colors.secondaryLabel,
+        color: context.carinaColors.secondaryLabel,
       ),
     ),
   );

@@ -32,7 +32,7 @@ class CatalogItemSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final colors = context.carinaColors;
     return ExpansionTile(
       title: Text(
         count == null ? title : '$title ($count)',

@@ -70,7 +70,7 @@ class CatalogWaysInRow extends StatelessWidget {
         width: _skeletonWidth,
         height: CarinaChip.heightFor(MediaQuery.textScalerOf(context)),
         decoration: BoxDecoration(
-          color: context.colors.separator,
+          color: context.carinaColors.separator,
           borderRadius: CarinaRadii.lgAll,
         ),
       ),

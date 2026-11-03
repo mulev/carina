@@ -112,7 +112,7 @@ class _CatalogFilterPickerSheetState<T>
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final colors = context.carinaColors;
     return CarinaBottomSheet(
       titleWidget: Text(
         widget.header,
@@ -139,7 +139,7 @@ class _CatalogFilterPickerSheetState<T>
   }
 
   Widget _row(BuildContext context, CatalogFilterOption<T> option) {
-    final colors = context.colors;
+    final colors = context.carinaColors;
     final chosen = option.value == widget.selected;
     return InkWell(
       onTap: () => Navigator.of(context).pop(option),

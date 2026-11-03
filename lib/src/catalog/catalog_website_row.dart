@@ -39,7 +39,7 @@ class CatalogWebsiteRow extends StatelessWidget {
     final page = url;
     if (page == null) return const SizedBox.shrink();
 
-    final colors = context.colors;
+    final colors = context.carinaColors;
     final label = context.carinaL10n.catalogVisitWebsite(sourceName);
     void open() => launchExternalWebUrl(page, launch: launch);
     // The role carries the label and the action, and the subtree is dropped:

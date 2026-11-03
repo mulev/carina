@@ -89,7 +89,7 @@ class CarinaBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final colors = context.carinaColors;
 
     return Material(
       color: colors.background,

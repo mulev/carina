@@ -29,8 +29,8 @@ void main() {
       overrides: _overrides,
       child: Builder(
         builder: (context) {
-          colors = context.colors;
-          shadows = context.shadows;
+          colors = context.carinaColors;
+          shadows = context.carinaShadows;
           return const SizedBox();
         },
       ),
@@ -53,8 +53,8 @@ void main() {
       overrides: _overrides,
       child: Builder(
         builder: (context) {
-          colors = context.colors;
-          shadows = context.shadows;
+          colors = context.carinaColors;
+          shadows = context.carinaShadows;
           return const SizedBox();
         },
       ),
@@ -106,7 +106,7 @@ void main() {
       tester,
       child: Builder(
         builder: (context) {
-          colors = context.colors;
+          colors = context.carinaColors;
           return const SizedBox();
         },
       ),

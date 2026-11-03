@@ -85,7 +85,7 @@ void main() {
       // Every component resolved the CarinaColorScheme extension, which is
       // what a missing ThemeExtension lookup would have thrown on.
       expect(
-        tester.element(find.byType(CarinaChip)).colors,
+        tester.element(find.byType(CarinaChip)).carinaColors,
         brightness == Brightness.dark
             ? CarinaColorScheme.dark
             : CarinaColorScheme.light,

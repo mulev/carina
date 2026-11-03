@@ -62,7 +62,7 @@ class ItemRowMetadata extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final colors = context.carinaColors;
     final showsKindChip = kind?.icon != null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

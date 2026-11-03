@@ -350,7 +350,7 @@ class _CatalogBodyState extends State<CatalogBody> {
   /// screen. Opaque on purpose: the rows behind it are the reader's place, not
   /// a backdrop to read the failure through.
   Widget _failure(BuildContext context, CatalogFetchError error) => ColoredBox(
-    color: context.colors.background,
+    color: context.carinaColors.background,
     child: CatalogFailureRegion(
       error: error,
       sourceName: widget.sourceName,

@@ -111,7 +111,7 @@ class _CarinaToastCardState extends State<CarinaToastCard>
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final colors = context.carinaColors;
     return ListenableBuilder(
       listenable: _reposition,
       builder: (context, _) => Positioned(

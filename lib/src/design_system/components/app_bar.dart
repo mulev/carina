@@ -159,7 +159,7 @@ class CarinaAppBar extends StatelessWidget implements PreferredSizeWidget {
   };
 
   Widget _buildStandard(BuildContext context) {
-    final colors = context.colors;
+    final colors = context.carinaColors;
     Widget? titleContent;
 
     if (titleWidget != null) {
@@ -213,7 +213,7 @@ class CarinaAppBar extends StatelessWidget implements PreferredSizeWidget {
   }
 
   Widget _buildSearch(BuildContext context) {
-    final colors = context.colors;
+    final colors = context.carinaColors;
     final strings = MaterialLocalizations.of(context);
     return AppBar(
       backgroundColor: colors.background,
@@ -254,7 +254,7 @@ class CarinaAppBar extends StatelessWidget implements PreferredSizeWidget {
   }
 
   Widget _buildAction(BuildContext context) {
-    final colors = context.colors;
+    final colors = context.carinaColors;
     return AppBar(
       backgroundColor: colors.background,
       elevation: 0,

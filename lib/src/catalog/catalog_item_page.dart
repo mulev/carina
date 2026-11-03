@@ -227,7 +227,7 @@ class CatalogItemPage extends StatelessWidget {
                 Text(
                   entry.title,
                   style: CarinaTypography.title3.copyWith(
-                    color: context.colors.label,
+                    color: context.carinaColors.label,
                   ),
                 ),
                 if (entry.author != null) ...[
@@ -236,7 +236,7 @@ class CatalogItemPage extends StatelessWidget {
                   Text(
                     entry.author!,
                     style: CarinaTypography.subheadline.copyWith(
-                      color: context.colors.secondaryLabel,
+                      color: context.carinaColors.secondaryLabel,
                     ),
                   ),
                 ],
@@ -287,6 +287,8 @@ class CatalogItemPage extends StatelessWidget {
   /// button that would lie.
   Widget _nothingToAcquire(BuildContext context) => Text(
     context.carinaL10n.catalogNothingToAcquire,
-    style: CarinaTypography.body.copyWith(color: context.colors.secondaryLabel),
+    style: CarinaTypography.body.copyWith(
+      color: context.carinaColors.secondaryLabel,
+    ),
   );
 }

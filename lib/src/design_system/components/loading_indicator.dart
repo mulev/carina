@@ -31,7 +31,7 @@ class CarinaLoadingIndicator extends StatelessWidget {
     child: CircularProgressIndicator(
       strokeWidth: strokeWidth,
       valueColor: AlwaysStoppedAnimation<Color>(
-        color ?? context.colors.primary,
+        color ?? context.carinaColors.primary,
       ),
     ),
   );

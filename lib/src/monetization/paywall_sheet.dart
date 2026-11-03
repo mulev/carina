@@ -127,7 +127,7 @@ class _PaywallSheetContentState extends State<_PaywallSheetContent> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.carinaL10n;
-    final colors = context.colors;
+    final colors = context.carinaColors;
     final product = widget.purchases.productDetails;
     final isPurchasing = _state == PurchaseState.purchasing;
 
@@ -257,7 +257,7 @@ class _FeatureRow extends StatelessWidget {
     padding: const EdgeInsets.symmetric(vertical: CarinaSpacing.xs),
     child: Row(
       children: [
-        Icon(feature.icon, size: 20, color: context.colors.primary),
+        Icon(feature.icon, size: 20, color: context.carinaColors.primary),
         const SizedBox(width: CarinaSpacing.sm),
         Expanded(child: Text(feature.label, style: CarinaTypography.body)),
       ],

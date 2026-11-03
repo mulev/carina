@@ -68,11 +68,11 @@ class CarinaFilterMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final colors = context.carinaColors;
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: CarinaRadii.lgAll,
-        boxShadow: context.shadows.elevated,
+        boxShadow: context.carinaShadows.elevated,
       ),
       child: Material(
         elevation: 0,

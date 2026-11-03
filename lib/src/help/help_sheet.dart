@@ -96,7 +96,7 @@ class _HelpSheetContentState extends State<_HelpSheetContent> {
   }
 
   Widget _buildTitle(BuildContext context) {
-    final colors = context.colors;
+    final colors = context.carinaColors;
     final style = CarinaTypography.headline.copyWith(color: colors.label);
 
     if (_view == _HelpView.hub) {

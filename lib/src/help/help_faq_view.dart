@@ -40,7 +40,7 @@ class _HelpFaqViewState extends State<HelpFaqView> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.carinaL10n;
-    final colors = context.colors;
+    final colors = context.carinaColors;
     final groups = groupFaqEntries(widget.entries, query: _query);
 
     return Column(
@@ -86,7 +86,7 @@ class _FaqGroup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final colors = context.carinaColors;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

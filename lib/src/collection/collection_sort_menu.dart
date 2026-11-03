@@ -66,7 +66,7 @@ class _SortRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final colors = context.carinaColors;
     final isSelected = field.id == current.field.id;
     // The arrow a row offers: the live direction on the field in force, that
     // field's own default on the others.

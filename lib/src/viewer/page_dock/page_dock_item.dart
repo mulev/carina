@@ -53,7 +53,7 @@ class PageDockItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final colors = context.carinaColors;
     const width = pageDockBaseHeight * pageDockThumbAspect;
 
     return AnimatedBuilder(
