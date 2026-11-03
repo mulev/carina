@@ -147,5 +147,59 @@ void main() {
         contains('carina_iap'),
       ]);
     });
+
+    /// Regression: the first reader matched `import`, whitespace, then one
+    /// quoted URI, and stopped. Every form below is valid Dart the check was
+    /// blind to — and a miss is silent, because nothing else checks an app's
+    /// pubspec for a package its own code imports.
+    group('directive forms the first reader missed', () {
+      /// Replaces `main.dart` with [source], the only file under `lib/`.
+      void writeMain(TargetApp app, String source) =>
+          File('${app.libDir}/main.dart').writeAsStringSync(source);
+
+      test('a configuration URI names both halves of a platform choice', () {
+        final app = copySampleApp();
+        _undeclare(app, 'sqflite', '^2.3.0');
+        writeMain(
+          app,
+          "import 'package:sqflite_common/sqlite_api.dart'\n"
+          "    if (dart.library.io) 'package:sqflite/sqflite.dart';\n",
+        );
+
+        expect(checkDeclaredImports(app).map((f) => f.title), [
+          contains('sqflite'),
+          contains('sqflite_common'),
+        ]);
+      });
+
+      test('a directive with no space after the keyword counts', () {
+        final app = copySampleApp();
+        _undeclare(app, 'carina_iap');
+        writeMain(app, "import'package:carina_iap/carina_iap.dart';\n");
+
+        expect(checkDeclaredImports(app).single.title, contains('carina_iap'));
+      });
+
+      test('a directive whose URI sits on the next line counts', () {
+        final app = copySampleApp();
+        _undeclare(app, 'carina_iap');
+        writeMain(app, "export\n    'package:carina_iap/carina_iap.dart';\n");
+
+        expect(checkDeclaredImports(app).single.title, contains('carina_iap'));
+      });
+
+      test('an import inside a block comment is not an import', () {
+        final app = copySampleApp();
+        _undeclare(app, 'carina_iap');
+        writeMain(
+          app,
+          '/*\n'
+          "import 'package:carina_iap/carina_iap.dart';\n"
+          '*/\n',
+        );
+
+        expect(checkDeclaredImports(app), isEmpty);
+      });
+    });
   });
 }

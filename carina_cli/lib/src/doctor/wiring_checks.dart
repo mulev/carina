@@ -79,8 +79,15 @@ List<DoctorFinding> _localizationFindings(TargetApp app, YamlMap pubspec) {
   final flutter = pubspec['flutter'];
   final generates = flutter is YamlMap && flutter['generate'] == true;
   final declared = declaredDependencies(pubspec);
+  // Only the case `checkDeclaredImports` cannot see. Once gen-l10n has run,
+  // `lib/l10n/app_localizations.dart` imports both packages and that check
+  // reports an undeclared one with the same fix line; reporting it here too
+  // would print the finding twice. Before gen-l10n has run there is no such
+  // file, and this is the only check that catches the missing declaration.
+  final imported = libImportedPackages(app);
   return [
-    if (!declared.contains('flutter_localizations'))
+    if (!declared.contains('flutter_localizations') &&
+        !imported.contains('flutter_localizations'))
       const DoctorFinding.error(
         'The l10n subsystem is enabled but flutter_localizations is not a '
         'dependency',
@@ -91,7 +98,7 @@ List<DoctorFinding> _localizationFindings(TargetApp app, YamlMap pubspec) {
             'add flutter_localizations with sdk: flutter under dependencies: '
             'in pubspec.yaml',
       ),
-    if (!declared.contains('intl'))
+    if (!declared.contains('intl') && !imported.contains('intl'))
       const DoctorFinding.error(
         'The l10n subsystem is enabled but intl is not a dependency',
         detail:

@@ -175,5 +175,20 @@ void main() {
 
       expect(findings.where((f) => f.fix.contains('intl')), isEmpty);
     });
+
+    test('leaves an imported gen-l10n package to the import check', () async {
+      // Once gen-l10n has run, lib/l10n/app_localizations.dart imports intl
+      // and checkDeclaredImports reports an undeclared one with the same fix
+      // line. Reporting it here too printed the finding twice.
+      final app = await _generatedSampleApp();
+      editFile(app.pubspec, '  intl: any\n', '');
+      File(
+        '${app.libDir}/app_localizations.dart',
+      ).writeAsStringSync("import 'package:intl/intl.dart';\n");
+
+      final findings = checkWiring(_yamlOf(app), app);
+
+      expect(findings.where((f) => f.fix.contains('intl')), isEmpty);
+    });
   });
 }

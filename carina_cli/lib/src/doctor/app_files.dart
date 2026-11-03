@@ -59,16 +59,28 @@ bool libMentions(TargetApp app, String text) =>
 ///
 /// Directives, not substrings: a package name turns up in commented-out
 /// imports, in doc-comment examples and in log lines, and reporting an app
-/// for code it does not compile is worse than reporting nothing.
+/// for code it does not compile is worse than reporting nothing. Block
+/// comments are stripped first, because `^` anchors to a line start that a
+/// `/* */` body has as readily as real code does.
+///
+/// A directive is read whole, to its `;`, and every `package:` URI in it
+/// counts. A configuration URI names two — `import 'package:sqflite_common/…'
+/// if (dart.library.io) 'package:sqflite/…';` is how an app writes the
+/// platform choice carina's item store documents — and reading only the first
+/// would miss the one the app actually ships. Taking the whole directive also
+/// covers a URI on its own line and `import'package:…'` with no space.
 Set<String> libImportedPackages(TargetApp app) => {
   for (final source in _libFiles(app))
-    for (final match in _packageDirective.allMatches(source)) match.group(1)!,
+    for (final directive in _directive.allMatches(
+      source.replaceAll(_blockComment, ''),
+    ))
+      for (final uri in _packageUri.allMatches(directive.group(0)!))
+        uri.group(1)!,
 };
 
-final _packageDirective = RegExp(
-  '''^[ \\t]*(?:import|export)[ \\t]+['"]package:([a-zA-Z0-9_]+)/''',
-  multiLine: true,
-);
+final _blockComment = RegExp(r'/\*.*?\*/', dotAll: true);
+final _directive = RegExp(r'^[ \t]*(?:import|export)\b[^;]*;', multiLine: true);
+final _packageUri = RegExp('''['"]package:([a-zA-Z0-9_]+)/''');
 
 /// The package name [pubspec] declares, or null when it names none.
 ///

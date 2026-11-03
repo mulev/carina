@@ -18,12 +18,23 @@ import 'package:test/test.dart';
 
 import '../helpers/render_brick.dart';
 
-/// Renders the brick for [argv] and runs `carina generate` over the result,
-/// which is the tree a developer has the moment `carina new` returns.
+/// Renders the brick for [argv] and runs `carina generate` over the result.
+///
+/// Brick plus `generate`, not the whole of `carina new`: that command also
+/// runs `flutter create`, `pub get` and the formatter, none of which this
+/// suite needs or can reach offline. The missing half is why `checkIdentity`
+/// is not called below — there is no `android/` or `ios/` tree for it to read,
+/// and adding it here would report platform directories the brick never
+/// writes.
 Future<TargetApp> _generatedApp(List<String> argv) async {
   final rendered = await renderBrick(argv);
   final app = TargetApp.at(rendered.path);
-  await CarinaCommandRunner().run(['generate', '--root', app.root]);
+  final code = await CarinaCommandRunner().run([
+    'generate',
+    '--root',
+    app.root,
+  ]);
+  expect(code, 0, reason: 'carina generate failed on the rendered brick');
   return app;
 }
 
