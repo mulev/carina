@@ -18,7 +18,7 @@ String _withoutTags(String path) => path.replaceAll(_sectionTag, '');
 
 void main() {
   group('renderTestRigFiles', () {
-    test('scripts: [runners] renders exactly the three runner files', () async {
+    test('scripts: [runners] renders exactly the four runner files', () async {
       final app = copyAppTree();
       declareFacets(app, 'runners');
 
@@ -27,6 +27,7 @@ void main() {
       expect(rendered.keys.toSet(), {
         'validate',
         'scripts/run_all_tests.sh',
+        'scripts/selftest_all_tests_runner.sh',
         'scripts/build_number.sh',
       });
     });
@@ -51,6 +52,7 @@ void main() {
       expect(rendered.keys.toSet(), {
         'validate',
         'scripts/run_all_tests.sh',
+        'scripts/selftest_all_tests_runner.sh',
         'scripts/build_number.sh',
         'scripts/run_integration_tests.sh',
         'scripts/selftest_integration_runner.sh',
@@ -78,6 +80,7 @@ void main() {
       expect(ownedTestRigPaths(configOf(app)), [
         'validate',
         'scripts/run_all_tests.sh',
+        'scripts/selftest_all_tests_runner.sh',
         'scripts/build_number.sh',
         'scripts/run_integration_tests.sh',
         'scripts/selftest_integration_runner.sh',
@@ -102,6 +105,13 @@ void main() {
         expect(testRigFacets['native'], contains(script));
         expect(executableTestRigFile(script), isTrue, reason: script);
       }
+    });
+
+    test('the runners facet carries the orchestrator selftest', () {
+      const selftest = 'scripts/selftest_all_tests_runner.sh';
+
+      expect(testRigFacets['runners'], contains(selftest));
+      expect(executableTestRigFile(selftest), isTrue);
     });
 
     test('names only files the brick ships', () {

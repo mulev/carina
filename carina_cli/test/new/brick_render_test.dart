@@ -29,6 +29,7 @@ const _defaultTree = {
   'scripts/build_number.sh',
   'scripts/run_all_tests.sh',
   'scripts/run_native_unit_tests.sh',
+  'scripts/selftest_all_tests_runner.sh',
   'scripts/selftest_native_runner.sh',
   'test/app_config_test.dart',
   'test/collection_screen_test.dart',

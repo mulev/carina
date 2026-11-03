@@ -31,6 +31,7 @@ const testRigFacets = <String, List<String>>{
   'runners': [
     'validate',
     'scripts/run_all_tests.sh',
+    'scripts/selftest_all_tests_runner.sh',
     'scripts/build_number.sh',
   ],
   'native': [

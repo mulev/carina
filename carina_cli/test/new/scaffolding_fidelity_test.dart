@@ -40,6 +40,33 @@ void main() {
   });
 
   test(
+    'the generated validators.conf passes the flags the runner needs',
+    () async {
+      final app = await renderBrick(['demo_app']);
+      final commands = {
+        for (final line in File(
+          '${app.path}/validators.conf',
+        ).readAsLinesSync())
+          if (line.contains('|') && !line.startsWith('#'))
+            line.split('|')[1].trim(): line.split('|')[2].trim(),
+      };
+
+      expect(commands['suites'], contains('--no-rerun'));
+      expect(commands['all'], contains('--parallel'));
+    },
+  );
+
+  test('the generated orchestrator passes its own selftest', () async {
+    final app = await renderBrick(['demo_app', '--integration-tests']);
+
+    final result = Process.runSync('bash', [
+      p.join(app.path, 'scripts', 'selftest_all_tests_runner.sh'),
+    ]);
+
+    expect(result.exitCode, 0, reason: '${result.stdout}${result.stderr}');
+  });
+
+  test(
     'the generated .gitignore keeps the ledger and drops the noise',
     () async {
       final ignored = File(

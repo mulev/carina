@@ -1,4 +1,4 @@
-@Timeout(Duration(minutes: 20))
+@Timeout(Duration(minutes: 45))
 library;
 
 import 'dart:io';
@@ -14,7 +14,13 @@ import '../helpers/sample_app.dart';
 final String _carinaRoot = Directory.current.parent.path;
 
 Directory _workspace(String name) {
-  final directory = Directory.systemTemp.createTempSync('carina_new_$name');
+  // Generated apps build iOS, which needs CocoaPods — and CocoaPods is resolved
+  // by whatever `.ruby-version` covers the app's directory. systemTemp is
+  // outside the developer's pinned tree, so the app is created under HOME,
+  // which is not.
+  final home = Platform.environment['HOME'];
+  final parent = home == null ? Directory.systemTemp : Directory(home);
+  final directory = parent.createTempSync('carina_new_$name');
   addTearDown(() {
     if (directory.existsSync()) directory.deleteSync(recursive: true);
   });
@@ -105,6 +111,10 @@ void main() {
     expect(ledger, contains('stage=phase-exit'));
     expect(ledger, contains('static\tPASS'));
     expect(ledger, contains('suites\tPASS'));
+    // The orchestrator ships its own contract check: stubbed delegates and a
+    // stub flutter, so it proves the flags validators.conf passes are the
+    // flags the runner parses.
+    _run('./scripts/selftest_all_tests_runner.sh', [], appRoot);
     expect(_run('./validate', ['verify', 'phase-exit'], appRoot).exitCode, 0);
     await _doctorIsClean(appRoot);
   });
@@ -147,6 +157,7 @@ void main() {
     // The native rig ships one too: stubbed gradlew, xcodebuild and xcrun, so
     // it proves the runner's contract with no JDK and no simulator involved.
     _run('./scripts/selftest_native_runner.sh', [], appRoot);
+    _run('./scripts/selftest_all_tests_runner.sh', [], appRoot);
     expect(_run('./validate', ['verify', 'phase-exit'], appRoot).exitCode, 0);
     await _doctorIsClean(appRoot);
   });
