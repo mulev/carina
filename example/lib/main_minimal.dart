@@ -22,8 +22,9 @@ import 'plant.dart';
 ///
 /// Built with:
 ///
-///     flutter build apk --release --target-platform=android-arm64 \
-///       --analyze-size --target=lib/main_minimal.dart
+///     flutter build apk --release --flavor prod \
+///       --target-platform=android-arm64 --analyze-size \
+///       --target=lib/main_minimal.dart
 void main() => runCarina(
   CarinaConfig(
     appId: 'dev.madbunnies.carinaexample',

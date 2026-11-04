@@ -61,11 +61,17 @@ Map<String, Object?>? _findLibapp(Map<String, Object?> node) {
 }
 
 /// Builds [target] for arm64 and reads the size breakdown back.
+///
+/// The flavor is not optional: `android/app/build.gradle.kts` declares the
+/// `fixtures` dimension, so Gradle emits no flavorless variant. `prod` is the
+/// baseline because it is the one that ships without the fixture asset.
 Future<SizeReport> buildAndAnalyse({required String target}) async {
   final build = await Process.run('flutter', [
     'build',
     'apk',
     '--release',
+    '--flavor',
+    'prod',
     '--target-platform=android-arm64',
     '--analyze-size',
     '--target=$target',
