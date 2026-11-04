@@ -3,17 +3,17 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:carina_example/collection_screen.dart';
-import 'package:carina_example/main.dart' as app;
+
+import 'app_boot.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets('the app boots to its collection', (tester) async {
-    app.main();
-    await tester.pumpAndSettle();
-
-    expect(find.byType(PlantCollectionScreen), findsOneWidget);
+    // Reaching the collection screen is the whole claim, and bootToCollection
+    // pumps until it exists rather than trusting one pumpAndSettle — see
+    // app_boot.dart for why the splash makes that a race.
+    await bootToCollection(tester);
   });
 
   testWidgets('the fixture asset is in this build', (tester) async {
