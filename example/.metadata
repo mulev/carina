@@ -20,7 +20,7 @@ migration:
       base_revision: 84fc5cbb223bc12f83d65b647ff8a56caf779ffd
     - platform: ios
       create_revision: 67323de285b00232883f53b84095eb72be97d35c
-      base_revision: 67323de285b00232883f53b84095eb72be97d35c
+      base_revision: 84fc5cbb223bc12f83d65b647ff8a56caf779ffd
 
   # User provided section
 

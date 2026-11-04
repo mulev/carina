@@ -12,6 +12,11 @@ flutter pub get
 flutter run --flavor prod
 ```
 
+Both commands have to reach the Flutter version the repo pins, not whatever is
+on your `PATH` — [the toolchain page](../docs/04-development/toolchain.md) says
+which version that is and how to get it. iOS needs Xcode and CocoaPods on top of
+that; the first build installs the pods itself.
+
 ## Build flavors
 
 Two flavors, `prod` and `fixtures`, on both platforms. Same code, same identity,
@@ -33,6 +38,16 @@ anyway and the same command works on both platforms.
 
 Host `flutter test` takes no flavor. It runs on `flutter_tester`, which picks no
 Gradle variant and no Xcode configuration, and needs none of the gated assets.
+
+## iOS dependencies
+
+CocoaPods, not Swift Package Manager. Flutter ships with SPM on by default and
+converts a project to it the first time you build, so `pubspec.yaml` turns that
+off under `flutter: config:` and the Podfile stays in charge.
+
+The choice has a date on it. CocoaPods' specs registry goes read-only on
+2026-12-02: versions already published keep resolving, new ones never appear.
+`carina-96h` is the migration.
 
 ## Checking it
 

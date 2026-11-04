@@ -56,6 +56,12 @@ dependency_overrides:
     path: ..
 
 flutter:
+  # iOS native dependencies resolve through CocoaPods. Flutter 3.44 migrates an
+  # existing project to SwiftPM automatically on first build; this epic moves the
+  # SDK and nothing else, so the migration is deferred to carina-96h. CocoaPods'
+  # registry is read-only from 2026-12-02, so this is a dated decision.
+  config:
+    enable-swift-package-manager: false
   # Runs gen-l10n from l10n.yaml on every build and test.
   generate: true
   uses-material-design: true
