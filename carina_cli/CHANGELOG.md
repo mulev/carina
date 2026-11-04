@@ -36,3 +36,9 @@
   those runners call understands `--skip-native`, `--native-only`,
   `--skip-android`, `--skip-ios`, `--android-device`, `--ios-device`,
   `--ios-class`, `--no-rerun`, `--clean` and `--parallel`.
+- `carina doctor` reports toolchain drift. Carina states the Flutter version
+  and Dart constraint it supports as data, and the doctor names every file in
+  your app that disagrees: `.fvmrc`, the pubspec's `environment:` block and any
+  `subosito/flutter-action` step pinning something else. It writes nothing —
+  every finding carries the edit that resolves it. `carina new` scaffolds the
+  `.fvmrc` already pinned.

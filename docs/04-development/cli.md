@@ -392,6 +392,33 @@ disk.
 An app whose `carina.yaml` has no `scripts:` key is silent here — carina owns
 no script in it, so it has nothing to say.
 
+### Toolchain checks
+
+| Reads | Compares against | When they differ |
+|---|---|---|
+| `.fvmrc` | the Flutter version carina supports | error — missing file included |
+| `pubspec.yaml` `environment.sdk` | the Dart constraint carina supports | error |
+| `pubspec.yaml` `environment.flutter` | `>=` the supported Flutter version | error, and silent when the app declares no floor |
+| `pubspec.lock` | — | never read; a resolution artefact is not a declaration |
+| every `subosito/flutter-action` step in `.github/workflows/*.yml` | the supported Flutter version | error, naming the file and the step's line |
+
+Carina supports one Flutter version at a time and says so as data, in
+`carina_cli`'s `SupportedToolchain`. A test in carina's own suite compares that
+constant with carina's `.fvmrc` and root `pubspec.yaml`, so the number the
+doctor holds an app to is the number carina itself is built with.
+
+The version lives in `.fvmrc`. An `environment.flutter` floor repeats it in
+pub's vocabulary, and the doctor does not demand one: an app without the key
+resolves fine. An app that carries the key has to carry the right one, or pub
+resolves against a Flutter carina does not support.
+
+`pubspec.lock` is never read. It records what an app got, not what it
+declares. A CI step reading `flutter-version-file: .fvmrc` is correct whatever
+the file holds — when the file itself is wrong, the first row above has
+already said so, once instead of once per job.
+
+These checks read and compare. Nothing in `carina doctor` writes.
+
 ## `carina sync`
 
 ```
