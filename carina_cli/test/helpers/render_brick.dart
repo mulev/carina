@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:args/args.dart';
+import 'package:carina_cli/src/new/app_options.dart';
 import 'package:carina_cli/src/new/app_variables.dart';
 import 'package:mason/mason.dart';
 import 'package:path/path.dart' as p;
@@ -28,7 +29,7 @@ String subsystemName(String flag) => _subsystemKeys[flag]!;
 /// Renders the brick for [argv] into a fresh temporary directory.
 Future<Directory> renderBrick(List<String> argv) async {
   final parser = ArgParser();
-  AppVariables.declare(parser);
+  declareAppOptions(parser);
   final variables = AppVariables.fromArgs(parser.parse(argv));
   final target = Directory.systemTemp.createTempSync('carina_brick_');
   addTearDown(() {

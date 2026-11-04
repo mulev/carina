@@ -7,6 +7,7 @@ import '../schema/carina_yaml.dart';
 import 'file_edit.dart';
 import 'sync_report.dart';
 import 'sync_target.dart';
+import 'toolchain_target.dart';
 
 /// Writes the app identity into `pubspec.yaml`.
 ///
@@ -48,7 +49,11 @@ class PubspecTarget implements SyncTarget {
         (source) => config.splash.isEmpty
             ? null
             : _update(source, ['flutter_native_splash'], config.splash),
-      );
+      )
+      // The toolchain's `environment:` block rides along here rather than
+      // arriving as a second change from `ToolchainTarget`: one file has one
+      // writer, which is the rule `android_target.dart:60-63` records.
+      ..set('environment', setToolchainEnvironment);
     return [?pubspec.change];
   }
 }

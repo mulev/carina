@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:carina_cli/src/sync/pubspec_target.dart';
+import 'package:carina_cli/src/toolchain/supported_toolchain.dart';
 import 'package:test/test.dart';
 import 'package:yaml/yaml.dart';
 
@@ -106,7 +107,7 @@ void main() {
       expect((loadYaml(source) as YamlMap).keys.toList(), keysBefore);
     });
 
-    test('a pubspec with no icons block gains one', () {
+    test('a pubspec gains the icons block and the supported toolchain', () {
       final app = copyAppTree();
       renameToKomiro(app);
       File(app.pubspec).writeAsStringSync(
@@ -114,7 +115,7 @@ void main() {
         'description: "old"\n'
         'version: 1.0.0\n'
         'environment:\n'
-        '  sdk: ^3.12.0\n',
+        '  sdk: ^3.9.0\n',
       );
 
       applyChanges(target.apply(app, configOf(app)));
@@ -122,7 +123,45 @@ void main() {
       final pubspec = loadYaml(File(app.pubspec).readAsStringSync()) as YamlMap;
       expect(pubspec['flutter_launcher_icons'], isA<YamlMap>());
       expect(pubspec['flutter_native_splash'], isA<YamlMap>());
-      expect((pubspec['environment'] as YamlMap)['sdk'], '^3.12.0');
+      final environment = pubspec['environment'] as YamlMap;
+      expect(environment['sdk'], SupportedToolchain.dartSdk);
+      expect(environment['flutter'], SupportedToolchain.flutterConstraint);
+    });
+
+    test('a pubspec with no environment block gains the whole block', () {
+      final app = copyAppTree();
+      File(app.pubspec).writeAsStringSync(
+        'name: fablum\n'
+        'description: "old"\n'
+        'version: 1.0.0\n',
+      );
+
+      applyChanges(target.apply(app, configOf(app)));
+
+      final environment =
+          (loadYaml(File(app.pubspec).readAsStringSync())
+                  as YamlMap)['environment']
+              as YamlMap;
+      expect(environment['sdk'], SupportedToolchain.dartSdk);
+      expect(environment['flutter'], SupportedToolchain.flutterConstraint);
+    });
+
+    test('a Flutter floor older than the supported one is corrected', () {
+      final app = copyAppTree();
+      editFile(
+        app.pubspec,
+        'environment:\n  sdk: ^3.12.0',
+        'environment:\n  sdk: ^3.12.0\n  flutter: ">=3.0.0"',
+      );
+
+      applyChanges(target.apply(app, configOf(app)));
+
+      final environment =
+          (loadYaml(File(app.pubspec).readAsStringSync())
+                  as YamlMap)['environment']
+              as YamlMap;
+      expect(environment['flutter'], SupportedToolchain.flutterConstraint);
+      expect(target.apply(app, configOf(app)).where((c) => c.isWrite), isEmpty);
     });
 
     test('a second run produces no writes', () {

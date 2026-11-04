@@ -47,6 +47,7 @@ void main() {
         app,
         configOf(app),
         pubspecTarget: _FakeTarget('pubspec', calls),
+        toolchainTarget: _FakeTarget('toolchain', calls),
         platformTargets: [
           _FakeTarget('ios', calls),
           _FakeTarget('android', calls),
@@ -55,7 +56,7 @@ void main() {
         scan: _ExplodingScan(),
       ).run(staleCheck: false);
 
-      expect(calls, ['pubspec', 'ios', 'android', 'web']);
+      expect(calls, ['pubspec', 'toolchain', 'ios', 'android', 'web']);
       expect(report.skipped, isEmpty);
     });
 
@@ -119,11 +120,12 @@ void main() {
         app,
         configOf(app),
         pubspecTarget: _FakeTarget('pubspec', calls),
+        toolchainTarget: _FakeTarget('toolchain', calls),
         platformTargets: [_FakeTarget('ios', calls)],
         scan: _ExplodingScan(),
       ).run(staleCheck: false);
 
-      expect(calls, ['pubspec']);
+      expect(calls, ['pubspec', 'toolchain']);
     });
 
     test('applies the test rig ungated, after the pubspec', () {
@@ -139,12 +141,13 @@ void main() {
         app,
         configOf(app),
         pubspecTarget: _FakeTarget('pubspec', calls),
+        toolchainTarget: _FakeTarget('toolchain', calls),
         testRigTarget: _FakeTarget('scripts', calls),
         platformTargets: [_FakeTarget('ios', calls)],
         scan: _ExplodingScan(),
       ).run(staleCheck: false);
 
-      expect(calls, ['pubspec', 'scripts']);
+      expect(calls, ['pubspec', 'toolchain', 'scripts']);
     });
 
     test('leaves an executable change runnable', () {

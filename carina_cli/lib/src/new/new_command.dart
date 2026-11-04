@@ -11,6 +11,7 @@ import '../sync/executable_bit.dart';
 import '../sync/identity_sync.dart';
 import '../sync/test_rig_target.dart';
 import '../sync/test_rig_templates.dart';
+import 'app_options.dart';
 import 'app_variables.dart';
 import 'carina_app_bundle.dart';
 import 'flutter_toolchain.dart';
@@ -30,7 +31,7 @@ class NewCommand extends Command<int> {
   /// Registers the option surface. [toolchain] is injectable so a suite can
   /// drive the command without a Flutter SDK.
   NewCommand({this._toolchain = const FlutterToolchain()}) {
-    AppVariables.declare(argParser);
+    declareAppOptions(argParser);
   }
 
   /// The rendered files a shell has to be able to execute.

@@ -90,6 +90,15 @@ vars:
     type: number
     description: The year on the copyright line.
     default: 2026
+  flutter_version:
+    type: string
+    description: The Flutter version .fvmrc pins, from SupportedToolchain.
+  dart_sdk_constraint:
+    type: string
+    description: What follows `sdk:` in pubspec.yaml's environment block.
+  flutter_constraint:
+    type: string
+    description: What follows `flutter:` in pubspec.yaml's environment block.
   carina_dependency:
     type: string
     description: What follows `carina:` in pubspec.yaml — a constraint or a path.

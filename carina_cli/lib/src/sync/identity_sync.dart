@@ -11,6 +11,7 @@ import 'pubspec_target.dart';
 import 'stale_identity_scan.dart';
 import 'sync_report.dart';
 import 'sync_target.dart';
+import 'toolchain_target.dart';
 import 'web_target.dart';
 import 'windows_target.dart';
 
@@ -47,6 +48,7 @@ class IdentitySync {
     this.config, {
     List<SyncTarget>? platformTargets,
     SyncTarget? pubspecTarget,
+    this._toolchainTarget = const ToolchainTarget(),
     this._testRigTarget,
     this._scan = const StaleIdentityScan(),
   }) : _platformTargets = platformTargets ?? _defaultTargets,
@@ -60,6 +62,7 @@ class IdentitySync {
 
   final List<SyncTarget> _platformTargets;
   final SyncTarget _pubspecTarget;
+  final SyncTarget _toolchainTarget;
   final SyncTarget? _testRigTarget;
   final StaleIdentityScan _scan;
 
@@ -72,11 +75,13 @@ class IdentitySync {
     final skipped = <String>[];
     // pubspec.yaml is not a platform, so it is never gated and never skipped:
     // every Flutter app has one, and an app that declared no platforms at all
-    // would still need its name and description synced. The test rig is
-    // ungated for the same reason — what it writes is gated by `scripts:`,
-    // which the target reads itself.
+    // would still need its name and description synced. The toolchain is
+    // ungated for the same reason — an app with no native project still runs
+    // on a Flutter SDK. The test rig is too: what it writes is gated by
+    // `scripts:`, which the target reads itself.
     final changes = [
       ..._pubspecTarget.apply(app, config),
+      ..._toolchainTarget.apply(app, config),
       ...?_testRigTarget?.apply(app, config),
     ];
     for (final target in _platformTargets) {

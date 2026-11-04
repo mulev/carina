@@ -1,13 +1,14 @@
 import 'dart:io';
 
 import 'package:args/args.dart';
+import 'package:carina_cli/src/new/app_options.dart';
 import 'package:carina_cli/src/new/app_variables.dart';
 import 'package:carina_cli/src/new/flutter_toolchain.dart';
 import 'package:test/test.dart';
 
 AppVariables _vars(List<String> argv) {
   final parser = ArgParser();
-  AppVariables.declare(parser);
+  declareAppOptions(parser);
   return AppVariables.fromArgs(parser.parse(argv));
 }
 

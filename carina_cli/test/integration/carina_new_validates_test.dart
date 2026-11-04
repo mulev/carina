@@ -1,10 +1,13 @@
 @Timeout(Duration(minutes: 45))
 library;
 
+import 'dart:convert';
 import 'dart:io';
 
+import 'package:carina_cli/src/toolchain/supported_toolchain.dart';
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
+import 'package:yaml/yaml.dart';
 
 import '../helpers/sample_app.dart';
 
@@ -79,6 +82,23 @@ Future<void> _doctorIsClean(String appRoot) async {
   expect(doctor.out, contains('no problems found'));
 }
 
+/// Requires the app at [appRoot] to carry the toolchain carina supports.
+///
+/// `carina new` renders the pin from the brick and then syncs the app it just
+/// wrote, so a template and a writer that disagreed would show up here as a
+/// rewrite of what the brick had rendered a moment earlier.
+void _carriesThePin(String appRoot) {
+  expect(jsonDecode(File(p.join(appRoot, '.fvmrc')).readAsStringSync()), {
+    'flutter': SupportedToolchain.flutter,
+  });
+  final environment =
+      (loadYaml(File(p.join(appRoot, 'pubspec.yaml')).readAsStringSync())
+              as YamlMap)['environment']
+          as YamlMap;
+  expect(environment['sdk'], SupportedToolchain.dartSdk);
+  expect(environment['flutter'], SupportedToolchain.flutterConstraint);
+}
+
 void main() {
   test('carina --help lists every subcommand', () async {
     final help = await runCarina(['--help']);
@@ -105,6 +125,7 @@ void main() {
     expect(generated.code, 0, reason: generated.out);
 
     final appRoot = p.join(workspace.path, 'demo_app');
+    _carriesThePin(appRoot);
     _commit(appRoot);
     final ledger = _validate(appRoot);
 
@@ -146,6 +167,7 @@ void main() {
     expect(generated.code, 0, reason: generated.out);
 
     final appRoot = p.join(workspace.path, 'demo_full');
+    _carriesThePin(appRoot);
     _commit(appRoot);
     final ledger = _validate(appRoot);
 

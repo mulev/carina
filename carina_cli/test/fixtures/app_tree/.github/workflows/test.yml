@@ -15,8 +15,7 @@ jobs:
 
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.44.7'
-          channel: 'stable'
+          flutter-version-file: .fvmrc
           cache: true
 
       - uses: ./.github/actions/firebase-stub

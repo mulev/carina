@@ -151,7 +151,7 @@ void main() {
     });
   });
 
-  test('every finding names the edit that resolves it', () {
+  test('every finding names carina sync as the edit that resolves it', () {
     final app = copyAppTree();
     File(app.fvmrc).deleteSync();
     editFile(app.pubspec, 'sdk: ^3.12.0', 'sdk: ^3.10.4');
@@ -160,7 +160,7 @@ void main() {
     final findings = checkToolchain(app);
 
     expect(findings, hasLength(3));
-    expect(findings.every((f) => f.fix.isNotEmpty), isTrue);
+    expect(findings.map((f) => f.fix).toSet(), {'carina sync'});
   });
 }
 

@@ -22,8 +22,10 @@ List<DoctorFinding> checkToolchain(TargetApp app) => [
   for (final path in app.workflowFiles) ..._workflowFindings(app, path),
 ];
 
-const _writeFvmrc =
-    'write .fvmrc: {"flutter": "${SupportedToolchain.flutter}"}';
+/// Every finding here names the same edit, because one command performs it:
+/// `carina sync` writes the pin, the pubspec floor and the CI step from the
+/// same constant this check reads.
+const _runSync = 'carina sync';
 
 List<DoctorFinding> _fvmrcFindings(TargetApp app) {
   final file = File(app.fvmrc);
@@ -34,7 +36,7 @@ List<DoctorFinding> _fvmrcFindings(TargetApp app) {
         detail:
             'missing .fvmrc\n'
             'carina supports Flutter ${SupportedToolchain.flutter}',
-        fix: _writeFvmrc,
+        fix: _runSync,
       ),
     ];
   }
@@ -47,7 +49,7 @@ List<DoctorFinding> _fvmrcFindings(TargetApp app) {
       detail:
           'carina  ${SupportedToolchain.flutter}\n'
           '.fvmrc  ${pinned ?? '(no flutter key)'}',
-      fix: _writeFvmrc,
+      fix: _runSync,
     ),
   ];
 }
@@ -88,7 +90,7 @@ List<DoctorFinding> _environmentFindings(TargetApp app) {
         detail:
             'carina        environment.sdk: ${SupportedToolchain.dartSdk}\n'
             'pubspec.yaml  ${sdk ?? '(not declared)'}',
-        fix: 'set environment.sdk to ${SupportedToolchain.dartSdk}',
+        fix: _runSync,
       ),
     if (flutter != null && flutter != SupportedToolchain.flutterConstraint)
       DoctorFinding.error(
@@ -97,10 +99,7 @@ List<DoctorFinding> _environmentFindings(TargetApp app) {
             'carina        environment.flutter: '
             '${SupportedToolchain.flutterConstraint}\n'
             'pubspec.yaml  $flutter',
-        fix:
-            'set environment.flutter to '
-            '${SupportedToolchain.flutterConstraint}, or drop the key and let '
-            '.fvmrc carry the version',
+        fix: _runSync,
       ),
   ];
 }
@@ -150,6 +149,6 @@ DoctorFinding? _stepFinding(TargetApp app, String path, YamlMap step) {
     detail:
         'carina  ${SupportedToolchain.flutter}\n'
         '$where  ${version ?? '(no flutter-version)'}',
-    fix: 'read the pin: flutter-version-file: .fvmrc',
+    fix: _runSync,
   );
 }

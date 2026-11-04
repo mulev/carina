@@ -1,5 +1,7 @@
+import 'dart:convert';
 import 'dart:io';
 
+import 'package:carina_cli/src/toolchain/supported_toolchain.dart';
 import 'package:test/test.dart';
 import 'package:yaml/yaml.dart';
 
@@ -80,6 +82,20 @@ void main() {
         );
       }
     }
+  });
+
+  test('the generated app is born on the supported toolchain', () async {
+    final app = await renderBrick(['demo_app']);
+
+    expect(jsonDecode(File('${app.path}/.fvmrc').readAsStringSync()), {
+      'flutter': SupportedToolchain.flutter,
+    });
+    final environment =
+        (loadYaml(File('${app.path}/pubspec.yaml').readAsStringSync())
+                as YamlMap)['environment']
+            as YamlMap;
+    expect(environment['sdk'], SupportedToolchain.dartSdk);
+    expect(environment['flutter'], SupportedToolchain.flutterConstraint);
   });
 
   group('one subsystem at a time', () {

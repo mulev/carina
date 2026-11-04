@@ -1,10 +1,12 @@
 import 'package:args/args.dart';
+import 'package:carina_cli/src/new/app_options.dart';
 import 'package:carina_cli/src/new/app_variables.dart';
+import 'package:carina_cli/src/toolchain/supported_toolchain.dart';
 import 'package:test/test.dart';
 
 AppVariables _vars(List<String> argv) {
   final parser = ArgParser();
-  AppVariables.declare(parser);
+  declareAppOptions(parser);
   return AppVariables.fromArgs(parser.parse(argv));
 }
 
@@ -237,5 +239,13 @@ void main() {
         '\n    path: ../..',
       );
     });
+  });
+
+  test('the toolchain variables come from the constant, never typed', () {
+    final map = _map(['my_app']);
+
+    expect(map['flutter_version'], SupportedToolchain.flutter);
+    expect(map['dart_sdk_constraint'], SupportedToolchain.dartSdk);
+    expect(map['flutter_constraint'], SupportedToolchain.flutterConstraint);
   });
 }
