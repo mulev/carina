@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../../l10n/carina_localizations.dart';
 import '../debug/debug_overlay.dart';
@@ -16,6 +15,7 @@ import '../utils/fallback_material_localizations.dart';
 import '../utils/locale_resolver.dart';
 import 'carina_config.dart';
 import 'carina_startup_migrations.dart';
+import 'shake_channel.dart';
 
 /// The delegates the shell registers when the app names none.
 ///
@@ -66,7 +66,7 @@ class _CarinaAppState extends State<CarinaApp> with WidgetsBindingObserver {
 
     if (kDebugMode && config.debugActions != null) {
       _debugTriggers = [
-        EventChannel(config.shakeChannel).receiveBroadcastStream().cast<void>(),
+        shakeChannelStream(config.shakeChannel),
         ...?config.debugTriggers?.call(),
       ];
     }
