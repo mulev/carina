@@ -95,9 +95,21 @@ Step 6 is the one people skip. The index is short, most items will not apply,
 and the ten minutes it costs is the difference between a clean bump and a
 mystery failure three weeks later.
 
-## Continuous integration
+## CI reads the same pin
 
-The GitHub workflows still ask `subosito/flutter-action@v2` for
-`channel: stable` and take whatever that resolves to, so CI and `.fvmrc` can
-disagree. Until the workflows read the pin, a green CI run is not evidence that
-the pinned SDK is happy — only `./validate` through fvm is.
+Every `subosito/flutter-action@v2` step in `.github/workflows/` passes
+`flutter-version-file: .fvmrc`, so a job installs the version this repo
+declares instead of whatever stable happens to be newest that morning. Moving
+the pin stays one edit to `.fvmrc`, because nothing under `.github/` names a
+version.
+
+Each setup step is followed by `flutter --version`. That line is the only proof
+in a job's log that the pin resolved. A version file the action cannot read is
+a quiet fallback to the channel rather than an error, so the job goes green
+either way.
+
+`Check Formatting` and `Static Analysis` resolve the same five packages before
+they run. `dart format` reads a file's language version from its package config
+and falls back to the SDK's newest when there is none, so two jobs resolving
+different sets would format one file by two different rules. That disagreement
+is what the pin exists to end.

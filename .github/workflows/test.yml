@@ -16,7 +16,9 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
+          flutter-version-file: .fvmrc
           cache: true
+      - run: flutter --version
       - run: flutter pub get
       - run: flutter test --coverage
       - uses: actions/upload-artifact@v4
@@ -36,7 +38,9 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
+          flutter-version-file: .fvmrc
           cache: true
+      - run: flutter --version
       - run: dart pub get
         working-directory: carina_cli
       - run: dart test
@@ -51,7 +55,9 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
+          flutter-version-file: .fvmrc
           cache: true
+      - run: flutter --version
       - run: flutter pub get
         working-directory: carina_shots
       - run: flutter test
@@ -66,7 +72,9 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
+          flutter-version-file: .fvmrc
           cache: true
+      - run: flutter --version
       - run: flutter pub get
         working-directory: carina_firebase
       - run: flutter test
@@ -81,7 +89,9 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
+          flutter-version-file: .fvmrc
           cache: true
+      - run: flutter --version
       - run: flutter pub get
         working-directory: carina_iap
       - run: flutter test

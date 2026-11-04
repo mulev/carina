@@ -660,7 +660,8 @@ subject in a package with no widgets and a console for a user interface. Every
 other rule the root enables is enabled here, strict casts, inference and
 raw-types included.
 
-The repo's `validators.conf` runs `dart format` and `dart analyze` from the
-repo root, which covers `carina_cli/` once it has been through `dart pub get`;
-the repo's test row runs `flutter test`, which does not. Run `dart test` here
-when you change this package.
+The repo's `validators.conf` runs `dart format` and `flutter analyze
+--fatal-infos --fatal-warnings` from the repo root, which covers `carina_cli/`
+once it has been through `dart pub get`; the repo's test row runs
+`flutter test`, which does not. Run `dart test` here when you change this
+package.
