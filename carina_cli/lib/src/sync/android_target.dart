@@ -4,12 +4,14 @@ import '../doctor/target_app.dart';
 import '../schema/carina_yaml.dart';
 import 'assignment_rewrite.dart';
 import 'file_edit.dart';
+import 'gradle_product_flavors.dart';
 import 'gradle_test_dependencies.dart';
 import 'sync_report.dart';
 import 'sync_target.dart';
 
 /// Writes the app identity into the Android runner, including the JUnit test
-/// dependency the `native` rig needs.
+/// dependency the `native` rig needs and the product flavors the
+/// `integration` rig needs.
 ///
 /// `manifestPlaceholders` is left byte-identical: it names an app-owned class,
 /// carina ships no business rule, and the stale scan reports it after a
@@ -68,6 +70,12 @@ class AndroidTarget implements SyncTarget {
     // which is what keeps the second sync empty.
     if (config.scripts.contains('native')) {
       gradle.set('testImplementation junit', addJunitTestDependency);
+    }
+    // The integration rig builds `--flavor fixtures`, because the fixture
+    // assets are gated on that flavor. Gradle emits no flavorless variant
+    // once one exists, so the pair arrives together or not at all.
+    if (config.scripts.contains('integration')) {
+      gradle.set('productFlavors', addProductFlavors);
     }
     return [?manifest.change, ?gradle.change];
   }

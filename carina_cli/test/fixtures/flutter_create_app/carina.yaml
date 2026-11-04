@@ -1,0 +1,25 @@
+# The identity of the app `flutter create` wrote, before any facet is
+# declared. Cases add `scripts:` with declareFacets when they need one.
+app:
+  name: probe_app
+  description: "A freshly created app."
+  version: 0.1.0+1
+  display_name: Probe App
+  display_names: {}
+  bundle_id: com.example.probe_app
+  application_id: com.example.probe_app
+  channel_prefix: com.example.probe_app
+  user_agent: "Probe App/0.1.0"
+  support_email: support@example.com
+  homepage: https://example.com
+  organization: Example
+
+platforms:
+  - ios
+  - android
+
+icons: {}
+splash: {}
+
+subsystems:
+  collection: true

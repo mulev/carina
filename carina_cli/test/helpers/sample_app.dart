@@ -43,6 +43,18 @@ TargetApp copyAppTree() {
   return TargetApp.at(target.path);
 }
 
+/// Copies the `flutter create` fixture tree into a fresh temp directory.
+///
+/// The native projects are the ones Flutter 3.44.7 writes, verbatim and
+/// flavorless, which is the state every app `carina new` generates starts
+/// from.
+TargetApp copyFlutterCreateApp() {
+  final target = Directory.systemTemp.createTempSync('carina_cli_created_');
+  addTearDown(() => target.deleteSync(recursive: true));
+  _copyDirectory(Directory('test/fixtures/flutter_create_app'), target.path);
+  return TargetApp.at(target.path);
+}
+
 /// Parses the `carina.yaml` at the root of [app].
 CarinaYaml configOf(TargetApp app) => CarinaYaml.parse(
   File(app.carinaYaml).readAsStringSync(),

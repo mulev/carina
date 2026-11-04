@@ -42,6 +42,21 @@ class TargetApp {
   String get androidManifest =>
       p.join(root, 'android', 'app', 'src', 'main', 'AndroidManifest.xml');
 
+  /// The CocoaPods manifest, which maps each build configuration to a build
+  /// type. Written by the first iOS build, not by `flutter create`.
+  String get iosPodfile => p.join(root, 'ios', 'Podfile');
+
+  /// The shared Xcode scheme named [name], which is how Flutter selects a
+  /// flavor's build configurations.
+  String iosScheme(String name) => p.join(
+    root,
+    'ios',
+    'Runner.xcodeproj',
+    'xcshareddata',
+    'xcschemes',
+    '$name.xcscheme',
+  );
+
   /// The iOS bundle's property list, which holds `CFBundleDisplayName`.
   String get iosInfoPlist => p.join(root, 'ios', 'Runner', 'Info.plist');
 

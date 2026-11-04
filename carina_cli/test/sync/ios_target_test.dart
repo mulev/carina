@@ -106,5 +106,56 @@ void main() {
 
       expect(target.apply(app, configOf(app)).where((c) => c.isWrite), isEmpty);
     });
+
+    test('the integration rig declares the flavored configurations', () {
+      final app = copyFlutterCreateApp();
+      declareFacets(app, 'runners, integration');
+
+      applyChanges(target.apply(app, configOf(app)));
+
+      final pbxproj = File(app.iosPbxproj).readAsStringSync();
+      for (final flavor in ['prod', 'fixtures']) {
+        expect(
+          RegExp('name = "Debug-$flavor";').allMatches(pbxproj),
+          hasLength(3),
+        );
+        expect(
+          File(app.iosScheme(flavor)).readAsStringSync(),
+          contains('buildConfiguration = "Debug-$flavor"'),
+        );
+      }
+      expect(target.apply(app, configOf(app)).where((c) => c.isWrite), isEmpty);
+    });
+
+    test('the Podfile maps every flavored configuration', () {
+      final app = copyFlutterCreateApp();
+      declareFacets(app, 'runners, integration');
+      File(app.iosPodfile).writeAsStringSync('''
+project 'Runner', {
+  'Debug' => :debug,
+  'Profile' => :release,
+  'Release' => :release,
+}
+''');
+
+      applyChanges(target.apply(app, configOf(app)));
+
+      expect(
+        File(app.iosPodfile).readAsStringSync(),
+        contains("'Debug-fixtures' => :debug,"),
+      );
+    });
+
+    test('an app with no integration rig keeps a flavorless project', () {
+      final app = copyFlutterCreateApp();
+
+      applyChanges(target.apply(app, configOf(app)));
+
+      expect(
+        File(app.iosPbxproj).readAsStringSync(),
+        isNot(contains('Debug-fixtures')),
+      );
+      expect(File(app.iosScheme('fixtures')).existsSync(), isFalse);
+    });
   });
 }

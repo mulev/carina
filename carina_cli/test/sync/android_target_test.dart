@@ -105,5 +105,29 @@ void main() {
 
       expect(target.apply(app, configOf(app)).where((c) => c.isWrite), isEmpty);
     });
+
+    test('the integration rig declares the fixture flavors', () {
+      final app = copyFlutterCreateApp();
+      declareFacets(app, 'runners, integration');
+
+      applyChanges(target.apply(app, configOf(app)));
+
+      final gradle = File(app.androidGradle).readAsStringSync();
+      expect(gradle, contains('flavorDimensions += "fixtures"'));
+      expect(gradle, contains('create("prod")'));
+      expect(gradle, contains('create("fixtures")'));
+      expect(target.apply(app, configOf(app)).where((c) => c.isWrite), isEmpty);
+    });
+
+    test('an app with no integration rig keeps a flavorless build', () {
+      final app = copyFlutterCreateApp();
+
+      applyChanges(target.apply(app, configOf(app)));
+
+      expect(
+        File(app.androidGradle).readAsStringSync(),
+        isNot(contains('productFlavors')),
+      );
+    });
   });
 }

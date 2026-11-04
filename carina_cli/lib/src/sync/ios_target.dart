@@ -5,12 +5,17 @@ import 'package:path/path.dart' as p;
 import '../doctor/target_app.dart';
 import '../schema/carina_yaml.dart';
 import 'file_edit.dart';
+import 'fixture_flavors.dart';
 import 'plist_rewrite.dart';
+import 'podfile_configurations.dart';
 import 'sync_report.dart';
 import 'sync_target.dart';
+import 'xcode_flavor_configurations.dart';
+import 'xcode_flavor_scheme.dart';
 import 'xcode_project_rewrite.dart';
 
-/// Writes the app identity into the iOS runner.
+/// Writes the app identity into the iOS runner, and the build configurations
+/// and schemes a declared integration rig's flavor needs.
 class IosTarget implements SyncTarget {
   /// The writer `carina sync` registers for `ios`.
   const IosTarget();
@@ -51,7 +56,47 @@ class IosTarget implements SyncTarget {
           displayName: identity.displayName,
         ),
       );
-    return [?plist.change, ?project.change, ..._localizedNames(app, identity)];
+    // The integration rig builds `--flavor fixtures`, which Xcode resolves
+    // through a scheme of that name over the `<mode>-<flavor>` build
+    // configurations. The flavor rewrite joins the identity one on the same
+    // FileEdit: two changes to one file would each be computed from the
+    // bytes before the other landed.
+    final flavored = config.scripts.contains('integration');
+    if (flavored) {
+      project.set('flavored build configurations', addFlavorConfigurations);
+    }
+    final podfile = FileEdit(app.iosPodfile);
+    if (flavored) {
+      podfile.set('flavored build configurations', mapFlavorConfigurations);
+    }
+    return [
+      ?plist.change,
+      ?project.change,
+      ?podfile.change,
+      ..._localizedNames(app, identity),
+      if (flavored) ..._flavorSchemes(app),
+    ];
+  }
+
+  /// One shared scheme per flavor, derived from the project's own
+  /// `Runner.xcscheme`.
+  ///
+  /// An app whose project has no shared scheme gets none: the scheme carries
+  /// this project's blueprint identifiers, and carina has nothing to derive
+  /// them from.
+  List<SyncChange> _flavorSchemes(TargetApp app) {
+    final runner = File(app.iosScheme('Runner'));
+    if (!runner.existsSync()) return const [];
+    final source = runner.readAsStringSync();
+    return [
+      for (final flavor in integrationFlavors)
+        ?(FileEdit(app.iosScheme(flavor), createIfAbsent: true)
+              ..set('$flavor scheme', (current) {
+                final scheme = flavorScheme(source, flavor: flavor);
+                return current == scheme ? null : scheme;
+              }))
+            .change,
+    ];
   }
 
   /// Writes `app.display_names` into the `.lproj` directories the app has.
