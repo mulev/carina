@@ -106,8 +106,8 @@ void main() {
       // Required here, not optional: master plan requirement 2 gives carina's
       // own pubspecs an `environment.flutter` floor, and the epic's grep
       // criterion allows that literal only because this case locks it to the
-      // constant. A consuming app may still omit the key — see the doctor's
-      // rule in toolchain_checks.dart — but carina may not.
+      // constant. A consuming app has to carry it too — see the doctor's
+      // rule in toolchain_checks.dart.
       for (final path in _flutterPubspecs) {
         expect(
           _environment(path, 'flutter'),

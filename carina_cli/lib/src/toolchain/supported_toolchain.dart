@@ -16,7 +16,7 @@ abstract final class SupportedToolchain {
   /// The constraint an app's `environment.sdk` must carry.
   static const dartSdk = '^3.12.0';
 
-  /// The floor an app's `environment.flutter` must carry when it declares
-  /// one at all. The pin lives in `.fvmrc`; this is pub's view of it.
+  /// The floor an app's `environment.flutter` must carry. The pin lives in
+  /// `.fvmrc`; this is pub's view of it.
   static const flutterConstraint = '>=$flutter';
 }
