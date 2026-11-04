@@ -12,12 +12,16 @@ void main() {
   Future<void> stage(
     RecordingProcessRunner runner, {
     required String platform,
+    String? flavor,
+    List<String> dartDefines = const [],
     String? fixturesDir = '/app/integration_test/store_assets/fixtures',
   }) => stageShotFixtures(
     platform: platform,
     deviceId: platform == 'ios' ? 'UDID-1' : 'emulator-5554',
     applicationId: 'dev.example.demo',
     projectRoot: '/app',
+    flavor: flavor,
+    dartDefines: dartDefines,
     fixturesDir: fixturesDir,
     contractPath: '/app/integration_test/store_assets/shots.json',
     run: runner.call,
@@ -30,22 +34,65 @@ void main() {
             : ProcessResult(1, 0, '', ''),
       );
 
-  test('iOS installs, finds the container, clears it and copies', () async {
+  test(
+    'iOS builds, installs, finds the container, clears it and copies',
+    () async {
+      final runner = containerRunner();
+
+      await stage(runner, platform: 'ios');
+
+      expect(runner.argv, [
+        'flutter build ios --simulator --debug',
+        'flutter install --debug -d UDID-1',
+        'xcrun simctl get_app_container UDID-1 dev.example.demo data',
+        'rm -rf $_container/Documents/carina_shot_fixtures',
+        'mkdir -p $_container/Documents/carina_shot_fixtures',
+        'cp -R /app/integration_test/store_assets/fixtures/. '
+            '$_container/Documents/carina_shot_fixtures/',
+        'cp /app/integration_test/store_assets/shots.json '
+            '$_container/Documents/carina_shot_fixtures/shots.json',
+      ]);
+      expect(runner.calls.first.workingDirectory, '/app');
+    },
+  );
+
+  test('the install never runs against an app nobody built', () async {
     final runner = containerRunner();
 
-    await stage(runner, platform: 'ios');
+    await stage(runner, platform: 'android');
 
-    expect(runner.argv, [
-      'flutter install --debug -d UDID-1',
-      'xcrun simctl get_app_container UDID-1 dev.example.demo data',
-      'rm -rf $_container/Documents/carina_shot_fixtures',
-      'mkdir -p $_container/Documents/carina_shot_fixtures',
-      'cp -R /app/integration_test/store_assets/fixtures/. '
-          '$_container/Documents/carina_shot_fixtures/',
-      'cp /app/integration_test/store_assets/shots.json '
-          '$_container/Documents/carina_shot_fixtures/shots.json',
+    final argv = runner.argv;
+    expect(
+      argv.indexWhere((line) => line.startsWith('flutter build')),
+      lessThan(argv.indexWhere((line) => line.startsWith('flutter install'))),
+      reason: 'flutter install does not build, it fails on a missing binary',
+    );
+  });
+
+  test('a flavored app is built and installed with its flavor', () async {
+    final runner = containerRunner();
+
+    await stage(runner, platform: 'ios', flavor: 'prod');
+
+    expect(runner.argv.take(2), [
+      'flutter build ios --simulator --debug --flavor prod',
+      'flutter install --debug --flavor prod -d UDID-1',
     ]);
-    expect(runner.calls.first.workingDirectory, '/app');
+  });
+
+  test('the build carries the defines the drive will use', () async {
+    final runner = containerRunner();
+
+    await stage(
+      runner,
+      platform: 'android',
+      dartDefines: const ['--dart-define=CARINA_SHOT_DEVICE=android'],
+    );
+
+    expect(
+      runner.argv.first,
+      'flutter build apk --debug --dart-define=CARINA_SHOT_DEVICE=android',
+    );
   });
 
   test('Android pushes, then copies under run-as', () async {
@@ -54,6 +101,7 @@ void main() {
     await stage(runner, platform: 'android');
 
     expect(runner.argv, [
+      'flutter build apk --debug',
       'flutter install --debug -d emulator-5554',
       'adb -s emulator-5554 shell rm -rf /data/local/tmp/carina_shot_fixtures',
       'adb -s emulator-5554 push '
@@ -75,7 +123,7 @@ void main() {
       stage(runner, platform: 'ios'),
       throwsA(isA<ToolchainFailure>()),
     );
-    expect(runner.argv, hasLength(2));
+    expect(runner.argv, hasLength(3));
   });
 
   test('an app with no fixture tree still gets its contract', () async {

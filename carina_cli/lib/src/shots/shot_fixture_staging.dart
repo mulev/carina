@@ -14,13 +14,26 @@ const String shotFixtureDirName = 'carina_shot_fixtures';
 /// [fixturesDir] is null for an app that stages no data of its own — the
 /// contract still has to arrive, or the harness has nothing to walk.
 ///
-/// `flutter install` puts the app on the device without running it, and the
-/// drive reinstalls the same binary, which leaves the data directory alone.
+/// The app is built and then installed: `flutter install` resolves a binary,
+/// it never produces one, so on a tree whose variant is not already built it
+/// exits with "does not exist. Install failed". The install itself is what
+/// creates the app's data directory, which the staging below writes into.
+///
+/// [dartDefines] are the drive's own, which is what makes the staging
+/// survive it: `flutter drive` uninstalls an app whose binary no longer
+/// matches the one on the device, and an uninstall takes the staged
+/// fixtures with it. Built with the same defines, the drive finds the APK
+/// unchanged and reinstalls nothing.
+///
+/// [flavor] is named for a flavored app, which has no flavorless variant for
+/// either command to resolve.
 Future<void> stageShotFixtures({
   required String platform,
   required String deviceId,
   required String applicationId,
   required String projectRoot,
+  required String? flavor,
+  required List<String> dartDefines,
   required String contractPath,
   required String? fixturesDir,
   ProcessRunner run = Process.run,
@@ -33,10 +46,22 @@ Future<void> stageShotFixtures({
     );
   }
   await _step(run, 'flutter', [
+    'build',
+    // The simulator is the only iOS target a capture runs on: a physical
+    // device's status bar cannot be overridden.
+    if (platform == 'ios') ...['ios', '--simulator'] else 'apk',
+    '--debug',
+    if (flavor != null) '--flavor',
+    ?flavor,
+    ...dartDefines,
+  ], workingDirectory: projectRoot);
+  await _step(run, 'flutter', [
     // --debug: install builds release by default, and run-as below needs a
     // debug build to reach the app's private home at all.
     'install',
     '--debug',
+    if (flavor != null) '--flavor',
+    ?flavor,
     '-d',
     deviceId,
   ], workingDirectory: projectRoot);

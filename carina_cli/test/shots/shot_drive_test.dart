@@ -21,17 +21,20 @@ void main() {
     '${outputs.path}/integration_response_data.json',
   ).writeAsStringSync(body);
 
-  Future<ShotDriveReport> drive(RecordingProcessRunner runner) =>
-      driveShotCapture(
-        projectRoot: '/app',
-        profile: 'iphone',
-        platform: 'ios',
-        deviceId: 'UDID-1',
-        locales: 'en,de',
-        shots: '',
-        outputsDir: outputs.path,
-        run: runner.call,
-      );
+  Future<ShotDriveReport> drive(
+    RecordingProcessRunner runner, {
+    String? flavor,
+  }) => driveShotCapture(
+    projectRoot: '/app',
+    profile: 'iphone',
+    platform: 'ios',
+    deviceId: 'UDID-1',
+    flavor: flavor,
+    locales: 'en,de',
+    shots: '',
+    outputsDir: outputs.path,
+    run: runner.call,
+  );
 
   test(
     'the argv names the driver, the target, the defines and the device',
@@ -59,6 +62,30 @@ void main() {
       expect(runner.calls.single.workingDirectory, '/app');
     },
   );
+
+  test('a flavored app is driven with its flavor', () async {
+    writeReport(
+      '{"carina_shots": {"device": "iphone", "locales": ["en"], '
+      '"shots": ["en/iphone/S01"]}}',
+    );
+    final runner = RecordingProcessRunner();
+
+    await drive(runner, flavor: 'prod');
+
+    expect(
+      runner.argv.single,
+      [
+        'flutter drive --no-pub',
+        '--driver=test_driver/store_assets_driver.dart',
+        '--target=integration_test/store_assets_test.dart',
+        '--dart-define=CARINA_SHOT_DEVICE=iphone',
+        '--dart-define=CARINA_SHOT_LOCALES=en,de',
+        '--dart-define=CARINA_SHOT_SHOTS=',
+        '--flavor prod',
+        '-d UDID-1',
+      ].join(' '),
+    );
+  });
 
   test('the driver process is told which device it is photographing', () async {
     writeReport(

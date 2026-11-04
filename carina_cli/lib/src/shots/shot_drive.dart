@@ -10,12 +10,31 @@ typedef ShotDriveReport = ({
   List<String> shots,
 });
 
+/// What the app is compiled with for a capture.
+///
+/// The staged binary and the driven binary have to be the same one: the
+/// drive uninstalls an app whose APK no longer matches what is on the
+/// device, and an uninstall takes the staged fixtures with it. So the build
+/// that precedes the install is given these too, not just the drive.
+List<String> shotDartDefines({
+  required String profile,
+  required String locales,
+  required String shots,
+}) => [
+  '--dart-define=CARINA_SHOT_DEVICE=$profile',
+  '--dart-define=CARINA_SHOT_LOCALES=$locales',
+  '--dart-define=CARINA_SHOT_SHOTS=$shots',
+];
+
 /// Runs one `flutter drive` capture and reads back what it reported.
 ///
 /// The defines reach the app; the environment reaches the driver process the
 /// drive starts, which is the half that photographs the device.
 /// `FLUTTER_TEST_OUTPUTS_DIR` is per profile, so two drives never write one
 /// report.
+///
+/// [flavor] is named whenever the app declares product flavors: a flavored
+/// app has no flavorless variant for the drive to resolve.
 ///
 /// Throws [ToolchainFailure] when the drive fails, when it left no report, or
 /// when the report names another profile — any of which means the PNGs on
@@ -25,6 +44,7 @@ Future<ShotDriveReport> driveShotCapture({
   required String profile,
   required String platform,
   required String deviceId,
+  required String? flavor,
   required String locales,
   required String shots,
   required String outputsDir,
@@ -37,9 +57,9 @@ Future<ShotDriveReport> driveShotCapture({
       '--no-pub',
       '--driver=test_driver/store_assets_driver.dart',
       '--target=integration_test/store_assets_test.dart',
-      '--dart-define=CARINA_SHOT_DEVICE=$profile',
-      '--dart-define=CARINA_SHOT_LOCALES=$locales',
-      '--dart-define=CARINA_SHOT_SHOTS=$shots',
+      ...shotDartDefines(profile: profile, locales: locales, shots: shots),
+      if (flavor != null) '--flavor',
+      ?flavor,
       '-d',
       deviceId,
     ],
@@ -52,10 +72,13 @@ Future<ShotDriveReport> driveShotCapture({
     },
   );
   if (result.exitCode != 0) {
+    // Both streams: `flutter drive` prints the app's own failure — the one
+    // that says which scene, guard or plugin ended the run — on stdout, and
+    // a report naming only stderr sends the reader back to the device.
     throw ToolchainFailure(
       'flutter drive -d $deviceId',
       result.exitCode,
-      '${result.stderr}',
+      '${result.stdout}\n${result.stderr}',
     );
   }
 
