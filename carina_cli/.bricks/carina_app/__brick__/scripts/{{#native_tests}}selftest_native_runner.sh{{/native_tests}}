@@ -118,7 +118,7 @@ make_tree "$BOOTED"
 run_runner --java-home "$WORK/jdk"
 check "exits zero" 0 $?
 {{#platform_android}}
-contains "runs the flavorless Gradle task" ":app:testDebugUnitTest" "$WORK/invocations.txt"
+contains "runs the Gradle unit-test task this app's flavors leave it" ":app:test{{#integration_tests}}Prod{{/integration_tests}}DebugUnitTest" "$WORK/invocations.txt"
 absent "cleans nothing by default" "clean" "$WORK/invocations.txt"
 {{/platform_android}}
 {{#platform_ios}}
@@ -139,14 +139,14 @@ echo "selftest: --rerun forces a clean rebuild"
 make_tree "$BOOTED"
 run_runner --java-home "$WORK/jdk" --skip-ios --rerun
 check "exits zero" 0 $?
-contains "cleans first" "gradlew clean :app:testDebugUnitTest" "$WORK/invocations.txt"
+contains "cleans first" "gradlew clean :app:test{{#integration_tests}}Prod{{/integration_tests}}DebugUnitTest" "$WORK/invocations.txt"
 contains "ignores task optimizations" "--rerun-tasks" "$WORK/invocations.txt"
 
 echo "selftest: --skip-ios is a skip the caller asked for"
 make_tree "$BOOTED"
 run_runner --java-home "$WORK/jdk" --skip-ios
 check "exits zero" 0 $?
-contains "still runs Gradle" ":app:testDebugUnitTest" "$WORK/invocations.txt"
+contains "still runs Gradle" ":app:test{{#integration_tests}}Prod{{/integration_tests}}DebugUnitTest" "$WORK/invocations.txt"
 absent "runs no xcodebuild" "xcodebuild" "$WORK/invocations.txt"
 absent "builds no app" "flutter" "$WORK/invocations.txt"
 

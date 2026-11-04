@@ -9,8 +9,21 @@ Built on [carina](https://github.com/mulev/carina), scaffolded with
 
 ```sh
 flutter pub get
-flutter run
+flutter run{{#integration_tests}} --flavor prod{{/integration_tests}}
 ```
+{{#integration_tests}}
+## Build flavors
+
+Two, `prod` and `fixtures`, identical but for one thing: `pubspec.yaml` gates
+`integration_test/fixtures/` on `fixtures`, so only that build carries the
+integration-test data. `prod` is the build the store gets, and every command
+here names one — Gradle emits no flavorless variant once a flavor exists.
+
+```sh
+flutter run --flavor prod                 # the app, as it ships
+./scripts/run_integration_tests.sh        # names `fixtures` itself
+```
+{{/integration_tests}}
 
 ## Checking it
 

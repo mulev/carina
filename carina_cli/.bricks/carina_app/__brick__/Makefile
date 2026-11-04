@@ -25,6 +25,15 @@ VERSION      := $(BUILD_NAME).$(BUILD_NUMBER)
 ARCHIVE_DIR  := builds
 DEFINES      := dart_defines.$(ENV).json
 
+# The product flavor every build names, empty for an app that declares none.
+# An app with an integration rig declares `prod` and `fixtures`, and Gradle
+# emits no flavorless variant once it does — so the store build has to name
+# the flavor that excludes the test fixtures.
+FLAVOR       :={{#integration_tests}} prod{{/integration_tests}}
+FLAVOR_FLAG  := $(if $(FLAVOR),--flavor $(FLAVOR),)
+BUNDLE_DIR   := $(if $(FLAVOR),$(FLAVOR)Release,release)
+BUNDLE_FILE  := app$(if $(FLAVOR),-$(FLAVOR),)-release.aab
+
 define check-env
 $(if $(ENV),,$(error Specify env: make $(1) dev  or  make $(1) prod))
 endef
@@ -42,7 +51,7 @@ endif
 	flutter clean
 	flutter pub get
 	cd ios && pod install
-	flutter build ipa --build-number=$(BUILD_NUMBER) $(call defines-flag)
+	flutter build ipa --build-number=$(BUILD_NUMBER) $(FLAVOR_FLAG) $(call defines-flag)
 	@mkdir -p $(ARCHIVE_DIR)
 	@cp build/ios/ipa/*.ipa $(ARCHIVE_DIR)/{{{app_name}}}-$(VERSION)-ios-$(ENV).ipa
 	@echo "Archived → $(ARCHIVE_DIR)/{{{app_name}}}-$(VERSION)-ios-$(ENV).ipa"
@@ -54,9 +63,9 @@ ifeq ($(ENV),prod)
 endif
 	flutter clean
 	flutter pub get
-	flutter build appbundle --build-number=$(BUILD_NUMBER) $(call defines-flag)
+	flutter build appbundle --build-number=$(BUILD_NUMBER) $(FLAVOR_FLAG) $(call defines-flag)
 	@mkdir -p $(ARCHIVE_DIR)
-	@cp build/app/outputs/bundle/release/app-release.aab \
+	@cp build/app/outputs/bundle/$(BUNDLE_DIR)/$(BUNDLE_FILE) \
 		$(ARCHIVE_DIR)/{{{app_name}}}-$(VERSION)-android-$(ENV).aab
 	@echo "Archived → $(ARCHIVE_DIR)/{{{app_name}}}-$(VERSION)-android-$(ENV).aab"
 

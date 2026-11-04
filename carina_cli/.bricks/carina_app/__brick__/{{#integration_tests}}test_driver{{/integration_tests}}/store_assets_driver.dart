@@ -1,7 +1,10 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:carina_shots/carina_shots.dart';
+// The host half only. This program is compiled for the plain Dart VM, which
+// the umbrella library cannot be: it re-exports the capture harness, and
+// `flutter_test` there crashes the front end.
+import 'package:carina_shots/host.dart';
 import 'package:flutter_driver/flutter_driver.dart';
 import 'package:integration_test/integration_test_driver_extended.dart';
 

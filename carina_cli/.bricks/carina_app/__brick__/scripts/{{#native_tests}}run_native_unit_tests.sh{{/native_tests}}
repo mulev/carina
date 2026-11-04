@@ -3,7 +3,7 @@
 # Native unit test runner for {{{display_name}}}
 #
 # Runs the platform-native unit tests that live outside `flutter test`:
-#   - Android: Kotlin/JUnit JVM tests (:app:testDebugUnitTest)
+#   - Android: Kotlin/JUnit JVM tests (:app:test{{#integration_tests}}Prod{{/integration_tests}}DebugUnitTest)
 #   - iOS:     Swift/XCTest tests (RunnerTests)
 #
 # Both run sequentially, a failing one does not stop the other, and the
@@ -298,21 +298,26 @@ if [ "$SKIP_ANDROID" = false ]; then
     OVERALL_EXIT=1
   else
     log "  JDK:    $RESOLVED_JAVA_HOME"
-    log "  Task:   :app:testDebugUnitTest"
+    # An app with an integration rig declares the `prod`/`fixtures` product
+    # flavors, and Gradle emits no flavorless `testDebugUnitTest` once it
+    # does — the per-flavor task is the only one that exists. The JVM tests
+    # are the same either way, so they run on the store flavor.
+    UNIT_TEST_TASK=":app:test{{#integration_tests}}Prod{{/integration_tests}}DebugUnitTest"
+    log "  Task:   $UNIT_TEST_TASK"
     # Default: run only the test task — Gradle reports UP-TO-DATE and executes
     # nothing when the tree is unchanged. --rerun does a full clean rebuild:
     # `clean` wipes the outputs and `--rerun-tasks` ignores every task
     # optimization, so everything recompiles and the tests run fresh.
-    GRADLE_TASKS=( :app:testDebugUnitTest )
+    GRADLE_TASKS=( "$UNIT_TEST_TASK" )
     GRADLE_RERUN_FLAG=()
     if [ "$RERUN" = true ]; then
-      GRADLE_TASKS=( clean :app:testDebugUnitTest )
+      GRADLE_TASKS=( clean "$UNIT_TEST_TASK" )
       GRADLE_RERUN_FLAG=( --rerun-tasks )
       log "  Rerun:  forced clean rebuild (clean + --rerun-tasks)"
     fi
     if ! ( cd "$ANDROID_APP_DIR" && JAVA_HOME="$RESOLVED_JAVA_HOME" \
         run_test \
-          "Android — :app:testDebugUnitTest" \
+          "Android — $UNIT_TEST_TASK" \
           "$LOG_DIR/android.log" \
           ./gradlew "${GRADLE_TASKS[@]}" "${GRADLE_RERUN_FLAG[@]}" --console=plain ); then
       OVERALL_EXIT=1
