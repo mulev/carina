@@ -149,6 +149,38 @@ void main() {
       expect(findings.single.detail, contains('.fvmrc'));
     });
 
+    test('reports a .fvmrc step that still carries a channel', () {
+      final app = copyAppTree();
+      _workflow(
+        app,
+        '          flutter-version-file: .fvmrc\n'
+        "          channel: 'stable'",
+      );
+
+      final findings = checkToolchain(app);
+
+      // sync removes the channel from this step, so a silent doctor would
+      // report clean on a tree the next sync changes.
+      expect(findings, hasLength(1));
+      expect(findings.single.detail, contains('drift.yml:'));
+      expect(findings.single.detail, contains('channel'));
+    });
+
+    test('reports a .fvmrc step that still carries a flutter-version', () {
+      final app = copyAppTree();
+      _workflow(
+        app,
+        '          flutter-version-file: .fvmrc\n'
+        "          flutter-version: '3.24.0'",
+      );
+
+      final findings = checkToolchain(app);
+
+      expect(findings, hasLength(1));
+      expect(findings.single.detail, contains('drift.yml:'));
+      expect(findings.single.detail, contains('3.24.0'));
+    });
+
     test('reads every workflow in the directory', () {
       final app = copyAppTree();
       _workflow(app, "          flutter-version: '3.24.0'");
@@ -198,8 +230,8 @@ TargetApp _pinnedEmptyApp() {
 }
 
 /// Writes a one-job workflow into [app] whose flutter-action step carries
-/// [input], which is one `with:` line at its own indentation.
-void _workflow(TargetApp app, String input) =>
+/// [inputs], the whole `with:` body at its own indentation.
+void _workflow(TargetApp app, String inputs) =>
     File(p.join(app.root, '.github', 'workflows', 'drift.yml'))
       ..createSync(recursive: true)
       ..writeAsStringSync('''
@@ -211,5 +243,4 @@ jobs:
     steps:
       - uses: subosito/flutter-action@v2
         with:
-${input.isEmpty ? '' : '$input\n'}          channel: 'stable'
-''');
+${inputs.isEmpty ? '' : '$inputs\n'}''');

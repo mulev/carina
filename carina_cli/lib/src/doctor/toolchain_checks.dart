@@ -136,16 +136,30 @@ DoctorFinding? _stepFinding(TargetApp app, String path, YamlMap step) {
   final node = step['with'];
   final inputs = node is YamlMap ? node : null;
   final versionFile = inputs?['flutter-version-file']?.toString();
-  // A step that reads `.fvmrc` is correct by construction: whatever the file
-  // holds is already this check's first finding when it is wrong. Any other
-  // file is a second pin, and one `carina sync` rewrites.
-  if (versionFile == '.fvmrc') return null;
-
   final version = inputs?['flutter-version']?.toString();
+  final channel = inputs?['channel']?.toString();
+  // A step that reads `.fvmrc` is correct by construction: whatever the file
+  // holds is already this check's first finding when it is wrong. Only when
+  // it carries nothing else, though — sync strips `flutter-version` and
+  // `channel` off the same step, so a leftover one reads clean here and the
+  // next sync still changes the file. Any other version file is a second
+  // pin, and one `carina sync` rewrites.
+  if (versionFile == '.fvmrc' && version == null && channel == null) {
+    return null;
+  }
   if (versionFile == null && version == SupportedToolchain.flutter) return null;
 
   final where =
       '${p.relative(path, from: app.root)}:${step.span.start.line + 1}';
+  if (versionFile == '.fvmrc') {
+    return DoctorFinding.error(
+      'A CI step pins Flutter beside the file it reads',
+      detail:
+          'carina  flutter-version-file: .fvmrc\n'
+          '$where  ${[if (version != null) 'flutter-version: $version', if (channel != null) 'channel: $channel'].join('  ')}',
+      fix: _runSync,
+    );
+  }
   if (versionFile != null) {
     return DoctorFinding.error(
       'A CI step reads the Flutter version from another file',
