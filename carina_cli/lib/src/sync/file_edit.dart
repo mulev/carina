@@ -13,8 +13,9 @@ class FileEdit {
   ///
   /// A file that is not there yields no change, so a writer pointed at a
   /// project directory that was never created cannot conjure one. Pass
-  /// [createIfAbsent] for the one file sync may create: the `InfoPlist.strings`
-  /// of an `.lproj` directory the app already has.
+  /// [createIfAbsent] for the two files sync may create: the `.fvmrc` an app
+  /// has never pinned, and the `InfoPlist.strings` of an `.lproj` directory
+  /// the app already has.
   FileEdit(this.path, {bool createIfAbsent = false})
     : _before = File(path).existsSync()
           ? File(path).readAsStringSync()

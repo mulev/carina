@@ -76,6 +76,53 @@ void main() {
       });
     });
 
+    test('keeps the rest of a consumer .fvmrc when it corrects the pin', () {
+      final app = copyAppTree();
+      File(app.fvmrc).writeAsStringSync(
+        '{\n'
+        '  "flutter": "3.38.9",\n'
+        '  "flavors": {"prod": "3.38.9"},\n'
+        '  "cachePath": ".fvm_cache",\n'
+        '  "updateVscodeSettings": false\n'
+        '}\n',
+      );
+
+      applyChanges(target.apply(app, configOf(app)));
+
+      expect(jsonDecode(File(app.fvmrc).readAsStringSync()), {
+        'flutter': SupportedToolchain.flutter,
+        'flavors': {'prod': '3.38.9'},
+        'cachePath': '.fvm_cache',
+        'updateVscodeSettings': false,
+      });
+    });
+
+    test('leaves a pin fvm wrote in fvm formatting alone', () {
+      final app = copyAppTree();
+      // What `fvm use` writes: two-space JSON and no trailing newline.
+      // Comparing bytes instead of the parsed pin has the two tools revert
+      // each other on every run.
+      File(app.fvmrc).writeAsStringSync(
+        '{\n'
+        '  "flutter": "${SupportedToolchain.flutter}",\n'
+        '  "flavors": {}\n'
+        '}',
+      );
+
+      expect(target.apply(app, configOf(app)), isEmpty);
+    });
+
+    test('repairs an .fvmrc that is not JSON at all', () {
+      final app = copyAppTree();
+      File(app.fvmrc).writeAsStringSync('not json');
+
+      applyChanges(target.apply(app, configOf(app)));
+
+      expect(jsonDecode(File(app.fvmrc).readAsStringSync()), {
+        'flutter': SupportedToolchain.flutter,
+      });
+    });
+
     test('points a CI step at the version file and drops the stale copies', () {
       final app = copyAppTree();
       final workflow = app.workflowFiles.single;
@@ -145,6 +192,9 @@ void main() {
       File(
         p.join(workflows, 'composite.yaml'),
       ).writeAsStringSync('runs:\n  using: composite\n');
+      File(
+        p.join(workflows, 'scalar_job.yaml'),
+      ).writeAsStringSync('jobs:\n  build: "x"\n');
 
       expect(target.apply(app, configOf(app)), isEmpty);
     });

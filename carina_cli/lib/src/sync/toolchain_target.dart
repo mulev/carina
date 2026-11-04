@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:yaml/yaml.dart';
 import 'package:yaml_edit/yaml_edit.dart';
 
@@ -34,12 +36,30 @@ class ToolchainTarget implements SyncTarget {
 
 /// The file fvm reads, and the only place the version literal lives.
 ///
-/// Written byte-for-byte as `fvm use` writes it — two-space JSON, trailing
-/// newline — so a developer running fvm by hand afterwards produces no diff.
+/// Decoded and re-encoded rather than overwritten: `.fvmrc` is fvm's project
+/// config, so `flavors`, `cachePath` and the rest of what `fvm use` and the
+/// tool's own settings put there belong to the app, not to carina. Only the
+/// parsed pin is compared — formatting is fvm's to pick, and rewriting a file
+/// whose pin is already right hands `fvm use` a diff to revert next run.
 FileEdit _fvmrc(TargetApp app) =>
     FileEdit(app.fvmrc, createIfAbsent: true)..set('flutter', (source) {
-      const after = '{\n  "flutter": "${SupportedToolchain.flutter}"\n}\n';
-      return source == after ? null : after;
+      const pin = SupportedToolchain.flutter;
+      // What an absent, empty or unreadable file is replaced with. The
+      // doctor reports the unreadable one with `fix: carina sync`, so sync
+      // has to be able to write the pin it should have held.
+      const repaired = '{\n  "flutter": "$pin"\n}\n';
+      final Map<String, Object?> config;
+      try {
+        final decoded = jsonDecode(source);
+        if (decoded is! Map) return repaired;
+        config = decoded.cast<String, Object?>();
+      } on FormatException {
+        return repaired;
+      }
+
+      if (config['flutter'] == pin) return null;
+      config['flutter'] = pin;
+      return '${const JsonEncoder.withIndent('  ').convert(config)}\n';
     });
 
 /// Sets `environment.sdk` and `environment.flutter` to what carina supports.
@@ -104,7 +124,11 @@ FileEdit _workflow(String path) =>
 
       final editor = YamlEditor(source);
       for (final job in jobs.keys) {
-        final steps = (jobs[job] as YamlMap?)?['steps'];
+        final value = jobs[job];
+        // A job that is not a map is a hand-edited or templated workflow,
+        // not sync's to repair — and never a reason to abort the whole run.
+        if (value is! YamlMap) continue;
+        final steps = value['steps'];
         if (steps is! YamlList) continue;
         for (var index = 0; index < steps.length; index++) {
           final step = steps[index];
