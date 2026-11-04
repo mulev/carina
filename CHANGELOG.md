@@ -98,6 +98,52 @@ again here rather than continuing from it.
   schemes as leftovers. A `<flavor>.xcscheme` whose `Debug-<flavor>` build
   configuration the Xcode project still declares is the app being correct;
   a scheme named for an app this one is not is still reported.
+- `carina new --integration-tests` now generates an app whose native projects
+  declare the flavor its integration rig builds. The rig has always run
+  `--flavor fixtures` — the fixture assets are gated on it — while nothing in
+  the generated tree declared that flavor on either platform, so every such
+  app failed its own integration suite on Android and its own native suite's
+  Gradle task. `carina sync`'s Android and iOS writers now declare the
+  `prod`/`fixtures` pair, the matching Xcode build configurations and the two
+  shared schemes for any app whose `carina.yaml` names the `integration`
+  facet, which is also how an existing app adopting the rig gets them. The
+  generated `Makefile`, README and native runner name `prod`.
+- `carina shots` now names the target app's product flavor on the `flutter
+  install` that stages the fixtures and the `flutter drive` that captures.
+  A flavored app has no flavorless variant to resolve, so the capture could
+  not run against any app with an integration rig — including carina's own
+  reference app. The flavor is read off the app's native projects: none for a
+  flavorless app, `prod` for a carina app, and `--flavor` for an app whose
+  flavors are named otherwise.
+- `carina shots` builds the app before installing it. `flutter install`
+  resolves a binary and never produces one, so a capture on a tree whose
+  variant was not already built failed with "does not exist. Install
+  failed" before it staged anything. The install still runs — it is what
+  creates the data directory the fixtures go into.
+- The driver a capture starts imports `package:carina_shots/host.dart`
+  rather than the package umbrella. The driver is compiled for the plain
+  Dart VM, and the umbrella re-exports the harness, which imports
+  `flutter_test`: that graph crashes the Dart front end in its FFI
+  transformer with a message naming neither the import nor the package.
+  `carina_shots` now ships the host half as its own library and compiles it
+  for the VM in its own suite.
+- `carina shots` hands the driver an absolute outputs directory. Two
+  processes read that path from two directories — the driver resolves it
+  against the app root it runs in, carina against wherever it was invoked —
+  so a capture started with a relative `--root` wrote its report one level
+  deeper than carina looked, and a finished run reported that it had left
+  none.
+- A failed drive now reports what the app said. `carina shots` quoted only
+  stderr, and `flutter drive` prints the test's own failure — the scene, the
+  guard, the missing plugin — on stdout, so a red capture named the exit
+  code and nothing else.
+- The debug overlay's shake input no longer fails an app that never
+  registered the channel. `EventChannel.receiveBroadcastStream` reports a
+  refused `listen` through `FlutterError`, not through the stream, so the
+  `MissingPluginException` took the first frames of every app whose
+  `MainActivity` or `AppDelegate` has no shake channel — and with them every
+  integration test that app runs. Carina performs the handshake itself now
+  and treats a refusal as "this app has no shake input", logged once.
 - **Breaking.** Thirteen seams an app implements or constructs no longer use
   anonymous records. `ObservabilityServices`, `KindProcessors`, the
   `AdmissionCheck` return (now `AdmissionVerdict`), `OwnedItemMatch`,

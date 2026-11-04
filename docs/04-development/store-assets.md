@@ -19,7 +19,7 @@ the mechanism that drives them.
 | Piece | Where | Why there |
 |---|---|---|
 | Scene contract, capture loop, locale sweep, guards, device handshake | `carina_shots` | needs a `WidgetTester`, so it needs `flutter_test` |
-| Host poll loop, screenshot command | `carina_shots` | the driver process imports it; it is pure Dart inside a Flutter package |
+| Host poll loop, screenshot command | `carina_shots`, in `host.dart` | the driver process imports it; it is pure Dart inside a Flutter package, and the driver compiles for the plain VM |
 | Device scan, status bar, staging, drive, delivery | `carina_cli` | no widgets; runs from `dart` with no project dependency |
 
 The capture has to run inside a Flutter integration test: the screens are real
@@ -142,6 +142,16 @@ The two entrypoints `carina new --integration-tests` writes:
 Neither is reachable from `main()`, which is why all three dev dependencies
 stay out of a release build.
 
+**Two libraries, and the driver takes the narrow one.**
+`package:carina_shots/carina_shots.dart` is the whole package, harness
+included, and the harness imports `flutter_test`. The driver is a host
+program: `flutter drive` compiles it for the plain Dart VM, where no part of
+Flutter's engine exists, and a `flutter_test` in that graph crashes the front
+end inside the FFI transformer rather than reporting a missing import. So the
+driver imports `package:carina_shots/host.dart`, which carries the host half
+and nothing else. `carina_shots`' own suite compiles it for the VM on every
+run, because that crash names neither the file nor the package.
+
 ## Why the host takes the picture
 
 The harness does not screenshot the Flutter layer. It holds the finished
@@ -195,12 +205,24 @@ carina shots --locales en,de,fr
 | `--out <dir>` | `build/store_assets` | Where the assets are delivered, relative to `--root` |
 | `--contract <path>` | `integration_test/store_assets/shots.json` | The shot contract |
 | `--fixtures <path>` | `integration_test/store_assets/fixtures` | The directory staged onto the device |
+| `--flavor <name>` | the app's own `prod`, when it declares flavors | The product flavor the install and the drive build |
 
-Per profile, in sequence: resolve the device, reset the app, install it, stage
-the fixtures, freeze the status bar at 9:41 with full battery and signal, run
-`flutter drive`, copy the PNGs and gate on what the contract expected. The
-status-bar restore runs from a `finally`, so a failed drive never leaves a
-device frozen.
+**The flavor is read off the app, not configured.** A flavored app has no
+flavorless variant — Gradle emits no task once a `productFlavor` exists, and
+Xcode resolves a flavor through a scheme of that name — so the install and
+the drive both have to name one. `carina shots` reads what
+`android/app/build.gradle.kts` and the Xcode project declare: nothing for a
+flavorless app, and `prod` for an app carina generated, because a store
+screenshot shows the build the store gets. An app whose flavors are named
+something else is told to name one with `--flavor` rather than guessed at.
+
+Per profile, in sequence: resolve the device, reset the app, build and
+install it, stage the fixtures, freeze the status bar at 9:41 with full
+battery and signal, run `flutter drive`, copy the PNGs and gate on what the
+contract expected. The build is not optional: `flutter install` resolves a
+binary and never produces one, and the install is what creates the data
+directory the fixtures are staged into. The status-bar restore runs from a
+`finally`, so a failed drive never leaves a device frozen.
 
 The delivered tree carries the app's version from `carina.yaml`, so two runs
 of two versions coexist:

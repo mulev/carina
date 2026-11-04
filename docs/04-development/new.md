@@ -70,10 +70,27 @@ ignored — a renderer for a subsystem that is off is a typo, not a preference.
 | `--viewer` | `lib/viewer_screen.dart` | what opening an item does |
 | `--store` | `lib/<item>_store.dart` | one `services:` entry; the screen reads and writes through the store |
 | `--debug-overlay` | none | one `debugActions:` line |
-| `--integration-tests` | `integration_test/**`, two scripts | a `suites` row that skips them, a `fixtures` asset flavor |
+| `--integration-tests` | `integration_test/**`, two scripts | a `suites` row that skips them, a `fixtures` asset flavor, the `prod`/`fixtures` product flavors in both native projects |
 
 Leaving a subsystem off writes no import of it, which is the measurement that
 matters: a facet an app never names is never linked into its binary.
+
+### The flavors the integration rig brings
+
+The rig runs its suite with `--flavor fixtures`, because `pubspec.yaml` gates
+`integration_test/fixtures/` on that flavor. So `carina new
+--integration-tests` declares the pair every build then names: `prod` and
+`fixtures` in `android/app/build.gradle.kts`, the matching `Debug-`,
+`Release-` and `Profile-` build configurations in the Xcode project, and a
+shared `prod.xcscheme` and `fixtures.xcscheme` beside `Runner.xcscheme`. The
+generated `Makefile` and the native runner name `prod`; the integration
+runner names `fixtures`.
+
+They are written by the same writers `carina sync` runs, so an existing app
+that adds the facet gets them from `carina sync` rather than by hand. Gradle
+is the reason the pair is two rather than one: it emits no flavorless variant
+once a single flavor exists, so a store build needs a name for "without the
+test fixtures".
 
 ## The generated tree
 

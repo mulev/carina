@@ -32,6 +32,9 @@ the repo held when the key map was read.
 | `ios/Runner.xcodeproj/project.pbxproj` | every `PRODUCT_BUNDLE_IDENTIFIER` | `app.bundle_id`, target suffix kept |
 | `ios/Runner.xcodeproj/project.pbxproj` | every `INFOPLIST_KEY_CFBundleDisplayName` | `app.display_name` |
 | `ios/Runner/<locale>.lproj/InfoPlist.strings` | `CFBundleDisplayName` | `app.display_names[locale]` |
+| `ios/Runner.xcodeproj/project.pbxproj` | the `Debug-`, `Release-` and `Profile-` flavor configurations | `scripts: [integration]` |
+| `ios/Runner.xcodeproj/xcshareddata/xcschemes/{prod,fixtures}.xcscheme` | the whole file | `scripts: [integration]`, derived from `Runner.xcscheme` |
+| `ios/Podfile` | the flavored entries in the `project 'Runner'` map | `scripts: [integration]` |
 
 fablum ships 49 `.lproj` directories, each holding an empty
 `InfoPlist.strings`. They exist so iOS registers the locale. That empty file is
@@ -46,6 +49,7 @@ registers a locale with iOS, which is the app author's decision.
 | `android/app/src/main/AndroidManifest.xml` | `android:label` | `app.display_name` |
 | `android/app/build.gradle.kts` | `namespace` | `app.application_id` |
 | `android/app/build.gradle.kts` | `applicationId` | `app.application_id` |
+| `android/app/build.gradle.kts` | `flavorDimensions` and the `prod`/`fixtures` `productFlavors` | `scripts: [integration]` |
 
 `manifestPlaceholders["applicationName"]` is left byte for byte as it was. It
 names an app-owned class — fablum points it at `FablumCarApplication`, its
@@ -54,6 +58,27 @@ it after a rename instead.
 
 Localized Android labels are out of scope: neither donor app has a
 `res/values-<locale>/strings.xml`, so `app.display_names` reaches iOS only.
+
+### Product flavors, for the integration rig
+
+An app that declares `scripts: [integration]` runs its integration suite with
+`--flavor fixtures`, because `pubspec.yaml` gates the fixture assets on that
+flavor. The flavor has to exist, so sync declares the pair — `prod` and
+`fixtures`, identical in every other respect — in `android/app/build.gradle.kts`
+and in the Xcode project.
+
+It is a one-time write per app, not a value sync keeps current: a module that
+already declares `productFlavors`, or a project that already has the
+configurations, is left alone. The plain `Debug`, `Release` and `Profile`
+configurations stay beside the flavored ones, so `Runner.xcscheme` and a
+flavorless iOS build keep working — Gradle is the platform with no flavorless
+variant, not Xcode.
+
+The `Podfile` is the one file sync cannot create here: Flutter writes it on
+the first iOS build, and a configuration missing from its `project 'Runner'`
+map gets no Pods settings at all. Sync extends the map when the file exists,
+so an app generated before its first build is correct after the build and the
+next `carina sync`.
 
 ### macOS
 

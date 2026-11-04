@@ -36,6 +36,25 @@
   those runners call understands `--skip-native`, `--native-only`,
   `--skip-android`, `--skip-ios`, `--android-device`, `--ios-device`,
   `--ios-class`, `--no-rerun`, `--clean` and `--parallel`.
+- An app that declares the `integration` facet gets the product flavors its
+  rig builds. `carina sync`'s Android writer declares `prod` and `fixtures`
+  in the Gradle module, and the iOS writer adds the matching `Debug-`,
+  `Release-` and `Profile-` build configurations, a shared scheme per flavor
+  derived from the project's own `Runner.xcscheme`, and the flavored entries
+  in the `Podfile`'s configuration map. Each is a one-time write: a module
+  that already declares flavors is left alone, and the second sync writes
+  nothing. Without them the rig's `--flavor fixtures` had no variant to
+  resolve, so every generated app's integration suite failed on Android.
+- `carina shots` names a flavor on the install and the drive when the target
+  app declares product flavors, resolving `prod` from the app's own native
+  projects and taking `--flavor` for an app that names its flavors
+  differently.
+- `carina shots` completes a capture on a tree nobody built: it builds the
+  variant before installing it, with the same `--dart-define`s the drive
+  uses, and hands the driver an absolute outputs directory. A failed drive
+  now quotes the app's own output, not just stderr. The driver template it
+  scaffolds imports `package:carina_shots/host.dart`, which compiles for the
+  plain Dart VM the driver runs on.
 - `carina doctor` reports toolchain drift. Carina states the Flutter version
   and Dart constraint it supports as data, and the doctor names every file in
   your app that disagrees: `.fvmrc`, the pubspec's `environment:` block — the
