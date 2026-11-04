@@ -172,6 +172,12 @@ again here rather than continuing from it.
   an older Dart or Flutter: it will no longer resolve carina. The repository
   itself builds against the version `.fvmrc` names, which
   `docs/04-development/toolchain.md` explains.
+- `carina sync` now writes the supported toolchain into an app it syncs: the
+  `.fvmrc` pin, the `environment:` floors in `pubspec.yaml` and every
+  `subosito/flutter-action` step, which it points at the version file instead
+  of a literal. `carina new` generates an app already pinned, rendered from
+  the same constant rather than copied into the template. An app bumps its
+  Flutter version by taking a newer carina and running `carina sync`.
 
 ## 0.0.1
 

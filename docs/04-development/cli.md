@@ -436,7 +436,10 @@ stale, sync reports these and changes none:
 ```
 
 Writes the identity `carina.yaml` declares into `pubspec.yaml` and the six
-native projects, then reports the leftovers it cannot fix. It also writes the
+native projects, then reports the leftovers it cannot fix. It writes the
+supported toolchain too: the `.fvmrc` pin, the pubspec's `environment:` block,
+and every `subosito/flutter-action` step, which it points at
+`flutter-version-file: .fvmrc` instead of a version literal. It also writes the
 test-rig files `scripts:` declares — `validate`, the runner scripts and the
 native Kotlin and XCTest sources — and leaves the scripts executable, while
 never writing `validators.conf`, whose rows are the repo's own decision.

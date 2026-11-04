@@ -127,6 +127,33 @@ comments and key order survive.
 have no native-project home. The generated config carries them — see
 [cli.md](cli.md).
 
+### Toolchain
+
+| File | Key | From |
+|---|---|---|
+| `.fvmrc` | `flutter` | `SupportedToolchain` |
+| `pubspec.yaml` | `environment.sdk` | `SupportedToolchain` |
+| `pubspec.yaml` | `environment.flutter` | `SupportedToolchain` |
+| `.github/workflows/*.yml` | `jobs.*.steps[*].with.flutter-version-file` | the constant `.fvmrc` |
+
+The toolchain is not a platform either, and not a `carina.yaml` key: the
+supported Flutter version is carina's statement about itself, so there is
+nothing for an app to declare and nothing to gate on. Sync writes `.fvmrc`
+into an app that has none and corrects one that names another version.
+
+In a workflow, sync normalizes the shape of a `subosito/flutter-action` step
+and never the version: `flutter-version:` and `channel:` are removed where it
+finds them, and the step is pointed at `flutter-version-file: .fvmrc`. A step
+that names a version is a second copy of the pin that goes stale the next time
+`.fvmrc` moves, and nothing fails when it does — CI installs the older SDK and
+goes green. A step that names the file cannot drift. Sync rewrites the inputs
+of a step the workflow already has and never adds one; which steps a job runs
+is the repo's decision.
+
+`carina doctor` reads the same three places and reports what disagrees — see
+[cli.md](cli.md). Every finding it raises names `carina sync` as the fix,
+because this is the writer that performs it.
+
 ### Test rig
 
 | File | Facet | From |

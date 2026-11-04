@@ -42,3 +42,13 @@
   `subosito/flutter-action` step pinning something else. It writes nothing —
   every finding carries the edit that resolves it. `carina new` scaffolds the
   `.fvmrc` already pinned.
+- `carina sync` writes the supported toolchain into the app. Three files:
+  `.fvmrc` gets the pinned Flutter version, `pubspec.yaml`'s `environment:`
+  block gets the Dart constraint and the Flutter floor, and every
+  `subosito/flutter-action` step in `.github/workflows/` is normalized to
+  `flutter-version-file: .fvmrc` — a `flutter-version:` or `channel:` beside
+  it is removed, because a step naming a version is a copy that goes stale
+  while a step naming the file cannot. Comments and key order survive, and a
+  second run writes nothing. The doctor's toolchain findings now name
+  `carina sync` as their fix, and the app template renders its pin from the
+  constant instead of carrying a literal.

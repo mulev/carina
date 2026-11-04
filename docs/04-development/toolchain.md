@@ -66,10 +66,11 @@ environment:
   flutter: ">=3.44.7"
 ```
 
-Six pubspecs carry both lines: the root package, `carina_shots`,
-`carina_firebase`, `carina_iap`, `example/`, and the app template under
-`carina_cli/.bricks/`. `carina_cli` is pure Dart with no Flutter dependency, so
-it declares `sdk` only.
+Five pubspecs carry both lines as literals: the root package, `carina_shots`,
+`carina_firebase`, `carina_iap` and `example/`. `carina_cli` is pure Dart with
+no Flutter dependency, so it declares `sdk` only — and the app template under
+`carina_cli/.bricks/` carries neither as a literal: it renders both from
+`SupportedToolchain`, so a generated app is born on the supported pair.
 
 The two claims move together. Raising the pin without raising the floors ships
 a package that compiles here and fails for whoever takes it.
@@ -77,8 +78,12 @@ a package that compiles here and fails for whoever takes it.
 ## Bumping the version
 
 1. `fvm use <version>` — rewrites `.fvmrc` and relinks `.fvm/flutter_sdk`.
-2. Raise `environment.sdk` and `environment.flutter` in the six pubspecs above,
-   plus the `sample_app` fixture under `carina_cli/test/fixtures/`.
+2. Raise `environment.sdk` and `environment.flutter` in the five pubspecs
+   above, plus the `sample_app` fixture under `carina_cli/test/fixtures/`, and
+   move `SupportedToolchain` in `carina_cli/lib/src/toolchain/` to match. The
+   app template and every app that runs `carina sync` follow that constant;
+   `carina/test/package/supported_toolchain_lock_test.dart` fails if it and
+   `.fvmrc` disagree.
 3. Re-resolve each of the six packages that pub can resolve: the root,
    `carina_cli`, `carina_shots`, `carina_firebase`, `carina_iap` and `example`.
    Relinking the SDK leaves every one of them pointing at the old one.
@@ -209,3 +214,23 @@ cd example && fvm exec ./scripts/run_integration_tests.sh --device <id>
 
 A missing device is a failure, not a skip. The run writes
 `example/test_logs/integration_<device>.log`.
+
+## Apps built on carina get the pin from `carina sync`
+
+An app that consumes carina does not maintain its own copy of any of this.
+`carina sync` writes the supported toolchain into the app: `.fvmrc`, the
+`environment:` block in its `pubspec.yaml`, and every `subosito/flutter-action`
+step in `.github/workflows/`, which it points at `flutter-version-file: .fvmrc`
+and strips of any `flutter-version:` or `channel:` it finds. `carina new`
+generates an app that already carries all three, rendered from the same
+constant. The key map is in [sync.md](sync.md).
+
+So a bump reaches consumers in two steps: the procedure above, once, in this
+repository — then `carina sync` in each app, which rewrites its pin from the
+`SupportedToolchain` the new carina ships. Nothing is copied by hand, and
+`carina doctor` reports an app that has fallen behind.
+
+CI needs no third step. A workflow that reads `flutter-version-file: .fvmrc`
+installs whatever the file holds, so the sync that moved the file moved CI with
+it — the same arrangement [CI reads the same pin](#ci-reads-the-same-pin)
+describes for this repository.
