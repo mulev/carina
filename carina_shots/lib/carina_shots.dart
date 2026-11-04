@@ -12,7 +12,7 @@ library;
 export 'src/shot_capture.dart';
 export 'src/shot_capture_command.dart';
 export 'src/shot_catalog.dart';
-export 'src/shot_driver.dart';
+export 'host.dart';
 export 'src/shot_fixture_root.dart';
 export 'src/shot_guard.dart';
 export 'src/shot_locales.dart';

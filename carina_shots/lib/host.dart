@@ -1,7 +1,17 @@
+/// The half of a capture that runs on the host.
+///
+/// `flutter drive` compiles the driver program for the plain Dart VM, where
+/// none of Flutter's engine exists — so this library reaches no part of the
+/// package that imports `flutter_test`, and the driver imports it rather
+/// than the umbrella. A host program that takes the umbrella instead does
+/// not fail to link: it crashes the front end in the FFI transformer, which
+/// names neither the import nor the package.
+library;
+
 import 'dart:io';
 
-import 'shot_capture_command.dart';
-import 'shot_protocol.dart';
+import 'src/shot_capture_command.dart';
+import 'src/shot_protocol.dart';
 
 /// Invokes a VM service extension on the app isolate.
 ///
