@@ -36,10 +36,13 @@ const shotsDevices = '''
 ///
 /// Carries a pubspec with the `carina_shots` dev_dependency, the contract and
 /// a fixture directory — everything the command checks before it touches a
-/// device.
+/// device. [flavors] declares that many product flavors in both native
+/// projects, the way an app with an integration rig does; the default is the
+/// flavorless app.
 String createShotsProject({
   bool withCarinaShots = true,
   String contract = shotsContract,
+  List<String> flavors = const [],
 }) {
   final root = Directory.systemTemp.createTempSync('carina_shots_project_');
   addTearDown(() {
@@ -92,6 +95,28 @@ subsystems:
   File(
     '${root.path}/integration_test/store_assets/shots.json',
   ).writeAsStringSync(contract);
+  if (flavors.isNotEmpty) {
+    File('${root.path}/android/app/build.gradle.kts')
+      ..createSync(recursive: true)
+      ..writeAsStringSync('''
+android {
+    flavorDimensions += "fixtures"
+
+    productFlavors {
+${flavors.map((f) => '        create("$f") {\n            dimension = "fixtures"\n        }').join('\n')}
+    }
+}
+''');
+    File('${root.path}/ios/Runner.xcodeproj/project.pbxproj')
+      ..createSync(recursive: true)
+      ..writeAsStringSync(
+        [
+          for (final flavor in flavors)
+            for (final mode in ['Debug', 'Release', 'Profile'])
+              '\t\t\tname = "$mode-$flavor";',
+        ].join('\n'),
+      );
+  }
   return root.path;
 }
 

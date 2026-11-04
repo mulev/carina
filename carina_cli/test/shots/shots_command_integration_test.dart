@@ -27,6 +27,10 @@ void main() {
     expect(host.argv, [
       'flutter devices --machine',
       'xcrun simctl uninstall UDID-1 dev.example.demo',
+      'flutter build ios --simulator --debug '
+          '--dart-define=CARINA_SHOT_DEVICE=iphone '
+          '--dart-define=CARINA_SHOT_LOCALES=en,de '
+          '--dart-define=CARINA_SHOT_SHOTS=',
       'flutter install --debug -d UDID-1',
       'xcrun simctl get_app_container UDID-1 dev.example.demo data',
       'rm -rf $root/container/Documents/carina_shot_fixtures',
@@ -48,6 +52,10 @@ void main() {
           '-d UDID-1',
       'xcrun simctl status_bar UDID-1 clear',
       'adb -s emulator-5554 shell pm clear dev.example.demo',
+      'flutter build apk --debug '
+          '--dart-define=CARINA_SHOT_DEVICE=android '
+          '--dart-define=CARINA_SHOT_LOCALES=en,de '
+          '--dart-define=CARINA_SHOT_SHOTS=',
       'flutter install --debug -d emulator-5554',
       'adb -s emulator-5554 shell rm -rf /data/local/tmp/carina_shot_fixtures',
       'adb -s emulator-5554 push '

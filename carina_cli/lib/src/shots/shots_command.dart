@@ -7,18 +7,16 @@ import 'package:yaml/yaml.dart';
 import '../doctor/target_app.dart';
 import '../new/flutter_toolchain.dart';
 import '../schema/carina_yaml.dart';
+import '../sync/fixture_flavors.dart';
 import 'shot_delivery.dart';
 import 'shot_device_scan.dart';
-import 'shot_drive.dart';
-import 'shot_fixture_staging.dart';
-import 'shot_status_bar.dart';
+import 'shot_flavor.dart';
+import 'shot_profile_capture.dart';
 
 /// Captures one app's store assets, one profile at a time.
 ///
-/// Per profile, in sequence: resolve the device, reset the app, stage the
-/// fixtures, freeze the status bar, drive the capture, deliver the PNGs and
-/// gate on what the contract expected. The status-bar restore runs from a
-/// `finally`, so a failed drive never leaves a device frozen.
+/// Reads the contract, resolves a device and a flavor per profile, and hands
+/// each one to [captureShotProfile].
 ///
 /// Profiles run one after another on purpose: two at once either corrupt a
 /// shared platform build or hand one device the other profile's binary.
@@ -57,6 +55,12 @@ class ShotsCommand extends Command<int> {
         'fixtures',
         defaultsTo: 'integration_test/store_assets/fixtures',
         help: 'Directory staged onto the device.',
+      )
+      ..addOption(
+        'flavor',
+        help:
+            "Build this flavor. Default: the app's own `$storeFlavor` when "
+            'it declares product flavors, and none when it does not.',
       );
   }
 
@@ -100,11 +104,15 @@ class ShotsCommand extends Command<int> {
     final Map<String, List<String>> expected;
     final CarinaYaml config;
     final String? fixtures;
+    final Map<String, String?> flavors;
     try {
       final source = contract.readAsStringSync();
       profiles = _selected(parseProfiles(source));
       explicit = _explicitDevices(profiles.keys.toSet());
       fixtures = _fixturesDir(root);
+      flavors = shotFlavors(app, {
+        for (final profile in profiles.values) profile.platform,
+      }, override: argResults!.option('flavor'));
       expected = {
         for (final key in profiles.keys)
           key: expectedShots(
@@ -150,129 +158,23 @@ class ShotsCommand extends Command<int> {
         ? argResults!.option('out')!
         : p.join(root, argResults!.option('out')!);
     for (final profile in scan.resolved) {
-      final captured = await _capture(
+      final captured = await captureShotProfile(
         profile,
         app: app,
         config: config,
         contract: contract.path,
         fixtures: fixtures,
+        flavor: flavors[profile.platform],
         locales: locales,
+        shots: argResults!.option('shots')!,
         expected: expected[profile.key]!,
         out: out,
+        run: _run,
       );
       failed = failed || !captured;
     }
     return failed ? 1 : 0;
   }
-
-  /// One profile, end to end. Returns whether it delivered everything.
-  Future<bool> _capture(
-    ResolvedProfile profile, {
-    required TargetApp app,
-    required CarinaYaml config,
-    required String contract,
-    required String? fixtures,
-    required String locales,
-    required List<String> expected,
-    required String out,
-  }) async {
-    final applicationId = profile.platform == 'ios'
-        ? config.app.bundleId
-        : config.app.applicationId;
-    final buildRoot = p.join(app.root, 'build', 'carina_shots');
-    final outputs = p.join(app.root, 'build', 'carina_shots_${profile.key}');
-    // Everything left from an earlier run, so every file read below is this
-    // run's: a stale PNG would otherwise pass the gate for a shot that failed.
-    for (final locale
-        in Directory(buildRoot).existsSync()
-            ? Directory(buildRoot).listSync().whereType<Directory>()
-            : <Directory>[]) {
-      final stale = Directory(p.join(locale.path, profile.key));
-      if (stale.existsSync()) stale.deleteSync(recursive: true);
-    }
-    if (Directory(outputs).existsSync()) {
-      Directory(outputs).deleteSync(recursive: true);
-    }
-    Directory(outputs).createSync(recursive: true);
-
-    await _reset(profile, applicationId);
-    try {
-      await stageShotFixtures(
-        platform: profile.platform,
-        deviceId: profile.deviceId,
-        applicationId: applicationId,
-        projectRoot: app.root,
-        contractPath: contract,
-        fixturesDir: fixtures,
-        run: _run,
-      );
-      await freezeStatusBar(
-        platform: profile.platform,
-        udid: profile.deviceId,
-        run: _run,
-      );
-    } on ToolchainFailure catch (error) {
-      print('  ✗ ${profile.key}: $error');
-      return false;
-    }
-
-    try {
-      final report = await driveShotCapture(
-        projectRoot: app.root,
-        profile: profile.key,
-        platform: profile.platform,
-        deviceId: profile.deviceId,
-        locales: locales,
-        shots: argResults!.option('shots')!,
-        outputsDir: outputs,
-        run: _run,
-      );
-      final delivery = deliverShots(
-        buildRoot: buildRoot,
-        profile: profile.key,
-        outRoot: out,
-        version: config.app.version,
-        locales: report.locales,
-        expected: expected,
-      );
-      for (final gap in delivery.missing) {
-        print('MISSING $gap');
-      }
-      print(
-        '${profile.key}: copied ${delivery.copied} PNG(s) to '
-        '$out/${config.app.version}',
-      );
-      return delivery.missing.isEmpty;
-    } on ToolchainFailure catch (error) {
-      print('  ✗ ${profile.key}: $error');
-      return false;
-    } finally {
-      await restoreStatusBar(
-        platform: profile.platform,
-        udid: profile.deviceId,
-        run: _run,
-      );
-    }
-  }
-
-  /// Puts the app back to a first install, so the staged fixtures are the
-  /// only data on screen. A device that never had it is not an error.
-  Future<void> _reset(ResolvedProfile profile, String applicationId) async =>
-      profile.platform == 'ios'
-      ? await _run('xcrun', [
-          'simctl',
-          'uninstall',
-          profile.deviceId,
-          applicationId,
-        ])
-      : await _run('adb', [
-          '-s',
-          profile.deviceId,
-          'shell',
-          'pm',
-          'clear',
-          applicationId,
-        ]);
 
   /// The profiles this run captures, in the contract's declaration order.
   Map<String, ShotProfile> _selected(Map<String, ShotProfile> declared) {

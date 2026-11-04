@@ -198,4 +198,93 @@ void main() {
     expect(run.code, 0);
     expect(host.argv, contains(contains('-d MY-SIM')));
   });
+
+  test(
+    'a flavored app is installed and driven with its store flavor',
+    () async {
+      final root = createShotsProject(flavors: ['prod', 'fixtures']);
+      final host = shotsHost(root: root);
+
+      final run = await runShots([
+        'shots',
+        '--root',
+        root,
+        '--locales',
+        'en',
+        '--profile',
+        'iphone',
+      ], host);
+
+      expect(run.code, 0);
+      expect(host.argv, contains(startsWith('flutter install')));
+      for (final line in host.argv.where(
+        (line) =>
+            line.startsWith('flutter install') ||
+            line.startsWith('flutter drive'),
+      )) {
+        expect(line, contains('--flavor prod'));
+      }
+    },
+  );
+
+  test('a flavorless app is driven with no flavor at all', () async {
+    final root = createShotsProject();
+    final host = shotsHost(root: root);
+
+    final run = await runShots([
+      'shots',
+      '--root',
+      root,
+      '--locales',
+      'en',
+      '--profile',
+      'iphone',
+    ], host);
+
+    expect(run.code, 0);
+    expect(host.argv, isNot(contains(contains('--flavor'))));
+  });
+
+  test('--flavor overrides what the app declares', () async {
+    final root = createShotsProject(flavors: ['prod', 'fixtures']);
+    final host = shotsHost(root: root);
+
+    final run = await runShots([
+      'shots',
+      '--root',
+      root,
+      '--locales',
+      'en',
+      '--profile',
+      'iphone',
+      '--flavor',
+      'fixtures',
+    ], host);
+
+    expect(run.code, 0);
+    expect(host.argv, contains(contains('--flavor fixtures')));
+    expect(host.argv, isNot(contains(contains('--flavor prod'))));
+  });
+
+  test('flavors carina cannot choose between are refused', () async {
+    final root = createShotsProject(flavors: ['dev', 'live']);
+    final host = shotsHost(root: root);
+
+    final run = await runShots([
+      'shots',
+      '--root',
+      root,
+      '--locales',
+      'en',
+      '--profile',
+      'iphone',
+    ], host);
+
+    expect(run.code, 2);
+    expect(
+      run.out,
+      allOf(contains('dev'), contains('live'), contains('--flavor')),
+    );
+    expect(host.argv, isNot(contains(startsWith('flutter install'))));
+  });
 }
