@@ -11,7 +11,7 @@ once. The file is `.fvmrc` at the repository root:
 
 That SDK ships Dart 3.12.2. Outside this page the version is only ever
 written in code: `SupportedToolchain` in `carina_cli`, the `environment:`
-block of six pubspecs, `example/.fvmrc`, and the two fixture trees under
+block of five pubspecs, `example/.fvmrc`, and the two fixture trees under
 `carina_cli/test/fixtures/`. Every one of them is locked to this file by a
 test — `test/package/supported_toolchain_lock_test.dart` for the constant,
 the pubspecs and `example/`, `carina_cli`'s own doctor suite for the
