@@ -153,19 +153,8 @@ List<String> _scanned(TargetApp app) => [
   app.linuxApplication,
   app.webIndex,
   app.webManifest,
-  ..._workflows(p.join(app.root, '.github', 'workflows')),
+  ...app.workflowFiles,
 ];
-
-List<String> _workflows(String dir) {
-  final directory = Directory(dir);
-  if (!directory.existsSync()) return const [];
-  return [
-    for (final entity in directory.listSync())
-      if (entity is File &&
-          const {'.yml', '.yaml'}.contains(p.extension(entity.path)))
-        entity.path,
-  ];
-}
 
 /// Every directory under [root] that holds Kotlin sources directly.
 List<String> _packageDirs(String root) {

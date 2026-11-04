@@ -1,0 +1,192 @@
+import 'dart:io';
+
+import 'package:carina_cli/src/doctor/target_app.dart';
+import 'package:carina_cli/src/doctor/toolchain_checks.dart';
+import 'package:carina_cli/src/toolchain/supported_toolchain.dart';
+import 'package:path/path.dart' as p;
+import 'package:test/test.dart';
+
+import '../helpers/sample_app.dart';
+
+void main() {
+  group('checkToolchain reads the pin', () {
+    test('says nothing about a correctly pinned app', () {
+      expect(checkToolchain(copyAppTree()), isEmpty);
+    });
+
+    test('reports an app that pins no Flutter version', () {
+      final app = copyAppTree();
+      File(app.fvmrc).deleteSync();
+
+      final findings = checkToolchain(app);
+
+      expect(findings, hasLength(1));
+      expect(findings.single.title, contains('pins no Flutter version'));
+      expect(findings.single.detail, contains('.fvmrc'));
+    });
+
+    test('reports an app pinned to another Flutter version', () {
+      final app = copyAppTree();
+      editFile(app.fvmrc, SupportedToolchain.flutter, '3.38.9');
+
+      final findings = checkToolchain(app);
+
+      expect(findings, hasLength(1));
+      expect(findings.single.detail, contains(SupportedToolchain.flutter));
+      expect(findings.single.detail, contains('3.38.9'));
+    });
+
+    test('reports an .fvmrc it cannot read instead of throwing', () {
+      final app = copyAppTree();
+      File(app.fvmrc).writeAsStringSync('not json');
+
+      final findings = checkToolchain(app);
+
+      expect(findings, hasLength(1));
+      expect(findings.single.detail, contains('(no flutter key)'));
+    });
+  });
+
+  group('checkToolchain reads the pubspec environment', () {
+    test('reports a Dart constraint carina does not support', () {
+      final app = copyAppTree();
+      editFile(app.pubspec, 'sdk: ^3.12.0', 'sdk: ^3.10.4');
+
+      final findings = checkToolchain(app);
+
+      expect(findings, hasLength(1));
+      expect(findings.single.title, contains('pubspec.yaml'));
+      expect(findings.single.detail, contains('^3.12.0'));
+      expect(findings.single.detail, contains('^3.10.4'));
+    });
+
+    test('reports a Flutter floor that disagrees', () {
+      final app = copyAppTree();
+      editFile(
+        app.pubspec,
+        'environment:\n  sdk: ^3.12.0',
+        'environment:\n  sdk: ^3.12.0\n  flutter: ">=3.0.0"',
+      );
+
+      final findings = checkToolchain(app);
+
+      expect(findings, hasLength(1));
+      expect(
+        findings.single.detail,
+        contains(SupportedToolchain.flutterConstraint),
+      );
+      expect(findings.single.detail, contains('>=3.0.0'));
+    });
+
+    test('says nothing about an app that declares no Flutter floor', () {
+      final app = copyAppTree();
+
+      expect(
+        File(app.pubspec).readAsStringSync(),
+        isNot(contains('  flutter: ')),
+        reason: 'the fixture must omit the key, or this case proves nothing',
+      );
+      expect(checkToolchain(app), isEmpty);
+    });
+
+    test('leaves a missing pubspec to checkIdentity', () {
+      final app = _pinnedEmptyApp();
+
+      expect(checkToolchain(app), isEmpty);
+    });
+  });
+
+  group('checkToolchain reads CI', () {
+    test('reports a step that installs another Flutter version', () {
+      final app = copyAppTree();
+      _workflow(app, "          flutter-version: '3.24.0'");
+
+      final findings = checkToolchain(app);
+
+      expect(findings, hasLength(1));
+      expect(findings.single.detail, contains('.github/workflows/drift.yml:'));
+      expect(findings.single.detail, contains('3.24.0'));
+    });
+
+    test('reports a step that installs whatever Flutter is newest', () {
+      final app = copyAppTree();
+      _workflow(app, '');
+
+      final findings = checkToolchain(app);
+
+      expect(findings, hasLength(1));
+      expect(findings.single.title, contains('whatever Flutter is newest'));
+      expect(findings.single.detail, contains('(no flutter-version)'));
+    });
+
+    test('says nothing about a step that reads the pin', () {
+      final app = copyAppTree();
+      _workflow(app, '          flutter-version-file: .fvmrc');
+
+      expect(checkToolchain(app), isEmpty);
+    });
+
+    test('reads every workflow in the directory', () {
+      final app = copyAppTree();
+      _workflow(app, "          flutter-version: '3.24.0'");
+
+      final findings = checkToolchain(app);
+
+      expect(
+        File(p.join(app.root, '.github', 'workflows', 'test.yml')).existsSync(),
+        isTrue,
+        reason: 'the correct workflow must be there beside the drifted one',
+      );
+      expect(findings, hasLength(1));
+      expect(findings.single.detail, contains('drift.yml'));
+    });
+
+    test('leaves a workflow it cannot parse to the app', () {
+      final app = copyAppTree();
+      File(p.join(app.root, '.github', 'workflows', 'drift.yml'))
+        ..createSync(recursive: true)
+        ..writeAsStringSync(': : :');
+
+      expect(checkToolchain(app), isEmpty);
+    });
+  });
+
+  test('every finding names the edit that resolves it', () {
+    final app = copyAppTree();
+    File(app.fvmrc).deleteSync();
+    editFile(app.pubspec, 'sdk: ^3.12.0', 'sdk: ^3.10.4');
+    _workflow(app, "          flutter-version: '3.24.0'");
+
+    final findings = checkToolchain(app);
+
+    expect(findings, hasLength(3));
+    expect(findings.every((f) => f.fix.isNotEmpty), isTrue);
+  });
+}
+
+/// An app root holding nothing but a correct `.fvmrc`.
+TargetApp _pinnedEmptyApp() {
+  final target = Directory.systemTemp.createTempSync('carina_cli_pinned_');
+  addTearDown(() => target.deleteSync(recursive: true));
+  File(
+    p.join(target.path, '.fvmrc'),
+  ).writeAsStringSync('{"flutter":"${SupportedToolchain.flutter}"}');
+  return TargetApp.at(target.path);
+}
+
+/// Writes a one-job workflow into [app] whose flutter-action step carries
+/// [input], which is one `with:` line at its own indentation.
+void _workflow(TargetApp app, String input) =>
+    File(p.join(app.root, '.github', 'workflows', 'drift.yml'))
+      ..createSync(recursive: true)
+      ..writeAsStringSync('''
+name: Drift
+on: [push]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: subosito/flutter-action@v2
+        with:
+${input.isEmpty ? '' : '$input\n'}          channel: 'stable'
+''');

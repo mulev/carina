@@ -19,6 +19,9 @@ class TargetApp {
   /// The app's pubspec.
   String get pubspec => p.join(root, 'pubspec.yaml');
 
+  /// The app's Flutter pin, which FVM and `subosito/flutter-action` both read.
+  String get fvmrc => p.join(root, '.fvmrc');
+
   /// Where the app's Dart sources live.
   String get libDir => p.join(root, 'lib');
 
@@ -100,6 +103,21 @@ class TargetApp {
     return [
       for (final entity in runner.listSync())
         if (entity is Directory && p.extension(entity.path) == '.lproj') entity,
+    ];
+  }
+
+  /// Every `.github/workflows/*.yml` the app has.
+  ///
+  /// Only files that are there: an app with no workflows directory has no CI
+  /// for a check to read, which is not the same as a CI that disagrees.
+  List<String> get workflowFiles {
+    final directory = Directory(p.join(root, '.github', 'workflows'));
+    if (!directory.existsSync()) return const [];
+    return [
+      for (final entity in directory.listSync())
+        if (entity is File &&
+            const {'.yml', '.yaml'}.contains(p.extension(entity.path)))
+          entity.path,
     ];
   }
 

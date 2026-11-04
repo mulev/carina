@@ -8,6 +8,7 @@ import '../helpers/render_brick.dart';
 /// Every file a default `carina new` renders. The two native test sources are
 /// platform-gated and present because `--platforms` defaults to `ios,android`.
 const _defaultTree = {
+  '.fvmrc',
   '.gitignore',
   'CHANGELOG.md',
   'LICENSE',

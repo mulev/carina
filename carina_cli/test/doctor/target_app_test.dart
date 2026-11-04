@@ -13,6 +13,7 @@ void main() {
     test('joins every path from the root it was given', () {
       expect(app.carinaYaml, p.join(app.root, 'carina.yaml'));
       expect(app.pubspec, p.join(app.root, 'pubspec.yaml'));
+      expect(app.fvmrc, p.join(app.root, '.fvmrc'));
       expect(app.libDir, p.join(app.root, 'lib'));
       expect(app.generatedConfig, p.join(app.root, 'lib', 'carina.g.dart'));
       expect(
@@ -93,6 +94,16 @@ void main() {
       );
       Directory(p.join(tree.root, 'ios', 'Runner')).deleteSync(recursive: true);
       expect(tree.iosLprojDirs, isEmpty);
+    });
+
+    test('lists every workflow the app has', () {
+      final tree = copyAppTree();
+
+      expect(tree.workflowFiles.map(p.basename).toList()..sort(), ['test.yml']);
+      Directory(
+        p.join(tree.root, '.github', 'workflows'),
+      ).deleteSync(recursive: true);
+      expect(tree.workflowFiles, isEmpty);
     });
   });
 }
