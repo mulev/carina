@@ -113,3 +113,99 @@ they run. `dart format` reads a file's language version from its package config
 and falls back to the SDK's newest when there is none, so two jobs resolving
 different sets would format one file by two different rules. That disagreement
 is what the pin exists to end.
+
+## Android
+
+The example app under `example/` is the only Android build in this repo, and it
+is what proves the pin works on Android at all.
+
+You need JDK 17 (`example/android/app/build.gradle.kts` sets source, target and
+JVM target to 17), an Android SDK, and — for the integration suite — a
+connected phone or a booted emulator. The build is:
+
+```sh
+cd example && fvm flutter build apk --debug --flavor fixtures
+```
+
+The flavor is not optional. `example/pubspec.yaml` ships
+`integration_test/fixtures/sample_plant.json` only under `fixtures`, and one
+integration case asserts that asset is in the build, so a flavorless build
+cannot run the suite.
+
+`example/android/local.properties` is gitignored but load-bearing:
+`settings.gradle.kts` reads `flutter.sdk` from it and feeds that path to
+`includeBuild`, which decides which copy of the Flutter Gradle plugin compiles
+the build. Point it at `.fvm/flutter_sdk` rather than at a version directory,
+so a pin bump moves it by relinking the symlink. `fvm flutter build` rewrites
+the line to the SDK it ran with, so check it after a build you ran another way.
+
+### The pinned build dependencies
+
+| Dependency | Version | Where it lives |
+|---|---|---|
+| Gradle | 8.14 | `example/android/gradle/wrapper/gradle-wrapper.properties` |
+| Android Gradle Plugin | 8.11.1 | `example/android/settings.gradle.kts` |
+| Kotlin Gradle Plugin | 2.2.20 | `example/android/settings.gradle.kts` |
+| Java | 17 | `example/android/app/build.gradle.kts` |
+
+All four sit exactly at the floor the pinned SDK recommends — the warn
+thresholds in its `DependencyVersionChecker.kt` — so the build emits no
+version complaint. AGP 8.11.x additionally wants Gradle 8.13 or newer, which
+8.14 satisfies.
+
+The SDK's *template* defaults are higher (Gradle 9.1.0, AGP 9.0.1, KGP 2.3.20),
+but those are what `flutter create` writes into a new project, not a
+requirement on an existing one. Adopting them crosses the AGP 8→9 boundary.
+That is its own piece of work; do not fold it into an SDK bump.
+
+### The two migrator flags
+
+`example/android/gradle.properties` carries two flags that Flutter 3.44 wrote
+itself, each under the comment the migrator emits:
+
+```properties
+android.builtInKotlin=false
+android.newDsl=false
+```
+
+The first keeps the build on the standalone `org.jetbrains.kotlin.android`
+plugin instead of AGP's built-in Kotlin support. The second keeps the legacy
+AGP DSL instead of the AGP 9 one. Both are opt-outs the tool added to preserve
+the build it found. Deleting them is not a cleanup — it changes the build
+system, and either move deserves its own change with its own test run.
+
+### SDK levels come from the SDK
+
+`app/build.gradle.kts` hard-codes no API level. `compileSdk`, `minSdk`,
+`targetSdk` and `ndkVersion` all read from the Flutter Gradle extension, which
+on the pin means compileSdk 36, minSdk 24, targetSdk 36 and NDK 28.2.13676358.
+A Flutter bump moves them by itself; writing a number here would mean chasing
+it by hand forever.
+
+### If you wire up Android CI
+
+No workflow builds Android today. When one does, it has to create
+`~/.android/debug.keystore` before any `--debug` build: a fresh runner has no
+keystore and Gradle's `validateSigningDebug` task fails without one. fablum
+already does this — see `fablum/docs/06-deployment/ci-cd.md` for the step
+shape (PKCS12, alias `androiddebugkey`, `CN=Android Debug`, password
+`android`), placed after the Java setup and before the build. Local machines
+are unaffected because the keystore is already there.
+
+### Running the suite
+
+`example/` has its own `./validate` and its own `validators.conf`. The
+`phase-exit` stage runs static analysis and the unit suites with
+`--skip-integration`; `finalize` runs everything.
+
+The integration suite needs a device. `scripts/run_integration_tests.sh`
+resolves one by taking the first attached device and boots nothing itself, so
+attach a phone or launch an emulator and wait for `sys.boot_completed` first.
+With more than one device attached, name the one you mean:
+
+```sh
+cd example && fvm exec ./scripts/run_integration_tests.sh --device <id>
+```
+
+A missing device is a failure, not a skip. The run writes
+`example/test_logs/integration_<device>.log`.
