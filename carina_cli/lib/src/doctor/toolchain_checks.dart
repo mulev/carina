@@ -69,10 +69,10 @@ String? _pinnedVersion(String source) {
 
 /// What the pubspec's `environment:` block disagrees with.
 ///
-/// `sdk` is required; `flutter` is checked only when the app declares it. The
-/// version lives in `.fvmrc`, and an app that omits the floor resolves
-/// correctly without it — but an app that carries one must carry the right
-/// one, or pub resolves against a version carina does not support.
+/// Both keys are required, and an app that omits the floor is reported like
+/// one that gets it wrong: `carina sync` writes `environment.flutter`
+/// whether or not the app already has it, so staying silent here would call
+/// a tree clean that the next sync rewrites.
 List<DoctorFinding> _environmentFindings(TargetApp app) {
   final pubspec = pubspecOf(app);
   // A missing or malformed pubspec is checkIdentity's finding; reporting it
@@ -92,13 +92,15 @@ List<DoctorFinding> _environmentFindings(TargetApp app) {
             'pubspec.yaml  ${sdk ?? '(not declared)'}',
         fix: _runSync,
       ),
-    if (flutter != null && flutter != SupportedToolchain.flutterConstraint)
+    if (flutter != SupportedToolchain.flutterConstraint)
       DoctorFinding.error(
-        'pubspec.yaml declares a Flutter floor carina does not support',
+        flutter == null
+            ? 'pubspec.yaml declares no Flutter floor'
+            : 'pubspec.yaml declares a Flutter floor carina does not support',
         detail:
             'carina        environment.flutter: '
             '${SupportedToolchain.flutterConstraint}\n'
-            'pubspec.yaml  $flutter',
+            'pubspec.yaml  ${flutter ?? '(not declared)'}',
         fix: _runSync,
       ),
   ];
@@ -133,15 +135,26 @@ List<DoctorFinding> _workflowFindings(TargetApp app, String path) {
 DoctorFinding? _stepFinding(TargetApp app, String path, YamlMap step) {
   final node = step['with'];
   final inputs = node is YamlMap ? node : null;
-  // A step that reads the file is correct by construction: whatever .fvmrc
-  // holds is already this check's first finding when it is wrong.
-  if (inputs?['flutter-version-file'] != null) return null;
+  final versionFile = inputs?['flutter-version-file']?.toString();
+  // A step that reads `.fvmrc` is correct by construction: whatever the file
+  // holds is already this check's first finding when it is wrong. Any other
+  // file is a second pin, and one `carina sync` rewrites.
+  if (versionFile == '.fvmrc') return null;
 
   final version = inputs?['flutter-version']?.toString();
-  if (version == SupportedToolchain.flutter) return null;
+  if (versionFile == null && version == SupportedToolchain.flutter) return null;
 
   final where =
       '${p.relative(path, from: app.root)}:${step.span.start.line + 1}';
+  if (versionFile != null) {
+    return DoctorFinding.error(
+      'A CI step reads the Flutter version from another file',
+      detail:
+          'carina  .fvmrc\n'
+          '$where  $versionFile',
+      fix: _runSync,
+    );
+  }
   return DoctorFinding.error(
     version == null
         ? 'A CI step installs whatever Flutter is newest'

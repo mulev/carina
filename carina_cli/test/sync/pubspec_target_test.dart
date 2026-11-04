@@ -150,8 +150,8 @@ void main() {
       final app = copyAppTree();
       editFile(
         app.pubspec,
-        'environment:\n  sdk: ^3.12.0',
-        'environment:\n  sdk: ^3.12.0\n  flutter: ">=3.0.0"',
+        'flutter: "${SupportedToolchain.flutterConstraint}"',
+        'flutter: ">=3.0.0"',
       );
 
       applyChanges(target.apply(app, configOf(app)));

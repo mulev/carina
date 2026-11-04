@@ -64,8 +64,8 @@ void main() {
       final app = copyAppTree();
       editFile(
         app.pubspec,
-        'environment:\n  sdk: ^3.12.0',
-        'environment:\n  sdk: ^3.12.0\n  flutter: ">=3.0.0"',
+        'flutter: "${SupportedToolchain.flutterConstraint}"',
+        'flutter: ">=3.0.0"',
       );
 
       final findings = checkToolchain(app);
@@ -78,15 +78,24 @@ void main() {
       expect(findings.single.detail, contains('>=3.0.0'));
     });
 
-    test('says nothing about an app that declares no Flutter floor', () {
+    test('reports an app that declares no Flutter floor', () {
       final app = copyAppTree();
-
-      expect(
-        File(app.pubspec).readAsStringSync(),
-        isNot(contains('  flutter: ')),
-        reason: 'the fixture must omit the key, or this case proves nothing',
+      editFile(
+        app.pubspec,
+        '\n  flutter: "${SupportedToolchain.flutterConstraint}"',
+        '',
       );
-      expect(checkToolchain(app), isEmpty);
+
+      final findings = checkToolchain(app);
+
+      // carina sync writes the key whether or not the app has one, so a
+      // silent doctor here would mean "clean" on a tree sync still rewrites.
+      expect(findings, hasLength(1));
+      expect(findings.single.detail, contains('(not declared)'));
+      expect(
+        findings.single.detail,
+        contains(SupportedToolchain.flutterConstraint),
+      );
     });
 
     test('leaves a missing pubspec to checkIdentity', () {
@@ -124,6 +133,20 @@ void main() {
       _workflow(app, '          flutter-version-file: .fvmrc');
 
       expect(checkToolchain(app), isEmpty);
+    });
+
+    test('reports a step that reads a version file other than .fvmrc', () {
+      final app = copyAppTree();
+      _workflow(app, '          flutter-version-file: pubspec.yaml');
+
+      final findings = checkToolchain(app);
+
+      // sync rewrites this key, so accepting any value here would report
+      // clean on a tree the next sync changes.
+      expect(findings, hasLength(1));
+      expect(findings.single.detail, contains('drift.yml:'));
+      expect(findings.single.detail, contains('pubspec.yaml'));
+      expect(findings.single.detail, contains('.fvmrc'));
     });
 
     test('reads every workflow in the directory', () {
