@@ -40,10 +40,11 @@
   and Dart constraint it supports as data, and the doctor names every file in
   your app that disagrees: `.fvmrc`, the pubspec's `environment:` block — the
   missing `flutter` floor included, because sync writes one either way — and
-  any `subosito/flutter-action` step pinning something else or reading its
-  version from a file other than `.fvmrc`. It writes nothing — every finding
-  carries the edit that resolves it. `carina new` scaffolds the `.fvmrc`
-  already pinned.
+  any `subosito/flutter-action` step pinning something else, reading its
+  version from a file other than `.fvmrc`, or leaving a `flutter-version:`
+  or `channel:` beside the `.fvmrc` it already reads. It writes nothing —
+  every finding carries the edit that resolves it. `carina new` scaffolds
+  the `.fvmrc` already pinned.
 - `carina sync` writes the supported toolchain into the app. Three files:
   `.fvmrc` gets the pinned Flutter version, `pubspec.yaml`'s `environment:`
   block gets the Dart constraint and the Flutter floor, and every

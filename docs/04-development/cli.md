@@ -400,7 +400,7 @@ no script in it, so it has nothing to say.
 | `pubspec.yaml` `environment.sdk` | the Dart constraint carina supports | error |
 | `pubspec.yaml` `environment.flutter` | `>=` the supported Flutter version | error, the missing key included |
 | `pubspec.lock` | — | never read; a resolution artefact is not a declaration |
-| every `subosito/flutter-action` step in `.github/workflows/*.yml` | `flutter-version-file: .fvmrc`, or the supported Flutter version | error, naming the file and the step's line |
+| every `subosito/flutter-action` step in `.github/workflows/*.yml` | `flutter-version-file: .fvmrc` and nothing beside it, or the supported Flutter version | error, naming the file and the step's line |
 
 Carina supports one Flutter version at a time and says so as data, in
 `carina_cli`'s `SupportedToolchain`. A test in carina's own suite compares that
@@ -418,9 +418,12 @@ does not support.
 `pubspec.lock` is never read. It records what an app got, not what it
 declares. A CI step reading `flutter-version-file: .fvmrc` is correct whatever
 the file holds — when the file itself is wrong, the first row above has
-already said so, once instead of once per job. Any other version file is an
-error: `.fvmrc` is the file sync writes, and `pubspec.yaml` hands the action
-the `>=` floor, which it refuses to install from.
+already said so, once instead of once per job. It has to read the file and
+nothing else: sync removes a `flutter-version:` or `channel:` from the same
+step, so one left beside the file reads clean and comes back changed from the
+next sync. Any other version file is an error too: `.fvmrc` is the file sync
+writes, and `pubspec.yaml` hands the action the `>=` floor, which it refuses
+to install from.
 
 These checks read and compare. Nothing in `carina doctor` writes.
 
