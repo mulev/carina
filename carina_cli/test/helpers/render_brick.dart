@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:args/args.dart';
-import 'package:carina_cli/src/new/app_options.dart';
 import 'package:carina_cli/src/new/app_variables.dart';
 import 'package:mason/mason.dart';
 import 'package:path/path.dart' as p;

@@ -1,5 +1,4 @@
 import 'package:args/args.dart';
-import 'package:carina_cli/src/new/app_options.dart';
 import 'package:carina_cli/src/new/app_variables.dart';
 import 'package:carina_cli/src/toolchain/supported_toolchain.dart';
 import 'package:test/test.dart';
