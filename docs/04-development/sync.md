@@ -139,7 +139,11 @@ have no native-project home. The generated config carries them — see
 The toolchain is not a platform either, and not a `carina.yaml` key: the
 supported Flutter version is carina's statement about itself, so there is
 nothing for an app to declare and nothing to gate on. Sync writes `.fvmrc`
-into an app that has none and corrects one that names another version.
+into an app that has none and corrects one that names another version. It
+corrects the `flutter` key alone: `.fvmrc` is fvm's project config, so
+`flavors`, `cachePath` and anything else `fvm use` put there is decoded and
+written back untouched. A file whose pin is already right is left as it is,
+formatting included, so carina and `fvm use` never revert each other.
 
 In a workflow, sync normalizes the shape of a `subosito/flutter-action` step
 and never the version: `flutter-version:` and `channel:` are removed where it

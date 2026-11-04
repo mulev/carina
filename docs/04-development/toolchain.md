@@ -9,8 +9,13 @@ once. The file is `.fvmrc` at the repository root:
 }
 ```
 
-Flutter 3.44.7 ships Dart 3.12.2. Nothing else in the repo repeats the patch
-version, so there is no second copy to drift.
+That SDK ships Dart 3.12.2. Outside this page the version is only ever
+written in code: `SupportedToolchain` in `carina_cli`, the `environment:`
+block of six pubspecs, `example/.fvmrc`, and the two fixture trees under
+`carina_cli/test/fixtures/`. Every one of them is locked to this file by a
+test — `test/package/supported_toolchain_lock_test.dart` for the constant,
+the pubspecs and `example/`, `carina_cli`'s own doctor suite for the
+fixtures — and the bump procedure below walks the list.
 
 ## Getting the pinned SDK
 
@@ -38,7 +43,7 @@ PATH_add .fvm/flutter_sdk/bin
 
 Run `direnv allow` once after cloning. From then on, every shell that enters
 the repo puts the pinned SDK first on `PATH`, and a bare `flutter --version`
-reports 3.44.7.
+reports what `.fvmrc` names.
 
 This matters for `./validate`: its rows in `validators.conf` call bare
 `flutter` and `dart`. Run it from a direnv-loaded shell, or as
@@ -68,9 +73,11 @@ environment:
 
 Five pubspecs carry both lines as literals: the root package, `carina_shots`,
 `carina_firebase`, `carina_iap` and `example/`. `carina_cli` is pure Dart with
-no Flutter dependency, so it declares `sdk` only — and the app template under
-`carina_cli/.bricks/` carries neither as a literal: it renders both from
-`SupportedToolchain`, so a generated app is born on the supported pair.
+no Flutter dependency, so it declares `sdk` only. The two fixture apps under
+`carina_cli/test/fixtures/` carry both as well, because they stand in for a
+synced consumer and the doctor suite runs against them. The app template
+under `carina_cli/.bricks/` carries neither as a literal: it renders both
+from `SupportedToolchain`, so a generated app is born on the supported pair.
 
 The two claims move together. Raising the pin without raising the floors ships
 a package that compiles here and fails for whoever takes it.
@@ -79,34 +86,40 @@ a package that compiles here and fails for whoever takes it.
 
 1. `fvm use <version>` — rewrites `.fvmrc` and relinks `.fvm/flutter_sdk`.
 2. Raise `environment.sdk` and `environment.flutter` in the five pubspecs
-   above, plus the `sample_app` fixture under `carina_cli/test/fixtures/`, and
-   move `SupportedToolchain` in `carina_cli/lib/src/toolchain/` to match. The
-   app template and every app that runs `carina sync` follow that constant;
-   `carina/test/package/supported_toolchain_lock_test.dart` fails if it and
-   `.fvmrc` disagree.
-3. Re-resolve each of the six packages that pub can resolve: the root,
+   above, plus both fixture trees under `carina_cli/test/fixtures/` —
+   `sample_app` and `app_tree`, each of which carries a `pubspec.yaml` and an
+   `.fvmrc` — and move `SupportedToolchain` in `carina_cli/lib/src/toolchain/`
+   to match. The app template and every app that runs `carina sync` follow
+   that constant; `carina/test/package/supported_toolchain_lock_test.dart`
+   fails if it and `.fvmrc` disagree, and `carina_cli`'s doctor suite fails
+   if a fixture does.
+3. `cd example && carina sync` — `example/` consumes carina like any other
+   app, so its `.fvmrc` is written from the constant rather than by hand.
+4. Re-resolve each of the six packages that pub can resolve: the root,
    `carina_cli`, `carina_shots`, `carina_firebase`, `carina_iap` and `example`.
    Relinking the SDK leaves every one of them pointing at the old one.
-4. `fvm flutter gen-l10n`, then check that no translated string moved. The
+5. `fvm flutter gen-l10n`, then check that no translated string moved. The
    generator owns `lib/l10n/carina_localizations*.dart`; it never writes `.arb`.
-5. `fvm dart format .` from the root. The formatter changes between SDKs more
+6. `fvm dart format .` from the root. The formatter changes between SDKs more
    often than you would expect, and the `static` validator row fails on a diff.
-6. Read https://docs.flutter.dev/release/breaking-changes for every stable
+7. Read https://docs.flutter.dev/release/breaking-changes for every stable
    release between the old version and the new one, and write down a verdict
    for each item — including the ones that do not apply, and why.
-7. `./validate run phase-exit` with all six rows green.
+8. `./validate run phase-exit` with all six rows green.
 
-Step 6 is the one people skip. The index is short, most items will not apply,
+Step 7 is the one people skip. The index is short, most items will not apply,
 and the ten minutes it costs is the difference between a clean bump and a
 mystery failure three weeks later.
 
 ## CI reads the same pin
 
 Every `subosito/flutter-action@v2` step in `.github/workflows/` passes
-`flutter-version-file: .fvmrc`, so a job installs the version this repo
-declares instead of whatever stable happens to be newest that morning. Moving
-the pin stays one edit to `.fvmrc`, because nothing under `.github/` names a
-version.
+`flutter-version-file: .fvmrc` and nothing else about the SDK, which is the
+shape `carina sync` writes into a consumer — no `flutter-version:`, no
+`channel:`, because either one is a second opinion about which SDK to
+install. So a job installs the version this repo declares instead of whatever
+stable happens to be newest that morning, and moving the pin stays one edit
+to `.fvmrc`.
 
 Each setup step is followed by `flutter --version`. That line is the only proof
 in a job's log that the pin resolved. A version file the action cannot read is

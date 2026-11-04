@@ -13,7 +13,7 @@ Everyone taking part is held to the [Code of Conduct](CODE_OF_CONDUCT.md).
 git clone https://github.com/mulev/carina.git
 cd carina
 dart pub global activate fvm   # once per machine
-fvm install                    # reads .fvmrc: Flutter 3.44.7 / Dart 3.12.2
+fvm install                    # installs the SDK .fvmrc pins
 direnv allow                   # optional: drops the `fvm` prefix
 fvm flutter pub get
 fvm flutter test
