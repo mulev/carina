@@ -41,13 +41,23 @@ Gradle variant and no Xcode configuration, and needs none of the gated assets.
 
 ## iOS dependencies
 
-CocoaPods, not Swift Package Manager. Flutter ships with SPM on by default and
-converts a project to it the first time you build, so `pubspec.yaml` turns that
-off under `flutter: config:` and the Podfile stays in charge.
+Swift Package Manager, Flutter's default since 3.44, with CocoaPods installed
+alongside it. One plugin forces that: `device_info_plus` 10.1.2 ships no
+`Package.swift`, so the Podfile stays and installs exactly that pod. Every
+other plugin resolves through the Swift package Flutter generates under
+`ios/Flutter/ephemeral/`.
 
-The choice has a date on it. CocoaPods' specs registry goes read-only on
-2026-12-02: versions already published keep resolving, new ones never appear.
-`carina-96h` is the migration.
+Nine build configurations, nine base xcconfigs. Each
+`ios/Flutter/<Configuration>.xcconfig` includes its own
+`Pods-Runner.<configuration>.xcconfig`, which is the file CocoaPods looks in —
+a flavored configuration pointed at the unflavored one links the wrong pod set
+the first time a flavor gets a pod of its own.
+
+SwiftPM is a machine-level switch as well as a project one. If a build still
+runs every plugin through CocoaPods, check `flutter config --list`:
+`enable-swift-package-manager: false` there overrides the SDK default for every
+project on that machine, and `flutter config --enable-swift-package-manager`
+puts it back.
 
 ## Checking it
 
