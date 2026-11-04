@@ -9,3 +9,6 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Added
 
 - Scaffolded with `carina new`.
+- `lib/carina.g.dart`, the generated config every carina app carries. `carina
+  generate` writes it from `carina.yaml`, and it is committed like any other
+  source; without it `carina doctor` fails on its first check.
