@@ -19,10 +19,13 @@ import 'flutter_toolchain.dart';
 ///
 /// Generation is four steps in this order: `flutter create` for the platform
 /// projects Flutter owns, the brick rendered over the top — which is why it
-/// overwrites — then the identity and generated-config writes that leave the
-/// tree consistent with its own `carina.yaml`, and finally the toolchain pass
-/// that leaves it resolved and formatted, because the generated app's first
-/// validator row is a format check.
+/// overwrites — then `flutter pub get`, which resolves the app and writes the
+/// `ios/Podfile` Flutter injects for an app with plugins, and finally the
+/// identity, generated-config and format passes that leave the tree
+/// consistent with its own `carina.yaml`. Sync runs after pub get because a
+/// file that does not exist yet cannot be written into: the Podfile's
+/// flavored build configurations are carina's to map, and a sync that ran
+/// first left every generated app one `carina sync` short of clean.
 ///
 /// The command owns the state it leaves behind: the app it hands back passes
 /// `carina doctor` and `./validate run phase-exit` with no further step.
@@ -83,6 +86,7 @@ class NewCommand extends Command<int> {
       // the brick replaced that app, so the test no longer compiles.
       final placeholder = File(p.join(app.root, 'test', 'widget_test.dart'));
       if (placeholder.existsSync()) placeholder.deleteSync();
+      await _toolchain.pubGet(app.root);
       // `flutter create --org` derives an identifier carina.yaml's reverse-DNS
       // rule rejects for an underscored name, so the native projects are
       // written from carina.yaml rather than left to drift on day one.
@@ -93,7 +97,6 @@ class NewCommand extends Command<int> {
       // doctor, so `carina new` emits it here — before format, which the
       // generated file is then held to like any other source.
       writeGeneratedConfig(app);
-      await _toolchain.pubGet(app.root);
       await _toolchain.format(app.root);
       print(
         'Created ${variables.appName}: ${files.length} files from the '
