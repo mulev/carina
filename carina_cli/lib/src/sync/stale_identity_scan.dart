@@ -9,12 +9,17 @@ import 'sync_report.dart';
 
 /// Reports artifacts that still carry an identity the app has left behind.
 ///
-/// It runs after the writers, over the post-write tree, so it reports only
-/// what sync could not fix — and it reports, never deletes: an `.iml` may be
-/// open in an IDE, and an orphan package directory holds real source whose
-/// `package` declaration has to move with it.
+/// It reports, never deletes: an `.iml` may be open in an IDE, and an orphan
+/// package directory holds real source whose `package` declaration has to
+/// move with it.
+///
+/// When it runs is the caller's choice, and the two callers differ.
+/// `carina sync` runs it after its writers, over the post-write tree, so it
+/// reports only what sync could not fix. `carina doctor` runs it over the
+/// tree as it is, so it also names leftovers the next sync will fix itself.
 class StaleIdentityScan {
-  /// The scan `carina sync` runs unless `--no-stale-check` turns it off.
+  /// The scan `carina sync` runs unless `--no-stale-check` turns it off, and
+  /// the one `carina doctor` runs unconditionally.
   const StaleIdentityScan();
 
   /// Everything in [app] that disagrees with the identity [config] declares.

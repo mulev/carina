@@ -275,8 +275,9 @@ could not fix. It prints the path and the fix, exits 0 regardless, and deletes
 nothing. An `.iml` may be open in someone's IDE, and an orphan package
 directory holds real source whose `package` declaration has to move with it.
 There is no `--prune` flag. `carina doctor` runs the same scan and prints the
-same artifacts as warnings, so the two commands cannot report different things
-about one tree (`docs/04-development/cli.md`, *Stale identity checks*).
+same artifacts as warnings; it scans before sync's writers rather than after
+them, so it may also name leftovers sync fixes itself
+(`docs/04-development/cli.md`, *Stale identity checks*).
 
 Three detectors:
 

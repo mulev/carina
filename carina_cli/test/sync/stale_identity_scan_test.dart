@@ -98,8 +98,6 @@ void main() {
     test('returns empty on a tree whose identity is consistent', () {
       final app = copyAppTree();
       sync(app);
-      File(p.join(app.root, 'fablum.iml')).deleteSync();
-      File(p.join(app.root, 'android', 'fablum_android.iml')).deleteSync();
       editFile(
         p.join(app.root, '.github', 'workflows', 'test.yml'),
         'flags: epist',

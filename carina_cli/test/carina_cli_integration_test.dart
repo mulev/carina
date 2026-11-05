@@ -68,13 +68,13 @@ void main() {
 
       final doctor = await runCarina(['doctor', '--root', app.root]);
 
-      expect(doctor.out, contains('.github/workflows/test.yml'));
+      // One assertion, glyph bound to the finding: a `! ` matched anywhere in
+      // the buffer would also pass on an unrelated warning the fixture gains
+      // later. The tree carries a real error too (it has no generated
+      // config), so the exit code is 1 here and says nothing about this
+      // finding.
+      expect(doctor.out, contains('! .github/workflows/test.yml'));
       expect(doctor.out, contains('still names epist'));
-      expect(
-        doctor.out,
-        contains('! '),
-        reason: 'a leftover renders as a warning, never an error',
-      );
     });
 
     test('doctor and sync --dry-run agree on one tree', () async {
