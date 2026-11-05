@@ -25,6 +25,19 @@ Map<String, String> _digests(TargetApp app) => {
 String _at(TargetApp app, List<String> parts) =>
     p.join(app.root, p.joinAll(parts));
 
+/// Clears the identity leftover the fixture ships on purpose.
+///
+/// `carina.yaml` declares `previous_names: [epist]` and the workflow still
+/// uploads coverage under `flags: epist`, which is what makes the fixture a
+/// regression oracle for the stale scan. The doctor reports it, rightly —
+/// these cases are about the rig, so they start from a tree with nothing
+/// else to say.
+void _clearDeclaredLeftover(TargetApp app) => editFile(
+  _at(app, ['.github', 'workflows', 'test.yml']),
+  'flags: epist',
+  'flags: fablum',
+);
+
 void main() {
   group('an existing app adopts the test rig', () {
     test('sync writes the runners, executable, naming the app', () async {
@@ -71,6 +84,7 @@ void main() {
 
     test('the doctor is clean on the tree sync just wrote', () async {
       final app = copyAppTree();
+      _clearDeclaredLeftover(app);
       declareFacets(app, 'runners');
       await runCarina(['generate', '--root', app.root]);
       await runCarina(['sync', '--root', app.root]);
@@ -103,6 +117,7 @@ void main() {
 
     test('an edited runner is one warning, and sync restores it', () async {
       final app = copyAppTree();
+      _clearDeclaredLeftover(app);
       declareFacets(app, 'runners');
       await runCarina(['generate', '--root', app.root]);
       await runCarina(['sync', '--root', app.root]);
