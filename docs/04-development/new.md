@@ -15,16 +15,25 @@ flutter run
 The second command is the point: a freshly generated app passes its own
 checks. Nothing is left as an exercise.
 
-## What it does, in three steps
+## What it does, in four steps
 
-1. **`flutter create`** writes the platform folders — Xcode project, Gradle
+1. **The pin is materialized.** `carina new` writes `.fvmrc` into the target
+   directory and runs `fvm install --skip-pub-get` there, which links
+   `.fvm/flutter_sdk` to the Flutter version that file names. Every Flutter
+   and Dart command below then runs out of that link rather than out of
+   whatever SDK the generating shell happened to resolve — the app is built
+   with the version it declares, from its first command. A machine with no
+   `fvm`, or an install that fails, prints one line naming the pin and
+   carries on with the ambient SDK; generation does not depend on fvm.
+2. **`flutter create`** writes the platform folders — Xcode project, Gradle
    build, web shell. Flutter owns those and keeps them current, so carina asks
    for them rather than shipping copies that age.
-2. **The `carina_app` brick renders over the top**, replacing `lib/`,
+3. **The `carina_app` brick renders over the top**, replacing `lib/`,
    `pubspec.yaml` and `test/` with the app this framework expects, and adding
-   the repo scaffolding below. The placeholder widget test `flutter create`
-   leaves behind tests the counter app it wrote, so it is removed.
-3. **The toolchain pass** restores the executable bit the bundle cannot carry,
+   the repo scaffolding below. It re-renders `.fvmrc` with identical bytes.
+   The placeholder widget test `flutter create` leaves behind tests the
+   counter app it wrote, so it is removed.
+4. **The toolchain pass** restores the executable bit the bundle cannot carry,
    resolves the dependencies, writes `carina.yaml`'s identity into every
    native project and formats the tree. The dependency step comes first
    because `flutter pub get` is what writes `ios/Podfile`, and the identity
@@ -98,7 +107,9 @@ test fixtures".
 ## The generated tree
 
 ```
-.gitignore              ledger is deliberately NOT ignored
+.envrc                  PATH_add .fvm/flutter_sdk/bin, for direnv
+.fvmrc                  the Flutter version, linked at .fvm/flutter_sdk
+.gitignore              ledger is deliberately NOT ignored; .fvm/ and .direnv/ are
 CHANGELOG.md
 LICENSE                 the body your --licence chose
 Makefile                make ios|android dev|prod, build-number, install-hooks

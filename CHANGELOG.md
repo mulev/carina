@@ -54,6 +54,14 @@ again here rather than continuing from it.
   so in the old order every app generated with `--integration-tests` shipped a
   Podfile with no flavored build configurations — and `carina sync --dry-run`
   exited 1 on a tree `carina new` had just handed back.
+- `carina new` now installs and links the Flutter version it pins, before it
+  runs anything. It writes `.fvmrc` into the new directory, runs `fvm install`
+  there, and resolves `flutter` and `dart` through the `.fvm/flutter_sdk`
+  link for the rest of the run — so a generated app is built with the version
+  it declares instead of whatever SDK the generating shell happened to have.
+  The brick also ships `.envrc` and ignores `.fvm/`, matching every other repo
+  here. A machine with no `fvm` prints one line naming the pin and generates
+  the app on the ambient SDK as before.
 - A Kotlin source directory holding no package now reads as "holds no
   package" rather than "holds the . package", which is what the scan said
   about every app generated before carina packaged its Android unit test.

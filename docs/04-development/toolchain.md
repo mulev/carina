@@ -50,6 +50,20 @@ This matters for `./validate`: its rows in `validators.conf` call bare
 `fvm exec ./validate run phase-exit`. A validator ledger produced against
 whatever Flutter happened to be on `PATH` proves nothing about this repo.
 
+## A generated app arrives already linked
+
+`carina new` does the bootstrap above for you: it writes `.fvmrc` into the
+new directory and runs `fvm install` there before the first Flutter command,
+and the brick ships the same `.envrc` and `.gitignore` entries this repo
+carries. So `cd <app> && ./validate run phase-exit` resolves the pin exactly
+as it does here, with no `PATH` preparation and no bootstrap step of its own
+— `direnv allow` is still worth running once, for the interactive shell.
+
+On a machine with no `fvm`, generation prints one line naming the pin and the
+command that fixes it, then continues on whatever Flutter is on `PATH`. The
+app is complete either way; only the link is missing, and `fvm install` in
+the generated directory makes it.
+
 ## What is tracked
 
 | Path | Tracked | Why |
