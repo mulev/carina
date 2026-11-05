@@ -123,6 +123,13 @@ void _carriesThePin(String appRoot) {
     ).readAsStringSync(),
   );
   expect((sdk as Map)['frameworkVersion'], SupportedToolchain.flutter);
+  // The only place the real bundle is what rendered: `renderBrick` in the
+  // unit suite reads `.bricks/` off disk, so a brick edited without
+  // `tool/bundle_brick.dart` passes there and fails here.
+  expect(
+    File(p.join(appRoot, '.envrc')).readAsStringSync(),
+    File(p.join(_carinaRoot, '.envrc')).readAsStringSync(),
+  );
   final environment =
       (loadYaml(File(p.join(appRoot, 'pubspec.yaml')).readAsStringSync())
               as YamlMap)['environment']

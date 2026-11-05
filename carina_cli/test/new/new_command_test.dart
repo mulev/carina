@@ -1,8 +1,10 @@
 import 'dart:io';
+import 'dart:async';
 
 import 'package:args/command_runner.dart';
 import 'package:carina_cli/src/new/flutter_toolchain.dart';
 import 'package:carina_cli/src/new/new_command.dart';
+import 'package:carina_cli/src/toolchain/supported_toolchain.dart';
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
@@ -48,6 +50,11 @@ class _FakeToolchain {
         throw ProcessException(executable, arguments, 'not found', 2);
       }
       pinSeenByFvm = File(p.join(workingDirectory!, '.fvmrc')).existsSync();
+      // What the real `fvm install` leaves behind, and the only thing the
+      // toolchain then reads to decide which SDK to run.
+      File(
+        p.join(workingDirectory, '.fvm', 'flutter_sdk', 'bin', 'flutter'),
+      ).createSync(recursive: true);
     }
     calls.add('$executable ${arguments.join(' ')} @$workingDirectory');
     if (arguments.take(2).join(' ') == 'pub get') {
@@ -59,23 +66,33 @@ class _FakeToolchain {
   }
 }
 
-/// Runs `carina new` with [toolchain] and returns the app root.
-Future<String> _generate(List<String> argv, _FakeToolchain toolchain) async {
+/// Runs `carina new` with [toolchain], returning the app root and what the
+/// command printed.
+Future<({String root, String out})> _generate(
+  List<String> argv,
+  _FakeToolchain toolchain,
+) async {
   final workspace = Directory.systemTemp.createTempSync('carina_new_order_');
   addTearDown(() => workspace.deleteSync(recursive: true));
   final runner = CommandRunner<int>('carina', 'test runner')
     ..argParser.addOption('root', defaultsTo: '.')
     ..addCommand(NewCommand(toolchain: FlutterToolchain(toolchain.run)));
 
-  final code = await runner.run(['--root', workspace.path, 'new', ...argv]);
+  final printed = StringBuffer();
+  final code = await runZoned(
+    () => runner.run(['--root', workspace.path, 'new', ...argv]),
+    zoneSpecification: ZoneSpecification(
+      print: (self, parent, zone, line) => printed.writeln(line),
+    ),
+  );
 
-  expect(code, 0);
-  return p.join(workspace.path, argv.first);
+  expect(code, 0, reason: printed.toString());
+  return (root: p.join(workspace.path, argv.first), out: printed.toString());
 }
 
 void main() {
   test('the integration rig lands in the Podfile pub get just wrote', () async {
-    final appRoot = await _generate([
+    final app = await _generate([
       'demo_full',
       '--org',
       'com.example',
@@ -83,7 +100,7 @@ void main() {
     ], _FakeToolchain());
 
     expect(
-      File(p.join(appRoot, 'ios', 'Podfile')).readAsStringSync(),
+      File(p.join(app.root, 'ios', 'Podfile')).readAsStringSync(),
       contains("'Debug-fixtures' => :debug"),
       reason:
           'carina new must sync after pub get: the Podfile does not exist '
@@ -96,7 +113,7 @@ void main() {
   test('the pin is seeded and installed before the first command', () async {
     final toolchain = _FakeToolchain();
 
-    final appRoot = await _generate([
+    final app = await _generate([
       'demo_app',
       '--org',
       'com.example',
@@ -104,7 +121,7 @@ void main() {
 
     expect(
       toolchain.calls.first,
-      'fvm install --skip-pub-get @$appRoot',
+      'fvm install --skip-pub-get @${app.root}',
       reason:
           'every Flutter command after this one resolves through '
           '<app>/.fvm/flutter_sdk, so the link has to exist before the '
@@ -114,13 +131,24 @@ void main() {
   });
 
   test('a machine with no fvm still generates a complete app', () async {
-    final appRoot = await _generate([
+    final app = await _generate([
       'demo_app',
       '--org',
       'com.example',
     ], _FakeToolchain(hasFvm: false));
 
-    expect(File(p.join(appRoot, 'carina.yaml')).existsSync(), isTrue);
-    expect(File(p.join(appRoot, 'lib', 'carina.g.dart')).existsSync(), isTrue);
+    expect(File(p.join(app.root, 'carina.yaml')).existsSync(), isTrue);
+    expect(File(p.join(app.root, 'lib', 'carina.g.dart')).existsSync(), isTrue);
+    expect(
+      app.out,
+      allOf(
+        contains('fvm did not link Flutter ${SupportedToolchain.flutter}'),
+        contains('not found'),
+        contains('cd demo_app && fvm install'),
+      ),
+      reason:
+          'the one line it prints is the whole remedy a developer gets, so '
+          'it has to name the pin, what stopped fvm, and the fix',
+    );
   });
 }

@@ -70,19 +70,28 @@ class FlutterToolchain {
 
   /// Links the Flutter version `[appDirectory]/.fvmrc` names.
   ///
-  /// Returns whether the link is there afterwards. A machine with no `fvm`,
-  /// or an install that fails, is reported rather than thrown: `carina new`
-  /// keeps working on the ambient SDK, which is what every run did before.
-  Future<bool> fvmInstall(String appDirectory) async {
+  /// Returns `null` once the link is there, else what stopped it. The link —
+  /// not fvm's exit code — is what [_executable] reads, so that is what is
+  /// checked: an `fvm` that exits 0 without leaving one would otherwise pass
+  /// silently and the app would build on the ambient SDK, which is the whole
+  /// failure this step exists to remove.
+  ///
+  /// A machine with no `fvm`, or an install that fails, is reported rather
+  /// than thrown: `carina new` keeps working on the ambient SDK, which is
+  /// what every run did before.
+  Future<String?> fvmInstall(String appDirectory) async {
+    final String stderr;
     try {
       final result = await _run('fvm', [
         'install',
         '--skip-pub-get',
       ], workingDirectory: appDirectory);
-      return result.exitCode == 0;
-    } on ProcessException {
-      return false;
+      if (File(_linked('flutter', appDirectory)).existsSync()) return null;
+      stderr = '${result.stderr}'.trim();
+    } on ProcessException catch (error) {
+      return error.message;
     }
+    return stderr.isEmpty ? 'it left no .fvm/flutter_sdk' : stderr;
   }
 
   /// Resolves the generated app's dependencies.
@@ -96,6 +105,17 @@ class FlutterToolchain {
   Future<void> format(String appDirectory) =>
       _step('dart', ['format', '.'], appDirectory);
 
+  /// `<app>/.fvm/flutter_sdk/bin/[tool]`, as an absolute path.
+  ///
+  /// Absolute, because `Process.run` resolves a relative executable against
+  /// the child's `workingDirectory` while `File.existsSync` resolves it
+  /// against this process's — and `carina new --root .` makes [appRoot]
+  /// relative, so the two disagreed by exactly one path segment. Not
+  /// normalized: `p.normalize` collapses `..` textually, while both `File`
+  /// and `Process.run` resolve it through the symlinks on the way.
+  String _linked(String tool, String appRoot) =>
+      p.absolute(p.join(appRoot, '.fvm', 'flutter_sdk', 'bin', tool));
+
   /// The `flutter`/`dart` to run for the app at [appRoot].
   ///
   /// `<app>/.fvm/flutter_sdk` is what `fvm install` links and what
@@ -103,15 +123,8 @@ class FlutterToolchain {
   /// answer those give, not a second mechanism. A tree without the link —
   /// no fvm on the machine — falls back to the bare name, which is what
   /// every call did before.
-  ///
-  /// Absolute, because `Process.run` resolves a relative executable against
-  /// the child's `workingDirectory` while `File.existsSync` resolves it
-  /// against this process's — and `carina new --root .` makes [appRoot]
-  /// relative, so the two disagreed by exactly one path segment.
   String _executable(String tool, String appRoot) {
-    final linked = p.normalize(
-      p.absolute(p.join(appRoot, '.fvm', 'flutter_sdk', 'bin', tool)),
-    );
+    final linked = _linked(tool, appRoot);
     return File(linked).existsSync() ? linked : tool;
   }
 

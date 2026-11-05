@@ -18,15 +18,18 @@ import 'flutter_toolchain.dart';
 
 /// Binds `carina new`'s argv to one generation run.
 ///
-/// Generation is four steps in this order: `flutter create` for the platform
-/// projects Flutter owns, the brick rendered over the top — which is why it
-/// overwrites — then `flutter pub get`, which resolves the app and writes the
-/// `ios/Podfile` Flutter injects for an app with plugins, and finally the
-/// identity, generated-config and format passes that leave the tree
-/// consistent with its own `carina.yaml`. Sync runs after pub get because a
-/// file that does not exist yet cannot be written into: the Podfile's
-/// flavored build configurations are carina's to map, and a sync that ran
-/// first left every generated app one `carina sync` short of clean.
+/// Generation is five steps in this order: the pin materialized — `.fvmrc`
+/// written and `fvm install` run, so every Flutter command below resolves
+/// through `<app>/.fvm/flutter_sdk` rather than through the generating
+/// shell's SDK — then `flutter create` for the platform projects Flutter
+/// owns, the brick rendered over the top — which is why it overwrites — then
+/// `flutter pub get`, which resolves the app and writes the `ios/Podfile`
+/// Flutter injects for an app with plugins, and finally the identity,
+/// generated-config and format passes that leave the tree consistent with
+/// its own `carina.yaml`. Sync runs after pub get because a file that does
+/// not exist yet cannot be written into: the Podfile's flavored build
+/// configurations are carina's to map, and a sync that ran first left every
+/// generated app one `carina sync` short of clean.
 ///
 /// The command owns the state it leaves behind: the app it hands back passes
 /// `carina doctor` and `./validate run phase-exit` with no further step.
@@ -75,10 +78,12 @@ class NewCommand extends Command<int> {
       // them runs. The brick renders the same bytes a moment later.
       Directory(app.root).createSync(recursive: true);
       File(app.fvmrc).writeAsStringSync(SupportedToolchain.fvmrcBody);
-      if (!await _toolchain.fvmInstall(app.root)) {
+      final unlinked = await _toolchain.fvmInstall(app.root);
+      if (unlinked != null) {
         print(
-          '  ! fvm did not link Flutter ${SupportedToolchain.flutter}; '
-          'the app will build with the Flutter on your PATH. '
+          '  ! fvm did not link Flutter ${SupportedToolchain.flutter}: '
+          '$unlinked\n'
+          '    The app will build with the Flutter on your PATH. '
           'Run `cd ${variables.appName} && fvm install` to pin it.',
         );
       }

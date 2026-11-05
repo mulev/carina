@@ -131,25 +131,40 @@ void main() {
 
     await FlutterToolchain(runner.run).pubGet(relative);
 
+    final executable = runner.calls.single.split(' ').first;
     expect(
-      runner.calls.single.split(' ').first,
-      p.join(app, '.fvm', 'flutter_sdk', 'bin', 'flutter'),
+      p.isAbsolute(executable),
+      isTrue,
       reason:
-          'Process.run resolves a relative executable against the child\'s '
-          'workingDirectory, not this process\'s, so `carina new --root .` '
+          "Process.run resolves a relative executable against the child's "
+          "workingDirectory, not this process's, so `carina new --root .` "
           'looked for the SDK one directory deeper than it is',
+    );
+    expect(
+      File(executable).existsSync(),
+      isTrue,
+      reason: 'the absolute path must still reach the linked SDK',
     );
   });
 
   test('fvm install runs in the app whose pin it reads', () async {
     final runner = _FakeRunner();
+    final app = _linkedApp();
 
-    final installed = await FlutterToolchain(
-      runner.run,
-    ).fvmInstall('/tmp/work/demo_app');
+    expect(await FlutterToolchain(runner.run).fvmInstall(app), isNull);
+    expect(runner.calls, ['fvm install --skip-pub-get @$app']);
+  });
 
-    expect(installed, isTrue);
-    expect(runner.calls, ['fvm install --skip-pub-get @/tmp/work/demo_app']);
+  test('an install that left no link is reported, not trusted', () async {
+    final runner = _FakeRunner();
+
+    expect(
+      await FlutterToolchain(runner.run).fvmInstall('/tmp/work/demo_app'),
+      'it left no .fvm/flutter_sdk',
+      reason:
+          'the link, not the exit code, is what the toolchain then runs out '
+          'of — an fvm that exits 0 without linking must not pass silently',
+    );
   });
 
   test('a machine with no fvm reports it instead of throwing', () async {
@@ -160,12 +175,15 @@ void main() {
       Map<String, String>? environment,
     }) async => throw ProcessException(executable, arguments, 'not found', 2);
 
-    expect(await FlutterToolchain(absent).fvmInstall('/tmp/work'), isFalse);
+    expect(await FlutterToolchain(absent).fvmInstall('/tmp/work'), 'not found');
   });
 
-  test('a failed fvm install reports it instead of throwing', () async {
+  test('a failed fvm install carries what the tool said', () async {
     final runner = _FakeRunner(exitCodes: {'install': 1});
 
-    expect(await FlutterToolchain(runner.run).fvmInstall('/tmp/work'), isFalse);
+    expect(
+      await FlutterToolchain(runner.run).fvmInstall('/tmp/work'),
+      'boom: install',
+    );
   });
 }
