@@ -86,6 +86,18 @@ void main() {
         'scripts/selftest_integration_runner.sh',
       ]);
     });
+
+    test('resolves the Kotlin test against the application id', () {
+      final app = copyAppTree();
+      declareFacets(app, 'native');
+
+      expect(ownedTestRigPaths(configOf(app)), [
+        'ios/RunnerTests/RunnerTests.swift',
+        'android/app/src/test/kotlin/dev/madbunnies/fablum/MainActivityTest.kt',
+        'scripts/run_native_unit_tests.sh',
+        'scripts/selftest_native_runner.sh',
+      ]);
+    });
   });
 
   group('executableTestRigFile', () {

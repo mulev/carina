@@ -159,6 +159,9 @@ void main() {
             'src',
             'test',
             'kotlin',
+            'dev',
+            'madbunnies',
+            'fablum',
             'MainActivityTest.kt',
           ]),
         );

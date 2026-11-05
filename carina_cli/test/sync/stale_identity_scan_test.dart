@@ -7,6 +7,7 @@ import 'package:carina_cli/src/sync/sync_report.dart';
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
+import '../helpers/render_brick.dart';
 import '../helpers/sample_app.dart';
 
 void main() {
@@ -151,6 +152,18 @@ void main() {
       );
       expect(leftover.kind, StaleKind.orphanFile);
       expect(leftover.detail, contains('fablum'));
+    });
+
+    test('brick output has no orphan Kotlin source directory', () async {
+      final rendered = await renderBrick(['demo_app', '--all']);
+      final app = TargetApp.at(rendered.path);
+
+      expect(
+        scan
+            .run(app, configOf(app))
+            .where((a) => a.kind == StaleKind.orphanSourceDir),
+        isEmpty,
+      );
     });
   });
 }

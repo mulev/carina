@@ -10,7 +10,8 @@ import '../helpers/sample_app.dart';
 /// Where the native facet's files land in an app: two test sources, the
 /// runner that drives them, and the runner's own contract check.
 const _swift = 'ios/RunnerTests/RunnerTests.swift';
-const _kotlin = 'android/app/src/test/kotlin/MainActivityTest.kt';
+const _kotlin =
+    'android/app/src/test/kotlin/dev/madbunnies/fablum/MainActivityTest.kt';
 const _runner = 'scripts/run_native_unit_tests.sh';
 const _selftest = 'scripts/selftest_native_runner.sh';
 

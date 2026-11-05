@@ -45,6 +45,7 @@ void main() {
 
       expect(vars['bundle_id'], 'com.acme.myapp');
       expect(vars['application_id'], 'com.acme.my_app');
+      expect(vars['application_id_path'], 'com/acme/my_app');
       expect(vars['channel_prefix'], 'com.acme.my_app');
       expect(vars['organization'], 'Acme');
       expect(vars['copyright_holder'], 'Acme');

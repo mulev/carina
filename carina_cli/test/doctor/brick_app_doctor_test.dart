@@ -78,7 +78,18 @@ void main() {
         expect(
           checkTestRig(await TestRigTarget.render(config), config, app),
           isEmpty,
-          reason: 'carina new and carina sync must write identical rig files',
+          reason:
+              'carina new and carina sync must write identical rig files, '
+              'the packaged android/app/src/test/kotlin/<application id>/'
+              'MainActivityTest.kt included',
+        );
+        expect(
+          File(
+            '${app.root}/android/app/src/test/kotlin/com/example/demo_app'
+            '/MainActivityTest.kt',
+          ).existsSync(),
+          isTrue,
+          reason: 'carina new must write the Kotlin test into the app package',
         );
       },
     );

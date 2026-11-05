@@ -83,6 +83,7 @@ class AppVariables {
       // an identifier Apple rejects is worse than one Xcode has to be told.
       'bundle_id': '$org.${appName.replaceAll('_', '')}',
       'application_id': '$org.$appName',
+      'application_id_path': '$org.$appName'.replaceAll('.', '/'),
       'channel_prefix': '$org.$appName',
       'user_agent': '$displayName/0.1.0',
       'support_email': args.option('support-email')!,

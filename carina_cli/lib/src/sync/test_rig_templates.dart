@@ -15,11 +15,14 @@ import '../schema/carina_yaml.dart';
 /// decision away. `carina new` still renders it once, into a repo that has
 /// none.
 ///
-/// The paths are the names the templates render to, not the names they carry
-/// in the brick: `native`'s two test sources sit under a `{{#platform_ios}}`
-/// and a `{{#platform_android}}` directory and its two scripts under a
+/// The paths are brick-relative with the mustache section tags stripped:
+/// `native`'s two test sources sit under a `{{#platform_ios}}` and a
+/// `{{#platform_android}}` directory and its two scripts under a
 /// `{{#native_tests}}` one, so an app that declares neither platform renders
-/// nothing and the facet owns nothing on disk.
+/// nothing and the facet owns nothing on disk. One entry also keeps a path
+/// variable — the Kotlin test's directory is the application id — and
+/// [ownedTestRigPaths] resolves it against the app's config, so what the
+/// `native` facet owns on disk is app-specific rather than constant.
 const testRigFacets = <String, List<String>>{
   'runners': [
     'validate',
@@ -29,7 +32,7 @@ const testRigFacets = <String, List<String>>{
   ],
   'native': [
     'ios/RunnerTests/RunnerTests.swift',
-    'android/app/src/test/kotlin/MainActivityTest.kt',
+    'android/app/src/test/kotlin/{{{application_id_path}}}/MainActivityTest.kt',
     'scripts/run_native_unit_tests.sh',
     'scripts/selftest_native_runner.sh',
   ],
@@ -45,7 +48,8 @@ const testRigFacets = <String, List<String>>{
 /// feature opt-in: sync writes no test-rig file until the app asks for one.
 List<String> ownedTestRigPaths(CarinaYaml config) => [
   for (final entry in testRigFacets.entries)
-    if (config.scripts.contains(entry.key)) ...entry.value,
+    if (config.scripts.contains(entry.key))
+      for (final path in entry.value) _resolvePath(path, config),
 ];
 
 /// Whether [relative] has to be left runnable after it is written.
@@ -62,6 +66,8 @@ bool executableTestRigFile(String relative) =>
 Map<String, Object?> testRigVariables(CarinaYaml config) => {
   'app_name': config.app.name,
   'display_name': config.app.displayName,
+  'application_id': config.app.applicationId,
+  'application_id_path': config.app.applicationId.replaceAll('.', '/'),
   'integration_tests': config.scripts.contains('integration'),
   'native_tests': config.scripts.contains('native'),
   for (final platform in CarinaYaml.knownPlatforms)
@@ -80,7 +86,7 @@ Future<Map<String, String>> renderTestRigFiles(CarinaYaml config) async {
     vars: carinaAppBundle.vars,
     files: [
       for (final file in carinaAppBundle.files)
-        if (owned.contains(_withoutTags(file.path))) file,
+        if (owned.contains(_resolvePath(_withoutTags(file.path), config))) file,
     ],
   );
 
@@ -107,3 +113,14 @@ Future<Map<String, String>> renderTestRigFiles(CarinaYaml config) async {
 String _withoutTags(String path) => path.replaceAll(_sectionTag, '');
 
 final _sectionTag = RegExp(r'\{\{[#/^][^}]*\}\}');
+
+/// [path] with its brick path variables resolved against [config].
+///
+/// Only the Kotlin unit test carries one: its directory is the application id,
+/// so the path a facet owns is app-specific and cannot be a constant. Triple
+/// braces, because mason HTML-escapes a double-brace path variable and a
+/// value holding `/` would render as one literal directory name.
+String _resolvePath(String path, CarinaYaml config) => path.replaceAll(
+  '{{{application_id_path}}}',
+  config.app.applicationId.replaceAll('.', '/'),
+);

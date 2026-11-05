@@ -38,6 +38,10 @@ vars:
     type: string
     description: The Android application id.
     default: com.example.my_app
+  application_id_path:
+    type: string
+    description: The Android application id as a source directory path.
+    default: com/example/my_app
   channel_prefix:
     type: string
     description: Prefix carina appends its platform channel names to.
