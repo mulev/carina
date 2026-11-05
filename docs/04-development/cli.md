@@ -398,10 +398,16 @@ no script in it, so it has nothing to say.
 |---|---|
 | every artifact `StaleIdentityScan` reports | warning per artifact — fix is the scan's own fix line |
 
-The scan is the one `carina sync` runs, over the same tree, so the two
-commands cannot say different things about one app. Before this check existed
-the doctor was silent here: sync named a leftover and the doctor, run a second
-later, printed `no problems found`.
+The scan is the one `carina sync` runs. Before this check existed the doctor
+was silent here: sync named a leftover and the doctor, run a second later,
+printed `no problems found`.
+
+The two read the same tree at different moments. Sync scans after its own
+writers, so it lists only what it could not fix; the doctor scans before them,
+so it also names leftovers in files sync owns — a Linux runner or a `.plist`
+still carrying a previous identity. Those go away on the next `carina sync`.
+What survives one is the developer's to resolve, which is what the artifact's
+own fix line is for.
 
 Warning, never error. `SyncReport.exitCode` gives the reason and the doctor
 keeps it: a leftover is a developer's decision, not a failure. An `.iml` may

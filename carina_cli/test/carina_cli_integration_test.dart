@@ -58,6 +58,25 @@ void main() {
       expect(doctor.out, contains('no problems found'));
     });
 
+    test('prints the stale scan a tree still carries', () async {
+      // The command boundary, not the check in isolation: every other doctor
+      // case here runs over a tree with nothing stale, so unwiring
+      // checkStaleIdentity from DoctorCommand would leave them all green.
+      // The fixture's workflow names `epist`, the app's previous name, and
+      // no writer owns that line.
+      final app = copyAppTree();
+
+      final doctor = await runCarina(['doctor', '--root', app.root]);
+
+      expect(doctor.out, contains('.github/workflows/test.yml'));
+      expect(doctor.out, contains('still names epist'));
+      expect(
+        doctor.out,
+        contains('! '),
+        reason: 'a leftover renders as a warning, never an error',
+      );
+    });
+
     test('doctor and sync --dry-run agree on one tree', () async {
       final app = copySampleApp();
       await runCarina(['generate', '--root', app.root]);

@@ -43,9 +43,17 @@ again here rather than continuing from it.
   neither SDK. Measured on the reference app: 1.23 MiB of Firebase and Play
   Services classes and five Android permissions left its release APK.
 - `carina doctor` now reports the stale scan's artifacts as warnings. It runs
-  the scan `carina sync` runs, so the two commands can no longer disagree
-  about a tree: what sync lists under `stale,` the doctor prints as a warning
-  with the same fix line, and the exit code stays 0.
+  the scan `carina sync` runs, so the doctor is no longer silent about a
+  leftover sync names: what sync lists under `stale,` the doctor prints as a
+  warning with the same fix line, and the exit code stays 0. The doctor scans
+  before sync's writers rather than after them, so it also names leftovers in
+  files sync owns; those go away on the next `carina sync`.
+- `carina new` now resolves dependencies before it writes the app's identity
+  into the native projects, not after. `flutter pub get` is what creates
+  `ios/Podfile`, and the identity pass is what maps an app's flavors into it,
+  so in the old order every app generated with `--integration-tests` shipped a
+  Podfile with no flavored build configurations — and `carina sync --dry-run`
+  exited 1 on a tree `carina new` had just handed back.
 - A Kotlin source directory holding no package now reads as "holds no
   package" rather than "holds the . package", which is what the scan said
   about every app generated before carina packaged its Android unit test.

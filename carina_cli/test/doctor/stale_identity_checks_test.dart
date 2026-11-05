@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:carina_cli/src/doctor/doctor_finding.dart';
 import 'package:carina_cli/src/doctor/stale_identity_checks.dart';
 import 'package:carina_cli/src/doctor/target_app.dart';
@@ -31,14 +29,14 @@ void main() {
     test('reports nothing on a tree whose identity is consistent', () {
       final app = copyAppTree();
       sync(app);
-      File(p.join(app.root, 'fablum.iml')).deleteSync();
-      File(p.join(app.root, 'android', 'fablum_android.iml')).deleteSync();
+      // The fixture's own `.iml` files are named for the app and the scan
+      // skips them unaided; only the workflow's hand-written token survives
+      // a sync, so clearing it is what makes "nothing left" true here.
       editFile(
         p.join(app.root, '.github', 'workflows', 'test.yml'),
         'flags: epist',
         'flags: fablum',
       );
-
       expect(checkStaleIdentity(configOf(app), app), isEmpty);
     });
 

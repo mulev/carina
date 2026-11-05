@@ -25,9 +25,12 @@ checks. Nothing is left as an exercise.
    the repo scaffolding below. The placeholder widget test `flutter create`
    leaves behind tests the counter app it wrote, so it is removed.
 3. **The toolchain pass** restores the executable bit the bundle cannot carry,
-   writes `carina.yaml`'s identity into every native project, resolves the
-   dependencies and formats the tree. The format step is not cosmetic: the
-   generated app's first validator row is a format check.
+   resolves the dependencies, writes `carina.yaml`'s identity into every
+   native project and formats the tree. The dependency step comes first
+   because `flutter pub get` is what writes `ios/Podfile`, and the identity
+   pass is what maps the app's flavors into it — reversed, a generated app
+   shipped a Podfile no flavor had been written into. The format step is not
+   cosmetic either: the generated app's first validator row is a format check.
 
 ## Options
 
