@@ -46,8 +46,9 @@ FileEdit _fvmrc(TargetApp app) =>
       const pin = SupportedToolchain.flutter;
       // What an absent, empty or unreadable file is replaced with. The
       // doctor reports the unreadable one with `fix: carina sync`, so sync
-      // has to be able to write the pin it should have held.
-      const repaired = '{\n  "flutter": "$pin"\n}\n';
+      // has to be able to write the pin it should have held. `carina new`
+      // seeds the same bytes, which is why they live on the constant.
+      const repaired = SupportedToolchain.fvmrcBody;
       final Map<String, Object?> config;
       try {
         final decoded = jsonDecode(source);

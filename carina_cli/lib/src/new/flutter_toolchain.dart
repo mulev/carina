@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:path/path.dart' as p;
+
 import 'app_variables.dart';
 
 /// How a command is run. `Process.run` satisfies it; a suite passes a fake and
@@ -47,17 +49,41 @@ class FlutterToolchain {
   final ProcessRunner _run;
 
   /// Creates the platform projects for [variables] inside [parentDirectory].
-  Future<void> create(AppVariables variables, String parentDirectory) =>
-      _step('flutter', [
-        'create',
-        '--org',
-        variables.org,
-        '--project-name',
-        variables.appName,
-        '--platforms',
-        variables.platformFlag,
-        variables.appName,
-      ], parentDirectory);
+  ///
+  /// The only step run from above the app: `flutter create <name>` names the
+  /// directory it makes, so the app root and the working directory differ.
+  Future<void> create(AppVariables variables, String parentDirectory) => _step(
+    'flutter',
+    [
+      'create',
+      '--org',
+      variables.org,
+      '--project-name',
+      variables.appName,
+      '--platforms',
+      variables.platformFlag,
+      variables.appName,
+    ],
+    p.join(parentDirectory, variables.appName),
+    inDirectory: parentDirectory,
+  );
+
+  /// Links the Flutter version `[appDirectory]/.fvmrc` names.
+  ///
+  /// Returns whether the link is there afterwards. A machine with no `fvm`,
+  /// or an install that fails, is reported rather than thrown: `carina new`
+  /// keeps working on the ambient SDK, which is what every run did before.
+  Future<bool> fvmInstall(String appDirectory) async {
+    try {
+      final result = await _run('fvm', [
+        'install',
+        '--skip-pub-get',
+      ], workingDirectory: appDirectory);
+      return result.exitCode == 0;
+    } on ProcessException {
+      return false;
+    }
+  }
 
   /// Resolves the generated app's dependencies.
   Future<void> pubGet(String appDirectory) =>
@@ -70,15 +96,35 @@ class FlutterToolchain {
   Future<void> format(String appDirectory) =>
       _step('dart', ['format', '.'], appDirectory);
 
+  /// The `flutter`/`dart` to run for the app at [appRoot].
+  ///
+  /// `<app>/.fvm/flutter_sdk` is what `fvm install` links and what
+  /// `~/.fvm-shim` and direnv both resolve; reading it here is the same
+  /// answer those give, not a second mechanism. A tree without the link —
+  /// no fvm on the machine — falls back to the bare name, which is what
+  /// every call did before.
+  ///
+  /// Absolute, because `Process.run` resolves a relative executable against
+  /// the child's `workingDirectory` while `File.existsSync` resolves it
+  /// against this process's — and `carina new --root .` makes [appRoot]
+  /// relative, so the two disagreed by exactly one path segment.
+  String _executable(String tool, String appRoot) {
+    final linked = p.normalize(
+      p.absolute(p.join(appRoot, '.fvm', 'flutter_sdk', 'bin', tool)),
+    );
+    return File(linked).existsSync() ? linked : tool;
+  }
+
   Future<void> _step(
     String executable,
     List<String> arguments,
-    String workingDirectory,
-  ) async {
+    String appRoot, {
+    String? inDirectory,
+  }) async {
     final result = await _run(
-      executable,
+      _executable(executable, appRoot),
       arguments,
-      workingDirectory: workingDirectory,
+      workingDirectory: inDirectory ?? appRoot,
     );
     if (result.exitCode != 0) {
       throw ToolchainFailure(

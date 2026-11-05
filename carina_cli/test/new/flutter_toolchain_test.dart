@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:args/args.dart';
 import 'package:carina_cli/src/new/app_variables.dart';
 import 'package:carina_cli/src/new/flutter_toolchain.dart';
+import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
 AppVariables _vars(List<String> argv) {
@@ -34,6 +35,22 @@ class _FakeRunner {
       code == 0 ? '' : 'boom: ${arguments.first}',
     );
   }
+}
+
+/// A generated app that already carries the link `fvm install` leaves behind.
+///
+/// Returns its root; the parent is one level up, which is where
+/// `flutter create <name>` is run from.
+String _linkedApp() {
+  final workspace = Directory.systemTemp.createTempSync('carina_linked_');
+  addTearDown(() => workspace.deleteSync(recursive: true));
+  final app = p.join(workspace.path, 'demo_app');
+  for (final tool in ['flutter', 'dart']) {
+    File(
+      p.join(app, '.fvm', 'flutter_sdk', 'bin', tool),
+    ).createSync(recursive: true);
+  }
+  return app;
 }
 
 void main() {
@@ -85,5 +102,70 @@ void main() {
         ),
       ),
     );
+  });
+
+  test('a linked app runs the SDK its own pin materialized', () async {
+    final runner = _FakeRunner();
+    final toolchain = FlutterToolchain(runner.run);
+    final app = _linkedApp();
+    final bin = p.join(app, '.fvm', 'flutter_sdk', 'bin');
+
+    await toolchain.create(
+      _vars(['demo_app', '--org', 'com.acme']),
+      p.dirname(app),
+    );
+    await toolchain.pubGet(app);
+    await toolchain.format(app);
+
+    expect(runner.calls.map((call) => call.split(' ').first), [
+      p.join(bin, 'flutter'),
+      p.join(bin, 'flutter'),
+      p.join(bin, 'dart'),
+    ]);
+  });
+
+  test('a relative app root still names the SDK absolutely', () async {
+    final runner = _FakeRunner();
+    final app = _linkedApp();
+    final relative = p.relative(app, from: Directory.current.path);
+
+    await FlutterToolchain(runner.run).pubGet(relative);
+
+    expect(
+      runner.calls.single.split(' ').first,
+      p.join(app, '.fvm', 'flutter_sdk', 'bin', 'flutter'),
+      reason:
+          'Process.run resolves a relative executable against the child\'s '
+          'workingDirectory, not this process\'s, so `carina new --root .` '
+          'looked for the SDK one directory deeper than it is',
+    );
+  });
+
+  test('fvm install runs in the app whose pin it reads', () async {
+    final runner = _FakeRunner();
+
+    final installed = await FlutterToolchain(
+      runner.run,
+    ).fvmInstall('/tmp/work/demo_app');
+
+    expect(installed, isTrue);
+    expect(runner.calls, ['fvm install --skip-pub-get @/tmp/work/demo_app']);
+  });
+
+  test('a machine with no fvm reports it instead of throwing', () async {
+    Future<ProcessResult> absent(
+      String executable,
+      List<String> arguments, {
+      String? workingDirectory,
+      Map<String, String>? environment,
+    }) async => throw ProcessException(executable, arguments, 'not found', 2);
+
+    expect(await FlutterToolchain(absent).fvmInstall('/tmp/work'), isFalse);
+  });
+
+  test('a failed fvm install reports it instead of throwing', () async {
+    final runner = _FakeRunner(exitCodes: {'install': 1});
+
+    expect(await FlutterToolchain(runner.run).fvmInstall('/tmp/work'), isFalse);
   });
 }

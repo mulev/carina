@@ -19,4 +19,12 @@ abstract final class SupportedToolchain {
   /// The floor an app's `environment.flutter` must carry. The pin lives in
   /// `.fvmrc`; this is pub's view of it.
   static const flutterConstraint = '>=$flutter';
+
+  /// The file `fvm` reads, as carina writes it when there is none.
+  ///
+  /// Two writers need these bytes: `carina sync` repairs an absent or
+  /// unreadable `.fvmrc` with them, and `carina new` seeds the target
+  /// directory with them before the first Flutter command runs. A second
+  /// copy of the literal is how the two drift.
+  static const fvmrcBody = '{\n  "flutter": "$flutter"\n}\n';
 }

@@ -6,6 +6,12 @@ build/
 pubspec_overrides.yaml
 *.iml
 
+# FVM version cache (.fvmrc itself is tracked)
+.fvm/
+
+# direnv local cache (.envrc itself is tracked)
+.direnv/
+
 # Editors
 .idea/
 .vscode/

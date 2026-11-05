@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:carina_cli/src/toolchain/supported_toolchain.dart';
+import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 import 'package:yaml/yaml.dart';
 
@@ -10,6 +11,7 @@ import '../helpers/render_brick.dart';
 /// Every file a default `carina new` renders. The two native test sources are
 /// platform-gated and present because `--platforms` defaults to `ios,android`.
 const _defaultTree = {
+  '.envrc',
   '.fvmrc',
   '.gitignore',
   'CHANGELOG.md',
@@ -43,6 +45,18 @@ void main() {
     final app = await renderBrick(['demo_app']);
 
     expect(filesIn(app).toSet(), _defaultTree);
+  });
+
+  test('the generated .envrc is the one every repo here carries', () async {
+    final app = await renderBrick(['demo_app']);
+
+    expect(
+      File('${app.path}/.envrc').readAsStringSync(),
+      File(p.join(Directory.current.parent.path, '.envrc')).readAsStringSync(),
+      reason:
+          'a generated app puts the pinned SDK on PATH the same way carina '
+          'itself does, or direnv resolves a different flutter there',
+    );
   });
 
   test('the Kotlin unit test declares the package it sits in', () async {

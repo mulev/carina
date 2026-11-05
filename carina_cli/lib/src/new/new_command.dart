@@ -11,6 +11,7 @@ import '../sync/executable_bit.dart';
 import '../sync/identity_sync.dart';
 import '../sync/test_rig_target.dart';
 import '../sync/test_rig_templates.dart';
+import '../toolchain/supported_toolchain.dart';
 import 'app_variables.dart';
 import 'carina_app_bundle.dart';
 import 'flutter_toolchain.dart';
@@ -68,6 +69,19 @@ class NewCommand extends Command<int> {
     final root = globalResults!['root']! as String;
     final app = TargetApp.at(p.join(root, variables.appName));
     try {
+      // Every Flutter command below resolves through
+      // `<app>/.fvm/flutter_sdk`, and fvm reads `.fvmrc` to know what to
+      // link — so the pin is written and materialized before the first of
+      // them runs. The brick renders the same bytes a moment later.
+      Directory(app.root).createSync(recursive: true);
+      File(app.fvmrc).writeAsStringSync(SupportedToolchain.fvmrcBody);
+      if (!await _toolchain.fvmInstall(app.root)) {
+        print(
+          '  ! fvm did not link Flutter ${SupportedToolchain.flutter}; '
+          'the app will build with the Flutter on your PATH. '
+          'Run `cd ${variables.appName} && fvm install` to pin it.',
+        );
+      }
       await _toolchain.create(variables, root);
       final generator = await MasonGenerator.fromBundle(carinaAppBundle);
       final files = await generator.generate(

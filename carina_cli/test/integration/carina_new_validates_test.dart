@@ -101,10 +101,28 @@ Future<void> _syncReportsNothingStale(String appRoot) async {
 /// `carina new` renders the pin from the brick and then syncs the app it just
 /// wrote, so a template and a writer that disagreed would show up here as a
 /// rewrite of what the brick had rendered a moment earlier.
+///
+/// The pin is only in force once `.fvm/flutter_sdk` exists: that link is what
+/// `~/.fvm-shim` and direnv both resolve, so an app carrying `.fvmrc` alone
+/// builds on whatever SDK the shell happened to have. `flutter.version.json`
+/// is read through the link rather than from its target path, which keeps the
+/// case independent of where this machine's fvm cache lives.
 void _carriesThePin(String appRoot) {
   expect(jsonDecode(File(p.join(appRoot, '.fvmrc')).readAsStringSync()), {
     'flutter': SupportedToolchain.flutter,
   });
+  final link = Link(p.join(appRoot, '.fvm', 'flutter_sdk'));
+  expect(
+    link.existsSync(),
+    isTrue,
+    reason: 'carina new must materialize the pin it writes',
+  );
+  final sdk = jsonDecode(
+    File(
+      p.join(link.path, 'bin', 'cache', 'flutter.version.json'),
+    ).readAsStringSync(),
+  );
+  expect((sdk as Map)['frameworkVersion'], SupportedToolchain.flutter);
   final environment =
       (loadYaml(File(p.join(appRoot, 'pubspec.yaml')).readAsStringSync())
               as YamlMap)['environment']

@@ -94,7 +94,10 @@ void main() {
         '${(await renderBrick(['demo_app'])).path}/.gitignore',
       ).readAsLinesSync().map((line) => line.trim()).toList();
 
-      expect(ignored, containsAll(['test_logs/', 'builds/', '.dart_tool/']));
+      expect(
+        ignored,
+        containsAll(['test_logs/', 'builds/', '.dart_tool/', '.fvm/']),
+      );
       expect(ignored, isNot(contains('ledger')));
     },
   );
