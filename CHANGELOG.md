@@ -42,6 +42,13 @@ again here rather than continuing from it.
   to its pubspec and changes one import; an app that does neither links
   neither SDK. Measured on the reference app: 1.23 MiB of Firebase and Play
   Services classes and five Android permissions left its release APK.
+- `carina doctor` now reports the stale scan's artifacts as warnings. It runs
+  the scan `carina sync` runs, so the two commands can no longer disagree
+  about a tree: what sync lists under `stale,` the doctor prints as a warning
+  with the same fix line, and the exit code stays 0.
+- A Kotlin source directory holding no package now reads as "holds no
+  package" rather than "holds the . package", which is what the scan said
+  about every app generated before carina packaged its Android unit test.
 - Added the rule those packages exist to keep, as a test rather than a
   convention. A plugin that binds a vendor or a business model ships as a
   separate package; a plugin that binds the platform stays in core and is

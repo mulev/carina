@@ -392,6 +392,36 @@ disk.
 An app whose `carina.yaml` has no `scripts:` key is silent here — carina owns
 no script in it, so it has nothing to say.
 
+### Stale identity checks
+
+| Checks | When it fails |
+|---|---|
+| every artifact `StaleIdentityScan` reports | warning per artifact — fix is the scan's own fix line |
+
+The scan is the one `carina sync` runs, over the same tree, so the two
+commands cannot say different things about one app. Before this check existed
+the doctor was silent here: sync named a leftover and the doctor, run a second
+later, printed `no problems found`.
+
+Warning, never error. `SyncReport.exitCode` gives the reason and the doctor
+keeps it: a leftover is a developer's decision, not a failure. An `.iml` may
+be open in an IDE, and an orphan Kotlin directory holds real source whose
+`package` declaration has to move with it, so neither command deletes
+anything and the exit code stays 0.
+
+An app generated before carina packaged its Android unit test still carries
+the flat `android/app/src/test/kotlin/MainActivityTest.kt`, and reads:
+
+```
+  ! android/app/src/test/kotlin
+      holds no package, and the application id is com.example.demo_app
+      fix: move the sources to test/kotlin/com/example/demo_app and update their package declaration
+```
+
+`carina sync` prints the same path, the same detail and the same fix for that
+artifact, under its `stale,` heading. `docs/04-development/sync.md` lists what
+the scan looks for.
+
 ### Toolchain checks
 
 | Reads | Compares against | When they differ |

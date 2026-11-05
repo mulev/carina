@@ -274,7 +274,9 @@ After the writers finish, sync walks the post-write tree and reports what it
 could not fix. It prints the path and the fix, exits 0 regardless, and deletes
 nothing. An `.iml` may be open in someone's IDE, and an orphan package
 directory holds real source whose `package` declaration has to move with it.
-There is no `--prune` flag.
+There is no `--prune` flag. `carina doctor` runs the same scan and prints the
+same artifacts as warnings, so the two commands cannot report different things
+about one tree (`docs/04-development/cli.md`, *Stale identity checks*).
 
 Three detectors:
 
@@ -310,7 +312,18 @@ with its own setting already — it builds `Fablum.app` and references
 `fablum.app`. Guessing the casing is not sync's call, so it reports instead.
 
 **Orphan source directories.** `android/app/src/{main,test}/kotlin/<path>`
-where `<path>` is not `app.application_id` with dots replaced by slashes.
+where `<path>` is not `app.application_id` with dots replaced by slashes. A
+directory holding Kotlin sources in no package at all — the sources sit
+directly in `.../kotlin` — is reported as holding no package.
+
+That is the state of every app generated before carina rendered its Android
+unit test into the application id's package. `carina sync` writes the packaged
+`android/app/src/test/kotlin/<application id as a path>/MainActivityTest.kt`
+and leaves the flat `android/app/src/test/kotlin/MainActivityTest.kt` where it
+is; the scan then reports the flat one. Delete it by hand. Sync does not,
+because deleting would need a delete `SyncChange` kind and its dry-run
+rendering for one migration, and because a source file is not sync's to
+remove.
 
 ## Flags and exit codes
 

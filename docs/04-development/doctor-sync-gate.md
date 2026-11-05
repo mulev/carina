@@ -131,3 +131,33 @@ ledger: 42f21b7 — the commit carrying `ledger`; full rows: `git show 42f21b7:l
 ```
 
 **Overall:** PASS
+
+## carina-jxu.2 — the doctor runs the stale scan
+
+**Status:** ✅ COMPLETED — 2026-11-05
+
+The same gate, from the other side. `carina doctor` had no Kotlin rule and no
+stale rule at all, so sync could report an orphan source directory on a tree
+the doctor called clean a second later. The slice is
+`project_plans/carina/todo/carina_fix_packaged_kotlin_unit_test/phase_2_doctor_stale_scan.md`;
+this file records that the gate closed again and what it took.
+
+- `lib/src/doctor/stale_identity_checks.dart` runs `StaleIdentityScan` — the
+  scan, not a second implementation of it — and renders each artifact as a
+  warning carrying the scan's own path, detail and fix. Warning, never error,
+  for the reason `SyncReport.exitCode` already gives.
+- `test/doctor/stale_identity_checks_test.dart` asserts the findings against
+  the scan's own output rather than against literal strings. A literal would
+  keep passing while the two commands drifted apart, which is the defect.
+- A Kotlin directory holding no package read as `holds the . package`, because
+  `p.relative` yields `.`. It now reads `holds no package`.
+- `test/carina_cli_integration_test.dart` gained the agreement case: one tree,
+  `sync --dry-run` reporting nothing stale and nothing pending, `doctor`
+  printing `no problems found`. `accepts a tree carina sync just wrote`, which
+  requires the doctor to render no `fix:` line at all, stayed green untouched.
+- `test/integration/carina_new_validates_test.dart` asserts the dry run finds
+  nothing stale on a real `carina new` app, beside the `_doctorIsClean` both
+  cases already ran.
+- Neither tree the suite stands on needed a fixture fix this time: `example/`
+  and `test/fixtures/sample_app` were already clean under the new check.
+
