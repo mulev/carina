@@ -192,7 +192,7 @@ because this is the writer that performs it.
 | `scripts/selftest_all_tests_runner.sh` | `runners` | the brick, rendered from `scripts:` |
 | `scripts/build_number.sh` | `runners` | the brick, verbatim |
 | `ios/RunnerTests/RunnerTests.swift` | `native`, with `ios` in `platforms:` | the brick, verbatim |
-| `android/app/src/test/kotlin/MainActivityTest.kt` | `native`, with `android` in `platforms:` | the brick, verbatim |
+| `android/app/src/test/kotlin/<application id>/MainActivityTest.kt` | `native`, with `android` in `platforms:` | the brick, rendered from `app.application_id` |
 | `scripts/run_native_unit_tests.sh` | `native` | the brick, rendered from `app.display_name` and `platforms:` |
 | `scripts/selftest_native_runner.sh` | `native` | the brick, rendered from `platforms:` |
 | `scripts/run_integration_tests.sh` | `integration` | the brick, rendered from `app.display_name` |

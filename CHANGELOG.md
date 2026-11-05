@@ -224,6 +224,13 @@ again here rather than continuing from it.
   of a literal. `carina new` generates an app already pinned, rendered from
   the same constant rather than copied into the template. An app bumps its
   Flutter version by taking a newer carina and running `carina sync`.
+- The Android unit test `carina new` writes now sits in the app's own Kotlin
+  package, at `android/app/src/test/kotlin/<application id>/MainActivityTest.kt`
+  with the matching `package` declaration, instead of at the root of the test
+  source set. A generated app no longer reports an orphan source directory the
+  first time it runs `carina sync`. An app generated before this change gets
+  the packaged file on its next sync; the flat leftover is reported, not
+  deleted, because moving source is the developer's call.
 
 ## 0.0.1
 

@@ -107,7 +107,7 @@ l10n.yaml               gen-l10n, output beside the ARBs
 pubspec.yaml
 validate                the generic runner, byte-identical to carina's own
 validators.conf         static + suites (phase-exit), all (finalize)
-android/app/src/test/kotlin/MainActivityTest.kt   JVM unit test; `:app:testDebugUnitTest` runs it
+android/app/src/test/kotlin/<application id>/MainActivityTest.kt   JVM unit test; `:app:testDebugUnitTest` runs it
 ios/RunnerTests/RunnerTests.swift   XCTest case, replacing flutter's placeholder
 lib/main.dart           the whole boot
 lib/<item>.dart         your item: carina's seven members plus your fields
@@ -134,7 +134,7 @@ app declares `ios` or `android`.
 
 | Group | Variables |
 |---|---|
-| Identity | `app_name`, `display_name`, `description`, `org`, `organization`, `bundle_id`, `application_id`, `channel_prefix`, `user_agent`, `support_email`, `homepage`, `repository`, `has_repository` |
+| Identity | `app_name`, `display_name`, `description`, `org`, `organization`, `bundle_id`, `application_id`, `application_id_path`, `channel_prefix`, `user_agent`, `support_email`, `homepage`, `repository`, `has_repository` |
 | Vocabulary | `item_label`, `item_noun`, `item_noun_plural` |
 | Licensing | `licence`, `licence_mit`, `copyright_holder`, `copyright_year` |
 | Dependency | `carina_dependency`, `carina_shots_dependency`, `carina_iap_dependency`, `carina_override` |
