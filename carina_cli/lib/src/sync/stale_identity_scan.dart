@@ -70,14 +70,17 @@ class StaleIdentityScan {
     for (final tree in ['main', 'test']) {
       final kotlin = p.join(app.root, 'android', 'app', 'src', tree, 'kotlin');
       for (final dir in _packageDirs(kotlin)) {
-        final parts = p.split(p.relative(dir, from: kotlin));
+        final relative = p.relative(dir, from: kotlin);
+        final parts = p.split(relative);
         if (parts.join('/') == package.join('/')) continue;
         report(
           StaleKind.orphanSourceDir,
           dir,
-          detail:
-              'holds the ${parts.join('.')} package, and the application id '
-              'is ${identity.applicationId}',
+          detail: relative == '.'
+              ? 'holds no package, and the application id is '
+                    '${identity.applicationId}'
+              : 'holds the ${parts.join('.')} package, and the application id '
+                    'is ${identity.applicationId}',
           fix:
               'move the sources to ${p.join(tree, 'kotlin', package.join('/'))} '
               'and update their package declaration',

@@ -82,6 +82,20 @@ Future<void> _doctorIsClean(String appRoot) async {
   expect(doctor.out, contains('no problems found'));
 }
 
+/// Runs `carina sync --dry-run` over [appRoot] and requires it to report no
+/// leftover.
+///
+/// The other half of the agreement `_doctorIsClean` proves: `stale,` is the
+/// block header `SyncReport.render()` emits only when the scan found
+/// something, and asserting on its absence keeps the case independent of how
+/// the rest of the report reads.
+Future<void> _syncReportsNothingStale(String appRoot) async {
+  final sync = await runCarina(['sync', '--root', appRoot, '--dry-run']);
+
+  expect(sync.code, 0, reason: sync.out);
+  expect(sync.out, isNot(contains('stale,')), reason: sync.out);
+}
+
 /// Requires the app at [appRoot] to carry the toolchain carina supports.
 ///
 /// `carina new` renders the pin from the brick and then syncs the app it just
@@ -138,6 +152,7 @@ void main() {
     _run('./scripts/selftest_all_tests_runner.sh', [], appRoot);
     expect(_run('./validate', ['verify', 'phase-exit'], appRoot).exitCode, 0);
     await _doctorIsClean(appRoot);
+    await _syncReportsNothingStale(appRoot);
   });
 
   test('an app with every subsystem on validates itself', () async {
@@ -182,5 +197,6 @@ void main() {
     _run('./scripts/selftest_all_tests_runner.sh', [], appRoot);
     expect(_run('./validate', ['verify', 'phase-exit'], appRoot).exitCode, 0);
     await _doctorIsClean(appRoot);
+    await _syncReportsNothingStale(appRoot);
   });
 }

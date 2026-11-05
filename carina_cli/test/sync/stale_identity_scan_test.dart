@@ -154,6 +154,32 @@ void main() {
       expect(leftover.detail, contains('fablum'));
     });
 
+    test('says a Kotlin directory holds no package when it holds none', () {
+      final app = copyAppTree();
+      final kotlin = p.join(
+        app.root,
+        'android',
+        'app',
+        'src',
+        'test',
+        'kotlin',
+      );
+      Directory(kotlin).createSync(recursive: true);
+      File(
+        p.join(kotlin, 'MainActivityTest.kt'),
+      ).writeAsStringSync('class MainActivityTest {}\n');
+
+      final flat = scan
+          .run(app, configOf(app))
+          .singleWhere(
+            (a) => a.path == p.join('android', 'app', 'src', 'test', 'kotlin'),
+          );
+
+      expect(flat.kind, StaleKind.orphanSourceDir);
+      expect(flat.detail, contains('holds no package'));
+      expect(flat.detail, contains('dev.madbunnies.fablum'));
+    });
+
     test('brick output has no orphan Kotlin source directory', () async {
       final rendered = await renderBrick(['demo_app', '--all']);
       final app = TargetApp.at(rendered.path);

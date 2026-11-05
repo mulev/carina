@@ -11,6 +11,7 @@ import 'dart:io';
 
 import 'package:carina_cli/src/carina_command_runner.dart';
 import 'package:carina_cli/src/doctor/declared_imports_checks.dart';
+import 'package:carina_cli/src/doctor/stale_identity_checks.dart';
 import 'package:carina_cli/src/doctor/target_app.dart';
 import 'package:carina_cli/src/doctor/test_rig_checks.dart';
 import 'package:carina_cli/src/doctor/wiring_checks.dart';
@@ -90,6 +91,14 @@ void main() {
           ).existsSync(),
           isTrue,
           reason: 'carina new must write the Kotlin test into the app package',
+        );
+        expect(
+          checkStaleIdentity(config, app),
+          isEmpty,
+          reason:
+              'brick output must have nothing for the stale check to '
+              'report, or carina new ships an app that is dirty the moment '
+              'it exists',
         );
       },
     );

@@ -7,6 +7,7 @@ import '../sync/test_rig_target.dart';
 import 'declared_imports_checks.dart';
 import 'doctor_finding.dart';
 import 'identity_checks.dart';
+import 'stale_identity_checks.dart';
 import 'target_app.dart';
 import 'test_rig_checks.dart';
 import 'toolchain_checks.dart';
@@ -48,6 +49,7 @@ class DoctorCommand extends Command<int> {
       ...checkWiring(yaml, app),
       ...checkDeclaredImports(app),
       ...checkTestRig(await TestRigTarget.render(yaml), yaml, app),
+      ...checkStaleIdentity(yaml, app),
       ...checkToolchain(app),
     ]..sort((a, b) => a.severity.index.compareTo(b.severity.index));
     for (final finding in findings) {

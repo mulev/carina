@@ -58,6 +58,23 @@ void main() {
       expect(doctor.out, contains('no problems found'));
     });
 
+    test('doctor and sync --dry-run agree on one tree', () async {
+      final app = copySampleApp();
+      await runCarina(['generate', '--root', app.root]);
+      expect((await runCarina(['sync', '--root', app.root])).code, 0);
+
+      final dryRun = await runCarina(['sync', '--root', app.root, '--dry-run']);
+      final doctor = await runCarina(['doctor', '--root', app.root]);
+
+      expect(dryRun.code, 0, reason: dryRun.out);
+      // The header SyncReport.render() emits only when the stale list is
+      // non-empty, and the line it prints when nothing is left to write.
+      expect(dryRun.out, isNot(contains('stale,')));
+      expect(dryRun.out, contains('already in sync'));
+      expect(doctor.code, 0, reason: doctor.out);
+      expect(doctor.out, contains('no problems found'));
+    });
+
     test('exits 1 on a native project that drifted', () async {
       final app = copySampleApp();
       await runCarina(['generate', '--root', app.root]);
