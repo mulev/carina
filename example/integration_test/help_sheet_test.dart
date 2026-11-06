@@ -1,4 +1,5 @@
 import 'package:carina/help.dart';
+import 'package:carina_example/carina.g.dart';
 import 'package:carina_example/collection_screen.dart';
 import 'package:carina_example/help_content.dart';
 import 'package:flutter/material.dart';
@@ -20,6 +21,13 @@ void main() {
     await tester.tap(find.byKey(PlantCollectionScreen.helpButtonKey));
     await tester.pumpAndSettle();
     expect(find.byKey(HelpSheet.hubKey), findsOneWidget);
+
+    // The About section, every value of it from lib/carina.g.dart.
+    expect(find.text(carinaAppVersion), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.mail_outline));
+    await tester.pumpAndSettle();
+    expect(find.text(carinaSupportEmail), findsOneWidget);
 
     await tester.tap(find.byKey(HelpHubView.faqRowKey));
     await tester.pumpAndSettle();
@@ -46,6 +54,8 @@ void main() {
     await tester.tap(find.text(gardenLicencesRowLabel));
     await tester.pumpAndSettle();
     expect(find.byType(LicensePage), findsOneWidget);
+    // showLicensePage was handed the resolved display name.
+    expect(find.text(carinaAppName), findsWidgets);
 
     await tester.pageBack();
     await tester.pumpAndSettle();

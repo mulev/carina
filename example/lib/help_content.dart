@@ -1,6 +1,9 @@
 import 'package:carina/help.dart';
 import 'package:flutter/material.dart';
 
+import 'about_content.dart';
+import 'carina.g.dart';
+
 /// The answer behind the one question the word "repot" appears in.
 ///
 /// Named so the integration suite can search for a query that narrows the FAQ
@@ -26,6 +29,7 @@ const gardenLicencesRowLabel = 'Open-source licences';
 /// site. Replace the lot with yours; the surface does not change.
 HelpContent gardenHelp(BuildContext context) => HelpContent(
   sections: [
+    gardenAbout(context),
     HelpSection(
       title: 'Carina Garden',
       rows: [
@@ -35,7 +39,8 @@ HelpContent gardenHelp(BuildContext context) => HelpContent(
           label: gardenLicencesRowLabel,
           onTap: () => showLicensePage(
             context: context,
-            applicationName: 'Carina Garden',
+            applicationName: gardenDisplayName(Localizations.localeOf(context)),
+            applicationVersion: carinaAppVersion,
           ),
         ),
       ],

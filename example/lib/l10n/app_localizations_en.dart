@@ -28,4 +28,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get catalogOpen => 'Open';
+
+  @override
+  String get aboutSectionTitle => 'About';
+
+  @override
+  String get aboutVersionLabel => 'Version';
+
+  @override
+  String get aboutSupportLabel => 'Contact support';
+
+  @override
+  String get aboutHomepageLabel => 'Project homepage';
 }

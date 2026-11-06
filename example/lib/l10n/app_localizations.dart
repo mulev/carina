@@ -135,6 +135,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open'**
   String get catalogOpen;
+
+  /// Header of the help hub section showing the app's identity.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get aboutSectionTitle;
+
+  /// Label beside the app version in the About section.
+  ///
+  /// In en, this message translates to:
+  /// **'Version'**
+  String get aboutVersionLabel;
+
+  /// Help hub row that reveals the support address.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact support'**
+  String get aboutSupportLabel;
+
+  /// Help hub row that reveals the project's web address.
+  ///
+  /// In en, this message translates to:
+  /// **'Project homepage'**
+  String get aboutHomepageLabel;
 }
 
 class _AppLocalizationsDelegate
