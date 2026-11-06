@@ -1,2 +1,2 @@
-# stage=finalize conf=3697687063-355 commit=997824c dirty=no started=2026-11-06T14:46:03Z finished=2026-11-06T17:59:23Z finished_epoch=1793987964 rows=all log=/var/folders/nm/sp2qg0695475trr3877sbcrw0000gn/T/tmp.IMevVvjT1D
-all	FAIL	2026-11-06T17:59:23Z	integration            FAIL   11572s   /Users/mulev/Documents/projects/carina/example/test_logs/integration.log
+# stage=finalize conf=3697687063-355 commit=9cc5e27 dirty=yes started=2026-11-06T22:02:16Z finished=2026-11-06T22:04:30Z finished_epoch=1794002671 rows=all
+all	PASS	2026-11-06T22:04:30Z	integration            PASS   117s     /Users/mulev/Documents/projects/carina/example/test_logs/integration.log
