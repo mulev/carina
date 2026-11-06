@@ -54,6 +54,14 @@ platforms: [ios, android, macos, windows, linux, web]
 
 scripts: [runners, native]
 
+tests:
+  flavor: fixtures
+  gradle_unit_task: ":app:testProdDebugUnitTest"
+  integration_entrypoint: integration_test/all_tests.dart
+  device_only: []
+  exclude_tags: [capture]
+  noise: '^(🐛|💡|⚠|\[\[|onPageChanged:)'
+
 icons:
   android: "launcher_icon"
   ios: true
@@ -144,6 +152,28 @@ set carina ships is a schema error, which catches a typo before the doctor
 would pass it. It is **not** emitted into the generated config: an unused
 subsystem is removed by tree-shaking because nothing calls its initialiser, not
 by a runtime flag. The doctor reads it to check the app's dependencies.
+
+### `tests:`
+
+Optional, and so is every key in it: an app that declares no block gets the
+defaults below, which are what a flavorless app's own runners hard-code. A key
+outside the set is a schema error, so `exclude_tag` fails the parse rather than
+reading as nothing and silently running every tagged test.
+
+| Key | Default | Must be | Is |
+|---|---|---|---|
+| `flavor` | none | a string | the product flavor every device-bound suite builds. Absent passes no `--flavor`, which is what an app with no product flavors needs |
+| `gradle_unit_task` | `:app:testDebugUnitTest` | a string | the Gradle task the native unit suite runs. An app whose product flavors delete the flavorless task names its own, e.g. `:app:testProdDebugUnitTest` |
+| `integration_entrypoint` | `integration_test/all_tests.dart` | a string | the entrypoint the integration suite runs in one process |
+| `device_only` | `[]` | a list of strings | the integration test files that go through `flutter drive` rather than `flutter test`, because they drive native gestures or hardware |
+| `exclude_tags` | `[]` | a list of strings | the tags the unit suite drops from the run |
+| `noise` | none | a string holding a regular expression | the terminal-only filter: a line it matches stays out of the live view and is still written to the run log. It is compiled at parse time, so a malformed pattern fails the config rather than a suite half an hour in |
+
+The Xcode workspace, scheme, configuration and XCTest target are **not** keys:
+they are `Runner.xcworkspace`, `Runner`, `Debug` and `RunnerTests` in every
+tree carina has seen, because Flutter's own iOS scaffolding writes them. A
+value becomes config when a second value exists; those four have one each, and
+changing one would mean editing the Xcode project anyway.
 
 ## `carina_l10n.yaml`
 
