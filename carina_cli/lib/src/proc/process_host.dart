@@ -1,0 +1,200 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+/// How a child process is started. `Process.start` satisfies it; a suite
+/// passes a fake and reads back the argv.
+///
+/// Streaming, unlike `ProcessRunner` in `new/flutter_toolchain.dart`: a test
+/// suite runs for minutes and its output has to reach the terminal while it
+/// runs, so the caller needs the [Process], not a [ProcessResult] it would
+/// only see at the end.
+typedef ProcessStarter =
+    Future<Process> Function(
+      String executable,
+      List<String> arguments, {
+      String? workingDirectory,
+      Map<String, String>? environment,
+    });
+
+/// Starts child processes and keeps the live ones signallable.
+///
+/// Three jobs that share one piece of state — the seam that starts a child,
+/// the list of children still running, and the handler that has to reach that
+/// same list on a Ctrl-C.
+class ProcessHost {
+  /// `start` is the seam; `killPid` signals a grandchild the host has no
+  /// handle for, injected so a suite can assert the kill order without
+  /// signalling a pid on the machine running it; [interrupts] is the signal
+  /// source, injected so a suite can raise one without installing a handler
+  /// in the test runner's own process.
+  ProcessHost({
+    this._start = Process.start,
+    this._killPid = Process.killPid,
+    Stream<ProcessSignal>? interrupts,
+  }) {
+    _signals = (interrupts ?? _realSignals()).listen((_) => _onInterrupt());
+  }
+
+  final ProcessStarter _start;
+  final bool Function(int pid) _killPid;
+  late final StreamSubscription<ProcessSignal> _signals;
+  final List<Process> _live = [];
+  final Completer<int> _interrupted = Completer<int>();
+
+  /// The children still running, in the order they were started.
+  List<Process> get live => List.unmodifiable(_live);
+
+  /// Completes with 130 once an interrupt has been handled.
+  ///
+  /// A command awaits `Future.any([work, host.interrupted])` and returns
+  /// whichever lands first, so an interrupted run reports the POSIX
+  /// `128 + SIGINT` rather than fablum's arbitrary 2 — `2` already means
+  /// "misconfigured" in carina's CLI and in `./validate`.
+  Future<int> get interrupted => _interrupted.future;
+
+  /// Starts a child and tracks it until it exits.
+  ///
+  /// This method is itself a [ProcessStarter]: pass `host.start` as a
+  /// `SuiteRunner`'s `starter` and every suite the runner spawns is tracked.
+  Future<Process> start(
+    String executable,
+    List<String> arguments, {
+    String? workingDirectory,
+    Map<String, String>? environment,
+  }) async {
+    final process = await _start(
+      executable,
+      arguments,
+      workingDirectory: workingDirectory,
+      environment: environment,
+    );
+    _live.add(process);
+    // Dropped the moment it is reaped: the branches of a parallel run finish
+    // a minute apart, and signalling a pid the host no longer owns hits
+    // whatever the OS assigned to it in the meantime.
+    unawaited(process.exitCode.then((_) => _live.remove(process)));
+    return process;
+  }
+
+  /// Signals every live child and everything below it, deepest first.
+  Future<void> terminateAll() async {
+    for (final child in _live.toList().reversed) {
+      for (final descendant in await descendantsDeepestFirst(
+        child.pid,
+        _start,
+      )) {
+        _killPid(descendant);
+      }
+      child.kill();
+    }
+    _live.clear();
+  }
+
+  /// Stops listening for interrupts.
+  ///
+  /// Every command that builds a host ends with this: a listened
+  /// [ProcessSignal] stream keeps the VM alive, so a command that simply
+  /// returns never exits.
+  Future<void> dispose() => _signals.cancel();
+
+  Future<void> _onInterrupt() async {
+    await terminateAll();
+    await dispose();
+    if (!_interrupted.isCompleted) _interrupted.complete(130);
+  }
+
+  /// SIGINT and SIGTERM on one stream.
+  ///
+  /// Both resolve to the same exit code: the epic names one interrupt code,
+  /// and a caller sending `SIGTERM` to a test runner means what the developer
+  /// who pressed Ctrl-C means.
+  static Stream<ProcessSignal> _realSignals() {
+    final signals = StreamController<ProcessSignal>();
+    final watches = [
+      ProcessSignal.sigint.watch().listen(signals.add),
+      ProcessSignal.sigterm.watch().listen(signals.add),
+    ];
+    signals.onCancel = () async {
+      for (final watch in watches) {
+        await watch.cancel();
+      }
+    };
+    return signals.stream;
+  }
+}
+
+/// A pid's descendants, deepest first.
+///
+/// The Dart half of fablum's `kill_tree`
+/// (`scripts/run_integration_tests.sh:115-121`). Signalling a parent first
+/// leaves a grandchild alive long enough to inherit `init` and keep a device,
+/// a Gradle daemon or a simulator busy, which is what the bash original was
+/// written to stop. Dart has no branch subshell, but `flutter` is a shell
+/// script that runs the Dart snapshot as a child, and Gradle and `xcodebuild`
+/// nest the same way, so the walk survives the port.
+Future<List<int>> descendantsDeepestFirst(
+  int pid,
+  ProcessStarter starter,
+) async {
+  final found = await capture(starter, 'pgrep', ['-P', '$pid']);
+  final order = <int>[];
+  for (final child
+      in const LineSplitter()
+          .convert(found.stdout)
+          .map(int.tryParse)
+          .whereType<int>()) {
+    order
+      ..addAll(await descendantsDeepestFirst(child, starter))
+      ..add(child);
+  }
+  return order;
+}
+
+/// Runs [executable] to completion and returns everything it produced.
+///
+/// Goes through [starter] like every other spawn, so a suite fakes a probe
+/// the same way it fakes a suite.
+///
+/// A tool that is not installed comes back as a non-zero `exitCode` with the
+/// OS message in `stderr`, never as a thrown [ProcessException]. Every caller
+/// is probing for something that may be absent — no Xcode, no emulator, no
+/// JDK — and a probe's answer is a result, not an exception. Throwing would
+/// have each caller wrap this in a `try` that re-invents the same verdict.
+Future<({int exitCode, String stdout, String stderr})> capture(
+  ProcessStarter starter,
+  String executable,
+  List<String> arguments, {
+  String? workingDirectory,
+  Map<String, String>? environment,
+}) async {
+  final Process process;
+  try {
+    process = await starter(
+      executable,
+      arguments,
+      workingDirectory: workingDirectory,
+      environment: environment,
+    );
+  } on ProcessException catch (error) {
+    // errorCode is the OS number — ENOENT for an executable that is not
+    // there. It is 0 when the platform gave none, and 0 would read as
+    // success, so that case takes 1.
+    return (
+      exitCode: error.errorCode == 0 ? 1 : error.errorCode,
+      stdout: '',
+      stderr: error.message,
+    );
+  }
+  // Both streams drained concurrently: a child writing more than a pipe
+  // buffer to stderr blocks forever if only stdout is read.
+  final collected = await Future.wait([
+    process.stdout.transform(const Utf8Decoder(allowMalformed: true)).join(),
+    process.stderr.transform(const Utf8Decoder(allowMalformed: true)).join(),
+  ]);
+  return (
+    exitCode: await process.exitCode,
+    stdout: collected[0],
+    stderr: collected[1],
+  );
+}
