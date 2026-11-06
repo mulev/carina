@@ -78,3 +78,8 @@
   second run writes nothing. The doctor's toolchain findings now name
   `carina sync` as their fix, and the app template renders its pin from the
   constant instead of carrying a literal.
+- A scaffolded app reads its own identity. The `carina_app` brick's
+  `lib/main.dart` takes `appId`, `appName` and the shake channel from the
+  `lib/carina.g.dart` that `carina new` emits, and signs outbound requests
+  with `carinaUserAgent`, so `carina.yaml` is the only place a generated
+  app's identity is written.
