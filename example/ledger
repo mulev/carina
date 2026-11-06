@@ -1,3 +1,2 @@
-# stage=phase-exit conf=3697687063-355 commit=07c933a dirty=yes started=2026-11-06T13:26:44Z finished=2026-11-06T13:27:22Z finished_epoch=1793971643 rows=static,suites
-static	PASS	2026-11-06T13:27:06Z	No issues found! (ran in 14.0s)
-suites	PASS	2026-11-06T13:27:22Z	unit / widget          PASS   16s      /Users/mulev/Documents/projects/carina/example/test_logs/unit.log
+# stage=finalize conf=3697687063-355 commit=997824c dirty=no started=2026-11-06T14:46:03Z finished=2026-11-06T17:59:23Z finished_epoch=1793987964 rows=all log=/var/folders/nm/sp2qg0695475trr3877sbcrw0000gn/T/tmp.IMevVvjT1D
+all	FAIL	2026-11-06T17:59:23Z	integration            FAIL   11572s   /Users/mulev/Documents/projects/carina/example/test_logs/integration.log

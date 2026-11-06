@@ -34,8 +34,15 @@ void main() {
     expect(find.byKey(HelpSheet.faqKey), findsOneWidget);
 
     // A query only the repotting answer carries.
+    //
+    // `enterText` sends `TextInput.show`, so a real Android IME animates in
+    // and keeps scheduling frames: `pumpAndSettle` never returns on a device
+    // (measured — it hung until the app was closed by hand). Bounded pumps
+    // instead, then drop focus so the rest of the flow can settle normally.
     await tester.enterText(find.byKey(HelpFaqView.searchFieldKey), 'drainage');
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
+    FocusManager.instance.primaryFocus?.unfocus();
+    await tester.pump(const Duration(milliseconds: 500));
     expect(find.byType(ExpansionTile), findsOneWidget);
 
     await tester.tap(find.byType(ExpansionTile));
