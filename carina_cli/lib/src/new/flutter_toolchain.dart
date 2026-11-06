@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:path/path.dart' as p;
 
+import '../proc/tool_paths.dart';
 import 'app_variables.dart';
 
 /// How a command is run. `Process.run` satisfies it; a suite passes a fake and
@@ -86,7 +87,7 @@ class FlutterToolchain {
         'install',
         '--skip-pub-get',
       ], workingDirectory: appDirectory);
-      if (File(_linked('flutter', appDirectory)).existsSync()) return null;
+      if (toolPath('flutter', appDirectory) != 'flutter') return null;
       stderr = '${result.stderr}'.trim();
     } on ProcessException catch (error) {
       return error.message;
@@ -105,29 +106,6 @@ class FlutterToolchain {
   Future<void> format(String appDirectory) =>
       _step('dart', ['format', '.'], appDirectory);
 
-  /// `<app>/.fvm/flutter_sdk/bin/[tool]`, as an absolute path.
-  ///
-  /// Absolute, because `Process.run` resolves a relative executable against
-  /// the child's `workingDirectory` while `File.existsSync` resolves it
-  /// against this process's — and `carina new --root .` makes [appRoot]
-  /// relative, so the two disagreed by exactly one path segment. Not
-  /// normalized: `p.normalize` collapses `..` textually, while both `File`
-  /// and `Process.run` resolve it through the symlinks on the way.
-  String _linked(String tool, String appRoot) =>
-      p.absolute(p.join(appRoot, '.fvm', 'flutter_sdk', 'bin', tool));
-
-  /// The `flutter`/`dart` to run for the app at [appRoot].
-  ///
-  /// `<app>/.fvm/flutter_sdk` is what `fvm install` links and what
-  /// `~/.fvm-shim` and direnv both resolve; reading it here is the same
-  /// answer those give, not a second mechanism. A tree without the link —
-  /// no fvm on the machine — falls back to the bare name, which is what
-  /// every call did before.
-  String _executable(String tool, String appRoot) {
-    final linked = _linked(tool, appRoot);
-    return File(linked).existsSync() ? linked : tool;
-  }
-
   Future<void> _step(
     String executable,
     List<String> arguments,
@@ -135,7 +113,7 @@ class FlutterToolchain {
     String? inDirectory,
   }) async {
     final result = await _run(
-      _executable(executable, appRoot),
+      toolPath(executable, appRoot),
       arguments,
       workingDirectory: inDirectory ?? appRoot,
     );
