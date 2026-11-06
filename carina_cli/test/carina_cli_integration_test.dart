@@ -134,6 +134,41 @@ void main() {
       expect(doctor.out, isNot(contains('✗')));
     });
 
+    test('accepts a tests block an app declares', () async {
+      final app = copySampleApp();
+      File(app.carinaYaml).writeAsStringSync('''
+
+tests:
+  flavor: fixtures
+  gradle_unit_task: ":app:testProdDebugUnitTest"
+  integration_entrypoint: integration_test/all_tests.dart
+  device_only: []
+  exclude_tags: [capture]
+  noise: '^(🐛|💡|⚠|\\[\\[|onPageChanged:)'
+''', mode: FileMode.append);
+      await runCarina(['generate', '--root', app.root]);
+
+      final doctor = await runCarina(['doctor', '--root', app.root]);
+
+      expect(doctor.code, 0, reason: doctor.out);
+      expect(doctor.out, isNot(contains('✗')));
+      expect(doctor.out, contains('no problems found'));
+    });
+
+    test('fails the command on an unknown key under tests', () async {
+      final app = copySampleApp();
+      File(app.carinaYaml).writeAsStringSync(
+        '\ntests:\n  exclude_tag: [capture]\n',
+        mode: FileMode.append,
+      );
+
+      final doctor = await runCarina(['doctor', '--root', app.root]);
+
+      expect(doctor.code, 1);
+      expect(doctor.out, contains('exclude_tag'));
+      expect(doctor.out, contains('✗'));
+    });
+
     test('generates the same bytes twice', () async {
       final app = copySampleApp();
 

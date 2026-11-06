@@ -14,6 +14,7 @@ String _doc({
   String previousNamesLine = '  previous_names: [epist]',
   String platforms = '[ios, android]',
   String scriptsLine = '',
+  String testsBlock = '',
   String subsystems = '  items: true',
   String displayNames = '{}',
 }) =>
@@ -35,6 +36,7 @@ $previousNamesLine
 
 platforms: $platforms
 $scriptsLine
+$testsBlock
 
 icons:
   android: "launcher_icon"
@@ -71,6 +73,9 @@ void main() {
       expect(yaml.platforms, {'ios', 'android'});
       expect(yaml.scripts, isEmpty);
       expect(yaml.subsystems, contains('viewer'));
+      // The fixture declares no `tests:`, so this is the default block.
+      expect(yaml.tests.gradleUnitTask, ':app:testDebugUnitTest');
+      expect(yaml.tests.flavor, isNull);
     });
 
     test('reads a populated display_names map', () {
@@ -179,6 +184,31 @@ void main() {
             (e) => e.toString(),
             'message',
             contains('must be a list'),
+          ),
+        ),
+      );
+    });
+
+    test('a declared tests block reaches CarinaYaml.tests', () {
+      final yaml = CarinaYaml.parse(
+        _doc(testsBlock: 'tests:\n  flavor: fixtures'),
+        path: 'carina.yaml',
+      );
+
+      expect(yaml.tests.flavor, 'fixtures');
+    });
+
+    test('an unknown key under tests fails the whole parse', () {
+      expect(
+        () => CarinaYaml.parse(
+          _doc(testsBlock: 'tests:\n  noize: x'),
+          path: 'carina.yaml',
+        ),
+        throwsA(
+          isA<CarinaSchemaError>().having(
+            (e) => e.toString(),
+            'message',
+            contains('noize'),
           ),
         ),
       );
