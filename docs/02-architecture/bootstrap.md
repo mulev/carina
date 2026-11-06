@@ -5,10 +5,12 @@ An app's `main.dart` is one call:
 ```dart
 import 'package:carina/carina.dart';
 
+import 'carina.g.dart';
+
 void main() => runCarina(
   CarinaConfig(
-    appId: 'dev.madbunnies.fablum',
-    appName: 'Fablum',
+    appId: carinaAppId,
+    appName: carinaAppName,
     slots: CarinaSlots(home: (context) => const HomeScreen()),
   ),
 );
@@ -61,8 +63,8 @@ is installed, what runs before the first frame:
 
 ```dart
 CarinaConfig(
-  appId: 'dev.madbunnies.komiro',
-  appName: 'Komiro',
+  appId: carinaAppId,
+  appName: carinaAppName,
   slots: CarinaSlots(home: (context) => const LibraryScreen()),
   splashMinimumDuration: const Duration(milliseconds: 900),
   lockOrientation: false,
@@ -305,10 +307,12 @@ toggle. Trigger sources are described in
 import 'package:carina/carina.dart';
 import 'package:carina_firebase/carina_firebase.dart'; // registerFirebaseObservability
 
+import 'carina.g.dart';
+
 void main() => runCarina(
   CarinaConfig(
-    appId: 'dev.madbunnies.fablum',
-    appName: 'Fablum',
+    appId: carinaAppId,
+    appName: carinaAppName,
     slots: CarinaSlots(
       home: (context) => const HomeScreen(),
       splash: (context) => const FablumSplash(),

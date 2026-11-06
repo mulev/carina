@@ -69,8 +69,9 @@ This is the reference app's entire `main.dart` — the real file, at
 
 ```dart
 final CarinaConfig appConfig = CarinaConfig(
-  appId: 'dev.madbunnies.carinaexample',
-  appName: 'Carina Garden',
+  appId: carinaAppId,
+  appName: carinaAppName,
+  shakeChannelName: carinaShakeChannel,
   slots: CarinaSlots(
     home: (context) => PlantCollectionScreen(garden: appGarden),
     guidanceOverlay: appGuidanceOverlay,
@@ -98,8 +99,16 @@ final CarinaConfig appConfig = CarinaConfig(
   debugActions: (context) => CarinaDebugActions.builtIn,
 );
 
-void main() => runCarina(appConfig);
+void main() {
+  HttpService.configure(userAgent: carinaUserAgent);
+  runCarina(appConfig);
+}
 ```
+
+`carinaAppId`, `carinaAppName`, `carinaShakeChannel` and `carinaUserAgent` are
+what `carina generate` writes into the app's own `lib/carina.g.dart` from
+`carina.yaml` — see
+[The generated config](../04-development/cli.md#the-generated-config).
 
 Everything else the app writes falls into four groups.
 
