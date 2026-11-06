@@ -8,7 +8,8 @@ void main() {
   // first show up on a device. Reading it here boots nothing and still proves
   // every value `runCarina` is given can be built.
   test('the config main() boots is constructible', () {
-    expect(appConfig.appId, '{{{bundle_id}}}');
+    expect(appConfig.appId, '{{{application_id}}}');
     expect(appConfig.appName, '{{{display_name}}}');
+    expect(appConfig.shakeChannel, '{{{channel_prefix}}}/shake');
   });
 }

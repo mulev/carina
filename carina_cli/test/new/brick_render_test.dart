@@ -97,6 +97,34 @@ void main() {
     }
   });
 
+  test(
+    'the generated entrypoint reads its identity from carina.g.dart',
+    () async {
+      // --monetization so the product-id literal is rendered: it is a store
+      // listing identifier carina.yaml does not declare, so the literal check
+      // below is scoped to the config rather than the file.
+      final app = await renderBrick(['demo_app', '--monetization']);
+      final source = File('${app.path}/lib/main.dart').readAsStringSync();
+      final config = source.substring(
+        source.indexOf('final CarinaConfig appConfig'),
+      );
+
+      expect(source, contains("import 'carina.g.dart';"));
+      expect(config, contains('appId: carinaAppId'));
+      expect(config, contains('appName: carinaAppName'));
+      expect(config, contains('shakeChannelName: carinaShakeChannel'));
+      expect(
+        config,
+        isNot(contains("appId: '")),
+        reason: 'the identity would come from a second copy, not carina.yaml',
+      );
+      expect(
+        source,
+        contains('HttpService.configure(userAgent: carinaUserAgent)'),
+      );
+    },
+  );
+
   test('the generated app is born on the supported toolchain', () async {
     final app = await renderBrick(['demo_app']);
 

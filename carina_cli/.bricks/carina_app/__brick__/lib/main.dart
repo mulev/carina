@@ -1,10 +1,12 @@
 import 'package:carina/carina.dart';
 import 'package:carina/l10n.dart';
+import 'package:carina/services.dart';
 import 'package:carina/utils.dart';
 {{#monetization}}import 'package:carina/monetization.dart';
 import 'package:carina_iap/carina_iap.dart';
 {{/monetization}}{{#debug_overlay}}import 'package:carina/debug.dart';
 {{/debug_overlay}}
+import 'carina.g.dart';
 import 'collection_screen.dart';
 {{#guidance}}import 'guidance_lessons.dart';
 {{/guidance}}import 'l10n/app_localizations.dart';
@@ -40,8 +42,12 @@ final appMonetization = Monetization.fromConfig(
 /// gets — `integration_test/store_assets_test.dart` pumps `CarinaApp` with
 /// exactly this config.
 final CarinaConfig appConfig = CarinaConfig(
-    appId: '{{{bundle_id}}}',
-    appName: '{{{display_name}}}',
+    appId: carinaAppId,
+    appName: carinaAppName,
+    // carina.yaml's channel_prefix, named rather than derived: an app whose
+    // prefix differs from its application id would otherwise have the Dart
+    // side listening on a channel the native side never registers.
+    shakeChannelName: carinaShakeChannel,
     slots: CarinaSlots(
       home: (context) => const {{{item_label}}}CollectionScreen(),
 {{#guidance}}      guidanceOverlay: appGuidanceOverlay,
@@ -69,4 +75,8 @@ final CarinaConfig appConfig = CarinaConfig(
 {{/debug_overlay}});
 
 /// Boots {{{display_name}}}.
-void main() => runCarina(appConfig);
+void main() {
+  // carina.yaml declares the User-Agent this app's outbound requests carry.
+  HttpService.configure(userAgent: carinaUserAgent);
+  runCarina(appConfig);
+}
