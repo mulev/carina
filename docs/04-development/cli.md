@@ -714,3 +714,37 @@ The repo's `validators.conf` runs `dart format` and `flutter analyze
 once it has been through `dart pub get`; the repo's test row runs
 `flutter test`, which does not. Run `dart test` here when you change this
 package.
+
+### Starting child processes
+
+Every child process the CLI starts goes through `lib/src/proc/`, and
+`Process.start` appears nowhere outside it. `ProcessStarter` is the seam —
+`Process.start` satisfies it, and a suite passes
+`test/helpers/recording_process_starter.dart` instead and reads back the argv,
+the streamed output and the exit code without spawning anything.
+
+- `ProcessHost` starts children and keeps the live ones signallable.
+  `terminateAll` walks each child's descendants deepest first, because
+  `flutter` is a shell script whose Dart snapshot is a grandchild and
+  signalling the parent alone leaves the compiler running. A Ctrl-C resolves
+  `interrupted` to 130. Call `dispose()` when the command is done: a listened
+  signal stream keeps the VM alive.
+- `capture` runs a one-shot probe and returns its whole output. A tool that is
+  not installed comes back as a non-zero exit code with the OS message in
+  `stderr`, never as a thrown `ProcessException` — every caller is asking
+  whether something is there.
+- `SuiteRunner.run` runs one child and reports the verdict its exit code
+  states. The log file keeps every byte; the terminal gets the noise-filtered
+  view, optionally tagged so two parallel branches stay readable. Nothing
+  parses output: a suite that prints "All tests passed!" and exits 1 failed.
+- `RunLog` owns one run's output under
+  `<app>/test_logs/<kind>/run_<timestamp>_<pid>/` — the pid is in the name so
+  two runs starting in the same second cannot overwrite each other. `branch`
+  gives a parallel branch its own summary file.
+- `SuiteVerdict` says how a suite ended. `skipped` is a skip the caller asked
+  for and keeps the run green; `notRun` is the environment refusing, and it
+  reads as a skip in a summary table *and* as a failure in the exit code.
+  `isSkipped` and `isFailure` are independent on purpose.
+- `toolPath('flutter', appRoot)` resolves the app's pinned
+  `.fvm/flutter_sdk/bin/flutter`, or the bare name when the app carries no
+  link. Only SDK tools go through it; `xcrun`, `adb` and `gradlew` stay bare.
