@@ -2,9 +2,11 @@ import 'package:carina/carina.dart';
 import 'package:carina/debug.dart';
 import 'package:carina/l10n.dart';
 import 'package:carina/monetization.dart';
+import 'package:carina/services.dart';
 import 'package:carina/utils.dart';
 import 'package:carina_iap/carina_iap.dart';
 
+import 'carina.g.dart';
 import 'collection_screen.dart';
 import 'garden.dart';
 import 'guidance_lessons.dart';
@@ -40,8 +42,12 @@ final Garden appGarden = Garden(sampleGarden, store: () => plantStore);
 /// linked in — `lib/main_minimal.dart` is the same app with none of them, and
 /// `test/opt_in_cost_test.dart` measures the difference.
 final CarinaConfig appConfig = CarinaConfig(
-  appId: 'dev.madbunnies.carinaexample',
-  appName: 'Carina Garden',
+  appId: carinaAppId,
+  appName: carinaAppName,
+  // carina.yaml's channel_prefix is not this app's application_id-derived
+  // default, so the channel is named rather than derived. Passing it is what
+  // keeps the Dart side and a future native registration on one name.
+  shakeChannelName: carinaShakeChannel,
   slots: CarinaSlots(
     home: (context) => PlantCollectionScreen(garden: appGarden),
     guidanceOverlay: appGuidanceOverlay,
@@ -70,4 +76,9 @@ final CarinaConfig appConfig = CarinaConfig(
 );
 
 /// Boots Carina Garden.
-void main() => runCarina(appConfig);
+void main() {
+  // The catalog and OPDS facets make outbound requests; carina.yaml declares
+  // the User-Agent they are signed with.
+  HttpService.configure(userAgent: carinaUserAgent);
+  runCarina(appConfig);
+}
