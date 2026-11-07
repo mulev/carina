@@ -588,6 +588,42 @@ fail on the same tree. Exit 2 for no `carina.yaml`, a schema error, or a
 `--platform` the app does not declare. The scan, the three tiers, the escapes
 from them, the boot rules and the prompt are in [devices.md](devices.md).
 
+## `carina test unit`
+
+```
+$ carina test unit
+
+▶  Unit / widget tests
+$ flutter test --no-pub --exclude-tags capture
+00:31 +412: All tests passed!
+✔ Unit / widget tests passed in 47s
+```
+
+Runs the app's Dart unit and widget tests, and never runs a bare
+`flutter pub get`. A `pubspec.lock` git tracks is resolved with
+`--enforce-lockfile`, which fails loud on drift instead of silently
+downgrading a dependency under the wrong SDK; an untracked one is not
+resolved at all — resolving a library package cascades into sibling packages
+and rewrites the locks *they* track — so the command refuses and says so
+unless `.dart_tool/package_config.json` is already there. The suite itself
+then runs with `--no-pub`, so nothing can mutate a lock on the way.
+
+Two [`tests:`](#tests) keys reach this command: `exclude_tags` becomes a
+single `--exclude-tags` value, joined with `||` because `flutter test` reads
+that option as one boolean selector rather than collecting repeated flags;
+`noise` filters the **terminal** stream only. Every byte a suite prints lands
+in `test_logs/unit/run_<stamp>_<pid>/unit.log` whether it matched or not.
+
+| Flag | What it does |
+|---|---|
+| `--verbose`, `-v` | Stream the suite's full output instead of filtering the app's own log noise from the terminal. |
+| `--coverage` | Write `coverage/lcov.info`, which is what the codecov step in CI uploads. |
+
+Exit 0 when the suite ran and passed, 1 when it failed or could not run —
+a refused resolution is a failure, not a skip — and 2 when the invocation is
+wrong: no `carina.yaml` under `--root`, or a `carina.yaml` that does not
+parse.
+
 ## `carina l10n update`
 
 ```
