@@ -1,5 +1,6 @@
 import 'package:yaml/yaml.dart';
 
+import 'run_config.dart';
 import 'tests_config.dart';
 import 'yaml_readers.dart';
 
@@ -95,6 +96,7 @@ class CarinaYaml {
     required this.platforms,
     required this.scripts,
     required this.tests,
+    required this.run,
     required this.icons,
     required this.splash,
     required this.subsystems,
@@ -146,6 +148,7 @@ class CarinaYaml {
           ? declaredList(doc, 'scripts', knownScripts, path)
           : const <String>{},
       tests: CarinaTestsConfig.read(doc, path),
+      run: CarinaRunConfig.read(doc, path),
       icons: yamlMap(doc['icons'], 'icons', path),
       splash: yamlMap(doc['splash'], 'splash', path),
       subsystems: declaredSubsystems(doc, path),
@@ -206,6 +209,12 @@ class CarinaYaml {
   /// Carries the defaults when the key is absent, which is how an app that
   /// declares no block still runs every suite.
   final CarinaTestsConfig tests;
+
+  /// What `carina run` launches with, from `run:`.
+  ///
+  /// Every value is null when the block is absent, which is the default an
+  /// app that declares nothing gets.
+  final CarinaRunConfig run;
 
   /// The `flutter_launcher_icons` block, verbatim.
   final Map<String, Object?> icons;

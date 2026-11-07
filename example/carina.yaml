@@ -19,6 +19,11 @@ platforms:
   - ios
   - android
 
+# Both native projects declare `prod` and `fixtures` product flavors, and a
+# flavored app whose launch names none fails with "Gradle build failed to
+# produce an .apk file". `carina run` builds this one.
+run:
+  flavor: prod
 
 # Artwork is yours: a freshly generated app has none, so there is nothing to
 # point these at yet. Fill them in once you have the files — the keys are

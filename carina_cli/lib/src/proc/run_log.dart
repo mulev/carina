@@ -26,7 +26,7 @@ class RunLog {
     DateTime? now,
     int? processId,
   }) {
-    final stamp = _stamp(now ?? DateTime.now());
+    final stamp = logStamp(now ?? DateTime.now());
     final directory = Directory(
       p.join(appRoot, 'test_logs', kind, 'run_${stamp}_${processId ?? pid}'),
     )..createSync(recursive: true);
@@ -60,12 +60,18 @@ class RunLog {
 
   static File _emptyFile(Directory directory, String name) =>
       File(p.join(directory.path, '$name.log'))..createSync();
+}
 
-  static String _stamp(DateTime at) {
-    String two(int value) => value.toString().padLeft(2, '0');
-    return '${at.year}${two(at.month)}${two(at.day)}_'
-        '${two(at.hour)}${two(at.minute)}${two(at.second)}';
-  }
+/// [at] as `date +%Y%m%d_%H%M%S` spells it.
+///
+/// One formatter for both log layouts: a run directory's name and the flat
+/// `test_logs/debug_output/<stamp>.log` transcript `carina run` opens. A
+/// developer moving between an old fablum log tree and a carina one reads
+/// the same names.
+String logStamp(DateTime at) {
+  String two(int value) => value.toString().padLeft(2, '0');
+  return '${at.year}${two(at.month)}${two(at.day)}_'
+      '${two(at.hour)}${two(at.minute)}${two(at.second)}';
 }
 
 /// A duration as a run summary prints it: `2m 7s`, or `47s` under a minute.
