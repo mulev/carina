@@ -29,22 +29,19 @@ class CarinaTestsConfig {
   factory CarinaTestsConfig.read(Map<String, Object?> doc, String path) {
     if (!doc.containsKey('tests')) return const CarinaTestsConfig();
     final block = yamlMap(doc['tests'], 'tests', path);
-    final unknown = block.keys.toSet().difference(knownKeys);
-    if (unknown.isNotEmpty) {
-      throw CarinaSchemaError(
-        'tests',
-        'names ${unknown.join(', ')}; carina knows ${knownKeys.join(', ')}',
-        path: path,
-      );
-    }
+    rejectUnknownKeys(block, knownKeys, 'tests', path);
     const defaults = CarinaTestsConfig();
     return CarinaTestsConfig(
-      flavor: _string(block['flavor'], 'tests.flavor', path),
+      flavor: optionalString(block['flavor'], 'tests.flavor', path),
       gradleUnitTask:
-          _string(block['gradle_unit_task'], 'tests.gradle_unit_task', path) ??
+          optionalString(
+            block['gradle_unit_task'],
+            'tests.gradle_unit_task',
+            path,
+          ) ??
           defaults.gradleUnitTask,
       integrationEntrypoint:
-          _string(
+          optionalString(
             block['integration_entrypoint'],
             'tests.integration_entrypoint',
             path,
@@ -95,14 +92,6 @@ class CarinaTestsConfig {
   final RegExp? noise;
 }
 
-String? _string(Object? value, String key, String path) {
-  if (value == null) return null;
-  if (value is! String) {
-    throw CarinaSchemaError(key, 'must be a string', path: path);
-  }
-  return value;
-}
-
 List<String>? _stringList(Object? value, String key, String path) {
   if (value == null) return null;
   if (value is! List) {
@@ -122,7 +111,7 @@ List<String>? _stringList(Object? value, String key, String path) {
 }
 
 RegExp? _noise(Object? value, String key, String path) {
-  final pattern = _string(value, key, path);
+  final pattern = optionalString(value, key, path);
   if (pattern == null) return null;
   try {
     return RegExp(pattern);

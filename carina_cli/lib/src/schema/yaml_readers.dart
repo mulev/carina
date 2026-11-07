@@ -24,6 +24,40 @@ Map<String, Object?> yamlMap(Object? node, String key, String path) {
   return plain;
 }
 
+/// Reads [value] as the optional string [key] of [path], or throws naming
+/// both.
+///
+/// Null for an absent key, because every optional block key reads as "this
+/// app declares none" rather than as an error.
+String? optionalString(Object? value, String key, String path) {
+  if (value == null) return null;
+  if (value is! String) {
+    throw CarinaSchemaError(key, 'must be a string', path: path);
+  }
+  return value;
+}
+
+/// Throws when [block] — the body of the [key] block of [path] — holds a key
+/// outside [known], naming the offenders and the set.
+///
+/// What turns a typo into a message rather than a silent default: a block
+/// that accepted an unknown key would read `flavour` as nothing and launch
+/// without the flavor the file asked for.
+void rejectUnknownKeys(
+  Map<String, Object?> block,
+  Set<String> known,
+  String key,
+  String path,
+) {
+  final unknown = block.keys.toSet().difference(known);
+  if (unknown.isEmpty) return;
+  throw CarinaSchemaError(
+    key,
+    'names ${unknown.join(', ')}; carina knows ${known.join(', ')}',
+    path: path,
+  );
+}
+
 /// Reads [key] of the `app:` mapping as a non-empty string, optionally
 /// matching [pattern].
 ///
