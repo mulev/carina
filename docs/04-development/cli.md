@@ -558,6 +558,36 @@ projects declare — and `--flavor` names one for an app whose flavors are
 named otherwise. The contract format, the six seams of the capture loop and
 every flag are in [store-assets.md](store-assets.md).
 
+## `carina devices`
+
+```
+$ carina devices
+Carina devices — /Users/mulev/Documents/projects/fablum
+  android — 2 attached
+    → Pixel 8 • 4A1B2C3D • physical   taken: physical device
+      sdk gphone64 arm64 • emulator-5554 • emulator (running)
+  ios — 1 attached
+    → iPhone 16 Pro • B1C2D3E4-… • simulator (booted)   taken: running virtual device
+  AVDs — start one with --android-device <name>: Pixel_7_API_35
+```
+
+Prints the devices carina would run this app's suites on, one section per
+mobile platform `carina.yaml` declares, with `→` marking the one an
+unattended run would take and naming the tier that won it — physical device,
+then running virtual device, then stopped virtual device. It changes nothing
+while answering: no simulator is booted, no emulator is started.
+
+| Flag | What it does |
+|---|---|
+| `--platform <android\|ios>` | List one platform. Default: every mobile platform the app declares. |
+| `--json` | Emit the listing as JSON and nothing else, for a CI step to read. |
+
+Exit 1 when the scan failed or a declared platform has no device — a green
+`carina devices` must not disagree with the `carina test` that is about to
+fail on the same tree. Exit 2 for no `carina.yaml`, a schema error, or a
+`--platform` the app does not declare. The scan, the three tiers, the escapes
+from them, the boot rules and the prompt are in [devices.md](devices.md).
+
 ## `carina l10n update`
 
 ```
