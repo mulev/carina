@@ -170,13 +170,15 @@ row with it. `dart format` skips dotted directories; the analyzer does too.
 `validators.conf` is the generated repo's own:
 
 ```
-phase-exit | static | dart format --output=none --set-exit-if-changed . && flutter analyze
+phase-exit | static | carina check static
 phase-exit | suites | carina test all --skip-integration --no-rerun
 finalize   | all    | carina test all --skip-integration --parallel
 ```
 
-The suites row calls carina, which is where the runners live — the generated
-app ships no runner script of its own. Install the command once with
+Both rows call carina, which is where the runners live — the generated app
+ships no runner script of its own. `carina check static` formats the `.dart`
+files git tracks and then analyzes, which keeps the gate out of `build/` once
+an iOS build has left vendored Dart there. Install the command once with
 `dart pub global activate carina_cli`, the same command that produced the
 repo.
 
