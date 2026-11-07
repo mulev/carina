@@ -27,8 +27,12 @@ build has no way to carry test data.
 ```sh
 flutter run --flavor prod                  # the app, as it ships
 flutter build appbundle --flavor prod      # what `make android` runs
-./scripts/run_integration_tests.sh         # names --flavor fixtures itself
+dart run ../carina_cli/bin/carina.dart --root . test integration
 ```
+
+The integration command names no flavor on the command line: `carina.yaml`'s
+`tests:` block declares `fixtures`, and every device-bound suite builds with
+it.
 
 Declare a product flavor on Android and Gradle stops emitting a flavorless
 variant, so every `flutter build`, `flutter run` and on-device `flutter test`
@@ -71,9 +75,9 @@ committed with the work it proves.
 ./validate run finalize       # everything, once, before a release
 ```
 
-`./scripts/run_all_tests.sh` is what the suites row calls; run it directly for
-the full table. A suite that could not run — no device, no toolchain — fails;
-only a skip you asked for passes.
+`carina test all` is what the suites row calls; run it directly for the full
+table. A suite that could not run — no device, no toolchain — fails; only a
+skip you asked for passes.
 
 ## Where things live
 
@@ -83,7 +87,7 @@ only a skip you asked for passes.
 | `lib/plant.dart` | The app's item — carina's seven-member contract plus your own fields |
 | `lib/collection_screen.dart` | The first screen, over carina's collection grid |
 | `lib/l10n/app_en.arb` | This app's strings. Carina's own are a separate set |
-| `carina.yaml` | Identity, platforms and the subsystem list. Edit, then `carina sync` |
+| `carina.yaml` | Identity, platforms, the subsystem list, and the `tests:`/`run:` blocks the runners read. Edit, then `carina sync` |
 | `Makefile` | `make ios prod`, `make android prod`, `make build-number` |
 
 ## Changing the app's identity

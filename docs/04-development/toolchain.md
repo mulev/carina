@@ -226,21 +226,27 @@ are unaffected because the keystore is already there.
 
 ### Running the suite
 
-`example/` has its own `./validate` and its own `validators.conf`. The
-`phase-exit` stage runs static analysis and the unit suites with
-`--skip-integration`; `finalize` runs everything.
-
-The integration suite needs a device. `scripts/run_integration_tests.sh`
-resolves one by taking the first attached device and boots nothing itself, so
-attach a phone or launch an emulator and wait for `sys.boot_completed` first.
-With more than one device attached, name the one you mean:
+`example/` has its own `./validate` and its own `validators.conf`, and every
+row runs carina's CLI from the sibling package by path. The `phase-exit`
+stage runs `carina check static` and the unit and native suites with
+`--skip-integration`; `finalize` runs everything, device suites included.
 
 ```sh
-cd example && fvm exec ./scripts/run_integration_tests.sh --device <id>
+cd example
+dart run ../carina_cli/bin/carina.dart --root . test all
+dart run ../carina_cli/bin/carina.dart --root . test integration --device <id>
 ```
 
-A missing device is a failure, not a skip. The run writes
-`example/test_logs/integration_<device>.log`.
+The integration suite needs a device per declared platform. Carina resolves
+one itself: a physical device beats a booted virtual one, a shut-down
+simulator is booted rather than being a failure, and a declared platform with
+no device at all is a failure rather than a skip. `carina devices` prints what
+is attached and which one an unattended run would take, and `--device <id>`
+overrides the choice. The flavor comes from `carina.yaml`'s `tests:` block,
+not from the command line.
+
+The run writes `example/test_logs/<kind>/run_<timestamp>_<pid>/`, one log per
+suite or device plus `summary.log`.
 
 ## Apps built on carina get the pin from `carina sync`
 
