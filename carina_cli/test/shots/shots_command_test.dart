@@ -39,7 +39,7 @@ void main() {
 
     expect(run.code, 2);
     expect(run.out, contains('tablet'));
-    expect(host.argv, isEmpty);
+    expect(host.run.argv, isEmpty);
   });
 
   test(
@@ -58,7 +58,7 @@ void main() {
 
       expect(run.code, 2);
       expect(run.out, contains('carina_shots'));
-      expect(host.argv, isEmpty);
+      expect(host.run.argv, isEmpty);
     },
   );
 
@@ -76,7 +76,7 @@ void main() {
     ], host);
 
     expect(run.code, 2);
-    expect(host.argv, isEmpty);
+    expect(host.run.argv, isEmpty);
   });
 
   test('an explicit fixtures path that does not exist is refused', () async {
@@ -94,7 +94,7 @@ void main() {
     ], host);
 
     expect(run.code, 2);
-    expect(host.argv, isEmpty);
+    expect(host.run.argv, isEmpty);
   });
 
   test('profiles are captured in declaration order', () async {
@@ -111,7 +111,7 @@ void main() {
 
     expect(run.code, 0);
     expect(
-      host.argv
+      host.run.argv
           .where((line) => line.startsWith('flutter drive'))
           .map(
             (line) => line.contains('CARINA_SHOT_DEVICE=iphone')
@@ -137,7 +137,7 @@ void main() {
     ], host);
 
     expect(run.code, 1);
-    expect(host.argv.last, 'xcrun simctl status_bar UDID-1 clear');
+    expect(host.run.argv.last, 'xcrun simctl status_bar UDID-1 clear');
   });
 
   test('a missing shot makes the whole run fail', () async {
@@ -160,12 +160,7 @@ void main() {
 
   test('a profile with no device is reported and fails the run', () async {
     final root = createShotsProject();
-    final host = shotsHost(
-      root: root,
-      devices:
-          '[{"name": "iPhone 16 Pro", "id": "UDID-1", '
-          '"targetPlatform": "ios", "emulator": true}]',
-    );
+    final host = shotsHost(root: root, devices: [shotsDevices.first]);
 
     final run = await runShots([
       'shots',
@@ -181,7 +176,7 @@ void main() {
 
   test('--device pins a profile to a device the scan never saw', () async {
     final root = createShotsProject();
-    final host = shotsHost(root: root, devices: '[]');
+    final host = shotsHost(root: root, devices: const []);
 
     final run = await runShots([
       'shots',
@@ -196,7 +191,7 @@ void main() {
     ], host);
 
     expect(run.code, 0);
-    expect(host.argv, contains(contains('-d MY-SIM')));
+    expect(host.run.argv, contains(contains('-d MY-SIM')));
   });
 
   test(
@@ -216,8 +211,8 @@ void main() {
       ], host);
 
       expect(run.code, 0);
-      expect(host.argv, contains(startsWith('flutter install')));
-      for (final line in host.argv.where(
+      expect(host.run.argv, contains(startsWith('flutter install')));
+      for (final line in host.run.argv.where(
         (line) =>
             line.startsWith('flutter install') ||
             line.startsWith('flutter drive'),
@@ -242,7 +237,7 @@ void main() {
     ], host);
 
     expect(run.code, 0);
-    expect(host.argv, isNot(contains(contains('--flavor'))));
+    expect(host.run.argv, isNot(contains(contains('--flavor'))));
   });
 
   test('--flavor overrides what the app declares', () async {
@@ -262,8 +257,8 @@ void main() {
     ], host);
 
     expect(run.code, 0);
-    expect(host.argv, contains(contains('--flavor fixtures')));
-    expect(host.argv, isNot(contains(contains('--flavor prod'))));
+    expect(host.run.argv, contains(contains('--flavor fixtures')));
+    expect(host.run.argv, isNot(contains(contains('--flavor prod'))));
   });
 
   test('flavors carina cannot choose between are refused', () async {
@@ -285,6 +280,6 @@ void main() {
       run.out,
       allOf(contains('dev'), contains('live'), contains('--flavor')),
     );
-    expect(host.argv, isNot(contains(startsWith('flutter install'))));
+    expect(host.run.argv, isNot(contains(startsWith('flutter install'))));
   });
 }

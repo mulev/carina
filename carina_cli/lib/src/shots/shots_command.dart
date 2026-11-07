@@ -4,26 +4,44 @@ import 'package:args/command_runner.dart';
 import 'package:path/path.dart' as p;
 import 'package:yaml/yaml.dart';
 
+import '../devices/device.dart';
+import '../devices/device_picker.dart';
+import '../devices/device_scan.dart';
 import '../doctor/target_app.dart';
 import '../new/flutter_toolchain.dart';
+import '../proc/process_host.dart';
+import '../proc/run_log.dart';
 import '../schema/carina_yaml.dart';
 import '../sync/fixture_flavors.dart';
 import 'shot_delivery.dart';
 import 'shot_device_scan.dart';
+import 'shot_dispatch.dart';
 import 'shot_flavor.dart';
 import 'shot_profile_capture.dart';
+import 'shot_status_bar.dart';
 
-/// Captures one app's store assets, one profile at a time.
+/// Captures one app's store assets, profile by profile.
 ///
 /// Reads the contract, resolves a device and a flavor per profile, and hands
 /// each one to [captureShotProfile].
 ///
-/// Profiles run one after another on purpose: two at once either corrupt a
-/// shared platform build or hand one device the other profile's binary.
+/// Profiles run one after another by default. `--parallel` forks one branch
+/// per *platform*, never per profile: two profiles on one platform build the
+/// same target, so running them at once either corrupts the build or hands
+/// one device the other profile's binary.
 class ShotsCommand extends Command<int> {
-  /// Registers the option surface. [run] is injectable so a suite can drive
-  /// the whole command without a device.
-  ShotsCommand({this._run = Process.run}) {
+  /// Registers the option surface.
+  ///
+  /// [run] is the seam every tool a capture spawns goes through, and [start]
+  /// the streaming one the device scan needs; both are injectable so a suite
+  /// can drive the whole command without a device. A suite that injects them
+  /// owns this process, so no real signal handler is installed — one here
+  /// would take the Ctrl-C away from the test runner
+  /// (`testing/all_command.dart:37-41`).
+  ShotsCommand({ProcessRunner? run, ProcessStarter? start})
+    : _run = run ?? Process.run,
+      _start = start ?? Process.start,
+      _signals = start == null ? null : const <Stream<ProcessSignal>>[] {
     argParser
       ..addOption(
         'locales',
@@ -61,10 +79,26 @@ class ShotsCommand extends Command<int> {
         help:
             "Build this flavor. Default: the app's own `$storeFlavor` when "
             'it declares product flavors, and none when it does not.',
+      )
+      ..addFlag(
+        'parallel',
+        negatable: false,
+        help:
+            'Capture the resolved platforms concurrently. Profiles that share '
+            'a platform still run one after another.',
+      )
+      ..addFlag(
+        'seed-test',
+        negatable: false,
+        help:
+            'Stage the fixtures, then run $shotSeedEntrypoint on each '
+            'resolved device instead of capturing. Writes no PNG.',
       );
   }
 
   final ProcessRunner _run;
+  final ProcessStarter _start;
+  final List<Stream<ProcessSignal>>? _signals;
 
   @override
   String get name => 'shots';
@@ -80,8 +114,11 @@ class ShotsCommand extends Command<int> {
   Future<int> run() async {
     final root = globalResults!['root']! as String;
     final app = TargetApp.at(root);
+    final seed = argResults!.flag('seed-test');
     final locales = argResults!.option('locales') ?? '';
-    if (locales.trim().isEmpty) {
+    // A seed run photographs nothing, so it has no locales to sweep
+    // (`fablum/scripts/capture_web_screenshots.sh:91-92`).
+    if (!seed && locales.trim().isEmpty) {
       print('  ✗ --locales is required: name the locales this run captures.');
       return 2;
     }
@@ -90,6 +127,16 @@ class ShotsCommand extends Command<int> {
     if (!contract.existsSync()) {
       print('  ✗ no shot contract at ${contract.path}.');
       return 2;
+    }
+    if (seed) {
+      final seedTest = File(p.join(root, shotSeedEntrypoint));
+      if (!seedTest.existsSync()) {
+        print(
+          '  ✗ no seed test at ${seedTest.path}. A seed run runs the app\'s '
+          'own $shotSeedEntrypoint; write it, then run this again.',
+        );
+        return 2;
+      }
     }
     if (!_dependsOnCarinaShots(app)) {
       print(
@@ -129,17 +176,33 @@ class ShotsCommand extends Command<int> {
       print('  ✗ $error');
       return 2;
     }
-    for (final entry in expected.entries) {
-      if (entry.value.isEmpty) {
-        print('  ✗ ${entry.key}: the contract has no shot for it.');
-        return 2;
+    // A seed run captures nothing, so a profile with no shot is not its
+    // problem (`capture_web_screenshots.sh:416-424`).
+    if (!seed) {
+      for (final entry in expected.entries) {
+        if (entry.value.isEmpty) {
+          print('  ✗ ${entry.key}: the contract has no shot for it.');
+          return 2;
+        }
       }
     }
 
+    final List<Device> attached;
+    try {
+      attached = await DeviceScan(starter: _start).attached(appRoot: root);
+    } on ToolchainFailure catch (error) {
+      // An unreadable device list is an environment failure, never an empty
+      // one.
+      print('  ✗ $error');
+      return 1;
+    }
     final scan = resolveProfiles(
       profiles,
-      '${(await _run('flutter', ['devices', '--machine'], workingDirectory: root)).stdout}',
+      attached,
       explicit: explicit,
+      choose: hasTty()
+          ? (key, matches) => pickDevice(matches, interactive: true)
+          : null,
     );
     var failed = false;
     scan.unresolved.forEach((key, why) {
@@ -157,23 +220,54 @@ class ShotsCommand extends Command<int> {
     final out = p.isAbsolute(argResults!.option('out')!)
         ? argResults!.option('out')!
         : p.join(root, argResults!.option('out')!);
-    for (final profile in scan.resolved) {
-      final captured = await captureShotProfile(
-        profile,
-        app: app,
-        config: config,
-        contract: contract.path,
-        fixtures: fixtures,
-        flavor: flavors[profile.platform],
-        locales: locales,
-        shots: argResults!.option('shots')!,
-        expected: expected[profile.key]!,
-        out: out,
-        run: _run,
+    final log = RunLog.create(appRoot: root, kind: 'shots');
+    print('Logs: ${log.directory.path}');
+    final frozen = <ResolvedProfile>[];
+    final handlers = restoreStatusBarsOnSignal(
+      frozen,
+      run: _run,
+      signals: _signals,
+    );
+    try {
+      final passed = await dispatchShotProfiles(
+        scan.resolved,
+        parallel: argResults!.flag('parallel'),
+        log: log,
+        capture: (profile) => seed
+            ? runShotSeedTest(
+                profile,
+                app: app,
+                config: config,
+                contract: contract.path,
+                fixtures: fixtures,
+                flavor: flavors[profile.platform],
+                locales: locales,
+                shots: argResults!.option('shots')!,
+                run: _run,
+              )
+            : captureShotProfile(
+                profile,
+                app: app,
+                config: config,
+                contract: contract.path,
+                fixtures: fixtures,
+                flavor: flavors[profile.platform],
+                locales: locales,
+                shots: argResults!.option('shots')!,
+                expected: expected[profile.key]!,
+                out: out,
+                run: _run,
+                frozen: frozen,
+              ),
       );
-      failed = failed || !captured;
+      return failed || !passed ? 1 : 0;
+    } finally {
+      // Not optional: a live `ProcessSignal.watch()` subscription holds the
+      // event loop open, and `carina shots` would print its summary and hang.
+      for (final handler in handlers) {
+        await handler.cancel();
+      }
     }
-    return failed ? 1 : 0;
   }
 
   /// The profiles this run captures, in the contract's declaration order.

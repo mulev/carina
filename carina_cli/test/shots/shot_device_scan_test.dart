@@ -1,11 +1,12 @@
 import 'dart:io';
 
+import 'package:carina_cli/src/devices/device.dart';
 import 'package:carina_cli/src/shots/shot_device_scan.dart';
 import 'package:test/test.dart';
 
-final String _devices = File(
-  'test/shots/fixtures/devices.json',
-).readAsStringSync();
+final List<Device> _devices = parseMachineDevices(
+  File('test/shots/fixtures/devices.json').readAsStringSync(),
+);
 
 const _contract = '''
 {"profiles": {"iphone":  {"platform": "ios",     "match": "iPhone"},
@@ -17,6 +18,19 @@ const _contract = '''
 ''';
 
 Map<String, ShotProfile> get _profiles => parseProfiles(_contract);
+
+Device _device(
+  String id, {
+  required String platform,
+  String? name,
+  bool virtual = true,
+}) => Device(
+  id: id,
+  name: name ?? id,
+  targetPlatform: platform,
+  isVirtual: virtual,
+  isRunning: true,
+);
 
 void main() {
   group('parseProfiles', () {
@@ -53,6 +67,14 @@ void main() {
       );
     });
 
+    test('the scan is the mobile device list, nothing else', () {
+      expect(
+        _devices.map((device) => device.id),
+        isNot(anyElement(anyOf('macos', 'chrome'))),
+        reason: 'a desktop row is never a capture subject',
+      );
+    });
+
     test('an explicit device wins over the scan', () {
       final scan = resolveProfiles(
         _profiles,
@@ -75,24 +97,66 @@ void main() {
       expect(scan.unresolved['tv'], contains('no device'));
     });
 
-    test('two matches for one profile are reported, not guessed', () {
+    test('two matches with no one to ask are reported, not guessed', () {
       final scan = resolveProfiles({
         'ios': (platform: 'ios', match: 'i'),
       }, _devices);
 
       expect(scan.resolved, isEmpty);
-      expect(scan.unresolved['ios'], contains('2 devices'));
+      expect(
+        scan.unresolved['ios'],
+        allOf(contains('2 devices'), contains('--device ios=')),
+      );
+    });
+
+    test('two matches are resolved by the chooser when there is one', () {
+      final asked = <String, List<String>>{};
+
+      final scan = resolveProfiles(
+        {'ios': (platform: 'ios', match: 'i')},
+        _devices,
+        choose: (profile, matches) {
+          asked[profile] = [for (final device in matches) device.id];
+          return matches.last;
+        },
+      );
+
+      expect(asked.keys, ['ios']);
+      expect(asked['ios'], hasLength(2));
+      expect(scan.unresolved, isEmpty);
+      expect(scan.resolved.single.deviceId, asked['ios']!.last);
     });
 
     test('a physical iOS device is refused, its status bar is not ours', () {
-      const attached = '''
-[{"name": "Mike's iPhone", "id": "00008110-001", "isSupported": true,
-  "targetPlatform": "ios", "emulator": false, "sdk": "iOS 18.2"}]
-''';
+      final scan = resolveProfiles(
+        {'iphone': (platform: 'ios', match: 'iPhone')},
+        [
+          _device(
+            '00008110-001',
+            platform: 'ios',
+            name: "Mike's iPhone",
+            virtual: false,
+          ),
+        ],
+      );
 
-      final scan = resolveProfiles({
-        'iphone': (platform: 'ios', match: 'iPhone'),
-      }, attached);
+      expect(scan.resolved, isEmpty);
+      expect(scan.unresolved['iphone'], contains('status bar'));
+    });
+
+    test('the refusal outranks the chooser', () {
+      final physical = _device(
+        '00008110-001',
+        platform: 'ios',
+        name: "Mike's iPhone",
+        virtual: false,
+      );
+
+      final scan = resolveProfiles(
+        {'iphone': (platform: 'ios', match: 'iPhone')},
+        [physical, _device('UDID-1', platform: 'ios', name: 'iPhone 16 Pro')],
+        choose: (profile, matches) => physical,
+      );
 
       expect(scan.resolved, isEmpty);
       expect(scan.unresolved['iphone'], contains('status bar'));
@@ -101,7 +165,7 @@ void main() {
     test('an explicit device needs no scan at all', () {
       final scan = resolveProfiles(
         {'iphone': (platform: 'ios', match: 'iPhone')},
-        '[]',
+        const [],
         explicit: {'iphone': 'UDID-1'},
       );
 

@@ -41,14 +41,20 @@ void main() {
   ShotDeliveryResult deliver({
     List<String> locales = const ['en'],
     List<String> expected = const ['S01', 'S02'],
+    String version = '1.2.0',
   }) => deliverShots(
     buildRoot: buildRoot,
     profile: 'iphone',
     outRoot: outRoot,
-    version: '1.2.0',
+    version: version,
     locales: locales,
     expected: expected,
   );
+
+  List<String> missingOf(ShotDeliveryResult result) => [
+    for (final locale in result.locales)
+      for (final shot in locale.missing) '${locale.locale} iphone $shot',
+  ];
 
   group('expectedShots', () {
     test('is the profile shots the gate covers, in contract order', () {
@@ -78,7 +84,12 @@ void main() {
 
       final result = deliver();
 
-      expect(result.missing, isEmpty);
+      expect(missingOf(result), isEmpty);
+      final locale = result.locales.single;
+      expect(locale.locale, 'en');
+      expect(locale.found, 2);
+      expect(locale.total, 2);
+      expect(locale.missing, isEmpty);
       expect(result.copied, 2);
       expect(File('$outRoot/1.2.0/en/iphone/S01.png').readAsBytesSync(), [
         137,
@@ -105,7 +116,11 @@ void main() {
 
       final result = deliver(locales: ['en', 'de']);
 
-      expect(result.missing, ['en iphone S02']);
+      expect(missingOf(result), ['en iphone S02']);
+      expect(
+        result.locales.map((locale) => '${locale.found}/${locale.total}'),
+        ['1/2', '2/2'],
+      );
     });
 
     test('a zero-byte PNG is treated as missing, not delivered', () {
@@ -114,7 +129,7 @@ void main() {
 
       final result = deliver();
 
-      expect(result.missing, ['en iphone S02']);
+      expect(missingOf(result), ['en iphone S02']);
       expect(File('$outRoot/1.2.0/en/iphone/S02.png').existsSync(), isFalse);
     });
 
@@ -123,6 +138,43 @@ void main() {
       File(outRoot).writeAsStringSync('not a directory');
 
       expect(deliver, throwsA(isA<FileSystemException>()));
+    });
+
+    test('a run with no report copies everything and gates nothing', () {
+      capture('en', 'iphone', 'S01');
+      capture('fr', 'iphone', 'S01');
+
+      final result = deliver(locales: const []);
+
+      expect(result.copied, 2);
+      expect(result.locales, isEmpty);
+      expect(File('$outRoot/1.2.0/fr/iphone/S01.png').existsSync(), isTrue);
+    });
+
+    test('a locale the report never mentioned is still copied', () {
+      capture('en', 'iphone', 'S01');
+      capture('en', 'iphone', 'S02');
+      capture('ja', 'iphone', 'S01');
+
+      final result = deliver();
+
+      expect(result.copied, 3);
+      expect(File('$outRoot/1.2.0/ja/iphone/S01.png').existsSync(), isTrue);
+    });
+
+    test('a +build suffix is dropped from the delivered directory', () {
+      capture('en', 'iphone', 'S01');
+      capture('en', 'iphone', 'S02');
+
+      deliver(version: '1.2.0+3');
+
+      expect(File('$outRoot/1.2.0/en/iphone/S01.png').existsSync(), isTrue);
+      expect(Directory('$outRoot/1.2.0+3').existsSync(), isFalse);
+    });
+
+    test('shotVersionDirectory leaves a plain version alone', () {
+      expect(shotVersionDirectory('1.2.0'), '1.2.0');
+      expect(shotVersionDirectory('1.2.0+3'), '1.2.0');
     });
   });
 }

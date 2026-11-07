@@ -1,6 +1,8 @@
+import 'dart:async';
 import 'dart:io';
 
 import '../new/flutter_toolchain.dart';
+import 'shot_device_scan.dart';
 
 /// Fixes the device's status bar at the values a store listing shows.
 ///
@@ -86,6 +88,52 @@ Future<void> restoreStatusBar({
     return;
   }
   await run('adb', _demo(udid, ['exit']));
+}
+
+/// Restores every status bar still frozen when this process is interrupted.
+///
+/// A capture adds its profile to [frozen] before the first override and
+/// removes it after the restore, so this list is exactly what is still
+/// overridden. Ctrl-C reaches `flutter` directly — it shares carina's process
+/// group — and kills the capture wherever it was, which on a device is a
+/// frozen clock and a fake battery that outlive the run. Fablum reads a file
+/// on the way out for the same reason, because a `( … ) &` branch shares no
+/// variables with its parent
+/// (`fablum/scripts/capture_web_screenshots.sh:124-128,148-160`).
+///
+/// Exits 130, the POSIX code for a process killed by SIGINT and this epic's
+/// contract for an interrupt. [signals] and [quit] are injectable so a suite
+/// proves the path without signalling the test runner.
+///
+/// The returned subscriptions must be cancelled when the run finishes: a live
+/// `ProcessSignal.watch()` keeps the event loop alive, and `carina shots`
+/// would never return.
+List<StreamSubscription<ProcessSignal>> restoreStatusBarsOnSignal(
+  List<ResolvedProfile> frozen, {
+  ProcessRunner run = Process.run,
+  void Function(int code) quit = exit,
+  List<Stream<ProcessSignal>>? signals,
+}) {
+  Future<void> onSignal(ProcessSignal signal) async {
+    for (final profile in frozen.toList()) {
+      await restoreStatusBar(
+        platform: profile.platform,
+        udid: profile.deviceId,
+        run: run,
+      );
+    }
+    quit(130);
+  }
+
+  // Windows can watch SIGINT and SIGHUP only; sigterm.watch() throws there,
+  // and it would throw at registration, before the run starts.
+  final watched =
+      signals ??
+      [
+        ProcessSignal.sigint.watch(),
+        if (!Platform.isWindows) ProcessSignal.sigterm.watch(),
+      ];
+  return [for (final stream in watched) stream.listen(onSignal)];
 }
 
 /// One demo-mode broadcast, as Android's SystemUI takes it.

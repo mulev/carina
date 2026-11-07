@@ -1,8 +1,27 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:path/path.dart' as p;
+
 /// What one profile's delivery produced.
-typedef ShotDeliveryResult = ({int copied, List<String> missing});
+typedef ShotDeliveryResult = ({int copied, List<ShotLocaleDelivery> locales});
+
+/// One locale's share of a profile's gate.
+typedef ShotLocaleDelivery = ({
+  String locale,
+  int found,
+  int total,
+  List<String> missing,
+});
+
+/// The directory name a delivery uses for [version].
+///
+/// `carina.yaml` allows `1.2.0+3`, and the `+3` half is the store's build
+/// number, not the version a listing is filed under. Fablum strips it the
+/// same way (`fablum/scripts/capture_web_screenshots.sh:113`); a `+` in a
+/// path also has to be escaped by everything that later serves the tree over
+/// HTTP.
+String shotVersionDirectory(String version) => version.split('+').first;
 
 /// The shots [profile] has to produce for the run to count as complete.
 ///
@@ -42,6 +61,13 @@ List<String> expectedShots(
 /// coexist: `<outRoot>/<version>/<locale>/<profile>/<shot>.png`. A zero-byte
 /// PNG is a failed capture, not a delivery — it is reported missing and never
 /// copied, because an empty file in a store listing is worse than a gap.
+///
+/// The copy walks the locale directories that exist under [buildRoot] rather
+/// than the reported [locales], which is what makes a delivery after a failed
+/// drive possible: there is no report to read locales from, and everything
+/// under the build root was deleted before the capture started
+/// (`capture_web_screenshots.sh:337-353`). The gate reads [locales], so an
+/// empty list gates nothing.
 ShotDeliveryResult deliverShots({
   required String buildRoot,
   required String profile,
@@ -51,25 +77,43 @@ ShotDeliveryResult deliverShots({
   required List<String> expected,
 }) {
   var copied = 0;
-  final missing = <String>[];
-  for (final locale in locales) {
-    final source = Directory('$buildRoot/$locale/$profile');
-    final destination = Directory('$outRoot/$version/$locale/$profile')
-      ..createSync(recursive: true);
-    for (final file
-        in source.existsSync()
-            ? source.listSync().whereType<File>()
-            : <File>[]) {
+  final root = Directory(buildRoot);
+  for (final directory
+      in root.existsSync()
+          ? root.listSync().whereType<Directory>()
+          : <Directory>[]) {
+    final source = Directory(p.join(directory.path, profile));
+    if (!source.existsSync()) continue;
+    final destination = Directory(
+      p.join(
+        outRoot,
+        shotVersionDirectory(version),
+        p.basename(directory.path),
+        profile,
+      ),
+    )..createSync(recursive: true);
+    for (final file in source.listSync().whereType<File>()) {
       if (file.lengthSync() == 0) continue;
-      file.copySync('${destination.path}/${file.uri.pathSegments.last}');
+      file.copySync(p.join(destination.path, p.basename(file.path)));
       copied++;
     }
+  }
+
+  final delivered = <ShotLocaleDelivery>[];
+  for (final locale in locales) {
+    final missing = <String>[];
     for (final shot in expected) {
-      final captured = File('${source.path}/$shot.png');
+      final captured = File('$buildRoot/$locale/$profile/$shot.png');
       if (!captured.existsSync() || captured.lengthSync() == 0) {
-        missing.add('$locale $profile $shot');
+        missing.add(shot);
       }
     }
+    delivered.add((
+      locale: locale,
+      found: expected.length - missing.length,
+      total: expected.length,
+      missing: missing,
+    ));
   }
-  return (copied: copied, missing: missing);
+  return (copied: copied, locales: delivered);
 }

@@ -24,8 +24,17 @@ void main() {
 
     expect(run.code, 0, reason: run.out);
 
-    expect(host.argv, [
-      'flutter devices --machine',
+    expect(
+      host.start.argv,
+      [
+        'flutter devices --machine --device-connection=attached',
+        'xcrun simctl list devices --json',
+      ],
+      reason:
+          'the scan is attached-only, so a wireless device never reaches '
+          'a profile',
+    );
+    expect(host.run.argv, [
       'xcrun simctl uninstall UDID-1 dev.example.demo',
       'flutter build ios --simulator --debug '
           '--dart-define=CARINA_SHOT_DEVICE=iphone '
@@ -114,6 +123,55 @@ void main() {
     expect(
       File('$root/store_assets/1.2.0/en/iphone/S01.png').readAsBytesSync(),
       [137, 80, 78, 71],
+    );
+  });
+
+  test('--parallel delivers the same tree, one branch per platform', () async {
+    final root = createShotsProject();
+    final host = shotsHost(root: root);
+
+    final run = await runShots([
+      'shots',
+      '--root',
+      root,
+      '--locales',
+      'en,de',
+      '--out',
+      '$root/store_assets',
+      '--parallel',
+    ], host);
+
+    expect(run.code, 0, reason: run.out);
+    expect(
+      Directory('$root/store_assets')
+          .listSync(recursive: true)
+          .whereType<File>()
+          .map((file) => file.path.substring(root.length + 1))
+          .toList()
+        ..sort(),
+      [
+        'store_assets/1.2.0/de/android/S01.png',
+        'store_assets/1.2.0/de/iphone/S01.png',
+        'store_assets/1.2.0/de/iphone/S02.png',
+        'store_assets/1.2.0/en/android/S01.png',
+        'store_assets/1.2.0/en/iphone/S01.png',
+        'store_assets/1.2.0/en/iphone/S02.png',
+      ],
+    );
+
+    final logs = RegExp('Logs: (.+)').firstMatch(run.out)!.group(1)!;
+    expect(
+      File('$logs/iphone_summary.log').readAsStringSync(),
+      contains('iphone: copied 4 PNG(s)'),
+    );
+    expect(
+      File('$logs/android_summary.log').readAsStringSync(),
+      contains('android: copied 2 PNG(s)'),
+    );
+    expect(
+      run.out.indexOf('iphone: copied'),
+      lessThan(run.out.indexOf('android: copied')),
+      reason: 'the transcript reads in contract order, not finish order',
     );
   });
 }
