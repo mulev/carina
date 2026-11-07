@@ -61,6 +61,26 @@ void main() {
     expect(_snapshotCalls(starter), ['xcrun simctl list devices --json']);
   });
 
+  test('lists the available simulators, shut down ones included', () async {
+    final starter = _simctl(listings: [_allShutDown]);
+    final simulators = SimulatorControl(starter: starter.call);
+
+    final available = await simulators.available();
+
+    expect(available.map((entry) => entry.udid), [_booted, _shutDown]);
+    expect(available.map((entry) => entry.name), [
+      'iPhone 16 Pro',
+      'iPhone 16',
+    ]);
+  });
+
+  test('available is empty on a host without Xcode', () async {
+    final starter = _simctl(listExit: 1);
+    final simulators = SimulatorControl(starter: starter.call);
+
+    expect(await simulators.available(), isEmpty);
+  });
+
   test('never re-boots a simulator that is already up', () async {
     final starter = _simctl();
 

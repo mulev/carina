@@ -25,6 +25,37 @@ class SimulatorControl {
     return _booted!;
   }
 
+  /// Every simulator simctl offers, in the order it lists them.
+  ///
+  /// `flutter devices --device-connection=attached` never reports a shut-down
+  /// simulator, so the epic's stopped-virtual tier is unreachable through the
+  /// scan on iOS. This is how a suite reaches it: the shell this replaced
+  /// listed the same set and asked a human which to boot
+  /// (`fablum/scripts/run_native_unit_tests.sh:287-295`), and carina has no
+  /// terminal to ask on, so the caller boots the first one it wants.
+  ///
+  /// Empty on a host without Xcode, like every other reader here.
+  Future<List<({String udid, String name})>> available() async {
+    final result = await capture(_starter, 'xcrun', [
+      'simctl',
+      'list',
+      'devices',
+      'available',
+      '--json',
+    ]);
+    if (result.exitCode != 0) return const [];
+    final runtimes =
+        (jsonDecode(result.stdout) as Map<String, dynamic>)['devices']
+            as Map<String, dynamic>? ??
+        const <String, dynamic>{};
+    return [
+      for (final rows in runtimes.values)
+        for (final row in (rows as List<dynamic>).cast<Map<String, dynamic>>())
+          if (row['udid'] case final String udid)
+            (udid: udid, name: row['name'] as String? ?? udid),
+    ];
+  }
+
   /// Whether simctl knows [udid] at all — false for a physical device.
   Future<bool> isSimulator(String udid) async {
     await _snapshot();

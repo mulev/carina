@@ -183,9 +183,21 @@ Future<_ResolvedSimulator?> _resolveSimulator({
     // without asking and the first one when there are several, which is what
     // a validator row and a CI job both get.
     final chosen = pickDevice(simulators, interactive: false);
-    if (chosen == null) return null;
-    udid = chosen.id;
-    wasPreBooted = chosen.isRunning;
+    if (chosen == null) {
+      // The scan only ever lists *booted* simulators, so an empty list here
+      // means "none running", not "none exists". Ask simctl directly for the
+      // stopped-virtual tier the epic promises, and boot the first one — the
+      // shell this replaced listed the same set and asked a human which to
+      // take (`fablum/scripts/run_native_unit_tests.sh:287-295`), and there is
+      // no terminal to ask on here.
+      final offered = await SimulatorControl(starter: starter).available();
+      if (offered.isEmpty) return null;
+      udid = offered.first.udid;
+      wasPreBooted = false;
+    } else {
+      udid = chosen.id;
+      wasPreBooted = chosen.isRunning;
+    }
   }
 
   // Booting a simulator is the runner's job (`_shared/validators.md`, "Device

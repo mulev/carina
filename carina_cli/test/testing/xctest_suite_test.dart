@@ -140,6 +140,31 @@ void main() {
     expect(host.argv.where((call) => call.contains('build ios')), isEmpty);
   });
 
+  test('boots a shut-down simulator when the scan lists none', () async {
+    // `flutter devices --device-connection=attached` never reports a
+    // shut-down simulator, so without this fallback the epic's
+    // stopped-virtual tier is unreachable on iOS and every phase-exit run
+    // depends on a human having left one booted.
+    final host = iosHost(states: const {_simulator: 'Shutdown'});
+
+    final verdict = await runBranch(iosApp(), host);
+
+    expect(verdict.isFailure, isFalse);
+    expect(host.argv, contains('xcrun simctl bootstatus $_simulator -b'));
+    expect(host.argv, contains(contains('build ios')));
+    // Booted by this run, so the restore shuts it down again.
+    expect(host.argv, contains('xcrun simctl shutdown $_simulator'));
+  });
+
+  test('a host with no simulator at all is still a failure', () async {
+    final host = iosHost();
+
+    final verdict = await runBranch(iosApp(), host);
+
+    expect(verdict.isFailure, isTrue);
+    expect(host.argv, isNot(contains(contains('simctl bootstatus'))));
+  });
+
   test('an unreadable device list is a failure, not an empty list', () async {
     final host = iosHost(scan: 1);
 
