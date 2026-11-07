@@ -80,13 +80,7 @@ class ProcessHost {
   /// Signals every live child and everything below it, deepest first.
   Future<void> terminateAll() async {
     for (final child in _live.toList().reversed) {
-      for (final descendant in await descendantsDeepestFirst(
-        child.pid,
-        _start,
-      )) {
-        _killPid(descendant);
-      }
-      child.kill();
+      await killTree(child, _start, killPid: _killPid);
     }
     _live.clear();
   }
@@ -121,6 +115,60 @@ class ProcessHost {
       }
     };
     return signals.stream;
+  }
+}
+
+/// Signals [child] and everything below it, deepest first.
+///
+/// Lifted out of [ProcessHost.terminateAll] so a timed-out suite is killed the
+/// same way a Ctrl-C kills every live one. Signalling a parent first leaves a
+/// grandchild alive long enough to inherit `init` and keep a device, a Gradle
+/// daemon or a simulator busy — what fablum's `kill_tree`
+/// (`scripts/run_integration_tests.sh:115-121`) was written to stop.
+///
+/// [killPid] is injected for the reason [ProcessHost] injects it: a suite
+/// asserts the kill order without signalling a pid on the machine running it.
+Future<void> killTree(
+  Process child,
+  ProcessStarter starter, {
+  bool Function(int pid) killPid = Process.killPid,
+}) async {
+  for (final descendant in await descendantsDeepestFirst(child.pid, starter)) {
+    killPid(descendant);
+  }
+  child.kill();
+}
+
+/// Runs [body] with a host that owns every child it starts, then disposes it.
+///
+/// The four `carina test` commands share this rather than four copies. A
+/// command that builds no host spawns through `Process.start`, where a Ctrl-C
+/// reaches carina and orphans the suite's children (`carina-c0k`); a command
+/// that builds one and forgets [ProcessHost.dispose] never exits, because a
+/// listened `ProcessSignal` stream keeps the VM alive.
+///
+/// [starter] null means production, and the host watches the real SIGINT and
+/// SIGTERM. A non-null one means a test owns this process, so the host listens
+/// to an empty stream instead: installing a handler there would take Ctrl-C
+/// away from the test runner itself. [interrupts] overrides both, which is how
+/// a test raises one.
+Future<int> withProcessHost(
+  Future<int> Function(ProcessStarter start) body, {
+  ProcessStarter? starter,
+  Stream<ProcessSignal>? interrupts,
+}) async {
+  final host = ProcessHost(
+    start: starter ?? Process.start,
+    interrupts:
+        interrupts ?? (starter == null ? null : Stream<ProcessSignal>.empty()),
+  );
+  try {
+    // `interrupted` completes with 130 once the children are signalled. No
+    // summary is printed on that path, exactly as fablum's
+    // `trap 'exit 2' INT TERM` (`run_all_tests.sh:128`) prints none.
+    return await Future.any([body(host.start), host.interrupted]);
+  } finally {
+    await host.dispose();
   }
 }
 

@@ -143,6 +143,66 @@ void main() {
     expect(await host.interrupted, 130);
   });
 
+  group('withProcessHost', () {
+    test('returns what the body returned', () async {
+      final starter = RecordingProcessStarter();
+
+      final code = await withProcessHost(starter: starter.call, (start) async {
+        await start('flutter', ['test']);
+        return 7;
+      });
+
+      expect(code, 7);
+      expect(starter.calls.single.arguments, ['test']);
+    });
+
+    test("an interrupt wins with 130 and kills the body's child", () async {
+      final interrupts = StreamController<ProcessSignal>();
+      addTearDown(interrupts.close);
+      final starter = RecordingProcessStarter(
+        (call) => call.executable == 'pgrep'
+            ? scriptedProcess(exitCode: 1)
+            : _runsUntil(Completer<int>().future),
+      );
+
+      final code = withProcessHost(
+        starter: starter.call,
+        interrupts: interrupts.stream,
+        (start) async {
+          final child = await start('flutter', ['test']);
+          return child.exitCode;
+        },
+      );
+      while (starter.started.isEmpty) {
+        await Future<void>.delayed(Duration.zero);
+      }
+      interrupts.add(ProcessSignal.sigint);
+
+      expect(await code, 130);
+      expect(starter.started.first.killedWith, ProcessSignal.sigterm);
+    });
+
+    test('the signal subscription is cancelled on the way out', () async {
+      var cancelled = false;
+      final interrupts = StreamController<ProcessSignal>()
+        ..onCancel = () => cancelled = true;
+
+      await withProcessHost(
+        starter: RecordingProcessStarter().call,
+        interrupts: interrupts.stream,
+        (start) async => 0,
+      );
+
+      expect(
+        cancelled,
+        isTrue,
+        reason:
+            'a listened ProcessSignal stream keeps the VM alive, so a '
+            'command that simply returns would never exit',
+      );
+    });
+  });
+
   test('capture drains both streams and reports the exit code', () async {
     final starter = RecordingProcessStarter(
       (call) => scriptedProcess(
