@@ -1,2 +1,3 @@
-# stage=finalize conf=3697687063-355 commit=9cc5e27 dirty=yes started=2026-11-06T22:02:16Z finished=2026-11-06T22:04:30Z finished_epoch=1794002671 rows=all
-all	PASS	2026-11-06T22:04:30Z	integration            PASS   117s     /Users/mulev/Documents/projects/carina/example/test_logs/integration.log
+# stage=phase-exit conf=2764319022-1925 commit=c9877e0 dirty=yes started=2026-11-07T12:11:06Z finished=2026-11-07T12:17:43Z finished_epoch=1794053864 rows=static,suites
+static	PASS	2026-11-07T12:11:43Z	✔ flutter analyze . passed in 16s
+suites	PASS	2026-11-07T12:17:43Z	ALL RUN SUITES PASSED: Unit / widget tests, Native unit tests

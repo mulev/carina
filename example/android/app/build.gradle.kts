@@ -59,3 +59,11 @@ android {
 flutter {
     source = "../.."
 }
+
+// JUnit arrives transitively through `project :integration_test`
+// (androidx.test:runner -> junit:junit:4.12), which is neither this module's
+// choice nor pinned. Declare it, with the coordinate `carina sync` writes for
+// the native facet, so the unit task resolves the same artifact everywhere.
+dependencies {
+    testImplementation("junit:junit:4.13.2")
+}
