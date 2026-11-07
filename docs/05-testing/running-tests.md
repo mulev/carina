@@ -74,13 +74,15 @@ with: `2` already means "misconfigured" in carina's CLI and in `./validate`.
 ```
 test_logs/
   all_tests/run_<yyyymmdd_hhmmss>_<pid>/
-    summary.log          the orchestrator's own lines, ending in the verdict
-    unit.log             one file per step, full and unfiltered
-    android.log
-    ios_build.log
-    ios_test.log
-    android_summary.log  one per branch of a --parallel suite
+    summary.log              the orchestrator's own lines, ending in the verdict
+    unit.log                 flutter test
+    android.log              the Gradle task
+    ios_build.log            flutter build ios --simulator
+    ios_test.log             xcodebuild test
+    android_summary.log      one per platform branch, in both modes
     ios_summary.log
+    android_<device>_phase1.log   one per integration device, per phase
+    ios_<device>_phase1.log
 ```
 
 The pid in the directory name is not decoration: two runs starting in the same
