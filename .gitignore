@@ -1,6 +1,8 @@
 .dart_tool/
 .packages
 build/
+# Run logs written by the carina CLI's runners (`carina check`, `carina test`).
+test_logs/
 pubspec.lock
 .flutter-plugins
 .flutter-plugins-dependencies
