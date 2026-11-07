@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:collection';
 import 'dart:convert';
 import 'dart:io';
@@ -14,6 +15,23 @@ import 'suite_verdict.dart';
 /// everything either way, and the tail is the part that fits a terminal.
 const _tailLines = 40;
 
+/// How long one suite's child may run before its process tree is killed.
+///
+/// The longest single child this epic has measured is the example's iOS
+/// device phase at 30m 20s (`phase_07_orchestrator.md:820-823`); fablum's
+/// unit suite passes in 5m 5s. 45 minutes clears both and bounds the wait
+/// fablum's shell runners never bounded at all. It does not make a slow
+/// suite fast: a suite that legitimately needs longer passes its own, as the
+/// native one does.
+const defaultSuiteTimeout = Duration(minutes: 45);
+
+/// How long the abandoned output pumps get after a kill.
+///
+/// A killed child closes its streams in milliseconds. This exists so a kill
+/// that did not land cannot hang the runner a second time, in the one place
+/// the first hang was already the defect.
+const _drainGrace = Duration(seconds: 5);
+
 /// Runs one child process at a time and reports the verdict its exit code
 /// states.
 ///
@@ -26,12 +44,24 @@ class SuiteRunner {
   /// `starter` is where children come from — pass `ProcessHost.start` and
   /// every suite is tracked for cleanup. [terminal] is injectable so a suite
   /// can read back the filtered stream; it defaults to `stdout`.
-  SuiteRunner({required this._starter, required this._log, IOSink? terminal})
-    : _terminal = terminal ?? stdout;
+  ///
+  /// [timeout] bounds one child, and `killPid` is the seam [killTree] signals
+  /// a grandchild through. Both are on the constructor rather than on [run],
+  /// whose signature is frozen: a suite that needs a different deadline
+  /// already builds its own runner.
+  SuiteRunner({
+    required this._starter,
+    required this._log,
+    IOSink? terminal,
+    this._timeout = defaultSuiteTimeout,
+    this._killPid = Process.killPid,
+  }) : _terminal = terminal ?? stdout;
 
   final ProcessStarter _starter;
   final RunLog _log;
   final IOSink _terminal;
+  final Duration _timeout;
+  final bool Function(int pid) _killPid;
 
   /// Runs one child and returns its verdict.
   ///
@@ -65,16 +95,38 @@ class SuiteRunner {
     );
     // Both streams, because `2>&1 |` is what every fablum pipeline does: a
     // compiler error on stderr belongs in the same log, in place.
-    await Future.wait([
+    final drained = Future.wait([
       _pump(process.stdout, sink, tail, noise, prefix),
       _pump(process.stderr, sink, tail, noise, prefix),
     ]);
-    final code = await process.exitCode;
+    var code = 0;
+    var timedOut = false;
+    try {
+      await drained.timeout(_timeout);
+      // One deadline, not two: the streams closing means the child is about
+      // to be reaped, and the clock has been running since it started.
+      code = await process.exitCode.timeout(
+        _timeout - DateTime.now().difference(started),
+      );
+    } on TimeoutException {
+      timedOut = true;
+      await killTree(process, _starter, killPid: _killPid);
+      await drained.timeout(_drainGrace, onTimeout: () => const <void>[]);
+    }
     await sink.flush();
     await sink.close();
     final elapsed = DateTime.now().difference(started);
 
-    final verdict = code == 0
+    final verdict = timedOut
+        ? SuiteVerdict.notRun(
+            label,
+            'timed out after ${formatDuration(_timeout)} — the process tree '
+            'was killed. Raise this suite\'s timeout if the machine is '
+            'legitimately slower.',
+            duration: elapsed,
+            logFile: logFile,
+          )
+        : code == 0
         ? SuiteVerdict.passed(label, duration: elapsed, logFile: logFile)
         : SuiteVerdict.failed(
             label,
