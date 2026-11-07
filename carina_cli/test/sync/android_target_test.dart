@@ -106,9 +106,9 @@ void main() {
       expect(target.apply(app, configOf(app)).where((c) => c.isWrite), isEmpty);
     });
 
-    test('the integration rig declares the fixture flavors', () {
+    test('a declared test flavor brings the fixture flavors', () {
       final app = copyFlutterCreateApp();
-      declareFacets(app, 'runners, integration');
+      declareTestFlavor(app, 'fixtures');
 
       applyChanges(target.apply(app, configOf(app)));
 
@@ -119,7 +119,7 @@ void main() {
       expect(target.apply(app, configOf(app)).where((c) => c.isWrite), isEmpty);
     });
 
-    test('an app with no integration rig keeps a flavorless build', () {
+    test('an app declaring no test flavor keeps a flavorless build', () {
       final app = copyFlutterCreateApp();
 
       applyChanges(target.apply(app, configOf(app)));

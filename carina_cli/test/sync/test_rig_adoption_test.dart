@@ -40,7 +40,8 @@ void _clearDeclaredLeftover(TargetApp app) => editFile(
 
 void main() {
   group('an existing app adopts the test rig', () {
-    test('sync writes the runners, executable, naming the app', () async {
+    test('sync writes the placed runner and the build-number script, '
+        'executable', () async {
       final app = copyAppTree();
       declareFacets(app, 'runners');
 
@@ -49,7 +50,6 @@ void main() {
       expect(run.code, 0);
       for (final relative in [
         ['validate'],
-        ['scripts', 'run_all_tests.sh'],
         ['scripts', 'build_number.sh'],
       ]) {
         final file = File(_at(app, relative));
@@ -60,11 +60,6 @@ void main() {
           reason: '${relative.join('/')} is not executable',
         );
       }
-      expect(
-        File(_at(app, ['scripts', 'run_all_tests.sh'])).readAsStringSync(),
-        contains('Fablum'),
-        reason: 'the runner renders {{{display_name}}} from carina.yaml',
-      );
     });
 
     test('sync never writes validators.conf', () async {
@@ -115,13 +110,13 @@ void main() {
       expect(second.code, 0);
     });
 
-    test('an edited runner is one warning, and sync restores it', () async {
+    test('an edited script is one warning, and sync restores it', () async {
       final app = copyAppTree();
       _clearDeclaredLeftover(app);
       declareFacets(app, 'runners');
       await runCarina(['generate', '--root', app.root]);
       await runCarina(['sync', '--root', app.root]);
-      final runner = File(_at(app, ['scripts', 'run_all_tests.sh']));
+      final runner = File(_at(app, ['scripts', 'build_number.sh']));
       final rendered = runner.readAsStringSync();
       runner.writeAsStringSync('\n# local tweak\n', mode: FileMode.append);
 
@@ -129,7 +124,7 @@ void main() {
 
       expect(drifted.code, 0, reason: 'drift is a warning, not an error');
       expect('!'.allMatches(drifted.out), hasLength(1));
-      expect(drifted.out, contains('scripts/run_all_tests.sh'));
+      expect(drifted.out, contains('scripts/build_number.sh'));
       expect(drifted.out, contains('fix: carina sync'));
 
       final repair = await runCarina(['sync', '--root', app.root]);
@@ -181,12 +176,10 @@ void main() {
           ]),
         );
         expect(kotlinTest.existsSync(), isTrue);
-        expect(kotlinTest.readAsStringSync(), isNotEmpty);
         expect(
-          File(
-            _at(app, ['scripts', 'run_native_unit_tests.sh']),
-          ).statSync().modeString(),
-          contains('x'),
+          kotlinTest.readAsLinesSync().first,
+          'package dev.madbunnies.fablum',
+          reason: 'the Kotlin test renders its package from carina.yaml',
         );
 
         final source = gradle.readAsStringSync();

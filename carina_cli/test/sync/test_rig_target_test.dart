@@ -7,13 +7,11 @@ import 'package:test/test.dart';
 
 import '../helpers/sample_app.dart';
 
-/// Where the native facet's files land in an app: two test sources, the
-/// runner that drives them, and the runner's own contract check.
+/// Where the native facet's files land in an app: the two test sources
+/// `carina test native` runs.
 const _swift = 'ios/RunnerTests/RunnerTests.swift';
 const _kotlin =
     'android/app/src/test/kotlin/dev/madbunnies/fablum/MainActivityTest.kt';
-const _runner = 'scripts/run_native_unit_tests.sh';
-const _selftest = 'scripts/selftest_native_runner.sh';
 
 /// The rendered test-rig writes for [app], as the sync command makes them.
 Future<List<SyncChange>> nativeChanges(TargetApp app) async {
@@ -22,11 +20,11 @@ Future<List<SyncChange>> nativeChanges(TargetApp app) async {
 }
 
 void main() {
-  const runner = '#!/bin/sh\nexec ./scripts/run_all_tests.sh\n';
-  const suite = 'echo all tests\n';
+  const runner = '#!/bin/sh\nexec carina test all\n';
+  const script = '#!/bin/sh\necho 1\n';
   const target = TestRigTarget({
     'validate': runner,
-    'scripts/run_all_tests.sh': suite,
+    'scripts/build_number.sh': script,
   });
 
   group('TestRigTarget', () {
@@ -58,7 +56,7 @@ void main() {
       final changes = target.apply(app, configOf(app));
 
       expect(changes.map((change) => change.path), [
-        app.testRigFile('scripts/run_all_tests.sh'),
+        app.testRigFile('scripts/build_number.sh'),
       ]);
     });
 
@@ -103,7 +101,7 @@ void main() {
   });
 
   group('the native facet', () {
-    test('writes both sources and both scripts', () async {
+    test('writes both native sources', () async {
       final app = copySampleApp();
       declareFacets(app, 'native');
 
@@ -112,13 +110,8 @@ void main() {
       expect(changes.map((change) => change.path), [
         app.testRigFile(_swift),
         app.testRigFile(_kotlin),
-        app.testRigFile(_runner),
-        app.testRigFile(_selftest),
       ]);
-      expect(changes.where((change) => change.executable).map((c) => c.path), [
-        app.testRigFile(_runner),
-        app.testRigFile(_selftest),
-      ]);
+      expect(changes.where((change) => change.executable), isEmpty);
     });
 
     test('writes nothing on a second sync', () async {
@@ -150,8 +143,6 @@ void main() {
 
       expect((await nativeChanges(app)).map((change) => change.path), [
         app.testRigFile(_swift),
-        app.testRigFile(_runner),
-        app.testRigFile(_selftest),
       ]);
     });
 
@@ -168,8 +159,6 @@ void main() {
 
         expect((await nativeChanges(app)).map((change) => change.path), [
           app.testRigFile(_kotlin),
-          app.testRigFile(_runner),
-          app.testRigFile(_selftest),
         ]);
       },
     );

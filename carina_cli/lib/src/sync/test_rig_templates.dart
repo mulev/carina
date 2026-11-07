@@ -15,30 +15,19 @@ import '../schema/carina_yaml.dart';
 /// decision away. `carina new` still renders it once, into a repo that has
 /// none.
 ///
-/// The paths are brick-relative with the mustache section tags stripped:
-/// `native`'s two test sources sit under a `{{#platform_ios}}` and a
-/// `{{#platform_android}}` directory and its two scripts under a
-/// `{{#native_tests}}` one, so an app that declares neither platform renders
-/// nothing and the facet owns nothing on disk. One entry also keeps a path
-/// variable — the Kotlin test's directory is the application id — and
-/// [ownedTestRigPaths] resolves it against the app's config, so what the
-/// `native` facet owns on disk is app-specific rather than constant.
+/// Nothing here runs a test any more: the suites live in `carina test`, and
+/// what carina writes into an app is the scaffolding those suites need. The
+/// paths are brick-relative with the mustache section tags stripped — `native`'s
+/// two sources sit under a `{{#platform_ios}}` and a `{{#platform_android}}`
+/// directory, so an app that declares neither platform renders nothing and the
+/// facet owns nothing on disk. One entry also keeps a path variable — the
+/// Kotlin test's directory is the application id — and [ownedTestRigPaths]
+/// resolves it against the app's config.
 const testRigFacets = <String, List<String>>{
-  'runners': [
-    'validate',
-    'scripts/run_all_tests.sh',
-    'scripts/selftest_all_tests_runner.sh',
-    'scripts/build_number.sh',
-  ],
+  'runners': ['validate', 'scripts/build_number.sh'],
   'native': [
     'ios/RunnerTests/RunnerTests.swift',
     'android/app/src/test/kotlin/{{{application_id_path}}}/MainActivityTest.kt',
-    'scripts/run_native_unit_tests.sh',
-    'scripts/selftest_native_runner.sh',
-  ],
-  'integration': [
-    'scripts/run_integration_tests.sh',
-    'scripts/selftest_integration_runner.sh',
   ],
 };
 
@@ -58,18 +47,16 @@ bool executableTestRigFile(String relative) =>
 
 /// The variables the owned templates interpolate, read from [config].
 ///
-/// Narrow on purpose: these templates are shell and a validator config, not the
-/// app's Dart sources, so the subsystem and dependency variables `carina new`
-/// resolves have no reader here. A tag this map does not answer renders empty —
-/// mason applies no `brick.yaml` default at generate time — which is what the
-/// coverage guard in `test/sync/test_rig_templates_test.dart` exists to catch.
+/// Narrow on purpose, and narrower since the runners left: the only tag an
+/// owned template's *contents* read is `application_id`, in the Kotlin test's
+/// package line. The rest answer path tags — mason resolves the platform
+/// sections and the application-id directory while it renders. A tag this map
+/// does not answer renders empty — mason applies no `brick.yaml` default at
+/// generate time — which is what the coverage guard in
+/// `test/sync/test_rig_templates_test.dart` exists to catch.
 Map<String, Object?> testRigVariables(CarinaYaml config) => {
-  'app_name': config.app.name,
-  'display_name': config.app.displayName,
   'application_id': config.app.applicationId,
   'application_id_path': config.app.applicationId.replaceAll('.', '/'),
-  'integration_tests': config.scripts.contains('integration'),
-  'native_tests': config.scripts.contains('native'),
   for (final platform in CarinaYaml.knownPlatforms)
     'platform_$platform': config.platforms.contains(platform),
 };

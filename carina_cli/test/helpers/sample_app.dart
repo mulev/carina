@@ -92,6 +92,15 @@ void declareFacets(TargetApp app, String facets) {
   file.writeAsStringSync('${file.readAsStringSync()}\nscripts: [$facets]\n');
 }
 
+/// Declares the `tests:` block's [flavor] in [app]'s `carina.yaml`, the
+/// statement that turns on the Gradle and Xcode flavor scaffolding.
+void declareTestFlavor(TargetApp app, String flavor) {
+  final file = File(app.carinaYaml);
+  file.writeAsStringSync(
+    '${file.readAsStringSync()}\ntests:\n  flavor: $flavor\n',
+  );
+}
+
 /// Performs [changes] the way `IdentitySync` does, so a case can run one
 /// target twice and assert the second run is a no-op.
 void applyChanges(List<SyncChange> changes) {

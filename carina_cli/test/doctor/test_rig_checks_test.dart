@@ -17,8 +17,8 @@ Future<TargetApp> _syncedApp() async {
   return app;
 }
 
-/// `scripts/run_all_tests.sh` inside [app].
-String _runner(TargetApp app) => app.testRigFile('scripts/run_all_tests.sh');
+/// `scripts/build_number.sh` inside [app].
+String _script(TargetApp app) => app.testRigFile('scripts/build_number.sh');
 
 Future<List<DoctorFinding>> _findings(TargetApp app) async {
   final config = configOf(app);
@@ -31,28 +31,43 @@ void main() {
       expect(await _findings(await _syncedApp()), isEmpty);
     });
 
-    test('reports an edited runner, as a warning', () async {
+    test('reports an edited script, as a warning', () async {
       final app = await _syncedApp();
-      editFile(_runner(app), '#!/usr/bin/env bash', '#!/bin/bash');
+      editFile(_script(app), '#!/usr/bin/env bash', '#!/bin/bash');
 
       final findings = await _findings(app);
 
       expect(findings, hasLength(1));
       expect(findings.single.severity, DoctorSeverity.warning);
-      expect(findings.single.title, contains('scripts/run_all_tests.sh'));
+      expect(findings.single.title, contains('scripts/build_number.sh'));
       expect(findings.single.fix, 'carina sync');
       expect(findings.single.detail, contains('1 of '));
       expect(findings.single.detail, contains('lines differ'));
     });
 
+    test(
+      'reports an edited validate, which is placed and never edited',
+      () async {
+        final app = await _syncedApp();
+        final validate = File(app.validateRunner);
+        validate.writeAsStringSync('${validate.readAsStringSync()}# local\n');
+
+        final findings = await _findings(app);
+
+        expect(findings, hasLength(1));
+        expect(findings.single.title, contains('validate'));
+        expect(findings.single.severity, DoctorSeverity.warning);
+      },
+    );
+
     test('reports a rig file the app does not have', () async {
       final app = await _syncedApp();
-      File(_runner(app)).deleteSync();
+      File(_script(app)).deleteSync();
 
       final findings = await _findings(app);
 
       expect(findings, hasLength(1));
-      expect(findings.single.title, contains('scripts/run_all_tests.sh'));
+      expect(findings.single.title, contains('scripts/build_number.sh'));
       expect(findings.single.detail, contains('does not have it'));
     });
 

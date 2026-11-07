@@ -71,10 +71,10 @@ class AndroidTarget implements SyncTarget {
     if (config.scripts.contains('native')) {
       gradle.set('testImplementation junit', addJunitTestDependency);
     }
-    // The integration rig builds `--flavor fixtures`, because the fixture
-    // assets are gated on that flavor. Gradle emits no flavorless variant
-    // once one exists, so the pair arrives together or not at all.
-    if (config.scripts.contains('integration')) {
+    // The device suites build a flavor the app declares, because pubspec.yaml
+    // gates the fixture assets on it. Gradle emits no flavorless variant once
+    // one exists, so the pair arrives together or not at all.
+    if (config.tests.flavor != null) {
       gradle.set('productFlavors', addProductFlavors);
     }
     return [?manifest.change, ?gradle.change];

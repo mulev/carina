@@ -46,11 +46,13 @@ ProcessResult _run(
   List<String> arguments,
   String directory, {
   bool expectSuccess = true,
+  Map<String, String>? environment,
 }) {
   final result = Process.runSync(
     executable,
     arguments,
     workingDirectory: directory,
+    environment: environment,
   );
   if (expectSuccess && result.exitCode != 0) {
     fail(
@@ -59,6 +61,23 @@ ProcessResult _run(
     );
   }
   return result;
+}
+
+/// A directory holding a `carina` that runs *this* checkout's CLI.
+///
+/// The generated app's validators.conf calls `carina`, the command
+/// `dart pub global activate carina_cli` installs. Resolving it from the
+/// developer's pub cache would test whichever version was activated last;
+/// the shim makes the row exercise the tree under test.
+String _carinaOnPath() {
+  final bin = Directory.systemTemp.createTempSync('carina_bin_');
+  addTearDown(() => bin.deleteSync(recursive: true));
+  final cli = p.join(Directory.current.path, 'bin', 'carina.dart');
+  File(
+    p.join(bin.path, 'carina'),
+  ).writeAsStringSync('#!/bin/sh\nexec dart run $cli "\$@"\n');
+  _run('chmod', ['+x', p.join(bin.path, 'carina')], bin.path);
+  return bin.path;
 }
 
 /// Commits the generated tree, because `./validate` stamps the commit it ran
@@ -73,7 +92,15 @@ void _commit(String appRoot) {
 
 /// Runs the generated app's own phase-exit stage and returns its ledger.
 String _validate(String appRoot) {
-  final run = _run('./validate', ['run', 'phase-exit'], appRoot);
+  final run = _run(
+    './validate',
+    ['run', 'phase-exit'],
+    appRoot,
+    environment: {
+      ...Platform.environment,
+      'PATH': '${_carinaOnPath()}:${Platform.environment['PATH']}',
+    },
+  );
   final ledger = File(p.join(appRoot, 'ledger')).readAsStringSync();
   expect(run.exitCode, 0, reason: '$ledger\n${run.stdout}\n${run.stderr}');
   return ledger;
@@ -180,10 +207,6 @@ void main() {
     expect(ledger, contains('stage=phase-exit'));
     expect(ledger, contains('static\tPASS'));
     expect(ledger, contains('suites\tPASS'));
-    // The orchestrator ships its own contract check: stubbed delegates and a
-    // stub flutter, so it proves the flags validators.conf passes are the
-    // flags the runner parses.
-    _run('./scripts/selftest_all_tests_runner.sh', [], appRoot);
     expect(_run('./validate', ['verify', 'phase-exit'], appRoot).exitCode, 0);
     await _doctorIsClean(appRoot);
     await _syncReportsNothingStale(appRoot);
@@ -222,13 +245,6 @@ void main() {
 
     expect(ledger, contains('static\tPASS'));
     expect(ledger, contains('suites\tPASS'));
-    // The integration rig ships with its own contract check, which runs
-    // without a device: stubbed flutter, no network, no app.
-    _run('./scripts/selftest_integration_runner.sh', [], appRoot);
-    // The native rig ships one too: stubbed gradlew, xcodebuild and xcrun, so
-    // it proves the runner's contract with no JDK and no simulator involved.
-    _run('./scripts/selftest_native_runner.sh', [], appRoot);
-    _run('./scripts/selftest_all_tests_runner.sh', [], appRoot);
     expect(_run('./validate', ['verify', 'phase-exit'], appRoot).exitCode, 0);
     await _doctorIsClean(appRoot);
     await _syncReportsNothingStale(appRoot);

@@ -29,7 +29,20 @@ platforms:
 scripts:
   - runners
 {{#native_tests}}  - native
-{{/native_tests}}{{#integration_tests}}  - integration
+{{/native_tests}}
+{{#integration_tests}}
+# What `carina test` needs to know about this app. The device suites build the
+# `fixtures` flavor, because pubspec.yaml gates the fixture assets on it;
+# Gradle emits no flavorless variant once a flavor exists, so the Kotlin unit
+# task carries the flavor too. `integration_entrypoint` is left out: this app
+# ships the default, integration_test/all_tests.dart.
+tests:
+  flavor: fixtures
+  gradle_unit_task: ":app:testProdDebugUnitTest"
+
+# The flavor a debug launch names, for the same reason.
+run:
+  flavor: prod
 {{/integration_tests}}
 
 # Artwork is yours: a freshly generated app has none, so there is nothing to

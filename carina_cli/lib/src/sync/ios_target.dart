@@ -56,12 +56,12 @@ class IosTarget implements SyncTarget {
           displayName: identity.displayName,
         ),
       );
-    // The integration rig builds `--flavor fixtures`, which Xcode resolves
+    // The device suites build a flavor the app declares, which Xcode resolves
     // through a scheme of that name over the `<mode>-<flavor>` build
     // configurations. The flavor rewrite joins the identity one on the same
-    // FileEdit: two changes to one file would each be computed from the
-    // bytes before the other landed.
-    final flavored = config.scripts.contains('integration');
+    // FileEdit: two changes to one file would each be computed from the bytes
+    // before the other landed.
+    final flavored = config.tests.flavor != null;
     if (flavored) {
       project.set('flavored build configurations', addFlavorConfigurations);
     }

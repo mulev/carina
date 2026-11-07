@@ -21,7 +21,7 @@ here names one — Gradle emits no flavorless variant once a flavor exists.
 
 ```sh
 flutter run --flavor prod                 # the app, as it ships
-./scripts/run_integration_tests.sh        # names `fixtures` itself
+carina test integration                   # names `fixtures` itself
 ```
 {{/integration_tests}}
 
@@ -37,9 +37,9 @@ committed with the work it proves.
 ./validate run finalize       # everything, once, before a release
 ```
 
-`./scripts/run_all_tests.sh` is what the suites row calls; run it directly for
-the full table. A suite that could not run — no device, no toolchain — fails;
-only a skip you asked for passes.
+`carina test all` is what the suites row calls; run it directly for the full
+table. A suite that could not run — no device, no toolchain — fails; only a
+skip you asked for passes.
 
 ## Where things live
 

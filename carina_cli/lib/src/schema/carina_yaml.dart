@@ -186,11 +186,12 @@ class CarinaYaml {
 
   /// The test-rig facets carina owns in an app that declares them.
   ///
-  /// `runners` is the script set and `validate`; `native` is the Kotlin and
-  /// XCTest scaffolding; `integration` is the device-bound rig. A name outside
-  /// this set is a schema error, which catches a typo before `carina sync`
-  /// would silently write nothing.
-  static const knownScripts = <String>{'runners', 'native', 'integration'};
+  /// `runners` is `validate` and the build-number script; `native` is the
+  /// Kotlin and XCTest scaffolding. A name outside this set is a schema error,
+  /// which catches a typo before `carina sync` would silently write nothing —
+  /// and catches an app still declaring the retired `integration` facet, whose
+  /// scripts `carina test integration` replaced.
+  static const knownScripts = <String>{'runners', 'native'};
 
   /// Who this app is.
   final CarinaAppIdentity app;

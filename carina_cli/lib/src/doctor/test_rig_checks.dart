@@ -14,9 +14,12 @@ import 'target_app.dart';
 /// is drift. This check only decides how to say it.
 ///
 /// Warning, never error, for the reason the pubspec-block check warns: an app
-/// may keep a customised runner on purpose, and a carina upgrade that
-/// re-renders one line would otherwise turn `carina doctor` red for every app
-/// that has not re-synced yet.
+/// may have edited its scaffolding on purpose — a project-specific assertion
+/// in the XCTest case, an extra line in the build-number script — and a carina
+/// release that re-renders one of them would otherwise turn `carina doctor`
+/// red for every app that has not re-synced yet. `validate` is the one a
+/// warning here is usually worth acting on: it is placed and never edited, so
+/// a difference means this app is running a runner carina no longer ships.
 List<DoctorFinding> checkTestRig(
   TestRigTarget rig,
   CarinaYaml config,

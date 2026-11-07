@@ -141,7 +141,7 @@ class TargetApp {
 
   /// The absolute path of the test-rig file at [relative], which is a
   /// brick-relative POSIX path such as `validate` or
-  /// `scripts/run_all_tests.sh`.
+  /// `scripts/build_number.sh`.
   String testRigFile(String relative) =>
       p.joinAll([root, ...p.posix.split(relative)]);
 

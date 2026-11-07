@@ -24,8 +24,8 @@ void main() {
       contains(r'build ipa --build-number=$(BUILD_NUMBER) $(FLAVOR_FLAG)'),
     );
     expect(
-      File('${app.path}/scripts/run_native_unit_tests.sh').readAsStringSync(),
-      contains('UNIT_TEST_TASK=":app:testProdDebugUnitTest"'),
+      File('${app.path}/carina.yaml').readAsStringSync(),
+      contains('gradle_unit_task: ":app:testProdDebugUnitTest"'),
       reason: 'Gradle drops testDebugUnitTest once a flavor exists',
     );
     expect(
@@ -40,8 +40,11 @@ void main() {
     final makefile = File('${app.path}/Makefile').readAsStringSync();
     expect(makefile, contains('FLAVOR       :=\n'));
     expect(
-      File('${app.path}/scripts/run_native_unit_tests.sh').readAsStringSync(),
-      contains('UNIT_TEST_TASK=":app:testDebugUnitTest"'),
+      File('${app.path}/carina.yaml').readAsStringSync(),
+      isNot(contains('tests:')),
+      reason:
+          'no tests: block is how a flavorless app gets carina test '
+          "native's :app:testDebugUnitTest default",
     );
     expect(
       File('${app.path}/README.md').readAsStringSync(),

@@ -18,49 +18,28 @@ String _withoutTags(String path) => path.replaceAll(_sectionTag, '');
 
 void main() {
   group('renderTestRigFiles', () {
-    test('scripts: [runners] renders exactly the four runner files', () async {
+    test('scripts: [runners] renders validate and the build-number '
+        'script', () async {
       final app = copyAppTree();
       declareFacets(app, 'runners');
 
       final rendered = await renderTestRigFiles(configOf(app));
 
-      expect(rendered.keys.toSet(), {
-        'validate',
-        'scripts/run_all_tests.sh',
-        'scripts/selftest_all_tests_runner.sh',
-        'scripts/build_number.sh',
-      });
+      expect(rendered.keys.toSet(), {'validate', 'scripts/build_number.sh'});
     });
 
     test('substitutes the identity and leaves no tag behind', () async {
       final app = copyAppTree();
-      declareFacets(app, 'runners');
+      declareFacets(app, 'runners, native');
 
       final rendered = await renderTestRigFiles(configOf(app));
+      final kotlin =
+          rendered['android/app/src/test/kotlin/dev/madbunnies/'
+              'fablum/MainActivityTest.kt'];
 
-      expect(rendered['scripts/run_all_tests.sh'], contains('Fablum'));
-      expect(rendered['scripts/run_all_tests.sh'], isNot(contains('{{')));
+      expect(kotlin, startsWith('package dev.madbunnies.fablum'));
+      expect(kotlin, isNot(contains('{{')));
       expect(rendered['validate'], isNot(contains('{{')));
-    });
-
-    test('scripts: [runners, integration] adds the integration pair', () async {
-      final app = copyAppTree();
-      declareFacets(app, 'runners, integration');
-
-      final rendered = await renderTestRigFiles(configOf(app));
-
-      expect(rendered.keys.toSet(), {
-        'validate',
-        'scripts/run_all_tests.sh',
-        'scripts/selftest_all_tests_runner.sh',
-        'scripts/build_number.sh',
-        'scripts/run_integration_tests.sh',
-        'scripts/selftest_integration_runner.sh',
-      });
-      expect(
-        rendered['scripts/run_all_tests.sh'],
-        contains('run_integration_tests.sh'),
-      );
     });
 
     test('a config with no scripts key renders nothing', () async {
@@ -75,15 +54,13 @@ void main() {
       final app = copyAppTree();
       expect(ownedTestRigPaths(configOf(app)), isEmpty);
 
-      declareFacets(app, 'integration, runners');
+      declareFacets(app, 'native, runners');
 
       expect(ownedTestRigPaths(configOf(app)), [
         'validate',
-        'scripts/run_all_tests.sh',
-        'scripts/selftest_all_tests_runner.sh',
         'scripts/build_number.sh',
-        'scripts/run_integration_tests.sh',
-        'scripts/selftest_integration_runner.sh',
+        'ios/RunnerTests/RunnerTests.swift',
+        'android/app/src/test/kotlin/dev/madbunnies/fablum/MainActivityTest.kt',
       ]);
     });
 
@@ -94,8 +71,6 @@ void main() {
       expect(ownedTestRigPaths(configOf(app)), [
         'ios/RunnerTests/RunnerTests.swift',
         'android/app/src/test/kotlin/dev/madbunnies/fablum/MainActivityTest.kt',
-        'scripts/run_native_unit_tests.sh',
-        'scripts/selftest_native_runner.sh',
       ]);
     });
   });
@@ -103,7 +78,7 @@ void main() {
   group('executableTestRigFile', () {
     test('covers the runner and every shell script', () {
       expect(executableTestRigFile('validate'), isTrue);
-      expect(executableTestRigFile('scripts/run_all_tests.sh'), isTrue);
+      expect(executableTestRigFile('scripts/build_number.sh'), isTrue);
       expect(executableTestRigFile('validators.conf'), isFalse);
     });
   });
@@ -136,7 +111,7 @@ void main() {
 
     test('every tag an owned template reads is a supplied variable', () {
       final app = copyAppTree();
-      declareFacets(app, 'runners, integration');
+      declareFacets(app, 'runners, native');
       final supplied = testRigVariables(configOf(app)).keys.toSet();
       final owned = {for (final paths in testRigFacets.values) ...paths};
       final brick = Directory(p.join(brickDirectory.path, '__brick__'));

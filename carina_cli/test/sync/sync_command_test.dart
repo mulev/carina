@@ -112,7 +112,7 @@ void main() {
 
       expect(run.code, 1);
       expect(run.out, contains('validate'));
-      expect(run.out, contains('scripts/run_all_tests.sh'));
+      expect(run.out, contains('scripts/build_number.sh'));
       expect(File(app.validateRunner).existsSync(), isFalse);
       expect(Directory(app.scriptsDir).existsSync(), isFalse);
     });
@@ -129,7 +129,7 @@ void main() {
         Directory(
           app.scriptsDir,
         ).listSync().map((entity) => p.basename(entity.path)).toSet(),
-        {'run_all_tests.sh', 'selftest_all_tests_runner.sh', 'build_number.sh'},
+        {'build_number.sh'},
       );
 
       final again = await runCarina(['sync', '--root', app.root]);

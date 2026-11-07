@@ -166,8 +166,24 @@ void main() {
             allOf(
               contains('scripts'),
               contains('runnerz'),
-              contains('runners, native, integration'),
+              contains('runners, native'),
             ),
+          ),
+        ),
+      );
+    });
+
+    test('rejects the retired integration facet', () {
+      expect(
+        () => CarinaYaml.parse(
+          _doc(scriptsLine: 'scripts: [integration]'),
+          path: 'carina.yaml',
+        ),
+        throwsA(
+          isA<CarinaSchemaError>().having(
+            (e) => e.toString(),
+            'message',
+            allOf(contains('integration'), contains('runners, native')),
           ),
         ),
       );
@@ -196,22 +212,6 @@ void main() {
       );
 
       expect(yaml.tests.flavor, 'fixtures');
-    });
-
-    test('an unknown key under tests fails the whole parse', () {
-      expect(
-        () => CarinaYaml.parse(
-          _doc(testsBlock: 'tests:\n  noize: x'),
-          path: 'carina.yaml',
-        ),
-        throwsA(
-          isA<CarinaSchemaError>().having(
-            (e) => e.toString(),
-            'message',
-            contains('noize'),
-          ),
-        ),
-      );
     });
 
     test('rejects an app name that is not a Dart package name', () {

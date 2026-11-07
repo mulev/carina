@@ -10,6 +10,17 @@ final File _repoValidate = File(
   p.join(Directory.current.parent.path, 'validate'),
 );
 
+/// The `id: command` map of the `validators.conf` a `carina new` with [argv]
+/// renders.
+Future<Map<String, String>> _rows(List<String> argv) async {
+  final app = await renderBrick(argv);
+  return {
+    for (final line in File('${app.path}/validators.conf').readAsLinesSync())
+      if (line.contains('|') && !line.startsWith('#'))
+        line.split('|')[1].trim(): line.split('|')[2].trim(),
+  };
+}
+
 void main() {
   test('the brick ships the repo runner byte for byte', () {
     final template = File(p.join(brickDirectory.path, '__brick__', 'validate'));
@@ -42,49 +53,34 @@ void main() {
   test(
     'the generated validators.conf passes the flags the runner needs',
     () async {
-      final app = await renderBrick(['demo_app']);
-      final commands = {
-        for (final line in File(
-          '${app.path}/validators.conf',
-        ).readAsLinesSync())
-          if (line.contains('|') && !line.startsWith('#'))
-            line.split('|')[1].trim(): line.split('|')[2].trim(),
-      };
+      final commands = await _rows(['demo_app']);
 
-      expect(commands['suites'], contains('--no-rerun'));
-      expect(commands['all'], contains('--parallel'));
+      expect(
+        commands['suites'],
+        allOf(contains('carina test all'), contains('--no-rerun')),
+      );
+      expect(
+        commands['all'],
+        allOf(contains('carina test all'), contains('--parallel')),
+      );
     },
   );
 
-  test('the generated orchestrator passes its own selftest', () async {
-    final app = await renderBrick(['demo_app', '--integration-tests']);
+  test('an app with no integration suite never asks for one', () async {
+    final commands = await _rows(['demo_app']);
 
-    final result = Process.runSync('bash', [
-      p.join(app.path, 'scripts', 'selftest_all_tests_runner.sh'),
-    ]);
-
-    expect(result.exitCode, 0, reason: '${result.stdout}${result.stderr}');
+    // There is no integration_test/ in this app, so a row that let the
+    // suite be selected would be a row that cannot pass — the old
+    // orchestrator rendered no integration section at all for this app.
+    expect(commands['suites'], contains('--skip-integration'));
+    expect(commands['all'], contains('--skip-integration'));
   });
 
-  test('the orchestrator selftest fails when it checked no row', () async {
-    final app = await renderBrick(['demo_app']);
-    final conf = File('${app.path}/validators.conf');
-    conf.writeAsStringSync(
-      conf
-          .readAsLinesSync()
-          .where((line) => !line.contains('./scripts/run_all_tests.sh'))
-          .join('\n'),
-    );
+  test('an integration app skips the device suite per phase only', () async {
+    final commands = await _rows(['demo_app', '--integration-tests']);
 
-    final result = Process.runSync('bash', [
-      p.join(app.path, 'scripts', 'selftest_all_tests_runner.sh'),
-    ]);
-
-    expect(
-      result.exitCode,
-      isNot(0),
-      reason: 'zero rows checked is a failed check, not a pass',
-    );
+    expect(commands['suites'], contains('--skip-integration'));
+    expect(commands['all'], isNot(contains('--skip-integration')));
   });
 
   test(

@@ -32,10 +32,6 @@ const _defaultTree = {
   'lib/l10n/app_en.arb',
   'lib/main.dart',
   'scripts/build_number.sh',
-  'scripts/run_all_tests.sh',
-  'scripts/run_native_unit_tests.sh',
-  'scripts/selftest_all_tests_runner.sh',
-  'scripts/selftest_native_runner.sh',
   'test/app_config_test.dart',
   'test/collection_screen_test.dart',
 };
@@ -77,8 +73,6 @@ void main() {
     final rendered = filesIn(app);
     expect(rendered, isNot(contains(endsWith('.swift'))));
     expect(rendered, isNot(contains(endsWith('.kt'))));
-    expect(rendered, isNot(contains('scripts/run_native_unit_tests.sh')));
-    expect(rendered, isNot(contains('scripts/selftest_native_runner.sh')));
   });
 
   test('no rendered file carries an unsubstituted mustache tag', () async {
@@ -168,8 +162,6 @@ void main() {
         'integration_test/all_tests.dart',
         'integration_test/collection_smoke_test.dart',
         'integration_test/fixtures/sample_item.json',
-        'scripts/run_integration_tests.sh',
-        'scripts/selftest_integration_runner.sh',
         'integration_test/store_assets_test.dart',
         'integration_test/store_assets/shots.json',
         'test_driver/store_assets_driver.dart',
@@ -181,7 +173,7 @@ void main() {
     );
     expect(
       File('${app.path}/validators.conf').readAsStringSync(),
-      contains('run_all_tests.sh --skip-integration'),
+      contains('carina test all --skip-integration'),
     );
     expect(
       File('${app.path}/pubspec.yaml').readAsStringSync(),
@@ -217,12 +209,32 @@ void main() {
       expect(await scriptsOf(['demo_app']), ['runners', 'native']);
     });
 
-    test('--integration-tests adds the integration rig', () async {
+    test('--integration-tests changes no facet', () async {
       expect(await scriptsOf(['demo_app', '--integration-tests']), [
         'runners',
         'native',
-        'integration',
       ]);
+    });
+
+    test('--integration-tests declares the flavor its suites build', () async {
+      final app = await renderBrick(['demo_app', '--integration-tests']);
+      final rendered =
+          loadYaml(File('${app.path}/carina.yaml').readAsStringSync())
+              as YamlMap;
+
+      expect(rendered['tests'], {
+        'flavor': 'fixtures',
+        'gradle_unit_task': ':app:testProdDebugUnitTest',
+      });
+      expect(rendered['run'], {'flavor': 'prod'});
+
+      final flavorless = await renderBrick(['demo_app']);
+      final defaults =
+          loadYaml(File('${flavorless.path}/carina.yaml').readAsStringSync())
+              as YamlMap;
+
+      expect(defaults.containsKey('tests'), isFalse);
+      expect(defaults.containsKey('run'), isFalse);
     });
 
     test('an app with no native project owns only the runners', () async {

@@ -107,9 +107,9 @@ void main() {
       expect(target.apply(app, configOf(app)).where((c) => c.isWrite), isEmpty);
     });
 
-    test('the integration rig declares the flavored configurations', () {
+    test('a declared test flavor brings the flavored configurations', () {
       final app = copyFlutterCreateApp();
-      declareFacets(app, 'runners, integration');
+      declareTestFlavor(app, 'fixtures');
 
       applyChanges(target.apply(app, configOf(app)));
 
@@ -129,7 +129,7 @@ void main() {
 
     test('the Podfile maps every flavored configuration', () {
       final app = copyFlutterCreateApp();
-      declareFacets(app, 'runners, integration');
+      declareTestFlavor(app, 'fixtures');
       File(app.iosPodfile).writeAsStringSync('''
 project 'Runner', {
   'Debug' => :debug,
@@ -146,7 +146,7 @@ project 'Runner', {
       );
     });
 
-    test('an app with no integration rig keeps a flavorless project', () {
+    test('an app declaring no test flavor keeps a flavorless project', () {
       final app = copyFlutterCreateApp();
 
       applyChanges(target.apply(app, configOf(app)));
