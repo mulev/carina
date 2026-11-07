@@ -175,6 +175,27 @@ tree carina has seen, because Flutter's own iOS scaffolding writes them. A
 value becomes config when a second value exists; those four have one each, and
 changing one would mean editing the Xcode project anyway.
 
+### `run:`
+
+Optional, and so is both its keys: an app that declares no block is launched
+with no flavor and no define file, which is komiro's shape. A key outside the
+pair is a schema error.
+
+| Key | Default | Must be | Is |
+|---|---|---|---|
+| `flavor` | none | a string | the product flavor `carina run` builds. `--flavor` overrides it; absent passes no `--flavor` |
+| `dart_define_file` | none | a string | a JSON file of dart-defines, relative to the app root, handed to Flutter as its own `--dart-define-from-file`. The file must exist, or the launch exits 2 |
+
+`dart_define_file` is Flutter's flag and not a carina format, which is what
+lets an app keep its API keys in the gitignored `dart_defines.*.json` it
+already has instead of in a tracked launcher script.
+
+`DEBUG_LOG_DIR` is **not** a key and must never become one. It is the
+transcript directory `carina run` creates on each launch, so its value differs
+every time and no static file can hold it — the app reads it through
+`String.fromEnvironment` in `runCarina`. That is why a third key is rejected
+rather than ignored.
+
 ## `carina_l10n.yaml`
 
 An optional file at the app root, beside `carina.yaml`. It holds the prose the
@@ -557,6 +578,50 @@ driven with its own `prod` flavor — carina reads the flavors the native
 projects declare — and `--flavor` names one for an app whose flavors are
 named otherwise. The contract format, the six seams of the capture loop and
 every flag are in [store-assets.md](store-assets.md).
+
+## `carina run`
+
+```
+$ carina run
+Device:  Pixel 8 • 4A1B2C3D • physical
+Log:     /Users/mulev/Documents/projects/fablum/test_logs/debug_output/20261107_094512.log
+```
+
+Launches the app's debug build on a device and keeps the session on a real
+terminal, so `flutter run`'s single-key commands — `r` reload, `R` restart,
+`q` quit — keep working while every byte is also written to the transcript
+named above. It picks the device the same way every other carina command
+does: physical first, then a running virtual device, then a stopped one, with
+a prompt when several are attached and a terminal to ask on.
+
+| Flag | What it does |
+|---|---|
+| `-d`, `--device <id>` | Launch on this device id, skipping the ordering and the prompt. |
+| `--flavor <name>` | Build this flavor, overriding `carina.yaml`'s `run.flavor`. |
+| `--dart-define KEY=value` | Passed to `flutter run` verbatim. Repeatable; the values land after the computed ones. |
+
+`script(1)` opens the transcript at launch, and carina hands the same
+directory to the app as the computed `DEBUG_LOG_DIR` define, so the app's own
+debug sink can open a second `<stamp>.log` beside it when it boots. That
+second file appears only when the app shares this filesystem — an iOS
+simulator or a desktop build. On a physical device the path belongs to the
+host and not to the phone, so the sink reports `[carina] debug log
+unavailable` in the session and the transcript is the only file. Add
+`test_logs/` to the app's `.gitignore`.
+
+The session runs under BSD `script(1)`, which **makes the command macOS-only
+today**: `flutter run` enables its keys only on a terminal, `inheritStdio`
+hands the terminal through but gives carina no bytes to tee, and any piped
+mode takes the keys away. A non-Darwin host gets an explicit refusal naming
+the util-linux form rather than a confusing failure. Exit 1 for a host carina
+cannot launch on, no device, or a device id nothing matches; exit 2 for a
+missing `carina.yaml`, a schema error, or a `run.dart_define_file` that names
+a file that is not there. Otherwise the exit code is `flutter run`'s own, with
+a Ctrl-C reported as 130.
+
+An app whose Gradle declares product flavors and whose `run:` block names none
+fails the build with "Gradle build failed to produce an .apk file" — name the
+flavor in `run.flavor`, or pass `--flavor`.
 
 ## `carina devices`
 

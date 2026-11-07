@@ -177,6 +177,43 @@ names only its label and its handler.
 A panel that wants to close its own sheet calls `Navigator.pop(context)`, as
 the fire-toasts panel does before firing.
 
+## Launching with `carina run`
+
+The badge is only half of a debug session; the other half is the transcript.
+`carina run` (see [cli.md](cli.md)) launches the debug build under BSD
+`script(1)`, so hot reload keeps working and the whole session is captured:
+
+```
+$ carina run
+Device:  Pixel 8 • 4A1B2C3D • physical
+Log:     test_logs/debug_output/20261107_094512.log
+```
+
+Up to two files land in `test_logs/debug_output/`, written by two different
+processes:
+
+| File | Written by | Holds |
+|---|---|---|
+| `<stamp>.log` opened at launch | `script(1)` | every byte of the terminal session — the build, the Flutter tooling, the app's stdout |
+| `<stamp>.log` opened at boot | the app, through `openDebugLogSink` | the `print` mirror of the boot zone, which survives a terminal that scrolled away |
+
+The second one exists because `carina run` computes the directory and hands
+it to the app as the `DEBUG_LOG_DIR` dart-define, which
+[bootstrap.md](../02-architecture/bootstrap.md) lists as step 1 of the boot
+order: the sink has to exist before the zone that mirrors into it. The two
+stamps are seconds apart and cannot collide, because a debug build stands
+between them.
+
+**The second file is only written when the app shares this filesystem** — an
+iOS simulator, or a desktop build. A physical phone resolves the same
+absolute path against its own storage, fails to create it, and prints
+`[carina] debug log unavailable: … Read-only file system` into the session;
+that line is the sink doing what it was built to do, since a debug
+convenience must never be the reason a launch fails. The `script` transcript
+carries that run's output either way.
+
+Add `test_logs/` to the app's `.gitignore` — the generated app already has it.
+
 ## What stays app-owned
 
 Carina takes the affordance and leaves the content. An action that reads or
