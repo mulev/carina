@@ -29,6 +29,18 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(carinaSupportEmail), findsOneWidget);
 
+    // The support email lands in a snack bar, and a messenger shows one at a
+    // time. Left up, it queues the watering-guide snack bar this flow asserts
+    // further down behind its own four-second timeout — measured on an iOS
+    // simulator, where the queue had not drained by then and the assertion
+    // found `support@example.com` on screen instead. A physical Android phone
+    // got there late enough to pass, which is the kind of pass that means
+    // nothing.
+    ScaffoldMessenger.of(
+      tester.element(find.byKey(HelpSheet.hubKey)),
+    ).removeCurrentSnackBar();
+    await tester.pump();
+
     await tester.tap(find.byKey(HelpHubView.faqRowKey));
     await tester.pumpAndSettle();
     expect(find.byKey(HelpSheet.faqKey), findsOneWidget);
