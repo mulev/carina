@@ -684,6 +684,64 @@ only skips worth 0. Exit 2 when the invocation is wrong: no `carina.yaml`
 under `--root`, or one that does not parse. A failing branch neither masks nor
 short-circuits the other — both run, and both are reported.
 
+## `carina test integration`
+
+```
+$ carina test integration --all-devices --parallel
+✔ Android — Pixel 8 — integration_test/all_tests.dart passed in 4m 12s
+✔ iOS — iPhone 16 Pro — integration_test/all_tests.dart passed in 5m 08s
+All requested suites ran and passed.
+```
+
+Runs the device-bound suite on every device this invocation resolved, two
+phases per device: `flutter test` over the whole
+[`integration_entrypoint`](#tests) in one build and one install, then one
+`flutter drive` per [`device_only`](#tests) entry for the gestures and
+hardware a `flutter test` run on a device cannot reach. Dependencies resolve
+exactly once per invocation, ahead of any device work, and both phases run
+`--no-pub`.
+
+Devices come from one scan, filtered to the platforms `carina.yaml` declares
+and ordered **physical → running virtual → stopped virtual**. With no flags
+that takes one device per declared platform — the phone rather than whichever
+simulator happened to be awake. A virtual target that is not running is
+started **before any build**, because booting after one spends the build on a
+device that cannot receive the app.
+
+A declared platform with no device **fails the run**. That is the whole point
+of the command: `--skip-android` and `--skip-ios` are the only skips worth
+exit 0, and every other unrun suite says what makes the next run work. The
+app's on-device state is cleared before each device's first phase, and Android
+gets one more `pm clear` afterwards — the reasons for both, and for the
+asymmetry, are in
+[`05-testing/integration-tests.md`](../05-testing/integration-tests.md).
+
+Three [`tests:`](#tests) keys reach this command — `flavor`,
+`integration_entrypoint` and `device_only` — plus `noise`, which filters the
+live view only. Every byte lands in
+`test_logs/integration/run_<stamp>_<pid>/`, one file per device per phase.
+
+| Flag | What it does |
+|---|---|
+| `--device <id>` | Run on this device id. Repeatable, kept in the order named, and it wins over auto-selection. An id that is not attached is an environment failure, not a usage error. |
+| `--all-devices` | Run on every attached non-desktop device of a declared platform. Contradicts `--device`: passing both is exit 2. |
+| `--android-device <id>` | The Android device to take instead of auto-selecting one. |
+| `--ios-device <id>` | The iOS device or simulator to take instead of auto-selecting one. |
+| `--skip-android` | Leave Android out. A skip you asked for: exit 0. |
+| `--skip-ios` | Leave iOS out. A skip you asked for: exit 0. |
+| `--file <path>` | Run only this file, on every platform that is not skipped. A bare filename resolves against the entrypoint's own directory; a path is taken as given. A file that is also a `device_only` entry is driven. |
+| `--clean` | Delete `integration_test/failures/` and `test/failures/` before the run. |
+| `--parallel` | Run the Android and iOS branches concurrently — never one branch per device, because two builds of one platform share a build directory. Each branch gets its own summary log and a `[android] `/`[ios] ` tag on the live view. |
+| `--verbose`, `-v` | Stream every line flutter prints instead of the filtered view. |
+
+Exit 0 when every requested suite ran and passed, including a run where both
+platforms were skipped on purpose. Exit 1 when a suite failed **or could not
+run** — a declared platform with no device, a simulator that would not boot, a
+`--device` id that is not attached, a refused dependency resolution. Exit 2
+when the invocation is wrong: `--device` with `--all-devices`, a `--file` that
+is not there, `device_only` entries with no `integration_test_driver.dart` at
+the app root, or no `carina.yaml` under `--root`.
+
 ## `carina l10n update`
 
 ```
