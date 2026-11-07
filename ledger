@@ -1,7 +1,7 @@
-# stage=phase-exit conf=1701672672-1208 commit=e6d899e dirty=yes started=2026-11-07T01:59:11Z finished=2026-11-07T02:21:01Z finished_epoch=1794018061 rows=static,tests,cli,shots,firebase,iap
-static	PASS	2026-11-07T01:59:31Z	No issues found! (ran in 14.7s)
-tests	PASS	2026-11-07T02:04:23Z	04:40 +4510 ~1: All tests passed!
-cli	PASS	2026-11-07T02:20:20Z	15:50 +833: All tests passed!
-shots	PASS	2026-11-07T02:20:35Z	00:04 +90: All tests passed!
-firebase	PASS	2026-11-07T02:20:49Z	00:02 +29: All tests passed!
-iap	PASS	2026-11-07T02:21:01Z	00:00 +17: All tests passed!
+# stage=phase-exit conf=1701672672-1208 commit=48e992c dirty=yes started=2026-11-07T02:55:55Z finished=2026-11-07T03:16:51Z finished_epoch=1794021412 rows=static,tests,cli,shots,firebase,iap
+static	PASS	2026-11-07T02:56:14Z	No issues found! (ran in 13.7s)
+tests	PASS	2026-11-07T03:00:51Z	04:29 +4510 ~1: All tests passed!
+cli	PASS	2026-11-07T03:16:17Z	15:19 +890: All tests passed!
+shots	PASS	2026-11-07T03:16:31Z	00:04 +90: All tests passed!
+firebase	PASS	2026-11-07T03:16:42Z	00:02 +29: All tests passed!
+iap	PASS	2026-11-07T03:16:51Z	00:00 +17: All tests passed!

@@ -1,6 +1,7 @@
 import 'package:args/command_runner.dart';
 
 import '../proc/process_host.dart';
+import 'integration_command.dart';
 import 'native_command.dart';
 import 'unit_command.dart';
 
@@ -14,6 +15,7 @@ class TestCommand extends Command<int> {
   TestCommand({ProcessStarter? starter}) {
     addSubcommand(UnitCommand(starter: starter));
     addSubcommand(NativeTestCommand(starter: starter));
+    addSubcommand(IntegrationCommand(starter: starter));
   }
 
   @override
