@@ -87,4 +87,82 @@ void main() {
     expect(refused.logFile, isNull);
     expect(refused.duration, Duration.zero);
   });
+
+  test('a killed suite still points at its partial log', () {
+    final log = File('/tmp/run/android_phase1.log');
+    final timedOut = SuiteVerdict.notRun(
+      'Android integration',
+      'timed out after 45m 0s',
+      duration: const Duration(minutes: 45),
+      logFile: log,
+    );
+
+    expect(timedOut.duration, const Duration(minutes: 45));
+    expect(timedOut.logFile, log);
+    expect(timedOut.isFailure, isTrue);
+    expect(timedOut.isSkipped, isTrue);
+  });
+
+  group('mergeVerdicts', () {
+    test('every part skipped by the caller merges to a skip', () {
+      final merged = mergeVerdicts('Native unit tests', const [
+        SuiteVerdict.skipped('Android', '--skip-android'),
+        SuiteVerdict.skipped('iOS', '--skip-ios'),
+      ]);
+
+      expect(merged.isSkipped, isTrue);
+      expect(merged.isFailure, isFalse);
+      expect(merged.exitCode, 0);
+      expect(merged.reason, 'Android: --skip-android; iOS: --skip-ios');
+    });
+
+    test(
+      'one notRun among the skips fails the run and still reads as a skip',
+      () {
+        final merged = mergeVerdicts('Integration tests', const [
+          SuiteVerdict.skipped('Android', 'explicitly skipped'),
+          SuiteVerdict.notRun('iOS', 'no simulator would boot'),
+        ], duration: const Duration(seconds: 12));
+
+        expect(merged.isSkipped, isTrue);
+        expect(merged.isFailure, isTrue);
+        expect(merged.duration, const Duration(seconds: 12));
+        expect(merged.reason, contains('no simulator would boot'));
+      },
+    );
+
+    test('one passing part among skips is a pass', () {
+      final merged = mergeVerdicts('Native unit tests', const [
+        SuiteVerdict.passed('Android'),
+        SuiteVerdict.skipped('iOS', '--skip-ios'),
+      ], duration: const Duration(seconds: 3));
+
+      expect(merged.isFailure, isFalse);
+      expect(merged.isSkipped, isFalse);
+      expect(merged.message, '✔ Native unit tests passed in 3s');
+    });
+
+    test('a failing part with something having run is a failure', () {
+      final merged = mergeVerdicts('Native unit tests', const [
+        SuiteVerdict.passed('Android'),
+        SuiteVerdict.failed('iOS', exitCode: 65),
+      ]);
+
+      expect(merged.isFailure, isTrue);
+      expect(merged.isSkipped, isFalse);
+      expect(
+        merged.exitCode,
+        1,
+        reason: "the suite's own code, not whichever branch happened to set it",
+      );
+    });
+
+    test('an empty group is a skip, never a pass', () {
+      final merged = mergeVerdicts('Integration tests', const []);
+
+      expect(merged.isSkipped, isTrue);
+      expect(merged.isFailure, isFalse);
+      expect(merged.reason, 'nothing was requested');
+    });
+  });
 }

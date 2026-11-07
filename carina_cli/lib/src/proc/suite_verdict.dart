@@ -38,16 +38,25 @@ class SuiteVerdict {
       _kind = _Kind.skipped;
 
   /// The environment refused: no device, no JDK, no Xcode, a boot that
-  /// failed. The suite was asked for and did not run, so the run fails.
+  /// failed, a deadline that passed. The suite was asked for and produced no
+  /// result, so the run fails.
   ///
   /// [reason] says what stopped it and what makes the next run work — it is
   /// the whole remedy the developer gets, and the one place fablum keeps the
   /// `--skip-…` escape hatch visible
   /// (`scripts/run_integration_tests.sh:182-183`).
-  const SuiteVerdict.notRun(this.label, this.reason, {this.exitCode = 1})
-    : duration = Duration.zero,
-      logFile = null,
-      _kind = _Kind.notRun;
+  ///
+  /// [duration] and [logFile] are empty for every refusal that happens before
+  /// a child exists. A timeout is the exception — it ran, and its partial
+  /// output is the first thing to read — so both are optional rather than
+  /// fixed.
+  const SuiteVerdict.notRun(
+    this.label,
+    this.reason, {
+    this.exitCode = 1,
+    this.duration = Duration.zero,
+    this.logFile,
+  }) : _kind = _Kind.notRun;
 
   /// The suite's name, as a summary row prints it.
   final String label;
@@ -91,6 +100,38 @@ class SuiteVerdict {
       'NOT RUN — $reason $label was requested, so this run '
           'fails.',
   };
+}
+
+/// One verdict for a group of them — a suite's answer, built from its
+/// branches, or a branch's answer, built from its phases.
+///
+/// The rule that cannot be spelled as an exit code: **a group where nothing
+/// ran never passes.** Collapsing branch verdicts to a number loses exactly
+/// that state, and it comes back out as a pass — which is how
+/// `carina test all --skip-android --skip-ios` reported `✔ PASS` for two
+/// suites that did nothing (`carina-jri`).
+///
+/// [duration] is the group's wall clock, which only the caller can measure.
+SuiteVerdict mergeVerdicts(
+  String label,
+  List<SuiteVerdict> parts, {
+  Duration duration = Duration.zero,
+}) {
+  final failed = parts.any((part) => part.isFailure);
+  if (parts.every((part) => part.isSkipped)) {
+    // Nothing ran. Whether that fails the run is the caller/environment
+    // distinction `notRun` and `skipped` already carry, one level down.
+    final reason = [
+      for (final part in parts) '${part.label}: ${part.reason}',
+    ].join('; ');
+    final why = reason.isEmpty ? 'nothing was requested' : reason;
+    return failed
+        ? SuiteVerdict.notRun(label, why, duration: duration)
+        : SuiteVerdict.skipped(label, why);
+  }
+  return failed
+      ? SuiteVerdict.failed(label, exitCode: 1, duration: duration)
+      : SuiteVerdict.passed(label, duration: duration);
 }
 
 enum _Kind { passed, failed, skipped, notRun }
