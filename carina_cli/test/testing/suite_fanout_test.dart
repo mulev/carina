@@ -86,9 +86,14 @@ void main() {
       final run = await runAll(const [], host, app);
 
       expect(run.code, 0, reason: run.out);
-      final gradle = callsTo(host, 'gradlew').single.arguments;
-      expect(gradle, contains('clean'));
-      expect(gradle, contains('--rerun-tasks'));
+      // Two Gradle calls: the clean prelude, then the task. The clean is
+      // hoisted out of the branch because it deletes the directory the iOS
+      // branch builds into.
+      final gradle = callsTo(host, 'gradlew').toList();
+      expect(gradle, hasLength(2));
+      expect(gradle.first.arguments, contains('clean'));
+      expect(gradle.last.arguments, contains('--rerun-tasks'));
+      expect(gradle.last.arguments, isNot(contains('clean')));
     });
 
     test('--no-rerun reuses the Gradle build cache', () async {
@@ -111,7 +116,8 @@ void main() {
 
       expect(run.code, 0, reason: run.out);
       expect(callsTo(host, 'xcodebuild'), isEmpty);
-      expect(callsTo(host, 'gradlew'), hasLength(1));
+      // The clean prelude plus the task; `--skip-ios` does not change either.
+      expect(callsTo(host, 'gradlew'), hasLength(2));
       expect(
         callsTo(host, 'flutter').map((call) => deviceOf(call.arguments)),
         isNot(contains(_simulator)),
@@ -177,7 +183,7 @@ void main() {
       expect(targeted, contains(_emulator));
       expect(targeted, isNot(contains(_phone)));
       expect(
-        callsTo(host, 'gradlew').single.arguments,
+        callsTo(host, 'gradlew').last.arguments,
         isNot(contains(_emulator)),
       );
     });

@@ -108,9 +108,12 @@ RecordingProcessStarter allSuitesHost({
     }
     if (tool == 'which') return scriptedProcess(exitCode: 1);
     if (tool == 'gradlew') {
+      // The knob fails the unit task, not the clean prelude: a run where the
+      // clean refuses never reaches the branch at all, which is a different
+      // case and has its own test.
       return scriptedProcess(
         stdout: const ['BUILD SUCCESSFUL in 3s'],
-        exitCode: gradle,
+        exitCode: call.arguments.first == 'clean' ? 0 : gradle,
       );
     }
     if (tool == 'xcodebuild') {

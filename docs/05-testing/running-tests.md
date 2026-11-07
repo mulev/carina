@@ -112,6 +112,14 @@ including the clean Android rebuild that is the only mode guaranteeing the
 tests actually executed, with both device-bound suites branching their
 platforms concurrently.
 
+That clean runs **once, before either native branch starts** — not as part of
+the Android task. `./gradlew clean` deletes `<app>/build`, and the iOS branch
+builds into the same directory, so inside a branch it raced its sibling in
+both directions under `--parallel`. It is skipped entirely when `--skip-android`
+or `--no-rerun` leaves nothing for it to clean, and a clean that fails stops
+the run before either branch starts rather than letting a `--rerun` claim a
+recompile it did not get.
+
 `validate` and `validators.conf` are human-owned: carina never writes a row
 into an app's config, and `carina doctor` does not check for one. Adding
 these two rows is the app's call, and the stage contract they run under is

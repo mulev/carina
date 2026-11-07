@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:args/command_runner.dart';
+import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
 import '../helpers/native_project.dart';
@@ -74,7 +75,18 @@ void main() {
 
       expect(forced.code, 0, reason: forced.out);
       expect(defaulted.code, 0, reason: defaulted.out);
-      expect(rerun.calls.last.arguments.first, 'clean');
+      // The clean is the prelude, so it is the first Gradle call of a
+      // `--rerun`, and the task is the last. `--no-rerun` makes only one.
+      final forcedGradle = rerun.calls
+          .where((call) => p.basename(call.executable) == 'gradlew')
+          .toList();
+      expect(forcedGradle, hasLength(2));
+      expect(forcedGradle.first.arguments, ['clean', '--console=plain']);
+      expect(forcedGradle.last.arguments.first, ':app:testDebugUnitTest');
+      expect(
+        plain.calls.where((call) => p.basename(call.executable) == 'gradlew'),
+        hasLength(1),
+      );
       expect(plain.calls.last.arguments.first, ':app:testDebugUnitTest');
     },
   );

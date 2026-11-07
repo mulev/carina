@@ -286,11 +286,15 @@ void main() {
       task: ':app:testProdDebugUnitTest',
     );
 
-    final gradle = host.calls.firstWhere(
-      (call) => p.basename(call.executable) == 'gradlew',
-    );
-    expect(gradle.arguments, [
-      'clean',
+    final gradle = host.calls
+        .where((call) => p.basename(call.executable) == 'gradlew')
+        .toList();
+    // Two invocations, in this order: the clean runs once as a prelude,
+    // before either branch starts, because it deletes `<app>/build` and the
+    // iOS branch writes there too.
+    expect(gradle, hasLength(2));
+    expect(gradle.first.arguments, ['clean', '--console=plain']);
+    expect(gradle.last.arguments, [
       ':app:testProdDebugUnitTest',
       '--rerun-tasks',
       '--console=plain',
@@ -302,6 +306,46 @@ void main() {
     expect(
       xcode.arguments.last,
       '-only-testing:RunnerTests/CarPlayMediaIntentHandlerTests',
+    );
+  });
+
+  test('--skip-android means no clean either', () async {
+    final host = nativeHost();
+
+    final run = await runSuite(
+      nativeApp(),
+      host,
+      skipAndroid: true,
+      rerun: true,
+    );
+
+    expect(run.code, 0, reason: run.terminal.text);
+    // Cleaning for a branch that will not run costs a minute of someone
+    // else's iOS debugging session.
+    expect(
+      host.calls.where((call) => p.basename(call.executable) == 'gradlew'),
+      isEmpty,
+    );
+  });
+
+  test('a clean that failed stops the run before either branch', () async {
+    final jdk = jdkHome();
+    final host = nativeHost(jdk: jdk, gradle: 1);
+
+    final run = await runSuite(nativeApp(), host, javaHome: jdk, rerun: true);
+
+    expect(run.code, 1);
+    expect(run.terminal.text, contains('NOT RUN'));
+    expect(run.terminal.text, contains('gradlew clean exited 1'));
+    // One Gradle call and no Xcode call: the prelude refused, so neither
+    // branch started.
+    expect(
+      host.calls.where((call) => p.basename(call.executable) == 'gradlew'),
+      hasLength(1),
+    );
+    expect(
+      host.calls.where((call) => call.executable == 'xcodebuild'),
+      isEmpty,
     );
   });
 }

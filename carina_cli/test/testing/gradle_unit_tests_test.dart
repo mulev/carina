@@ -42,13 +42,37 @@ void main() {
     ]);
   });
 
-  test('--rerun adds clean and --rerun-tasks', () {
+  test('--rerun adds --rerun-tasks and leaves the clean to the prelude', () {
     expect(gradleUnitArgv(task: _task, rerun: true), [
-      'clean',
       _task,
       '--rerun-tasks',
       '--console=plain',
     ]);
+  });
+
+  test('the clean is its own argv, never folded into the task', () {
+    expect(gradleCleanArgv, ['clean', '--console=plain']);
+    expect(gradleUnitArgv(task: _task, rerun: true), isNot(contains('clean')));
+  });
+
+  test('a clean that succeeded reports nothing to the caller', () async {
+    final app = nativeApp();
+    final jdk = jdkHome();
+    final host = nativeHost(jdk: jdk);
+
+    final refused = await runGradleClean(
+      app: app,
+      runner: SuiteRunner(
+        starter: host.call,
+        log: RunLog.create(appRoot: app.root, kind: 'native'),
+        terminal: RecordingStdout(),
+      ),
+      starter: host.call,
+      javaHomeOverride: jdk,
+    );
+
+    expect(refused, isNull);
+    expect(host.calls.last.arguments, ['clean', '--console=plain']);
   });
 
   test('the wrapper is spawned by absolute path from android/', () async {

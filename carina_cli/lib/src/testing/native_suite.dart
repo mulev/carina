@@ -138,6 +138,26 @@ Future<int> runNativeSuite(NativeSuiteOptions options) async {
   if (blocked != null) return _report([blocked], options);
 
   final parallel = options.parallel && !options.skipAndroid && !options.skipIos;
+
+  // The `--rerun` clean, before anything is dispatched. It deletes
+  // `<app>/build`, which the iOS branch also writes into, so it cannot run
+  // inside a branch — [runGradleClean] carries the two measurements. Only
+  // when the Android branch is actually in this run: cleaning for a branch
+  // that will not run costs a minute and surprises whoever is debugging iOS.
+  if (options.rerun && !options.skipAndroid) {
+    final refused = await _onBranch(
+      options,
+      options.log,
+      (runner) => runGradleClean(
+        app: options.app,
+        runner: runner,
+        starter: options.starter,
+        javaHomeOverride: options.javaHome,
+      ),
+    );
+    if (refused != null) return _report([refused], options);
+  }
+
   final androidLog = options.log.branch('android');
   final iosLog = options.log.branch('ios');
 
@@ -180,10 +200,10 @@ Future<int> runNativeSuite(NativeSuiteOptions options) async {
 
 /// Runs [body] against a runner that logs into [log] and writes its live view
 /// through the keep-only filter, which is closed before the verdict is read.
-Future<SuiteVerdict> _onBranch(
+Future<T> _onBranch<T>(
   NativeSuiteOptions options,
   RunLog log,
-  Future<SuiteVerdict> Function(SuiteRunner runner) body,
+  Future<T> Function(SuiteRunner runner) body,
 ) async {
   final filter = options.verbose ? null : signalOnly(options.terminal);
   try {

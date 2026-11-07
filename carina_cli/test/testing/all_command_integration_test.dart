@@ -134,7 +134,12 @@ void main() {
 
         expect(run.code, 0, reason: run.out);
         expect(run.out, contains('ALL RUN SUITES PASSED'));
-        expect(callsTo(host, 'gradlew'), hasLength(1));
+        // Two Gradle calls when the run cleans — the prelude and the task —
+        // and one when `--no-rerun` turns the clean off.
+        expect(
+          callsTo(host, 'gradlew'),
+          hasLength(flags.contains('--no-rerun') ? 1 : 2),
+        );
       });
     }
   });
