@@ -9,12 +9,8 @@ import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 import 'package:yaml/yaml.dart';
 
+import '../helpers/derived_data.dart';
 import '../helpers/sample_app.dart';
-
-/// The carina checkout this suite runs in, which generated apps depend on by
-/// path — a scenario resolving carina from pub.dev would prove the published
-/// version compiles, not this one.
-final String _carinaRoot = Directory.current.parent.path;
 
 Directory _workspace(String name) {
   // Generated apps build iOS, which needs CocoaPods — and CocoaPods is resolved
@@ -25,7 +21,20 @@ Directory _workspace(String name) {
   final parent = home == null ? Directory.systemTemp : Directory(home);
   final directory = parent.createTempSync('carina_new_$name');
   addTearDown(() {
+    // Xcode's derived data outlives the workspace it was built for: the suite
+    // generates a new app every run, so without this the machine accumulates
+    // one `Runner-<hash>` tree per run forever. Measured at 94 GB before this
+    // was added, which filled the volume and failed the `cli` row inside a
+    // generated app's own build.
+    for (final entry in derivedDataFor(directory.path)) {
+      entry.deleteSync(recursive: true);
+    }
     if (directory.existsSync()) directory.deleteSync(recursive: true);
+    expect(
+      derivedDataFor(directory.path),
+      isEmpty,
+      reason: 'DerivedData for ${directory.path} survived the sweep',
+    );
   });
   return directory;
 }
@@ -128,7 +137,7 @@ void _carriesThePin(String appRoot) {
   // `tool/bundle_brick.dart` passes there and fails here.
   expect(
     File(p.join(appRoot, '.envrc')).readAsStringSync(),
-    File(p.join(_carinaRoot, '.envrc')).readAsStringSync(),
+    File(p.join(carinaRoot, '.envrc')).readAsStringSync(),
   );
   final environment =
       (loadYaml(File(p.join(appRoot, 'pubspec.yaml')).readAsStringSync())
@@ -159,7 +168,7 @@ void main() {
       '--org',
       'com.example',
       '--carina-path',
-      _carinaRoot,
+      carinaRoot,
     ]);
     expect(generated.code, 0, reason: generated.out);
 
@@ -202,7 +211,7 @@ void main() {
       '--repository',
       'https://github.com/example/demo_full',
       '--carina-path',
-      _carinaRoot,
+      carinaRoot,
     ]);
     expect(generated.code, 0, reason: generated.out);
 
@@ -223,5 +232,20 @@ void main() {
     expect(_run('./validate', ['verify', 'phase-exit'], appRoot).exitCode, 0);
     await _doctorIsClean(appRoot);
     await _syncReportsNothingStale(appRoot);
+    // The sweep's positive control. This case declares `--platforms
+    // ios,android,macos`, so on a Mac its gate built iOS twice and Xcode must
+    // have written at least one entry. Nothing else here would notice a
+    // matcher that silently stopped matching: the teardown would delete
+    // nothing and then find nothing left, and pass.
+    if (Platform.isMacOS) {
+      expect(
+        derivedDataFor(workspace.path),
+        isNotEmpty,
+        reason:
+            'the generated app built for iOS but no DerivedData entry matched '
+            '${workspace.path} — derivedDataFor no longer recognises what '
+            'Xcode writes',
+      );
+    }
   });
 }
