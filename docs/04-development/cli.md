@@ -567,17 +567,21 @@ iphone: copied 12 PNG(s) to build/store_assets/1.2.0
 android: copied 12 PNG(s) to build/store_assets/1.2.0
 ```
 
-Photographs the app in every locale a store lists it in, one device profile
-at a time: resolve the device, stage the fixtures, freeze the status bar at
-9:41, drive the capture, deliver the PNGs and fail on a shot the contract
-expected but the run did not produce. The app declares what to photograph in
-`integration_test/store_assets/shots.json`; carina ships no shot, no scene and
-no locale set. It needs a booted device or simulator, and the app's harness
-package `carina_shots` as a `dev_dependency`. A flavored app is installed and
-driven with its own `prod` flavor — carina reads the flavors the native
-projects declare — and `--flavor` names one for an app whose flavors are
-named otherwise. The contract format, the six seams of the capture loop and
-every flag are in [store-assets.md](store-assets.md).
+Photographs the app in every locale a store lists it in, profile by profile —
+or one branch per platform under `--parallel`, never two profiles of one
+platform at once: resolve the device, stage the fixtures, freeze the status
+bar at 9:41, drive the capture, deliver the PNGs and fail on a shot the
+contract expected but the run did not produce. The app declares what to
+photograph in `integration_test/store_assets/shots.json`; carina ships no
+shot, no scene and no locale set. It needs a booted device or simulator, and
+the app's harness package `carina_shots` as a `dev_dependency`. A flavored
+app is installed and driven with its own `prod` flavor — carina reads the
+flavors the native projects declare — and `--flavor` names one for an app
+whose flavors are named otherwise. `--seed-test` swaps the capture for the
+app's own `integration_test/store_assets_seed_test.dart`, which is the mode
+for writing a fixture rather than shipping one. The contract format, the six
+seams of the capture loop and every flag are in
+[store-assets.md](store-assets.md).
 
 ## `carina run`
 

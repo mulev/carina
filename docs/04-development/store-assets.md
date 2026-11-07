@@ -198,7 +198,7 @@ carina shots --locales en,de,fr
 
 | Option | Default | What it decides |
 |---|---|---|
-| `--locales <list>` | — (required) | Output locale codes, comma-separated, or `all` |
+| `--locales <list>` | — (required, except under `--seed-test`) | Output locale codes, comma-separated, or `all` |
 | `--shots <list>` | every shot the contract lists | Capture only these ids; an optional shot named here is back under the gate |
 | `--profile <key>` | every declared profile | Capture only this profile; repeatable |
 | `--device <key=id>` | the scan | Pin a profile to a device; repeatable |
@@ -206,6 +206,8 @@ carina shots --locales en,de,fr
 | `--contract <path>` | `integration_test/store_assets/shots.json` | The shot contract |
 | `--fixtures <path>` | `integration_test/store_assets/fixtures` | The directory staged onto the device |
 | `--flavor <name>` | the app's own `prod`, when it declares flavors | The product flavor the install and the drive build |
+| `--parallel` | off | Capture the resolved platforms concurrently, one branch per platform; profiles that share a platform still run one after another |
+| `--seed-test` | off | Stage the fixtures, then run `integration_test/store_assets_seed_test.dart` on each resolved device instead of capturing; writes no PNG |
 
 **The flavor is read off the app, not configured.** A flavored app has no
 flavorless variant — Gradle emits no task once a `productFlavor` exists, and
@@ -216,13 +218,25 @@ flavorless app, and `prod` for an app carina generated, because a store
 screenshot shows the build the store gets. An app whose flavors are named
 something else is told to name one with `--flavor` rather than guessed at.
 
-Per profile, in sequence: resolve the device, reset the app, build and
-install it, stage the fixtures, freeze the status bar at 9:41 with full
-battery and signal, run `flutter drive`, copy the PNGs and gate on what the
-contract expected. The build is not optional: `flutter install` resolves a
-binary and never produces one, and the install is what creates the data
-directory the fixtures are staged into. The status-bar restore runs from a
-`finally`, so a failed drive never leaves a device frozen.
+Per profile: resolve the device, reset the app, build and install it, stage
+the fixtures, freeze the status bar at 9:41 with full battery and signal, run
+`flutter drive`, copy the PNGs and gate on what the contract expected. The
+build is not optional: `flutter install` resolves a binary and never produces
+one, and the install is what creates the data directory the fixtures are
+staged into. The status-bar restore runs from a `finally`, and from a SIGINT
+or SIGTERM handler as well, so neither a failed drive nor a Ctrl-C leaves a
+device frozen — an interrupted run clears every device it had overridden and
+exits 130.
+
+**The PNGs are delivered even when the drive fails.** Everything under the
+build root is deleted before a profile starts, so every file left in it is
+that run's; a drive that died after four of five shots still copies the four,
+and the run still fails. The delivered tree is the only artifact a store
+listing import ever reads.
+
+Every run opens a log directory under `<app>/test_logs/shots/`, printed as
+`Logs: …` on the first line, and each profile's transcript is kept there as
+`<profile>_summary.log` whether or not it was printed as it ran.
 
 The delivered tree carries the app's version from `carina.yaml`, so two runs
 of two versions coexist:
@@ -231,8 +245,25 @@ of two versions coexist:
 build/store_assets/1.2.0/de/iphone/S01.png
 ```
 
-Profiles run one after another on purpose. Two at once either corrupt a shared
-platform build or hand one device the other profile's binary.
+A `+build` suffix is dropped: `version: 1.2.0+3` delivers under `1.2.0/`,
+because the build number is the store's, not the listing's.
+
+**Profiles run one after another by default, and `--parallel` forks one
+branch per platform — never per profile.** `iphone` and `ipad` build the same
+Xcode target into `build/ios/Debug-iphonesimulator` with different
+`--dart-define`s, so running them at once either corrupts the build or hands
+one simulator the other profile's binary. Inside a branch the profiles stay
+sequential. Under `--parallel` nothing is printed until every branch has
+finished, and the transcripts are then replayed in the contract's own profile
+order, so the output reads the same whichever device was faster.
+
+**`--seed-test` writes a fixture rather than shipping one.** It stages the
+fixtures and runs the app's own
+`integration_test/store_assets_seed_test.dart` on each resolved device:
+no status-bar override, no `flutter drive`, no PNG. The seed test asserts
+that what was staged is what the scenes expect, which is the check a capture
+cannot make for you. `--locales` is not required for it, and a profile the
+contract has no shot for is not an error there.
 
 **A real device or simulator is the subject.** `carina shots` boots nothing
 itself — attach a device or boot a simulator first. A physical iOS device is
@@ -247,31 +278,22 @@ cannot be overridden and its screenshots would not match the rest.
 | `the contract declares no profiles` | the `profiles` block is missing | add it; carina ships no device list |
 | `S01 is captured on "ipad", which the contract does not declare` | a typo in a shot's `devices` | fix the key, or declare the profile |
 | `no device matching "iPad" on ios` | nothing is booted for that profile | boot it, or pass `--device ipad=<id>` |
-| `2 devices match "iPhone"` | two simulators are up | pass `--device iphone=<id>` |
+| `2 devices match "iPhone"` | two simulators are up | pick one at the prompt; with no terminal to ask on, pass `--device iphone=<id>` |
 | `is a physical iOS device` | an iPhone is plugged in | use a simulator |
 | `the capture left no report` | the drive died before the loop finished | read the drive's own output above it |
 | `MISSING en iphone S02` | no scene is registered for that shot, or its capture failed | register the scene, or read the drive output for the failure |
 | `No host capture of … within 60s` | the driver is not running or not answering | run through `carina shots`, which starts it |
-| a device still shows 9:41 | the run was killed mid-capture | `xcrun simctl status_bar <id> clear`, or `adb shell am broadcast -a com.android.systemui.demo -e command exit` |
+| a device still shows 9:41 | the run was killed with SIGKILL, or the machine went down mid-capture — SIGINT and SIGTERM restore on their way out | `xcrun simctl status_bar <id> clear`, or `adb shell am broadcast -a com.android.systemui.demo -e command exit` |
 
-## Cost, upkeep and what is deferred
+## Cost and upkeep
 
 A full sweep is the whole shot list times every locale on every profile, one
 screen at a time. Budget minutes per locale, hours for a large listing, and
 run it per release rather than per commit — this is why `--locales` is
-required rather than defaulted to everything.
-
-Two things fablum's older shell runner had are deliberately not here:
-
-- **`--parallel`.** Running profiles concurrently is where that runner's
-  pid tracking, kill-trees and per-branch logs came from, and it changes
-  nothing about what a capture produces.
-- **`--seed-test`.** A separate mode that stages fixtures and runs a seed
-  check instead of capturing. Useful while writing a fixture, not while
-  shipping one.
-
-Both are additions, not rewrites, when a listing gets large enough to need
-them.
+required rather than defaulted to everything. `--parallel` buys back the
+wall-clock difference between the platforms; two profiles on one platform
+stay sequential, so a listing with an iPhone and an iPad profile is no
+faster for it.
 
 The capture itself has no validator row: it needs a booted device and takes
 minutes to hours, so it is run by hand per release. `carina_shots`'s own suite
