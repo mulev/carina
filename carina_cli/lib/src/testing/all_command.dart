@@ -31,14 +31,11 @@ class AllCommand extends Command<int> {
   /// the whole command with nothing spawned, and [interrupts] replaces the
   /// real signal source so a suite can raise one.
   ///
-  /// An injected starter means a test owns this process, so the host listens
-  /// to an empty stream instead: installing a SIGINT handler there would take
-  /// Ctrl-C away from the test runner itself.
-  AllCommand({ProcessStarter? starter, Stream<ProcessSignal>? interrupts})
-    : _starter = starter ?? Process.start,
-      _interrupts =
-          interrupts ??
-          (starter == null ? null : Stream<ProcessSignal>.empty()) {
+  /// Both are handed to [withProcessHost] untouched: an injected starter
+  /// means a test owns this process, and the rule that follows from it —
+  /// listen to an empty stream rather than take Ctrl-C away from the test
+  /// runner — is written there once for all four commands.
+  AllCommand({this._starter, this._interrupts}) {
     // The flag surface `fablum/scripts/run_all_tests.sh:20-43` accepts,
     // written as the table it is: one line per flag, in the order `--help`
     // prints them. What each one reaches is in `docs/04-development/cli.md`.
@@ -79,7 +76,7 @@ class AllCommand extends Command<int> {
       );
   }
 
-  final ProcessStarter _starter;
+  final ProcessStarter? _starter;
   final Stream<ProcessSignal>? _interrupts;
 
   @override
@@ -129,22 +126,13 @@ class AllCommand extends Command<int> {
       return 2;
     }
 
-    // The one command that drives every suite is the one place a Ctrl-C has
-    // to reach every child, so this is where the host is built. Every suite
-    // spawns through `host.start`, which is what makes the whole tree
-    // reachable from the handler.
-    final host = ProcessHost(start: _starter, interrupts: _interrupts);
-    try {
-      // `interrupted` completes with 130 once the children are signalled.
-      // The summary is deliberately not printed on that path, exactly as
-      // fablum's `trap 'exit 2' INT TERM` (:128) prints none.
-      return await Future.any([
-        _runAll(app, config, skipped, host.start),
-        host.interrupted,
-      ]);
-    } finally {
-      await host.dispose();
-    }
+    // Every suite spawns through the host's `start`, which is what makes the
+    // whole tree reachable from the interrupt handler.
+    return withProcessHost(
+      starter: _starter,
+      interrupts: _interrupts,
+      (start) => _runAll(app, config, skipped, start),
+    );
   }
 
   /// Dispatches the suites this invocation asked for and reports one verdict.

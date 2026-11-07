@@ -1,8 +1,10 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
+import '../helpers/recording_process_starter.dart';
 import '../helpers/testing_project.dart';
 
 /// The `tests:` block the cases run against.
@@ -141,5 +143,39 @@ void main() {
     final runs = Directory(p.join(app.root, 'test_logs', 'unit')).listSync();
     expect(runs, hasLength(1));
     expect(File(p.join(runs.single.path, 'unit.log')).existsSync(), isTrue);
+  });
+
+  test('an interrupt kills the child and exits 130', () async {
+    final app = appWithTests(tests: _testsBlock);
+    final signals = StreamController<ProcessSignal>();
+    addTearDown(signals.close);
+    final starter = RecordingProcessStarter(
+      (call) => call.arguments.contains('--no-pub')
+          ? (
+              stdout: const <String>[],
+              stderr: const <String>[],
+              exitCode: Completer<int>().future,
+            )
+          : scriptedProcess(),
+    );
+
+    final run = startCarinaTest(
+      ['test', 'unit', '--root', app.root],
+      starter.call,
+      signals.stream,
+    );
+    while (!starter.calls.any((call) => call.arguments.contains('--no-pub'))) {
+      await Future<void>.delayed(Duration.zero);
+    }
+    await Future<void>.delayed(Duration.zero);
+    signals.add(ProcessSignal.sigint);
+
+    expect(await run.code, 130);
+    // The hung `flutter test`, found by its argv: the kill walk spawns a
+    // `pgrep` of its own, so position says nothing.
+    final hung = starter.calls.indexWhere(
+      (call) => call.arguments.contains('--no-pub'),
+    );
+    expect(starter.started[hung].killedWith, isNotNull);
   });
 }

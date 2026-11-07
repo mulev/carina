@@ -266,4 +266,25 @@ void main() {
       expect(loud.out, contains('▶  Android — :app:'));
     });
   });
+
+  test(
+    'a device suite hands back its own verdict, not a rebuilt one',
+    () async {
+      final app = allSuitesApp();
+      final host = fullHost();
+
+      final dispatches = suiteDispatches(
+        contextFor(const ['--skip-android', '--skip-ios'], app, host),
+      );
+      final native = await dispatches
+          .firstWhere((dispatch) => dispatch.id == TestSuiteId.native)
+          .run();
+
+      // A reason cannot survive a trip through an exit code, so its presence
+      // is the proof that the suite's own object came through.
+      expect(native.isSkipped, isTrue);
+      expect(native.isFailure, isFalse);
+      expect(native.reason, contains('--skip-android'));
+    },
+  );
 }

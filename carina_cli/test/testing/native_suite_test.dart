@@ -1,54 +1,11 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:carina_cli/src/doctor/target_app.dart';
-import 'package:carina_cli/src/proc/run_log.dart';
-import 'package:carina_cli/src/testing/native_suite.dart';
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
 import '../helpers/native_project.dart';
-import '../helpers/recording_process_starter.dart';
 import '../helpers/testing_project.dart';
-
-/// One run of the suite, with its log directory and terminal kept.
-typedef SuiteRun = ({int code, RunLog log, RecordingStdout terminal});
-
-Future<SuiteRun> runSuite(
-  TargetApp app,
-  RecordingProcessStarter host, {
-  String? javaHome,
-  bool skipAndroid = false,
-  bool skipIos = false,
-  bool parallel = false,
-  bool verbose = false,
-  bool rerun = false,
-  String? iosDevice,
-  String? iosClass,
-  String task = ':app:testDebugUnitTest',
-}) async {
-  final log = RunLog.create(appRoot: app.root, kind: 'native');
-  final terminal = RecordingStdout();
-  final code = await runNativeSuite(
-    NativeSuiteOptions(
-      app: app,
-      starter: host.call,
-      log: log,
-      gradleUnitTask: task,
-      javaHome: javaHome,
-      skipAndroid: skipAndroid,
-      skipIos: skipIos,
-      parallel: parallel,
-      verbose: verbose,
-      rerun: rerun,
-      iosDevice: iosDevice,
-      iosClass: iosClass,
-      hostIsMacOS: true,
-      terminal: terminal,
-    ),
-  );
-  return (code: code, log: log, terminal: terminal);
-}
 
 void main() {
   test('--skip-android leaves the iOS branch running', () async {

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:test/test.dart';
@@ -126,7 +127,7 @@ void main() {
     expect(run.out, contains('One or more suites failed or did not run.'));
   });
 
-  test('both platforms skipped on purpose exits 0', () async {
+  test('both platforms skipped is a usage error, not a green run', () async {
     final app = integrationApp();
     final host = integrationHost();
 
@@ -139,7 +140,11 @@ void main() {
       app.root,
     ], host.call);
 
-    expect(run.code, 0, reason: run.out);
+    // A `validators.conf` row that checks nothing must not report success,
+    // and this command has nothing left to run.
+    expect(run.code, 2);
+    expect(run.out, contains('nothing to run'));
+    expect(host.calls, isEmpty);
   });
 
   test('a declared platform with no device fails a passing run', () async {
@@ -283,6 +288,44 @@ void main() {
     expect(
       Directory('${app.root}/test_logs/integration').listSync().single.path,
       contains('run_'),
+    );
+  });
+
+  test('an interrupt kills the device child and exits 130', () async {
+    final app = integrationApp();
+    final signals = StreamController<ProcessSignal>();
+    addTearDown(signals.close);
+    final hung = integrationHost(
+      devices: [stubDevice(phone, platform: 'android-arm64')],
+    );
+    final starter = RecordingProcessStarter(
+      (call) =>
+          call.arguments.first == 'test' && deviceOf(call.arguments) != null
+          ? (
+              stdout: const <String>[],
+              stderr: const <String>[],
+              exitCode: Completer<int>().future,
+            )
+          : hung.respond!(call),
+    );
+
+    final run = startCarinaTest(
+      ['test', 'integration', '--skip-ios', '--root', app.root],
+      starter.call,
+      signals.stream,
+    );
+    while (_indexOf(starter, 'test', phone) < 0) {
+      await Future<void>.delayed(Duration.zero);
+    }
+    await Future<void>.delayed(Duration.zero);
+    signals.add(ProcessSignal.sigint);
+
+    expect(await run.code, 130);
+    // Found by its argv, not by position: the kill walk spawns a `pgrep` of
+    // its own.
+    expect(
+      starter.started[_indexOf(starter, 'test', phone)].killedWith,
+      isNotNull,
     );
   });
 }

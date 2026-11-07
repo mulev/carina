@@ -57,6 +57,31 @@ RecordingProcessStarter testHost({
   return scriptedProcess(stdout: prints, exitCode: testExit);
 });
 
+/// `carina test …` started but not awaited, with [interrupts] as its signal
+/// source.
+///
+/// The awaiting form cannot raise a signal mid-run: by the time it returns,
+/// the child it would have interrupted has already been reaped.
+({Future<int?> code, RecordingStdout terminal}) startCarinaTest(
+  List<String> args,
+  ProcessStarter starter,
+  Stream<ProcessSignal> interrupts,
+) {
+  final terminal = RecordingStdout();
+  final runner = CommandRunner<int>('carina', 'test runner')
+    ..argParser.addOption('root', defaultsTo: '.')
+    ..addCommand(TestCommand(starter: starter, interrupts: interrupts));
+  final code = IOOverrides.runZoned(
+    () => runZoned(
+      () => runner.run(args),
+      zoneSpecification: ZoneSpecification(print: (_, _, _, _) {}),
+    ),
+    stdout: () => terminal,
+    stderr: () => terminal,
+  );
+  return (code: code, terminal: terminal);
+}
+
 /// Runs `carina test …` in process, with [starter] standing in for every
 /// child process, and captures what it printed.
 ///

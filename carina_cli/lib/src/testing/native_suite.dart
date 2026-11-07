@@ -44,6 +44,17 @@ IOSink signalOnly(IOSink target) {
   return IOSink(lines.sink);
 }
 
+/// The label this suite reports under, in logs and in the summary table.
+const nativeSuiteLabel = 'Native unit tests';
+
+/// How long a native branch may run before it is killed.
+///
+/// fablum's native suite passes in 27m 46s with Gradle cache reuse
+/// (`test_logs/all_tests/run_20261104_200651/summary.log:24`) and the
+/// clean-rebuild form `finalize` uses is longer by an untimed amount, so this
+/// is the one suite the 45-minute default would put at risk.
+const nativeSuiteTimeout = Duration(minutes: 90);
+
 /// Everything one `carina test native` invocation was asked for.
 class NativeSuiteOptions {
   /// Holds one invocation's answers. [hostIsMacOS] and [terminal] default to
@@ -65,6 +76,7 @@ class NativeSuiteOptions {
     this.javaHome,
     this.iosDevice,
     this.iosClass,
+    this.timeout = nativeSuiteTimeout,
     bool? hostIsMacOS,
     IOSink? terminal,
     DependencyResolution? dependencies,
@@ -111,6 +123,9 @@ class NativeSuiteOptions {
   /// The one XCTest class to run, instead of the whole target.
   final String? iosClass;
 
+  /// How long either branch's child may run before its tree is killed.
+  final Duration timeout;
+
   /// Whether this host can run XCTest at all.
   final bool hostIsMacOS;
 
@@ -131,11 +146,12 @@ class NativeSuiteOptions {
 /// A failing branch neither masks nor short-circuits the other. Fablum runs
 /// both and reports both; a native suite that stopped at the first failure
 /// would hide the second platform's result for the whole fix cycle.
-Future<int> runNativeSuite(NativeSuiteOptions options) async {
+Future<SuiteVerdict> runNativeSuite(NativeSuiteOptions options) async {
+  final started = DateTime.now();
   final blocked = await options.dependencies.resolveOnce(
     appRoot: options.app.root,
   );
-  if (blocked != null) return _report([blocked], options);
+  if (blocked != null) return _report([blocked], options, started);
 
   final parallel = options.parallel && !options.skipAndroid && !options.skipIos;
 
@@ -155,7 +171,7 @@ Future<int> runNativeSuite(NativeSuiteOptions options) async {
         javaHomeOverride: options.javaHome,
       ),
     );
-    if (refused != null) return _report([refused], options);
+    if (refused != null) return _report([refused], options, started);
   }
 
   final androidLog = options.log.branch('android');
@@ -195,7 +211,7 @@ Future<int> runNativeSuite(NativeSuiteOptions options) async {
   final verdicts = parallel
       ? await Future.wait([android, ios])
       : [await android, await ios];
-  return _report(verdicts, options);
+  return _report(verdicts, options, started);
 }
 
 /// Runs [body] against a runner that logs into [log] and writes its live view
@@ -212,6 +228,7 @@ Future<T> _onBranch<T>(
         starter: options.starter,
         log: log,
         terminal: filter ?? options.terminal,
+        timeout: options.timeout,
       ),
     );
   } finally {
@@ -219,22 +236,30 @@ Future<T> _onBranch<T>(
   }
 }
 
-/// 1 when any branch failed or could not run, 0 otherwise.
+/// The suite's verdict, after printing each branch's.
 ///
-/// `SuiteVerdict.skipped` is the only verdict that is not a failure without
-/// having passed, and it is reachable only from the two `--skip-*` flags.
+/// `mergeVerdicts` is the policy: any failing branch fails the suite, and a
+/// suite whose every branch was skipped is a skip rather than a pass — the
+/// state an exit code cannot hold, and the one that made
+/// `carina test all --skip-android --skip-ios` print `✔ PASS` for a suite
+/// that did nothing.
 ///
 /// The summary lines go to the terminal unfiltered: they are this suite's own
 /// report rather than a tool's output, and a run whose verdicts the keep-only
 /// filter dropped would print nothing at all.
-Future<int> _report(
+Future<SuiteVerdict> _report(
   List<SuiteVerdict> verdicts,
   NativeSuiteOptions options,
+  DateTime started,
 ) async {
   for (final verdict in verdicts) {
     options.terminal.writeln(verdict.message);
     options.log.summary.writeln(verdict.message);
   }
   await options.log.summary.flush();
-  return verdicts.any((verdict) => verdict.isFailure) ? 1 : 0;
+  return mergeVerdicts(
+    nativeSuiteLabel,
+    verdicts,
+    duration: DateTime.now().difference(started),
+  );
 }

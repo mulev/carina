@@ -19,9 +19,9 @@ import 'native_suite.dart';
 /// ```
 class NativeTestCommand extends Command<int> {
   /// Registers the option surface. [starter] is injectable so a suite can
-  /// drive the whole command with no Gradle, no Xcode and no simulator.
-  NativeTestCommand({ProcessStarter? starter})
-    : _starter = starter ?? Process.start {
+  /// drive the whole command with no Gradle, no Xcode and no simulator, and
+  /// [interrupts] replaces the real signal source so a suite can raise one.
+  NativeTestCommand({this._starter, this._interrupts}) {
     argParser
       ..addFlag(
         'skip-android',
@@ -64,7 +64,8 @@ class NativeTestCommand extends Command<int> {
       );
   }
 
-  final ProcessStarter _starter;
+  final ProcessStarter? _starter;
+  final Stream<ProcessSignal>? _interrupts;
 
   @override
   String get name => 'native';
@@ -98,23 +99,29 @@ class NativeTestCommand extends Command<int> {
       return 2;
     }
 
-    return runNativeSuite(
-      NativeSuiteOptions(
-        app: app,
-        starter: _starter,
-        // One run log per invocation, so both branches and the summary share
-        // a run directory.
-        log: RunLog.create(appRoot: app.root, kind: 'native'),
-        gradleUnitTask: config.tests.gradleUnitTask,
-        skipAndroid: argResults!.flag('skip-android'),
-        skipIos: argResults!.flag('skip-ios'),
-        rerun: argResults!.flag('rerun'),
-        verbose: argResults!.flag('verbose'),
-        parallel: argResults!.flag('parallel'),
-        javaHome: argResults!.option('java-home'),
-        iosDevice: argResults!.option('ios-device'),
-        iosClass: argResults!.option('ios-class'),
-      ),
-    );
+    // Nothing above this line spawns, so nothing above it needs a host.
+    return withProcessHost(starter: _starter, interrupts: _interrupts, (
+      start,
+    ) async {
+      final verdict = await runNativeSuite(
+        NativeSuiteOptions(
+          app: app,
+          starter: start,
+          // One run log per invocation, so both branches and the summary
+          // share a run directory.
+          log: RunLog.create(appRoot: app.root, kind: 'native'),
+          gradleUnitTask: config.tests.gradleUnitTask,
+          skipAndroid: argResults!.flag('skip-android'),
+          skipIos: argResults!.flag('skip-ios'),
+          rerun: argResults!.flag('rerun'),
+          verbose: argResults!.flag('verbose'),
+          parallel: argResults!.flag('parallel'),
+          javaHome: argResults!.option('java-home'),
+          iosDevice: argResults!.option('ios-device'),
+          iosClass: argResults!.option('ios-class'),
+        ),
+      );
+      return verdict.isFailure ? 1 : 0;
+    });
   }
 }

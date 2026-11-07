@@ -12,6 +12,7 @@ import '../doctor/target_app.dart';
 import '../new/flutter_toolchain.dart';
 import '../proc/process_host.dart';
 import '../proc/run_log.dart';
+import '../proc/suite_verdict.dart';
 import '../schema/carina_yaml.dart';
 import '../schema/tests_config.dart';
 import 'dependency_resolution.dart';
@@ -32,9 +33,9 @@ import 'integration_targets.dart';
 /// act on at all.
 class IntegrationCommand extends Command<int> {
   /// Registers the option surface. [starter] is injectable so a suite can
-  /// drive the whole command with no device and no Xcode.
-  IntegrationCommand({ProcessStarter? starter})
-    : _starter = starter ?? Process.start {
+  /// drive the whole command with no device and no Xcode, and [interrupts]
+  /// replaces the real signal source so a suite can raise one.
+  IntegrationCommand({this._starter, this._interrupts}) {
     argParser
       ..addMultiOption(
         'device',
@@ -80,7 +81,8 @@ class IntegrationCommand extends Command<int> {
       );
   }
 
-  final ProcessStarter _starter;
+  final ProcessStarter? _starter;
+  final Stream<ProcessSignal>? _interrupts;
 
   @override
   String get name => 'integration';
@@ -119,7 +121,12 @@ class IntegrationCommand extends Command<int> {
       print('  ✗ $problem');
       return 2;
     }
-    return _runSuite(app, config);
+    // Nothing above this line spawns, so nothing above it needs a host.
+    return withProcessHost(
+      starter: _starter,
+      interrupts: _interrupts,
+      (start) => _runSuite(app, config, start),
+    );
   }
 
   /// What makes this invocation impossible to act on, or null.
@@ -132,6 +139,14 @@ class IntegrationCommand extends Command<int> {
         argResults!.flag('all-devices')) {
       return '--device names the devices to run and --all-devices takes '
           'every one; pass one or the other.';
+    }
+    if (argResults!.flag('skip-android') && argResults!.flag('skip-ios')) {
+      // Here and not in `runIntegrationSuite`, which `carina test all` also
+      // calls: there the same pair is a legitimate invocation that runs the
+      // unit suite and reports two skips.
+      return 'skipping both platforms leaves this command nothing to run. '
+          'Drop one, or drop the invocation — a row that checks nothing must '
+          'not exit 0.';
     }
     if (tests.deviceOnly.isNotEmpty &&
         !File(p.join(app.root, integrationDriver)).existsSync()) {
@@ -159,15 +174,19 @@ class IntegrationCommand extends Command<int> {
         : p.join(p.dirname(tests.integrationEntrypoint), value);
   }
 
-  Future<int> _runSuite(TargetApp app, CarinaYaml config) async {
-    final outcome = await runIntegrationSuite(
+  Future<int> _runSuite(
+    TargetApp app,
+    CarinaYaml config,
+    ProcessStarter starter,
+  ) async {
+    final verdict = await runIntegrationSuite(
       app: app,
       config: config,
-      starter: _starter,
+      starter: starter,
       // One run log per invocation, so both branches and the summary share a
       // run directory.
       log: RunLog.create(appRoot: app.root, kind: 'integration'),
-      dependencies: DependencyResolution(starter: _starter),
+      dependencies: DependencyResolution(starter: starter),
       pinned: argResults!.multiOption('device'),
       androidDevice: argResults!.option('android-device'),
       iosDevice: argResults!.option('ios-device'),
@@ -179,7 +198,7 @@ class IntegrationCommand extends Command<int> {
       parallel: argResults!.flag('parallel'),
       verbose: argResults!.flag('verbose'),
     );
-    return outcome.exitCode;
+    return verdict.isFailure ? 1 : 0;
   }
 }
 
@@ -191,7 +210,7 @@ class IntegrationCommand extends Command<int> {
 /// caller owns [log] and [dependencies], which is what lets one `carina test
 /// all` invocation share a run directory and a single resolution with the
 /// other suites.
-Future<IntegrationOutcome> runIntegrationSuite({
+Future<SuiteVerdict> runIntegrationSuite({
   required TargetApp app,
   required CarinaYaml config,
   required ProcessStarter starter,
@@ -222,7 +241,7 @@ Future<IntegrationOutcome> runIntegrationSuite({
     // An unreadable device list is an environment failure, never an empty
     // one: reporting "no devices" here would turn it into a silent skip.
     print('  ✗ $error');
-    return IntegrationOutcome.failed;
+    return SuiteVerdict.notRun(integrationSuiteLabel, '$error');
   }
 
   final resolved = resolveIntegrationTargets(

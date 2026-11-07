@@ -4,7 +4,6 @@ import '../doctor/target_app.dart';
 import '../proc/process_host.dart';
 import '../proc/run_log.dart';
 import '../proc/suite_runner.dart';
-import '../proc/suite_verdict.dart';
 import '../schema/carina_yaml.dart';
 import 'dependency_resolution.dart';
 import 'integration_command.dart';
@@ -64,23 +63,20 @@ SuiteDispatch _unit(SuiteContext context) => (
 SuiteDispatch _native(SuiteContext context) => (
   id: TestSuiteId.native,
   skipped: context.skipped.contains(TestSuiteId.native),
-  run: () => _verdictOf(
-    TestSuiteId.native,
-    () => runNativeSuite(
-      NativeSuiteOptions(
-        app: context.app,
-        starter: context.starter,
-        log: context.log,
-        dependencies: context.dependencies,
-        gradleUnitTask: context.config.tests.gradleUnitTask,
-        skipAndroid: context.args.flag('skip-android'),
-        skipIos: context.args.flag('skip-ios'),
-        iosDevice: context.args.option('ios-device'),
-        iosClass: context.args.option('ios-class'),
-        rerun: !context.args.flag('no-rerun'),
-        parallel: context.args.flag('parallel'),
-        verbose: context.args.flag('verbose'),
-      ),
+  run: () => runNativeSuite(
+    NativeSuiteOptions(
+      app: context.app,
+      starter: context.starter,
+      log: context.log,
+      dependencies: context.dependencies,
+      gradleUnitTask: context.config.tests.gradleUnitTask,
+      skipAndroid: context.args.flag('skip-android'),
+      skipIos: context.args.flag('skip-ios'),
+      iosDevice: context.args.option('ios-device'),
+      iosClass: context.args.option('ios-class'),
+      rerun: !context.args.flag('no-rerun'),
+      parallel: context.args.flag('parallel'),
+      verbose: context.args.flag('verbose'),
     ),
   ),
 );
@@ -93,40 +89,18 @@ SuiteDispatch _native(SuiteContext context) => (
 SuiteDispatch _integration(SuiteContext context) => (
   id: TestSuiteId.integration,
   skipped: context.skipped.contains(TestSuiteId.integration),
-  run: () => _verdictOf(
-    TestSuiteId.integration,
-    () async => (await runIntegrationSuite(
-      app: context.app,
-      config: context.config,
-      starter: context.starter,
-      log: context.log,
-      dependencies: context.dependencies,
-      androidDevice: context.args.option('android-device'),
-      iosDevice: context.args.option('ios-device'),
-      skipAndroid: context.args.flag('skip-android'),
-      skipIos: context.args.flag('skip-ios'),
-      clean: context.args.flag('clean'),
-      parallel: context.args.flag('parallel'),
-      verbose: context.args.flag('verbose'),
-    )).exitCode,
+  run: () => runIntegrationSuite(
+    app: context.app,
+    config: context.config,
+    starter: context.starter,
+    log: context.log,
+    dependencies: context.dependencies,
+    androidDevice: context.args.option('android-device'),
+    iosDevice: context.args.option('ios-device'),
+    skipAndroid: context.args.flag('skip-android'),
+    skipIos: context.args.flag('skip-ios'),
+    clean: context.args.flag('clean'),
+    parallel: context.args.flag('parallel'),
+    verbose: context.args.flag('verbose'),
   ),
 );
-
-/// [run]'s exit code as one timed verdict for [id].
-///
-/// The two device-bound suites report an exit code rather than a verdict:
-/// each prints its own per-branch rows and merges them itself. The
-/// orchestrator's row is the suite-level answer — did it pass, and how long
-/// did it take — so a suite that could not run arrives here non-zero and
-/// becomes a FAIL row, never a skip.
-Future<SuiteVerdict> _verdictOf(
-  TestSuiteId id,
-  Future<int> Function() run,
-) async {
-  final started = DateTime.now();
-  final code = await run();
-  final elapsed = DateTime.now().difference(started);
-  return code == 0
-      ? SuiteVerdict.passed(id.label, duration: elapsed)
-      : SuiteVerdict.failed(id.label, exitCode: code, duration: elapsed);
-}

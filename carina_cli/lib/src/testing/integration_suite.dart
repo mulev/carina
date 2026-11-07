@@ -16,17 +16,8 @@ import 'integration_phases.dart';
 import 'integration_targets.dart';
 import 'parallel_dispatch.dart';
 
-/// How one `carina test integration` invocation ended.
-enum IntegrationOutcome {
-  /// Every requested suite ran and passed.
-  passed,
-
-  /// A suite failed, or one that was asked for did not run.
-  failed;
-
-  /// What the process exits with.
-  int get exitCode => this == passed ? 0 : 1;
-}
+/// The label this suite reports under, in logs and in the summary table.
+const integrationSuiteLabel = 'Integration tests';
 
 /// Runs the resolved targets and reports one verdict for the run.
 ///
@@ -74,7 +65,8 @@ class IntegrationSuite {
   final IOSink _terminal;
 
   /// Runs every target this invocation resolved.
-  Future<IntegrationOutcome> run() async {
+  Future<SuiteVerdict> run() async {
+    final started = DateTime.now();
     if (_clean) _cleanFailures();
 
     // Resolved once, here, ahead of the dispatch rather than inside it: two
@@ -86,7 +78,11 @@ class IntegrationSuite {
     if (aborted != null) {
       _say(aborted.message);
       _say('Dependency resolution failed — no suite was run.');
-      return _finish(IntegrationOutcome.failed);
+      return _finish(
+        mergeVerdicts(integrationSuiteLabel, [
+          aborted,
+        ], duration: DateTime.now().difference(started)),
+      );
     }
 
     final ready = await _readyTargets();
@@ -95,34 +91,36 @@ class IntegrationSuite {
         if (ready.any((target) => target.platform == platform)) platform,
     ];
 
-    var passed = true;
+    final parts = <SuiteVerdict>[];
     if (_parallel && platforms.length > 1) {
-      passed = await dispatchBranches([
-        for (final platform in platforms)
-          (
-            platform: platform,
-            run: (RunLog branch) =>
-                _runPlatform(platform, ready, branch, '[$platform] '),
-          ),
-      ], _log);
+      parts.addAll(
+        await dispatchBranches([
+          for (final platform in platforms)
+            (
+              platform: platform,
+              run: (RunLog branch) =>
+                  _runPlatform(platform, ready, branch, '[$platform] '),
+            ),
+        ], _log),
+      );
     } else {
       for (final platform in platforms) {
-        // Assigned first, then folded in: `passed && await …` would stop
-        // running platforms after the first failure.
-        final outcome = await _runPlatform(platform, ready, _log, null);
-        passed = passed && outcome;
+        parts.addAll(await _runPlatform(platform, ready, _log, null));
       }
     }
 
-    // No local skip reporter: `SuiteVerdict` renders its own line and
-    // `isFailure` is the policy — a skip the caller asked for leaves the exit
-    // code alone, one the environment forced does not.
+    // The skips last, so the merged reason reads in the order the run
+    // reported them. `SuiteVerdict` renders its own line and carries its own
+    // policy: a skip the caller asked for leaves the exit code alone, one the
+    // environment forced does not.
     for (final skip in _skips) {
       _say(skip.message);
-      if (skip.isFailure) passed = false;
     }
     return _finish(
-      passed ? IntegrationOutcome.passed : IntegrationOutcome.failed,
+      mergeVerdicts(integrationSuiteLabel, [
+        ...parts,
+        ..._skips,
+      ], duration: DateTime.now().difference(started)),
     );
   }
 
@@ -161,28 +159,27 @@ class IntegrationSuite {
   }
 
   /// Runs one platform's targets, one after another, into [log].
-  Future<bool> _runPlatform(
+  Future<List<SuiteVerdict>> _runPlatform(
     String platform,
     List<IntegrationTarget> ready,
     RunLog log,
     String? tag,
   ) async {
-    var passed = true;
+    final verdicts = <SuiteVerdict>[];
     for (final target in ready) {
       if (target.platform != platform) continue;
-      final outcome = await _runTarget(target, log, tag);
-      passed = passed && outcome;
+      verdicts.addAll(await _runTarget(target, log, tag));
     }
-    return passed;
+    return verdicts;
   }
 
-  /// Runs one target end to end and returns whether it passed.
+  /// Runs one target end to end and returns every verdict it produced.
   ///
   /// The order is fixed and is the point of the method: state reset precedes
   /// the build, so the build installs into a clean container, and
   /// `cleanupAppState` follows the last phase, so the next session finds the
   /// space it needs.
-  Future<bool> _runTarget(
+  Future<List<SuiteVerdict>> _runTarget(
     IntegrationTarget target,
     RunLog log,
     String? tag,
@@ -204,7 +201,7 @@ class IntegrationSuite {
       log: log,
       terminal: _terminal,
     );
-    final passed = _file == null
+    final verdicts = _file == null
         ? await _runPhases(target, runner, log, tag)
         : await _runOneFile(target, runner, tag);
 
@@ -214,11 +211,11 @@ class IntegrationSuite {
       appId: appId,
       starter: _starter,
     );
-    return passed;
+    return verdicts;
   }
 
   /// The whole entrypoint, then one `flutter drive` per `device_only` entry.
-  Future<bool> _runPhases(
+  Future<List<SuiteVerdict>> _runPhases(
     IntegrationTarget target,
     SuiteRunner runner,
     RunLog log,
@@ -226,40 +223,42 @@ class IntegrationSuite {
   ) async {
     final tests = _config.tests;
     log.summary.writeln('${target.label} — Phase 1: flutter test');
-    var passed = !(await runner.run(
-      label: '${target.label} — ${tests.integrationEntrypoint}',
-      logName: '${_prefix(target)}_phase1',
-      executable: _flutter,
-      arguments: phaseOneArgs(
-        entrypoint: tests.integrationEntrypoint,
-        deviceId: target.deviceId,
-        flavor: tests.flavor,
-        verbose: _verbose,
+    final verdicts = [
+      await runner.run(
+        label: '${target.label} — ${tests.integrationEntrypoint}',
+        logName: '${_prefix(target)}_phase1',
+        executable: _flutter,
+        arguments: phaseOneArgs(
+          entrypoint: tests.integrationEntrypoint,
+          deviceId: target.deviceId,
+          flavor: tests.flavor,
+          verbose: _verbose,
+        ),
+        workingDirectory: _appRoot,
+        noise: _noise,
+        tag: tag,
       ),
-      workingDirectory: _appRoot,
-      noise: _noise,
-      tag: tag,
-    )).isFailure;
-    if (tests.deviceOnly.isEmpty) return passed;
+    ];
+    if (tests.deviceOnly.isEmpty) return verdicts;
 
     log.summary.writeln(
       '${target.label} — Phase 2: flutter drive (device-only)',
     );
     for (final file in tests.deviceOnly) {
-      // Assigned first, then folded in: `passed && await …` would stop running
-      // device-only files after the first failure, which is the short-circuit
-      // `selftest_integration_runner.sh` assertions 3 and 8 exist to forbid.
-      final verdict = await _drive(target, runner, file, tag);
-      passed = passed && !verdict.isFailure;
+      // Every file's verdict is kept rather than folded into a flag: the
+      // short-circuit `selftest_integration_runner.sh` assertions 3 and 8
+      // forbid is now impossible to write, because the loop has nothing to
+      // short-circuit on.
+      verdicts.add(await _drive(target, runner, file, tag));
     }
-    return passed;
+    return verdicts;
   }
 
   /// `--file` mode: the one file the caller named, on this target.
   ///
   /// A file that is also a `device_only` entry is driven, because that is what
   /// it needs to run at all; everything else goes through `flutter test`.
-  Future<bool> _runOneFile(
+  Future<List<SuiteVerdict>> _runOneFile(
     IntegrationTarget target,
     SuiteRunner runner,
     String? tag,
@@ -267,23 +266,24 @@ class IntegrationSuite {
     final file = _file!;
     final tests = _config.tests;
     if (tests.deviceOnly.contains(file)) {
-      return !(await _drive(target, runner, file, tag)).isFailure;
+      return [await _drive(target, runner, file, tag)];
     }
-    final verdict = await runner.run(
-      label: '${target.label} — $file',
-      logName: '${_prefix(target)}_${p.basenameWithoutExtension(file)}',
-      executable: _flutter,
-      arguments: singleFileArgs(
-        target: file,
-        deviceId: target.deviceId,
-        flavor: tests.flavor,
-        verbose: _verbose,
+    return [
+      await runner.run(
+        label: '${target.label} — $file',
+        logName: '${_prefix(target)}_${p.basenameWithoutExtension(file)}',
+        executable: _flutter,
+        arguments: singleFileArgs(
+          target: file,
+          deviceId: target.deviceId,
+          flavor: tests.flavor,
+          verbose: _verbose,
+        ),
+        workingDirectory: _appRoot,
+        noise: _noise,
+        tag: tag,
       ),
-      workingDirectory: _appRoot,
-      noise: _noise,
-      tag: tag,
-    );
-    return !verdict.isFailure;
+    ];
   }
 
   Future<SuiteVerdict> _drive(
@@ -316,18 +316,24 @@ class IntegrationSuite {
     }
   }
 
-  Future<IntegrationOutcome> _finish(IntegrationOutcome outcome) async {
-    _say(
-      outcome == IntegrationOutcome.passed
-          ? 'All requested suites ran and passed.'
-          : 'One or more suites failed or did not run.',
-    );
-    if (outcome == IntegrationOutcome.failed && !_verbose) {
+  /// Prints this run's closing lines and hands [verdict] back.
+  Future<SuiteVerdict> _finish(SuiteVerdict verdict) async {
+    // Three states, not two, and they come from the two independent reads
+    // rather than from one. A run where every platform was skipped fails
+    // nothing and still proved nothing, so "all passed" is not the complement
+    // of "something failed" (`carina-jri`).
+    _say(switch (verdict) {
+      final v when v.isSkipped && !v.isFailure =>
+        'No suite ran — ${v.reason}. This run proved nothing.',
+      final v when v.isFailure => 'One or more suites failed or did not run.',
+      _ => 'All requested suites ran and passed.',
+    });
+    if (verdict.isFailure && !_verbose) {
       _say('Re-run with --verbose to see full flutter output inline.');
     }
     _say('Logs: ${_log.directory.path}/');
     await _log.summary.flush();
-    return outcome;
+    return verdict;
   }
 
   /// One line to the live view and to this run's summary — the bash `log()`.

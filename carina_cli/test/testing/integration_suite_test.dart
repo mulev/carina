@@ -1,62 +1,12 @@
 import 'dart:io';
 
-import 'package:carina_cli/src/devices/emulator.dart';
-import 'package:carina_cli/src/devices/simulator.dart';
-import 'package:carina_cli/src/doctor/target_app.dart';
-import 'package:carina_cli/src/proc/run_log.dart';
 import 'package:carina_cli/src/proc/suite_verdict.dart';
-import 'package:carina_cli/src/testing/dependency_resolution.dart';
-import 'package:carina_cli/src/testing/integration_suite.dart';
-import 'package:carina_cli/src/testing/integration_targets.dart';
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
 import '../helpers/integration_project.dart';
 import '../helpers/recording_process_starter.dart';
-import '../helpers/sample_app.dart';
 import '../helpers/testing_project.dart';
-
-IntegrationTarget _target(
-  String platform,
-  String id, {
-  bool virtual = false,
-  bool running = true,
-}) => (
-  platform: platform,
-  deviceId: id,
-  label: '${platform == 'android' ? 'Android' : 'iOS'} — $id',
-  isVirtual: virtual,
-  isRunning: running,
-);
-
-RunLog _runLog(TargetApp app) =>
-    RunLog.create(appRoot: app.root, kind: 'integration');
-
-Future<IntegrationOutcome> _run(
-  RecordingProcessStarter host, {
-  required TargetApp app,
-  required List<IntegrationTarget> targets,
-  RunLog? log,
-  List<SuiteVerdict> skips = const [],
-  String? file,
-  bool parallel = false,
-  bool clean = false,
-  RecordingStdout? terminal,
-}) => IntegrationSuite(
-  appRoot: app.root,
-  config: configOf(app),
-  starter: host.call,
-  log: log ?? _runLog(app),
-  targets: targets,
-  dependencies: DependencyResolution(starter: host.call),
-  simulators: SimulatorControl(starter: host.call),
-  emulators: EmulatorControl(starter: host.call),
-  skips: skips,
-  file: file,
-  parallel: parallel,
-  clean: clean,
-  terminal: terminal ?? RecordingStdout(),
-).run();
 
 int _pubGets(RecordingProcessStarter host) =>
     host.argv.where((line) => line.contains('pub get')).length;
@@ -70,14 +20,22 @@ bool _builtOn(RecordingProcessStarter host, String deviceId) => host.calls.any(
 void main() {
   test('dependencies resolve exactly once, in every mode', () async {
     final app = integrationApp();
-    final targets = [_target('android', 'AND1'), _target('ios', 'IOS1')];
+    final targets = [
+      integrationTarget('android', 'AND1'),
+      integrationTarget('ios', 'IOS1'),
+    ];
 
     final sequential = integrationHost();
-    await _run(sequential, app: app, targets: targets);
+    await runIntegration(sequential, app: app, targets: targets);
     final concurrent = integrationHost();
-    await _run(concurrent, app: app, targets: targets, parallel: true);
+    await runIntegration(
+      concurrent,
+      app: app,
+      targets: targets,
+      parallel: true,
+    );
     final single = integrationHost();
-    await _run(
+    await runIntegration(
       single,
       app: app,
       targets: targets,
@@ -95,13 +53,13 @@ void main() {
     );
     final host = integrationHost();
 
-    final outcome = await _run(
+    final outcome = await runIntegration(
       host,
       app: app,
-      targets: [_target('android', 'AND1')],
+      targets: [integrationTarget('android', 'AND1')],
     );
 
-    expect(outcome, IntegrationOutcome.passed);
+    expect(outcome.isFailure, isFalse);
     expect(stepsOf(host), [
       'git ls-files',
       'flutter pub',
@@ -117,10 +75,10 @@ void main() {
     final app = integrationApp();
     final host = integrationHost(simulators: const {'IOS1': 'Booted'});
 
-    await _run(
+    await runIntegration(
       host,
       app: app,
-      targets: [_target('ios', 'IOS1', virtual: true)],
+      targets: [integrationTarget('ios', 'IOS1', virtual: true)],
     );
 
     expect(
@@ -136,13 +94,13 @@ void main() {
     );
     final host = integrationHost(failing: const {'AND1'});
 
-    final outcome = await _run(
+    final outcome = await runIntegration(
       host,
       app: app,
-      targets: [_target('android', 'AND1')],
+      targets: [integrationTarget('android', 'AND1')],
     );
 
-    expect(outcome, IntegrationOutcome.failed);
+    expect(outcome.isFailure, isTrue);
     expect(host.argv.where((line) => line.contains('drive')), hasLength(2));
   });
 
@@ -150,13 +108,15 @@ void main() {
     final app = integrationApp();
     final host = integrationHost(simulators: const {'IOS1': 'Shutdown'});
 
-    final outcome = await _run(
+    final outcome = await runIntegration(
       host,
       app: app,
-      targets: [_target('ios', 'IOS1', virtual: true, running: false)],
+      targets: [
+        integrationTarget('ios', 'IOS1', virtual: true, running: false),
+      ],
     );
 
-    expect(outcome, IntegrationOutcome.passed);
+    expect(outcome.isFailure, isFalse);
     final steps = stepsOf(host);
     expect(steps, contains('xcrun bootstatus'));
     expect(
@@ -169,10 +129,10 @@ void main() {
     final app = integrationApp();
     final host = integrationHost(simulators: const {'IOS1': 'Booted'});
 
-    await _run(
+    await runIntegration(
       host,
       app: app,
-      targets: [_target('ios', 'IOS1', virtual: true)],
+      targets: [integrationTarget('ios', 'IOS1', virtual: true)],
     );
 
     expect(stepsOf(host), isNot(contains('xcrun bootstatus')));
@@ -186,17 +146,17 @@ void main() {
       bootFails: const {'IOS1'},
     );
 
-    final outcome = await _run(
+    final outcome = await runIntegration(
       host,
       app: app,
       targets: [
-        _target('android', 'AND1'),
-        _target('ios', 'IOS1', virtual: true, running: false),
+        integrationTarget('android', 'AND1'),
+        integrationTarget('ios', 'IOS1', virtual: true, running: false),
       ],
       terminal: terminal,
     );
 
-    expect(outcome, IntegrationOutcome.failed);
+    expect(outcome.isFailure, isTrue);
     expect(terminal.text, contains('NOT RUN'));
     expect(_builtOn(host, 'IOS1'), isFalse);
     expect(_builtOn(host, 'AND1'), isTrue);
@@ -210,18 +170,18 @@ void main() {
       bootFails: const {'IOS1'},
     );
 
-    final outcome = await _run(
+    final outcome = await runIntegration(
       host,
       app: app,
       targets: [
-        _target('android', 'AND1'),
-        _target('ios', 'IOS1', virtual: true, running: false),
+        integrationTarget('android', 'AND1'),
+        integrationTarget('ios', 'IOS1', virtual: true, running: false),
       ],
       file: 'integration_test/one_test.dart',
       terminal: terminal,
     );
 
-    expect(outcome, IntegrationOutcome.failed);
+    expect(outcome.isFailure, isTrue);
     expect(terminal.text, contains('NOT RUN'));
     expect(_builtOn(host, 'AND1'), isTrue);
   });
@@ -230,12 +190,12 @@ void main() {
     final app = integrationApp();
     final host = integrationHost(simulators: const {'IOS1': 'Booted'});
 
-    await _run(
+    await runIntegration(
       host,
       app: app,
       targets: [
-        _target('android', 'AND1'),
-        _target('ios', 'IOS1', virtual: true),
+        integrationTarget('android', 'AND1'),
+        integrationTarget('ios', 'IOS1', virtual: true),
       ],
       file: 'integration_test/one_test.dart',
     );
@@ -254,10 +214,10 @@ void main() {
     );
     final host = integrationHost();
 
-    await _run(
+    await runIntegration(
       host,
       app: app,
-      targets: [_target('android', 'AND1')],
+      targets: [integrationTarget('android', 'AND1')],
       file: 'integration_test/gestures_test.dart',
     );
 
@@ -269,13 +229,13 @@ void main() {
     final app = integrationApp();
     final host = integrationHost(enforced: 1);
 
-    final outcome = await _run(
+    final outcome = await runIntegration(
       host,
       app: app,
-      targets: [_target('android', 'AND1')],
+      targets: [integrationTarget('android', 'AND1')],
     );
 
-    expect(outcome, IntegrationOutcome.failed);
+    expect(outcome.isFailure, isTrue);
     expect(_builtOn(host, 'AND1'), isFalse);
     expect(stepsOf(host), isNot(contains('adb pm clear')));
   });
@@ -297,10 +257,10 @@ void main() {
             goneAtFirstSpawn |= failures.every((d) => !d.existsSync()),
       );
 
-      await _run(
+      await runIntegration(
         host,
         app: app,
-        targets: [_target('android', 'AND1')],
+        targets: [integrationTarget('android', 'AND1')],
         clean: true,
       );
 
@@ -311,13 +271,16 @@ void main() {
 
   test('two devices on one platform keep separate logs', () async {
     final app = integrationApp();
-    final log = _runLog(app);
+    final log = integrationRunLog(app);
     final host = integrationHost();
 
-    await _run(
+    await runIntegration(
       host,
       app: app,
-      targets: [_target('android', 'AND1'), _target('android', 'AND2')],
+      targets: [
+        integrationTarget('android', 'AND1'),
+        integrationTarget('android', 'AND2'),
+      ],
       log: log,
     );
 
@@ -335,15 +298,15 @@ void main() {
     final terminal = RecordingStdout();
     final host = integrationHost();
 
-    final outcome = await _run(
+    final outcome = await runIntegration(
       host,
       app: app,
-      targets: [_target('android', 'AND1')],
+      targets: [integrationTarget('android', 'AND1')],
       skips: [const SuiteVerdict.skipped('iOS', 'explicitly skipped')],
       terminal: terminal,
     );
 
-    expect(outcome, IntegrationOutcome.passed);
+    expect(outcome.isFailure, isFalse);
     expect(terminal.text, contains('iOS — skipped'));
     expect(terminal.text, contains('All requested suites ran and passed.'));
   });
@@ -352,24 +315,24 @@ void main() {
     'both branches run under --parallel and neither masks the other',
     () async {
       final app = integrationApp();
-      final log = _runLog(app);
+      final log = integrationRunLog(app);
       final host = integrationHost(
         simulators: const {'IOS1': 'Booted'},
         failing: const {'AND1'},
       );
 
-      final outcome = await _run(
+      final outcome = await runIntegration(
         host,
         app: app,
         targets: [
-          _target('android', 'AND1'),
-          _target('ios', 'IOS1', virtual: true),
+          integrationTarget('android', 'AND1'),
+          integrationTarget('ios', 'IOS1', virtual: true),
         ],
         log: log,
         parallel: true,
       );
 
-      expect(outcome, IntegrationOutcome.failed);
+      expect(outcome.isFailure, isTrue);
       expect(_builtOn(host, 'IOS1'), isTrue);
       final written = [
         for (final entity in log.directory.listSync()) p.basename(entity.path),

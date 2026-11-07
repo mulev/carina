@@ -1,4 +1,5 @@
 import '../proc/run_log.dart';
+import '../proc/suite_verdict.dart';
 
 /// One platform's share of a parallel run.
 ///
@@ -12,10 +13,11 @@ typedef IntegrationBranch = ({
   String platform,
 
   /// Runs every target of this platform against its own [RunLog] sink.
-  Future<bool> Function(RunLog log) run,
+  Future<List<SuiteVerdict>> Function(RunLog log) run,
 });
 
-/// Runs every branch concurrently and returns whether all of them passed.
+/// Runs every branch concurrently and returns every branch's verdicts, in
+/// branch order.
 ///
 /// Every branch is always awaited: a failing Android branch must neither mask
 /// nor short-circuit iOS (`selftest_integration_runner.sh` assertions 3 and
@@ -31,7 +33,7 @@ typedef IntegrationBranch = ({
 /// is built. Fablum learned that the hard way — a signal arriving while the
 /// second subshell was still forking found `CHILD_PIDS` empty and orphaned
 /// the first branch (`run_integration_tests.sh:559-566`).
-Future<bool> dispatchBranches(
+Future<List<SuiteVerdict>> dispatchBranches(
   List<IntegrationBranch> branches,
   RunLog log,
 ) async {
@@ -45,24 +47,28 @@ Future<bool> dispatchBranches(
   ], eagerError: false);
   for (var i = 0; i < branches.length; i++) {
     await sinks[i].summary.flush();
-    if (!results[i]) {
+    if (results[i].any((verdict) => verdict.isFailure)) {
       log.summary.writeln('${branches[i].platform} suite failed.');
     }
   }
-  return results.every((passed) => passed);
+  return [for (final branch in results) ...branch];
 }
 
-/// [branch] against its own sink, with a throw recorded as a failed branch.
+/// [branch] against its own sink, with a throw recorded as a branch that did
+/// not run — a failure that produced no result, which is what `notRun` is.
 ///
 /// `catchError` cannot do this job: a branch whose body only ever throws has
 /// the runtime type `Future<Never>`, and `catchError`'s handler must return
-/// that type — so returning `false` from it fails at runtime, not at compile
+/// that type — so returning a list from it fails at runtime, not at compile
 /// time.
-Future<bool> _guarded(IntegrationBranch branch, RunLog sink) async {
+Future<List<SuiteVerdict>> _guarded(
+  IntegrationBranch branch,
+  RunLog sink,
+) async {
   try {
     return await branch.run(sink);
   } on Object catch (error) {
     sink.summary.writeln('  ${branch.platform} branch: $error');
-    return false;
+    return [SuiteVerdict.notRun(branch.platform, 'branch crashed: $error')];
   }
 }

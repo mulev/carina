@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:args/command_runner.dart';
 
 import '../proc/process_host.dart';
@@ -13,11 +15,11 @@ import 'unit_command.dart';
 /// from a global.
 class TestCommand extends Command<int> {
   /// Registers every `test` subcommand.
-  TestCommand({ProcessStarter? starter}) {
-    addSubcommand(UnitCommand(starter: starter));
-    addSubcommand(NativeTestCommand(starter: starter));
-    addSubcommand(IntegrationCommand(starter: starter));
-    addSubcommand(AllCommand(starter: starter));
+  TestCommand({ProcessStarter? starter, Stream<ProcessSignal>? interrupts}) {
+    addSubcommand(UnitCommand(starter: starter, interrupts: interrupts));
+    addSubcommand(NativeTestCommand(starter: starter, interrupts: interrupts));
+    addSubcommand(IntegrationCommand(starter: starter, interrupts: interrupts));
+    addSubcommand(AllCommand(starter: starter, interrupts: interrupts));
   }
 
   @override

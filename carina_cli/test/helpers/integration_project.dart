@@ -1,13 +1,65 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:carina_cli/src/devices/emulator.dart';
+import 'package:carina_cli/src/devices/simulator.dart';
 import 'package:carina_cli/src/doctor/target_app.dart';
+import 'package:carina_cli/src/proc/run_log.dart';
+import 'package:carina_cli/src/proc/suite_verdict.dart';
+import 'package:carina_cli/src/testing/dependency_resolution.dart';
 import 'package:carina_cli/src/testing/integration_phases.dart';
+import 'package:carina_cli/src/testing/integration_suite.dart';
+import 'package:carina_cli/src/testing/integration_targets.dart';
 import 'package:path/path.dart' as p;
 
 import 'recording_process_starter.dart';
 import 'sample_app.dart';
 import 'testing_project.dart';
+
+/// One target a case drives the suite over.
+IntegrationTarget integrationTarget(
+  String platform,
+  String id, {
+  bool virtual = false,
+  bool running = true,
+}) => (
+  platform: platform,
+  deviceId: id,
+  label: '${platform == 'android' ? 'Android' : 'iOS'} — $id',
+  isVirtual: virtual,
+  isRunning: running,
+);
+
+/// This invocation's run directory under [app].
+RunLog integrationRunLog(TargetApp app) =>
+    RunLog.create(appRoot: app.root, kind: 'integration');
+
+/// One `IntegrationSuite` run, with every collaborator faked.
+Future<SuiteVerdict> runIntegration(
+  RecordingProcessStarter host, {
+  required TargetApp app,
+  required List<IntegrationTarget> targets,
+  RunLog? log,
+  List<SuiteVerdict> skips = const [],
+  String? file,
+  bool parallel = false,
+  bool clean = false,
+  RecordingStdout? terminal,
+}) => IntegrationSuite(
+  appRoot: app.root,
+  config: configOf(app),
+  starter: host.call,
+  log: log ?? integrationRunLog(app),
+  targets: targets,
+  dependencies: DependencyResolution(starter: host.call),
+  simulators: SimulatorControl(starter: host.call),
+  emulators: EmulatorControl(starter: host.call),
+  skips: skips,
+  file: file,
+  parallel: parallel,
+  clean: clean,
+  terminal: terminal ?? RecordingStdout(),
+).run();
 
 /// One row the fake `flutter devices --machine` serves.
 typedef StubDevice = ({String id, String name, String platform, bool virtual});

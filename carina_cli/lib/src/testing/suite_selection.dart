@@ -1,5 +1,7 @@
 import 'package:args/args.dart';
 
+import 'integration_suite.dart' show integrationSuiteLabel;
+import 'native_suite.dart' show nativeSuiteLabel;
 import 'unit_suite.dart' show unitSuiteLabel;
 
 /// The suites `carina test all` dispatches, in the order it dispatches them.
@@ -13,10 +15,10 @@ enum TestSuiteId {
   unit(unitSuiteLabel),
 
   /// Android Robolectric plus iOS XCTest — minutes, needs a simulator.
-  native('Native unit tests'),
+  native(nativeSuiteLabel),
 
   /// The device-bound app flows — longest, needs a device per platform.
-  integration('Integration tests');
+  integration(integrationSuiteLabel);
 
   const TestSuiteId(this.label);
 

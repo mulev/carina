@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:args/command_runner.dart';
@@ -218,5 +219,34 @@ void main() {
       ], nativeHost().call),
       throwsA(isA<UsageException>()),
     );
+  });
+
+  test('an interrupt kills the Gradle child and exits 130', () async {
+    final app = withGradleWrapper(appWithTests());
+    final jdk = jdkHome();
+    final signals = StreamController<ProcessSignal>();
+    addTearDown(signals.close);
+    final starter = nativeHost(jdk: jdk, gradleExit: Completer<int>().future);
+
+    final run = startCarinaTest(
+      ['test', 'native', '--skip-ios', '--java-home', jdk, '--root', app.root],
+      starter.call,
+      signals.stream,
+    );
+    while (!starter.calls.any(
+      (call) => p.basename(call.executable) == 'gradlew',
+    )) {
+      await Future<void>.delayed(Duration.zero);
+    }
+    await Future<void>.delayed(Duration.zero);
+    signals.add(ProcessSignal.sigint);
+
+    expect(await run.code, 130);
+    // Found by its argv, not by position: the kill walk spawns a `pgrep` of
+    // its own.
+    final hung = starter.calls.indexWhere(
+      (call) => p.basename(call.executable) == 'gradlew',
+    );
+    expect(starter.started[hung].killedWith, isNotNull);
   });
 }

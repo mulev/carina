@@ -17,8 +17,9 @@ import 'unit_suite.dart';
 /// ```
 class UnitCommand extends Command<int> {
   /// Registers the option surface. [starter] is injectable so a suite can
-  /// drive the command without spawning anything.
-  UnitCommand({ProcessStarter? starter}) : _starter = starter ?? Process.start {
+  /// drive the command without spawning anything, and [interrupts] replaces
+  /// the real signal source so a suite can raise one.
+  UnitCommand({this._starter, this._interrupts}) {
     argParser
       ..addFlag(
         'verbose',
@@ -35,7 +36,8 @@ class UnitCommand extends Command<int> {
       );
   }
 
-  final ProcessStarter _starter;
+  final ProcessStarter? _starter;
+  final Stream<ProcessSignal>? _interrupts;
 
   @override
   String get name => 'unit';
@@ -66,17 +68,22 @@ class UnitCommand extends Command<int> {
       return 2;
     }
 
-    // One run log per invocation, so the suite's output and anything the
-    // resolution printed share a run directory.
-    final log = RunLog.create(appRoot: app.root, kind: 'unit');
-    final verdict = await runUnitSuite(
-      appRoot: app.root,
-      tests: config.tests,
-      dependencies: DependencyResolution(starter: _starter),
-      runner: SuiteRunner(starter: _starter, log: log),
-      verbose: argResults!.flag('verbose'),
-      coverage: argResults!.flag('coverage'),
-    );
-    return verdict.isFailure ? 1 : 0;
+    // Nothing above this line spawns, so nothing above it needs a host.
+    return withProcessHost(starter: _starter, interrupts: _interrupts, (
+      start,
+    ) async {
+      // One run log per invocation, so the suite's output and anything the
+      // resolution printed share a run directory.
+      final log = RunLog.create(appRoot: app.root, kind: 'unit');
+      final verdict = await runUnitSuite(
+        appRoot: app.root,
+        tests: config.tests,
+        dependencies: DependencyResolution(starter: start),
+        runner: SuiteRunner(starter: start, log: log),
+        verbose: argResults!.flag('verbose'),
+        coverage: argResults!.flag('coverage'),
+      );
+      return verdict.isFailure ? 1 : 0;
+    });
   }
 }

@@ -117,6 +117,31 @@ void main() {
     expect(run.out, contains('SUITES FAILED'));
   });
 
+  test('both platforms skipped is two SKIP rows, never two passes', () async {
+    final app = allSuitesApp();
+    final host = matrixHost();
+
+    final run = await runAll(const ['--skip-android', '--skip-ios'], host, app);
+
+    // The unit suite has no platform branches, so it runs for real and the
+    // run is green. The other two did nothing, and a suite that did nothing
+    // never passes: that state cannot survive a trip through an exit code,
+    // which is why both rows read `✔ PASS` before this phase (`carina-jri`).
+    expect(run.code, 0, reason: run.out);
+    expect(run.out, contains('✔ PASS  Unit / widget tests'));
+    expect(run.out, isNot(contains('✔ PASS  Native unit tests')));
+    expect(run.out, isNot(contains('✔ PASS  Integration tests')));
+    expect(run.out, contains('‣ SKIP  Native unit tests'));
+    expect(run.out, contains('‣ SKIP  Integration tests'));
+    expect(run.out, contains('--skip-android'));
+    expect(run.out, contains('--skip-ios'));
+    expect(
+      run.out,
+      contains('ALL RUN SUITES PASSED: Unit / widget tests\n'),
+      reason: 'the verdict line names what ran, and only the unit suite did',
+    );
+  });
+
   group('the argv a validators.conf row freezes', () {
     for (final flags in const [
       <String>[],

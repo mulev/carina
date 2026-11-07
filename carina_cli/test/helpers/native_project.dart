@@ -2,10 +2,68 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:carina_cli/src/doctor/target_app.dart';
+import 'package:carina_cli/src/proc/run_log.dart';
+import 'package:carina_cli/src/proc/suite_verdict.dart';
+import 'package:carina_cli/src/testing/native_suite.dart';
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
 import 'recording_process_starter.dart';
+import 'testing_project.dart';
+
+/// One run of the suite, with its verdict, log directory and terminal kept.
+///
+/// `code` stays alongside `verdict` because every case written before the
+/// suite carried a verdict asks the same question of it.
+typedef SuiteRun = ({
+  int code,
+  SuiteVerdict verdict,
+  RunLog log,
+  RecordingStdout terminal,
+});
+
+Future<SuiteRun> runSuite(
+  TargetApp app,
+  RecordingProcessStarter host, {
+  String? javaHome,
+  bool skipAndroid = false,
+  bool skipIos = false,
+  bool parallel = false,
+  bool verbose = false,
+  bool rerun = false,
+  String? iosDevice,
+  String? iosClass,
+  Duration timeout = nativeSuiteTimeout,
+  String task = ':app:testDebugUnitTest',
+}) async {
+  final log = RunLog.create(appRoot: app.root, kind: 'native');
+  final terminal = RecordingStdout();
+  final verdict = await runNativeSuite(
+    NativeSuiteOptions(
+      app: app,
+      starter: host.call,
+      log: log,
+      gradleUnitTask: task,
+      javaHome: javaHome,
+      skipAndroid: skipAndroid,
+      skipIos: skipIos,
+      parallel: parallel,
+      verbose: verbose,
+      rerun: rerun,
+      iosDevice: iosDevice,
+      iosClass: iosClass,
+      timeout: timeout,
+      hostIsMacOS: true,
+      terminal: terminal,
+    ),
+  );
+  return (
+    code: verdict.isFailure ? 1 : 0,
+    verdict: verdict,
+    log: log,
+    terminal: terminal,
+  );
+}
 
 /// The simulator [nativeHost] reports, booted.
 const nativeSimulator = 'B1C2D3E4-0000-0000-0000-000000000001';
