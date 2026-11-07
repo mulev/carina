@@ -742,6 +742,72 @@ when the invocation is wrong: `--device` with `--all-devices`, a `--file` that
 is not there, `device_only` entries with no `integration_test_driver.dart` at
 the app root, or no `carina.yaml` under `--root`.
 
+## `carina test all`
+
+```
+$ carina test all --skip-integration --no-rerun
+Project:   /app
+Logs:      /app/test_logs/all_tests/run_20261107_094112_84213
+✔ Unit / widget tests passed in 47s
+✔ Android — :app:testDebugUnitTest passed in 12s
+✔ iOS — xcodebuild test (RunnerTests) passed in 2m 31s
+‣ Integration tests — skipped (--skip)
+
+  Summary
+  ✔ PASS  Unit / widget tests     47s
+  ✔ PASS  Native unit tests       2m 44s
+  ‣ SKIP  Integration tests       (--skip)
+
+  Total wall time: 3m 31s
+  Logs:            /app/test_logs/all_tests/run_20261107_094112_84213/
+ALL RUN SUITES PASSED: Unit / widget tests, Native unit tests
+```
+
+Runs the three suites above in one invocation, **fastest first** — unit, then
+native, then integration — and prints one consolidated verdict. It spawns
+nothing of its own: it decides which suites run, hands each the flags it
+implements, resolves dependencies **once** for the whole run, and gives every
+suite the same run directory under `test_logs/all_tests/run_<stamp>_<pid>/`.
+
+The suites are serial. `--parallel` is about the platform branches *inside* a
+suite, never the suites themselves: they contend for the same simulator and
+the same Gradle daemon, so two at once is slower and flakier than one after
+the other. A failing suite does not stop the ones after it — one run tells
+you everything that is broken — unless `--fail-fast` says otherwise, and the
+suites that never got their turn are `SKIP (fail-fast)` rows rather than
+silence.
+
+| Flag | What it does | Reaches |
+|---|---|---|
+| `--skip-unit` | Leave the Dart unit and widget tests out. | selection |
+| `--skip-native` | Leave the Kotlin and Swift unit tests out. | selection |
+| `--skip-integration` | Leave the device-bound suite out. | selection |
+| `--unit-only` | The two matching `--skip-*` flags, spelled shorter. They compose rather than override, so `--unit-only --skip-unit` excludes everything — and that is exit 2. | selection |
+| `--native-only` | As above, keeping the native suite. | selection |
+| `--integration-only` | As above, keeping the integration suite. | selection |
+| `--skip-android` | Skip Android wherever it appears. | native, integration |
+| `--skip-ios` | Skip iOS wherever it appears. | native, integration |
+| `--android-device <id>` | The Android device to run the integration suite on. | integration |
+| `--ios-device <udid>` | The simulator XCTest tests on and the iOS device the integration suite runs on. | native, integration |
+| `--ios-class <Class>` | Run one XCTest class instead of the whole `RunnerTests` target. | native |
+| `--no-rerun` | Reuse Android's Gradle build cache. The default here is the **clean** rebuild — `clean` plus `--rerun-tasks` — which is the opposite of `carina test native`'s default and matches the orchestrator fablum ships. | native |
+| `--clean` | Delete `integration_test/failures/` and `test/failures/` first. | integration |
+| `--fail-fast` | Stop after the first failing suite instead of running them all. | orchestrator |
+| `--parallel` | Run a suite's Android and iOS branches concurrently. | native, integration |
+| `--verbose`, `-v` | Stream full tool output for every suite. | all three |
+
+`--device`, `--all-devices`, `--file` and `--java-home` are deliberately not
+here: they belong to the subcommand that implements them, which is where a
+`validators.conf` row that needs one calls it directly.
+
+Exit 0 when every suite that ran passed, 1 when one failed or could not run,
+2 when the invocation is wrong — every suite excluded by flags, no
+`carina.yaml` under `--root`, or one that does not parse — and 130 on a
+Ctrl-C, which kills every live child and its descendants before returning.
+The orchestration rules, the log layout and the `validators.conf` rows an app
+should carry are in
+[`05-testing/running-tests.md`](../05-testing/running-tests.md).
+
 ## `carina l10n update`
 
 ```
