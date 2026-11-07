@@ -189,13 +189,13 @@ Device:  Pixel 8 • 4A1B2C3D • physical
 Log:     test_logs/debug_output/20261107_094512.log
 ```
 
-Up to two files land in `test_logs/debug_output/`, written by two different
+One or two files land in `test_logs/debug_output/`, written by two different
 processes:
 
-| File | Written by | Holds |
-|---|---|---|
-| `<stamp>.log` opened at launch | `script(1)` | every byte of the terminal session — the build, the Flutter tooling, the app's stdout |
-| `<stamp>.log` opened at boot | the app, through `openDebugLogSink` | the `print` mirror of the boot zone, which survives a terminal that scrolled away |
+| File | Written by | Holds | When |
+|---|---|---|---|
+| `<stamp>.log` opened at launch | `script(1)` | every byte of the terminal session — the build, the Flutter tooling, the app's stdout | always |
+| `<stamp>.log` opened at boot | the app, through `openDebugLogSink` | the `print` mirror of the boot zone, which survives a terminal that scrolled away | only on a target that shares this filesystem |
 
 The second one exists because `carina run` computes the directory and hands
 it to the app as the `DEBUG_LOG_DIR` dart-define, which
@@ -204,13 +204,16 @@ order: the sink has to exist before the zone that mirrors into it. The two
 stamps are seconds apart and cannot collide, because a debug build stands
 between them.
 
-**The second file is only written when the app shares this filesystem** — an
-iOS simulator, or a desktop build. A physical phone resolves the same
-absolute path against its own storage, fails to create it, and prints
-`[carina] debug log unavailable: … Read-only file system` into the session;
-that line is the sink doing what it was built to do, since a debug
-convenience must never be the reason a launch fails. The `script` transcript
-carries that run's output either way.
+**Carina passes that define to an iOS simulator and to nothing else.** A
+simulator is a host process and can write a host path; a physical phone
+resolves the same absolute path against its own storage, and an Android
+emulator is a VM with storage of its own. Handing either one a path it cannot
+resolve buys nothing, so `carina run` does not — it prints a line under `Log:`
+saying the mirror is off, and the `script` transcript carries the whole
+session. A hand-rolled `flutter run --dart-define=DEBUG_LOG_DIR=…` on a phone
+still reaches the sink's refusal, which says what happened and where the
+output is rather than reading like a crash; a debug convenience must never be
+the reason a launch fails.
 
 Add `test_logs/` to the app's `.gitignore` — the generated app already has it.
 

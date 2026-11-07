@@ -604,14 +604,21 @@ a prompt when several are attached and a terminal to ask on.
 | `--flavor <name>` | Build this flavor, overriding `carina.yaml`'s `run.flavor`. |
 | `--dart-define KEY=value` | Passed to `flutter run` verbatim. Repeatable; the values land after the computed ones. |
 
-`script(1)` opens the transcript at launch, and carina hands the same
-directory to the app as the computed `DEBUG_LOG_DIR` define, so the app's own
-debug sink can open a second `<stamp>.log` beside it when it boots. That
-second file appears only when the app shares this filesystem — an iOS
-simulator or a desktop build. On a physical device the path belongs to the
-host and not to the phone, so the sink reports `[carina] debug log
-unavailable` in the session and the transcript is the only file. Add
-`test_logs/` to the app's `.gitignore`.
+`script(1)` opens the transcript at launch, and that transcript is the whole
+session on every device. The app's own debug sink can mirror it into a second
+`<stamp>.log` beside it, and carina passes the computed `DEBUG_LOG_DIR` define
+for that **only to an iOS simulator** — the one target that is a host process
+and can write a host path. A physical phone resolves `/Users/…` against its
+own storage and an Android emulator is a VM with storage of its own, so
+neither is told the directory at all; the session says so under `Log:`:
+
+```
+Log:     /…/test_logs/debug_output/20261107_143210.log
+         (no device-side log mirror: Pixel 8 does not share this filesystem,
+          so the transcript above is the whole session)
+```
+
+Add `test_logs/` to the app's `.gitignore`.
 
 The session runs under BSD `script(1)`, which **makes the command macOS-only
 today**: `flutter run` enables its keys only on a terminal, `inheritStdio`
@@ -691,7 +698,14 @@ in `test_logs/unit/run_<stamp>_<pid>/unit.log` whether it matched or not.
 Exit 0 when the suite ran and passed, 1 when it failed or could not run —
 a refused resolution is a failure, not a skip — and 2 when the invocation is
 wrong: no `carina.yaml` under `--root`, or a `carina.yaml` that does not
-parse.
+parse. Exit 130 on a Ctrl-C, with `flutter test` and everything below it
+signalled deepest first.
+
+The suite's child is bounded: after **45 minutes** its process tree is killed
+and the suite reports `‣ SKIP … (timed out after 45m 0s …)` and exits 1,
+because a suite that was killed produced no result. The limit is not a
+`carina.yaml` key — see [`carina test native`](#carina-test-native) for the
+one suite that takes a different number.
 
 ## `carina test native`
 
@@ -746,12 +760,20 @@ under UP-TO-DATE tasks and code signing, plus one summary line per branch.
 | `--verbose`, `-v` | Stream every line both tools print instead of the signal lines. |
 
 Exit 0 when every branch asked for ran and passed, including a run where both
-were skipped on purpose. Exit 1 when a branch failed **or could not run** —
-no JDK, no Gradle wrapper, no Xcode, no simulator, a non-macOS host: each of
-those is an environment failure, and `--skip-android` and `--skip-ios` are the
-only skips worth 0. Exit 2 when the invocation is wrong: no `carina.yaml`
-under `--root`, or one that does not parse. A failing branch neither masks nor
-short-circuits the other — both run, and both are reported.
+were skipped on purpose — that run reports the suite itself as a skip, never
+as a pass, because it proved nothing. Exit 1 when a branch failed **or could
+not run** — no JDK, no Gradle wrapper, no Xcode, no simulator, a non-macOS
+host: each of those is an environment failure, and `--skip-android` and
+`--skip-ios` are the only skips worth 0. Exit 2 when the invocation is wrong:
+no `carina.yaml` under `--root`, or one that does not parse. Exit 130 on a
+Ctrl-C, with Gradle, `xcodebuild` and their children signalled deepest first.
+A failing branch neither masks nor short-circuits the other — both run, and
+both are reported.
+
+A native branch gets **90 minutes** rather than the 45 every other suite
+takes: fablum's native suite passes in 27m 46s with Gradle cache reuse, and
+the clean rebuild `--rerun` forces is longer by an amount nobody has timed.
+Neither number is a `carina.yaml` key.
 
 ## `carina test integration`
 
@@ -803,13 +825,27 @@ live view only. Every byte lands in
 | `--parallel` | Run the Android and iOS branches concurrently — never one branch per device, because two builds of one platform share a build directory. Each branch gets its own summary log and a `[android] `/`[ios] ` tag on the live view. |
 | `--verbose`, `-v` | Stream every line flutter prints instead of the filtered view. |
 
-Exit 0 when every requested suite ran and passed, including a run where both
-platforms were skipped on purpose. Exit 1 when a suite failed **or could not
-run** — a declared platform with no device, a simulator that would not boot, a
-`--device` id that is not attached, a refused dependency resolution. Exit 2
-when the invocation is wrong: `--device` with `--all-devices`, a `--file` that
-is not there, `device_only` entries with no `integration_test_driver.dart` at
-the app root, or no `carina.yaml` under `--root`.
+Exit 0 when every requested suite ran and passed. Exit 1 when a suite failed
+**or could not run** — a declared platform with no device, a simulator that
+would not boot, a `--device` id that is not attached, a refused dependency
+resolution. Exit 2 when the invocation is wrong: `--device` with
+`--all-devices`, **`--skip-android` together with `--skip-ios`**, a `--file`
+that is not there, `device_only` entries with no
+`integration_test_driver.dart` at the app root, or no `carina.yaml` under
+`--root`. Exit 130 on a Ctrl-C, with every device child signalled deepest
+first.
+
+Skipping both platforms leaves this command nothing to run, so it is a usage
+error rather than a green run: a `validators.conf` row that checks nothing
+must not report success. Under [`carina test all`](#carina-test-all) the same
+pair is a legitimate invocation — the unit suite still runs — and both device
+suites report a suite-level skip.
+
+When a run does nothing, it says so rather than claiming an all-clear:
+
+```
+No suite ran — Android: explicitly skipped; iOS: explicitly skipped. This run proved nothing.
+```
 
 ## `carina test all`
 
@@ -873,6 +909,19 @@ Exit 0 when every suite that ran passed, 1 when one failed or could not run,
 2 when the invocation is wrong — every suite excluded by flags, no
 `carina.yaml` under `--root`, or one that does not parse — and 130 on a
 Ctrl-C, which kills every live child and its descendants before returning.
+
+`--skip-android --skip-ios` is **not** exit 2 here, unlike at the leaf
+commands: the unit suite has no platform branches, so it still runs and the
+invocation still checks something. The two device suites report what they
+actually did:
+
+```
+  ✔ PASS  Unit / widget tests     47s
+  ‣ SKIP  Native unit tests       (Android: --skip-android; iOS: --skip-ios)
+  ‣ SKIP  Integration tests       (Android: explicitly skipped; iOS: explicitly skipped)
+ALL RUN SUITES PASSED: Unit / widget tests
+```
+
 The orchestration rules, the log layout and the `validators.conf` rows an app
 should carry are in
 [`05-testing/running-tests.md`](../05-testing/running-tests.md).

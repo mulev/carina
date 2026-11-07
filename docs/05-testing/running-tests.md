@@ -47,27 +47,46 @@ failure that names what would make the next run work:
 | Looks like | Row | Exit |
 |---|---|---|
 | `--skip-native`, `--unit-only` | `‣ SKIP … (--skip)` | 0 |
+| every platform of a suite skipped — `carina test all --skip-android --skip-ios` | `‣ SKIP … (Android: --skip-android; iOS: --skip-ios)` | 0, and the verdict line names only the suites that ran |
 | an earlier suite failed under `--fail-fast` | `‣ SKIP … (fail-fast)` | 1, from the suite that failed |
 | no JDK 17+, no Gradle wrapper, no Xcode, no simulator | `✘ FAIL` with the remedy | 1 |
 | a declared platform with no device, a simulator that would not boot | `✘ FAIL` with the remedy | 1 |
+| a suite that outran its timeout | `‣ SKIP … (timed out after …)` | 1 — it produced no result, which is the `NOT RUN` contract above |
 | a `pubspec.lock` that does not resolve | `✘ FAIL Dependencies` | 1 |
 
 A green run that quietly checked nothing is the failure this rule exists to
 prevent, which is also why excluding every suite by flag is exit 2 rather than
-a green table with no rows.
+a green table with no rows, and why `carina test integration --skip-android
+--skip-ios` — a leaf command with nothing left to run — is exit 2 as well.
+A suite whose every platform was skipped is a skip at suite level, never a
+pass: that run proved nothing about the platforms it did not touch.
+
+### Timeouts
+
+One suite's child is killed, with its whole process tree, after
+**45 minutes**. The native suite takes **90**, because fablum's passes in
+27m 46s with Gradle cache reuse and the clean rebuild is longer by an untimed
+amount. Neither is configurable in `carina.yaml` today: the knob is the
+`SuiteRunner` constructor, and the one suite with a measurement that needs a
+different number already passes its own. A killed suite reports
+`‣ SKIP … (timed out after 45m 0s …)` and exits 1, and its partial log is in
+the run directory.
 
 ## Exit codes
 
 | Code | Means |
 |---|---|
-| 0 | everything asked for ran and passed |
+| 0 | everything asked for ran and passed, or every suite was skipped on purpose |
 | 1 | a suite failed, or one that was asked for could not run |
-| 2 | the invocation is wrong — every suite excluded, no `carina.yaml` under `--root`, one that does not parse, or contradictory device flags |
+| 2 | the invocation is wrong — every suite excluded, both platforms skipped at a leaf command, no `carina.yaml` under `--root`, one that does not parse, or contradictory device flags |
 | 64 | an unknown flag: `UsageException`, printed with the usage |
 | 130 | interrupted. Every live child and its descendants are signalled deepest first, and no summary is printed |
 
 130 is the POSIX `128 + SIGINT` rather than the `2` fablum's runners exit
 with: `2` already means "misconfigured" in carina's CLI and in `./validate`.
+It is true of all four subcommands — `unit`, `native`, `integration` and
+`all` each own the children they spawn, so a Ctrl-C reaches `flutter test`,
+Gradle, `xcodebuild` and whatever those started.
 
 ## Where the output goes
 
