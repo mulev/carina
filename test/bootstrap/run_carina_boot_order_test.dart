@@ -127,6 +127,33 @@ void main() {
     expect(carinaRootIsolateToken, RootIsolateToken.instance);
   });
 
+  test('the error handler boot installs chains to the one it found', () async {
+    // Measured 2026-11-07 on the reference app's device suite: boot replaced
+    // the handler `flutter_test` had just installed, so a failing `expect`
+    // inside an integration test never reached the binding. The run reported
+    // "A test overrode FlutterError.onError but ... had unexpected additional
+    // errors", named no assertion, and then hung until it was killed.
+    final seen = <FlutterErrorDetails>[];
+    FlutterError.onError = seen.add;
+    final installedBeforeBoot = FlutterError.onError;
+
+    await bootCarina(
+      CarinaConfig(
+        appId: 'dev.madbunnies.test',
+        appName: 'Test',
+        slots: const CarinaSlots(home: _home),
+        lockOrientation: false,
+      ),
+    );
+
+    expect(FlutterError.onError, isNot(same(installedBeforeBoot)));
+
+    final details = FlutterErrorDetails(exception: StateError('x'));
+    FlutterError.onError!(details);
+
+    expect(seen, [same(details)]);
+  });
+
   test('lockOrientation: false skips the orientation step', () async {
     await bootCarina(
       CarinaConfig(

@@ -80,8 +80,18 @@ Future<CarinaBootResult> bootCarina(CarinaConfig config) async {
     ..start();
 
   // After registration, so they forward to a live crash reporter.
-  FlutterError.onError = (details) =>
-      Observability.crashReporter.recordFlutterError(details).ignore();
+  //
+  // Chained, never replaced: the handler already installed is Flutter's
+  // `presentError` in an app and the test binding's own reporter under
+  // `flutter_test`. Dropping it cost a whole integration suite — a failing
+  // `expect` on a device reached the crash reporter instead of the binding,
+  // so the run reported "A test overrode FlutterError.onError", named no
+  // assertion, and hung (measured 2026-11-07 on the reference app).
+  final inheritedOnError = FlutterError.onError;
+  FlutterError.onError = (details) {
+    Observability.crashReporter.recordFlutterError(details).ignore();
+    inheritedOnError?.call(details);
+  };
   // The real dispatcher, not `WidgetsBinding.instance.platformDispatcher`:
   // under `flutter_test` that one is a wrapper whose `onError` setter drops
   // the handler, so the app would ship an error path no test ever exercises.
