@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:carina_cli/src/doctor/target_app.dart';
 import 'package:carina_cli/src/l10n/arb_layout.dart';
 import 'package:crypto/crypto.dart';
+import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
 import 'helpers/sample_app.dart';
@@ -12,6 +13,27 @@ import 'l10n/l10n_fixture.dart';
 String _digestOf(TargetApp app) => sha256
     .convert(utf8.encode(File(app.carinaYaml).readAsStringSync()))
     .toString();
+
+/// A directory holding stub `flutter`, `xcrun` and `emulator` executables,
+/// placed ahead of the real ones on `PATH`.
+///
+/// The device listing is the one tool answer this scenario is about; the
+/// other two are stubbed so a machine with Xcode and a machine without it
+/// produce the same listing.
+String _stubTools(String devicesJson) {
+  final directory = Directory.systemTemp.createTempSync('carina_stub_tools_');
+  addTearDown(() => directory.deleteSync(recursive: true));
+  void write(String tool, String body) {
+    final file = File(p.join(directory.path, tool))
+      ..writeAsStringSync('#!/bin/sh\n$body\n');
+    Process.runSync('chmod', ['+x', file.path]);
+  }
+
+  write('flutter', "cat <<'JSON'\n$devicesJson\nJSON");
+  write('xcrun', 'echo \'{"devices":{}}\'');
+  write('emulator', 'exit 1');
+  return directory.path;
+}
 
 void main() {
   group('carina generate then carina doctor', () {
@@ -262,5 +284,40 @@ tests:
       expect(again.code, 0);
       expect(again.out, contains('Done — 0 removed.'));
     });
+  });
+
+  group('carina devices through the real executable', () {
+    // `dart run bin/carina.dart` compiles the CLI before it runs it, and this
+    // suite shares the machine with `carina_new_validates_test`, which builds
+    // whole iOS apps. The 30-second default is a framework default, not a
+    // budget anyone picked for a compile under that load.
+    test(
+      'lists what the toolchain reports, per declared platform',
+      timeout: const Timeout(Duration(minutes: 5)),
+      () async {
+        final app = copySampleApp();
+        final tools = _stubTools('''
+[
+  {"name": "Stub Phone", "id": "STUB-ANDROID", "isSupported": true,
+   "targetPlatform": "android-arm64", "emulator": false},
+  {"name": "Stub iPhone", "id": "STUB-IOS", "isSupported": true,
+   "targetPlatform": "ios", "emulator": false},
+  {"name": "Stub Desktop", "id": "macos", "isSupported": true,
+   "targetPlatform": "darwin-arm64", "emulator": false}
+]''');
+
+        final run = await Process.run(
+          Platform.resolvedExecutable,
+          ['run', 'bin/carina.dart', 'devices', '--root', app.root],
+          environment: {'PATH': '$tools:${Platform.environment['PATH']}'},
+        );
+
+        final out = '${run.stdout}${run.stderr}';
+        expect(run.exitCode, 0, reason: out);
+        expect(out, contains('→ Stub Phone • STUB-ANDROID • physical'));
+        expect(out, contains('→ Stub iPhone • STUB-IOS • physical'));
+        expect(out, isNot(contains('Stub Desktop')));
+      },
+    );
   });
 }

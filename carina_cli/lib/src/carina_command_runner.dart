@@ -1,5 +1,6 @@
 import 'package:args/command_runner.dart';
 
+import 'devices/devices_command.dart';
 import 'doctor/doctor_command.dart';
 import 'generate/generate_command.dart';
 import 'l10n/l10n_command.dart';
@@ -21,6 +22,7 @@ class CarinaCommandRunner extends CommandRunner<int> {
       defaultsTo: '.',
     );
     this
+      ..addCommand(DevicesCommand())
       ..addCommand(GenerateCommand())
       ..addCommand(DoctorCommand())
       ..addCommand(L10nCommand())
