@@ -320,4 +320,28 @@ tests:
       },
     );
   });
+
+  group('carina test unit through the real executable', () {
+    // Same compile cost as the group above, under the same load.
+    test(
+      'the parent, the subcommand and the global options compose',
+      timeout: const Timeout(Duration(minutes: 5)),
+      () async {
+        final run = await Process.run(Platform.resolvedExecutable, [
+          'run',
+          'bin/carina.dart',
+          'test',
+          'unit',
+          '--help',
+        ]);
+
+        final out = '${run.stdout}${run.stderr}';
+        expect(run.exitCode, 0, reason: out);
+        expect(out, contains('Usage: carina test unit'));
+        expect(out, contains('--verbose'));
+        expect(out, contains('--coverage'));
+        expect(out, contains('Run "carina help" to see global options.'));
+      },
+    );
+  });
 }

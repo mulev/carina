@@ -7,6 +7,7 @@ import 'l10n/l10n_command.dart';
 import 'new/new_command.dart';
 import 'shots/shots_command.dart';
 import 'sync/sync_command.dart';
+import 'testing/test_command.dart';
 
 /// Registers carina's subcommands on one runner.
 ///
@@ -28,6 +29,7 @@ class CarinaCommandRunner extends CommandRunner<int> {
       ..addCommand(L10nCommand())
       ..addCommand(NewCommand())
       ..addCommand(ShotsCommand())
-      ..addCommand(SyncCommand());
+      ..addCommand(SyncCommand())
+      ..addCommand(TestCommand());
   }
 }

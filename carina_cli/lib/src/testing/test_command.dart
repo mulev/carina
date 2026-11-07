@@ -1,0 +1,24 @@
+import 'package:args/command_runner.dart';
+
+import '../proc/process_host.dart';
+import 'unit_command.dart';
+
+/// Groups the test suites under one `test` verb.
+///
+/// [starter] is injectable so a suite can drive every subcommand without
+/// spawning a process; it is threaded to each subcommand rather than read
+/// from a global.
+class TestCommand extends Command<int> {
+  /// Registers every `test` subcommand.
+  TestCommand({ProcessStarter? starter}) {
+    addSubcommand(UnitCommand(starter: starter));
+  }
+
+  @override
+  String get name => 'test';
+
+  @override
+  String get description =>
+      "The app's test suites: Dart unit and widget tests, native unit tests, "
+      'and the device-bound integration suite.';
+}
