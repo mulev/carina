@@ -808,6 +808,68 @@ The orchestration rules, the log layout and the `validators.conf` rows an app
 should carry are in
 [`05-testing/running-tests.md`](../05-testing/running-tests.md).
 
+## `carina check static`
+
+```
+$ carina check static
+→ .: 977 tracked Dart files
+
+▶  format .
+$ dart format --output=none --set-exit-if-changed carina_cli/bin/carina.dart …
+Formatted 977 files (0 changed) in 6.8 seconds.
+✔ format . passed in 7s
+
+▶  flutter analyze .
+$ flutter analyze --fatal-infos --fatal-warnings
+No issues found! (ran in 32.4s)
+✔ flutter analyze . passed in 38s
+```
+
+Formats the `.dart` files **git tracks** under the package, then analyzes the
+package with the tool its pubspec calls for. The two steps short-circuit:
+a formatting difference ends the run before the analyzer is spawned, which is
+what the `format && analyze` shell row this replaces already did.
+
+The formatter is handed a file list rather than `.` because `dart format`
+honours no exclude mechanism — not `analyzer:`, not `formatter:`. On fablum,
+`dart format .` descended into the 834 vendored SwiftPM files Flutter clones
+into `build/ios/SourcePackages` and reformatted 570 of them. Paths with a
+dotted segment are dropped on top of git's answer, so the mustache templates
+under `carina_cli/.bricks/` never reach a formatter that exits 65 on them, and
+so is a tracked path with no file on disk, which is a deleted file rather than
+a formatting defect. **A file git does not track is not checked** — `git add`
+a new source file before trusting the gate.
+
+The analyzer is chosen per package: `flutter analyze` when any entry in
+`dependencies:` or `dev_dependencies:` resolves to `sdk: flutter`, and
+`dart analyze` otherwise. That is one rule rather than a list of package
+names — `flutter`, `flutter_test`, `flutter_localizations` and
+`integration_test` all resolve the same way. This repo is the mixed case:
+the root package needs `flutter analyze`, `carina_cli` needs `dart analyze`.
+Formatting never branches; `dart format` is an SDK-level operation and is used
+for both.
+
+Strictness has no toggle. The analyzer always runs
+`--fatal-infos --fatal-warnings`, because a gate its subject can relax proves
+nothing — and fablum and komiro already enforce exactly that in CI while their
+local rows do not, which is drift a phase can pass and a merge check cannot.
+
+| Flag | What it does |
+|---|---|
+| `--package <dir>` | Check this package directory, relative to `--root`. Repeatable, visited in the order given. Default: the root itself. |
+| `--root <dir>` | The app directory to operate on, as for every carina command. A sibling checkout runs `dart run ../carina/carina_cli/bin/carina.dart --root . check static`. |
+
+Exit 0 when every package is clean, 1 when a tool reported a difference or an
+issue, and 2 when the invocation itself is wrong — a `--package` that is not
+there, a directory with no `pubspec.yaml`, a package git tracks no `.dart`
+file under, or a `git ls-files` that failed. The third of those is a positive
+control: a gate that checks nothing must not report success. Every byte a tool
+printed lands in `test_logs/static/run_<stamp>_<pid>/`.
+
+What `validators.conf`, `validate` and `ledger` are, and which of them is
+human-owned, are in
+[`05-testing/validators.md`](../05-testing/validators.md).
+
 ## `carina l10n update`
 
 ```
