@@ -1,6 +1,7 @@
 import 'package:args/command_runner.dart';
 
 import '../proc/process_host.dart';
+import 'native_command.dart';
 import 'unit_command.dart';
 
 /// Groups the test suites under one `test` verb.
@@ -12,6 +13,7 @@ class TestCommand extends Command<int> {
   /// Registers every `test` subcommand.
   TestCommand({ProcessStarter? starter}) {
     addSubcommand(UnitCommand(starter: starter));
+    addSubcommand(NativeTestCommand(starter: starter));
   }
 
   @override

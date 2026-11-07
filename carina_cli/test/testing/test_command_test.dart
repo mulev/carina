@@ -6,12 +6,12 @@ void main() {
     expect(CarinaCommandRunner().commands.keys, contains('test'));
   });
 
-  test('carina test knows the unit suite', () {
+  test('carina test knows the unit and native suites', () {
     // The guard for the "parent without a subcommand" hazard: a parent with
     // nothing under it exits 64 on every invocation.
     expect(
       CarinaCommandRunner().commands['test']!.subcommands.keys,
-      contains('unit'),
+      containsAll(['unit', 'native']),
     );
   });
 }
