@@ -49,6 +49,9 @@ class NativeSuiteOptions {
   /// Holds one invocation's answers. [hostIsMacOS] and [terminal] default to
   /// the real machine and the real terminal; both are parameters so a suite
   /// can drive the iOS branch on any host and read the live view back.
+  /// [dependencies] defaults to this suite's own resolver and is passed in by
+  /// a caller that runs several suites, so the tree resolves once per
+  /// invocation rather than once per suite.
   NativeSuiteOptions({
     required this.app,
     required this.starter,
@@ -64,8 +67,10 @@ class NativeSuiteOptions {
     this.iosClass,
     bool? hostIsMacOS,
     IOSink? terminal,
+    DependencyResolution? dependencies,
   }) : hostIsMacOS = hostIsMacOS ?? Platform.isMacOS,
-       terminal = terminal ?? stdout;
+       terminal = terminal ?? stdout,
+       dependencies = dependencies ?? DependencyResolution(starter: starter);
 
   /// The app whose native tests run.
   final TargetApp app;
@@ -75,6 +80,9 @@ class NativeSuiteOptions {
 
   /// This invocation's log directory.
   final RunLog log;
+
+  /// Resolves this app's Dart dependencies, once, for every suite sharing it.
+  final DependencyResolution dependencies;
 
   /// The Gradle task the Android branch runs — `tests.gradle_unit_task`.
   final String gradleUnitTask;
@@ -124,9 +132,9 @@ class NativeSuiteOptions {
 /// both and reports both; a native suite that stopped at the first failure
 /// would hide the second platform's result for the whole fix cycle.
 Future<int> runNativeSuite(NativeSuiteOptions options) async {
-  final blocked = await DependencyResolution(
-    starter: options.starter,
-  ).resolveOnce(appRoot: options.app.root);
+  final blocked = await options.dependencies.resolveOnce(
+    appRoot: options.app.root,
+  );
   if (blocked != null) return _report([blocked], options);
 
   final parallel = options.parallel && !options.skipAndroid && !options.skipIos;

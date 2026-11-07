@@ -160,51 +160,95 @@ class IntegrationCommand extends Command<int> {
   }
 
   Future<int> _runSuite(TargetApp app, CarinaYaml config) async {
-    // One snapshot of the simulators' boot states, shared with the scan that
-    // classified the devices: a second instance would read simctl again and
-    // could disagree with the targets this run was built from.
-    final simulators = SimulatorControl(starter: _starter);
-    final List<Device> attached;
-    try {
-      attached = await DeviceScan(
-        starter: _starter,
-        simulators: simulators,
-      ).attached(appRoot: app.root);
-    } on ToolchainFailure catch (error) {
-      // An unreadable device list is an environment failure, never an empty
-      // one: reporting "no devices" here would turn it into a silent skip.
-      print('  ✗ $error');
-      return 1;
-    }
-
-    final resolved = resolveIntegrationTargets(
-      declared: config.platforms.intersection(const {'android', 'ios'}),
-      attached: attached,
-      interactive: hasTty(),
+    final outcome = await runIntegrationSuite(
+      app: app,
+      config: config,
+      starter: _starter,
+      // One run log per invocation, so both branches and the summary share a
+      // run directory.
+      log: RunLog.create(appRoot: app.root, kind: 'integration'),
+      dependencies: DependencyResolution(starter: _starter),
       pinned: argResults!.multiOption('device'),
       androidDevice: argResults!.option('android-device'),
       iosDevice: argResults!.option('ios-device'),
       allDevices: argResults!.flag('all-devices'),
       skipAndroid: argResults!.flag('skip-android'),
       skipIos: argResults!.flag('skip-ios'),
-    );
-    final outcome = await IntegrationSuite(
-      appRoot: app.root,
-      config: config,
-      starter: _starter,
-      // One run log per invocation, so both branches and the summary share a
-      // run directory.
-      log: RunLog.create(appRoot: app.root, kind: 'integration'),
-      targets: resolved.targets,
-      dependencies: DependencyResolution(starter: _starter),
-      simulators: simulators,
-      emulators: EmulatorControl(starter: _starter),
-      skips: resolved.skips,
       file: _resolveFile(config.tests),
       clean: argResults!.flag('clean'),
       parallel: argResults!.flag('parallel'),
       verbose: argResults!.flag('verbose'),
-    ).run();
+    );
     return outcome.exitCode;
   }
+}
+
+/// Resolves this invocation's device matrix and runs the suite over it.
+///
+/// Separate from the command because `carina test all` dispatches the same
+/// suite with the same device resolution: a second copy there would be the
+/// one place a device rule could drift between the two entry points. The
+/// caller owns [log] and [dependencies], which is what lets one `carina test
+/// all` invocation share a run directory and a single resolution with the
+/// other suites.
+Future<IntegrationOutcome> runIntegrationSuite({
+  required TargetApp app,
+  required CarinaYaml config,
+  required ProcessStarter starter,
+  required RunLog log,
+  required DependencyResolution dependencies,
+  List<String> pinned = const [],
+  String? androidDevice,
+  String? iosDevice,
+  bool allDevices = false,
+  bool skipAndroid = false,
+  bool skipIos = false,
+  String? file,
+  bool clean = false,
+  bool parallel = false,
+  bool verbose = false,
+}) async {
+  // One snapshot of the simulators' boot states, shared with the scan that
+  // classified the devices: a second instance would read simctl again and
+  // could disagree with the targets this run was built from.
+  final simulators = SimulatorControl(starter: starter);
+  final List<Device> attached;
+  try {
+    attached = await DeviceScan(
+      starter: starter,
+      simulators: simulators,
+    ).attached(appRoot: app.root);
+  } on ToolchainFailure catch (error) {
+    // An unreadable device list is an environment failure, never an empty
+    // one: reporting "no devices" here would turn it into a silent skip.
+    print('  ✗ $error');
+    return IntegrationOutcome.failed;
+  }
+
+  final resolved = resolveIntegrationTargets(
+    declared: config.platforms.intersection(const {'android', 'ios'}),
+    attached: attached,
+    interactive: hasTty(),
+    pinned: pinned,
+    androidDevice: androidDevice,
+    iosDevice: iosDevice,
+    allDevices: allDevices,
+    skipAndroid: skipAndroid,
+    skipIos: skipIos,
+  );
+  return IntegrationSuite(
+    appRoot: app.root,
+    config: config,
+    starter: starter,
+    log: log,
+    targets: resolved.targets,
+    dependencies: dependencies,
+    simulators: simulators,
+    emulators: EmulatorControl(starter: starter),
+    skips: resolved.skips,
+    file: file,
+    clean: clean,
+    parallel: parallel,
+    verbose: verbose,
+  ).run();
 }
