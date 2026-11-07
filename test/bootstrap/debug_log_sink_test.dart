@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:carina/carina.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -32,6 +33,24 @@ void main() {
       final blocker = File('${root.path}/blocker')..writeAsStringSync('x');
 
       expect(openDebugLogSink('${blocker.path}/logs'), isNull);
+    });
+
+    test('an unwritable path reads as a disabled mirror, not a crash', () {
+      final blocker = File('${root.path}/blocker')..writeAsStringSync('x');
+      final printed = <String>[];
+      final original = debugPrint;
+      debugPrint = (message, {wrapWidth}) => printed.add(message ?? '');
+      addTearDown(() => debugPrint = original);
+
+      openDebugLogSink('${blocker.path}/logs');
+
+      final line = printed.single;
+      // The mirror is a convenience; the launching terminal already has the
+      // whole session. A developer who reads `unavailable` goes looking for
+      // a failure that is not there (`carina-fqv`).
+      expect(line, isNot(contains('unavailable')));
+      expect(line, contains('${blocker.path}/logs'));
+      expect(line, contains('terminal'));
     });
   });
 }

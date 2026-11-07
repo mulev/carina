@@ -26,10 +26,10 @@ void main() {
     );
 
     expect(run.code, 0, reason: run.out);
-    final logDir = spawn.argv
-        .firstWhere((a) => a.startsWith('--dart-define=DEBUG_LOG_DIR='))
-        .split('=')
-        .last;
+    // Read off the transcript rather than the define: this launch is on a
+    // phone, which is told no directory at all (`carina-fqv`), and the
+    // transcript is the one path the relative root has to resolve.
+    final logDir = p.dirname(spawn.argv[1]);
     // Absolute, and never textually normalized: collapsing the `..` segments
     // a relative root produces would resolve them past the symlinks on the
     // way, the hazard `proc/tool_paths.dart` already documents.

@@ -169,11 +169,13 @@ void main() {
   });
 
   group('dart-defines', () {
-    test('DEBUG_LOG_DIR is the directory this run created', () async {
+    test('a simulator gets the directory this run created', () async {
       final spawn = RecordingSpawn();
       final app = appWithRun();
 
-      await runCarinaRun(const [], app: app, spawn: spawn);
+      // A simulator is a host process and can write a host path; the phone
+      // the default picker takes cannot, which is the case below.
+      await runCarinaRun(['-d', fixtureSimulator], app: app, spawn: spawn);
 
       final logDir = _define(spawn.argv, 'DEBUG_LOG_DIR');
       expect(logDir, p.join(p.absolute(app.root), 'test_logs', 'debug_output'));
@@ -182,12 +184,34 @@ void main() {
       expect(p.dirname(_transcript(spawn.argv)), logDir);
     });
 
+    test('a physical device is told nothing and the session says so', () async {
+      final spawn = RecordingSpawn();
+      final app = appWithRun();
+
+      final run = await runCarinaRun(const [], app: app, spawn: spawn);
+
+      // Measured on `25028RN03Y`: a phone resolves the host path against its
+      // own storage and answers `/Users … Read-only file system`
+      // (`carina-fqv`). The transcript is the host's either way.
+      expect(_define(spawn.argv, 'DEBUG_LOG_DIR'), isNull);
+      expect(run.out, contains('no device-side log mirror'));
+      expect(run.out, contains('Pixel 8'));
+      expect(
+        Directory(p.dirname(_transcript(spawn.argv))).existsSync(),
+        isTrue,
+      );
+    });
+
     test('threads --dart-define-from-file before the computed ones', () async {
       final spawn = RecordingSpawn();
       final app = appWithRun(run: 'run:\n  dart_define_file: defines.json');
       File(p.join(app.root, 'defines.json')).writeAsStringSync('{}');
 
-      final run = await runCarinaRun(const [], app: app, spawn: spawn);
+      final run = await runCarinaRun(
+        ['-d', fixtureSimulator],
+        app: app,
+        spawn: spawn,
+      );
 
       expect(run.code, 0, reason: run.out);
       final fromFile = spawn.argv.indexOf(
@@ -232,7 +256,14 @@ void main() {
       final spawn = RecordingSpawn();
 
       await runCarinaRun(
-        const ['--dart-define', 'A=1', '--dart-define', 'B=2'],
+        const [
+          '-d',
+          fixtureSimulator,
+          '--dart-define',
+          'A=1',
+          '--dart-define',
+          'B=2',
+        ],
         app: appWithRun(),
         spawn: spawn,
       );
@@ -244,6 +275,24 @@ void main() {
       expect(defines, ['DEBUG_LOG_DIR', 'A', 'B']);
       expect(_define(spawn.argv, 'A'), '1');
       expect(_define(spawn.argv, 'B'), '2');
+    });
+
+    test('on a phone the repeated defines are the only ones', () async {
+      final spawn = RecordingSpawn();
+
+      await runCarinaRun(
+        const ['--dart-define', 'A=1', '--dart-define', 'B=2'],
+        app: appWithRun(),
+        spawn: spawn,
+      );
+
+      expect(
+        [
+          for (final argument in spawn.argv)
+            if (argument.startsWith('--dart-define=')) argument.split('=')[1],
+        ],
+        ['A', 'B'],
+      );
     });
   });
 

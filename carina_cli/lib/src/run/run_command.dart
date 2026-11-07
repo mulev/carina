@@ -121,6 +121,15 @@ class RunCommand extends Command<int> {
     Directory(logDir).createSync(recursive: true);
     final transcript = p.join(logDir, '${logStamp(DateTime.now())}.log');
 
+    // Only a process that shares this filesystem can write that directory. An
+    // iOS simulator runs on the host and can; an Android emulator is a VM with
+    // its own storage, and a phone resolves the path against itself — measured
+    // on `25028RN03Y`, which answered `/Users … Read-only file system`
+    // (`carina-fqv`). `script(1)`'s transcript is the host's either way, so
+    // nothing is lost by not asking.
+    final mirrors =
+        device.isVirtual && deviceFamily(device.targetPlatform) == 'ios';
+
     final flavor = argResults!.option('flavor') ?? config.run.flavor;
     final argv = [
       '-q',
@@ -131,13 +140,19 @@ class RunCommand extends Command<int> {
       device.id,
       if (flavor != null) ...['--flavor', flavor],
       if (defineFile != null) '--dart-define-from-file=$defineFile',
-      '--dart-define=DEBUG_LOG_DIR=$logDir',
+      if (mirrors) '--dart-define=DEBUG_LOG_DIR=$logDir',
       for (final define in argResults!.multiOption('dart-define'))
         '--dart-define=$define',
     ];
 
     print('Device:  ${describeDevice(device)}');
     print('Log:     $transcript');
+    if (!mirrors) {
+      print(
+        '         (no device-side log mirror: ${device.name} does not share '
+        'this filesystem, so the transcript above is the whole session)',
+      );
+    }
 
     // The child owns the terminal, so Ctrl-C reaches it through the
     // foreground process group. Watching SIGINT here replaces this process's

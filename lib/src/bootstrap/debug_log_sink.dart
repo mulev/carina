@@ -28,7 +28,14 @@ IOSink? openDebugLogSink(String directory) {
     debugPrint('[carina] debug log: ${file.path}');
     return sink;
   } on Object catch (error) {
-    debugPrint('[carina] debug log unavailable: $error');
+    // Not a failure line. The mirror is a convenience, and the one place it
+    // legitimately cannot open is a process that does not share the host's
+    // filesystem — a phone or an emulator given a host path. Say that, and
+    // say where the output actually is (`carina-fqv`).
+    debugPrint(
+      '[carina] no debug log mirror — cannot write $directory from here '
+      '($error). The launching terminal has the whole session.',
+    );
     return null;
   }
 }
