@@ -3,6 +3,7 @@ library;
 
 import 'dart:io';
 
+import 'package:carina_cli/src/proc/tool_paths.dart';
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
@@ -25,8 +26,17 @@ String _resolvedApp() {
   return app.root;
 }
 
+/// The `dart` that compiles `bin/carina.dart`, by absolute path.
+///
+/// Not the bare name: `Process.runSync` resolves that through the child's
+/// `PATH`, and `~/.fvm-shim` resolves by walking up from the child's
+/// *working directory*. The sibling-directory case below runs from a temp
+/// tree, which is outside every fvm project, so a bare name there is the
+/// machine's global SDK — too old to read this package's `sdk: ^3.12.0`.
+final String _dart = toolPath('dart', carinaRoot);
+
 ProcessResult _carina(List<String> arguments, {required String from}) =>
-    Process.runSync('dart', [
+    Process.runSync(_dart, [
       'run',
       _executable,
       ...arguments,

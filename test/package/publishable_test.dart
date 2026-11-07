@@ -6,6 +6,24 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
+/// The pinned SDK's `dart`, by absolute path.
+///
+/// `dryRun` runs in a `git archive` export under the system temp directory,
+/// and `~/.fvm-shim` resolves a bare name by walking up from the child's
+/// working directory — a temp tree belongs to no fvm project, so the child
+/// would be the machine's global SDK, which cannot read this package's
+/// `sdk: ^3.12.0`. `Platform.resolvedExecutable` is not the answer either:
+/// under `flutter test` it is `flutter_tester`, not a Dart CLI.
+///
+/// Three lines rather than `carina_cli`'s `toolPath`: this package is
+/// published to pub.dev, and a path dev-dependency on the CLI to share a test
+/// constant is exactly what the suite below exists to keep out of its
+/// pubspec.
+final String _dart = () {
+  final linked = File('.fvm/flutter_sdk/bin/dart').absolute;
+  return linked.existsSync() ? linked.path : 'dart';
+}();
+
 /// Unpacks [treeish] into a throwaway directory and returns it.
 ///
 /// Two reasons this runs against an export rather than the working copy.
@@ -31,7 +49,7 @@ String _quote(String value) => "'${value.replaceAll("'", r"'\''")}'";
 
 /// `dart pub publish --dry-run` in [package], both streams.
 Future<String> dryRun(Directory package) async {
-  final result = await Process.run('dart', [
+  final result = await Process.run(_dart, [
     'pub',
     'publish',
     '--dry-run',
@@ -67,7 +85,7 @@ List<String> archivePaths(String output) {
 
 /// pana's own JSON report for the package at [path].
 Future<Map<String, Object?>> pana(String path) async {
-  final result = await Process.run('dart', [
+  final result = await Process.run(_dart, [
     'pub',
     'global',
     'run',

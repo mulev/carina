@@ -8,6 +8,14 @@ import 'package:carina_cli/src/sync/sync_report.dart';
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
+/// The carina checkout these suites run in.
+///
+/// `dart test` runs with the package root as its working directory, and
+/// `carina_cli` is one level below the repo root — which is where `.fvm/`,
+/// `.envrc` and the pinned SDK live. Generated apps depend on this checkout by
+/// path, and every spawn of an SDK tool resolves against it.
+final String carinaRoot = Directory.current.parent.path;
+
 /// Runs the CLI the way the `carina` executable does, capturing what it
 /// printed so a case can assert on the report rather than on internals.
 Future<({int code, String out})> runCarina(List<String> args) async {
