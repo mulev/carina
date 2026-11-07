@@ -32,9 +32,9 @@ the repo held when the key map was read.
 | `ios/Runner.xcodeproj/project.pbxproj` | every `PRODUCT_BUNDLE_IDENTIFIER` | `app.bundle_id`, target suffix kept |
 | `ios/Runner.xcodeproj/project.pbxproj` | every `INFOPLIST_KEY_CFBundleDisplayName` | `app.display_name` |
 | `ios/Runner/<locale>.lproj/InfoPlist.strings` | `CFBundleDisplayName` | `app.display_names[locale]` |
-| `ios/Runner.xcodeproj/project.pbxproj` | the `Debug-`, `Release-` and `Profile-` flavor configurations | `scripts: [integration]` |
-| `ios/Runner.xcodeproj/xcshareddata/xcschemes/{prod,fixtures}.xcscheme` | the whole file | `scripts: [integration]`, derived from `Runner.xcscheme` |
-| `ios/Podfile` | the flavored entries in the `project 'Runner'` map | `scripts: [integration]` |
+| `ios/Runner.xcodeproj/project.pbxproj` | the `Debug-`, `Release-` and `Profile-` flavor configurations | a declared `tests: flavor:` |
+| `ios/Runner.xcodeproj/xcshareddata/xcschemes/{prod,fixtures}.xcscheme` | the whole file | a declared `tests: flavor:`, derived from `Runner.xcscheme` |
+| `ios/Podfile` | the flavored entries in the `project 'Runner'` map | a declared `tests: flavor:` |
 
 fablum ships 49 `.lproj` directories, each holding an empty
 `InfoPlist.strings`. They exist so iOS registers the locale. That empty file is
@@ -49,7 +49,7 @@ registers a locale with iOS, which is the app author's decision.
 | `android/app/src/main/AndroidManifest.xml` | `android:label` | `app.display_name` |
 | `android/app/build.gradle.kts` | `namespace` | `app.application_id` |
 | `android/app/build.gradle.kts` | `applicationId` | `app.application_id` |
-| `android/app/build.gradle.kts` | `flavorDimensions` and the `prod`/`fixtures` `productFlavors` | `scripts: [integration]` |
+| `android/app/build.gradle.kts` | `flavorDimensions` and the `prod`/`fixtures` `productFlavors` | a declared `tests: flavor:` |
 
 `manifestPlaceholders["applicationName"]` is left byte for byte as it was. It
 names an app-owned class — fablum points it at `FablumCarApplication`, its
@@ -59,13 +59,18 @@ it after a rename instead.
 Localized Android labels are out of scope: neither donor app has a
 `res/values-<locale>/strings.xml`, so `app.display_names` reaches iOS only.
 
-### Product flavors, for the integration rig
+### Product flavors, for the device suites
 
-An app that declares `scripts: [integration]` runs its integration suite with
-`--flavor fixtures`, because `pubspec.yaml` gates the fixture assets on that
-flavor. The flavor has to exist, so sync declares the pair — `prod` and
+An app that declares a `tests:` block's `flavor:` runs its device-bound suites
+with `--flavor <that flavor>`, because `pubspec.yaml` gates the fixture assets
+on it. The flavor has to exist, so sync declares the pair — `prod` and
 `fixtures`, identical in every other respect — in `android/app/build.gradle.kts`
 and in the Xcode project.
+
+The gate is the declared flavor and nothing else: what carina owns on disk
+(`scripts:`) and what flavor the suites build (`tests: flavor:`) are separate
+statements, so an app with no product flavors declares no `flavor:` and gets
+no flavor scaffolding written into a module that never asked for one.
 
 It is a one-time write per app, not a value sync keeps current: a module that
 already declares `productFlavors`, or a project that already has the
@@ -188,23 +193,16 @@ because this is the writer that performs it.
 | File | Facet | From |
 |---|---|---|
 | `validate` | `runners` | the carina_app brick, verbatim |
-| `scripts/run_all_tests.sh` | `runners` | the brick, rendered from `app.display_name` and `scripts:` |
-| `scripts/selftest_all_tests_runner.sh` | `runners` | the brick, rendered from `scripts:` |
 | `scripts/build_number.sh` | `runners` | the brick, verbatim |
 | `ios/RunnerTests/RunnerTests.swift` | `native`, with `ios` in `platforms:` | the brick, verbatim |
 | `android/app/src/test/kotlin/<application id>/MainActivityTest.kt` | `native`, with `android` in `platforms:` | the brick, rendered from `app.application_id` |
-| `scripts/run_native_unit_tests.sh` | `native` | the brick, rendered from `app.display_name` and `platforms:` |
-| `scripts/selftest_native_runner.sh` | `native` | the brick, rendered from `platforms:` |
-| `scripts/run_integration_tests.sh` | `integration` | the brick, rendered from `app.display_name` |
-| `scripts/selftest_integration_runner.sh` | `integration` | the brick, verbatim |
 
 The key is opt-in. A `carina.yaml` with no `scripts:` key owns none of these
 files and sync writes none of them, which is why an existing app adopts the
 rig by declaring a facet rather than by running a migration.
 
 A facet writes only what `platforms:` allows. `native` on an iOS-only app
-writes the XCTest case and no Kotlin test, and the runner it writes drives the
-platforms it found.
+writes the XCTest case and no Kotlin test.
 
 Declaring `native` also puts one line in `android/app/build.gradle.kts` — the
 JUnit test dependency the rendered Kotlin test compiles against. The Android

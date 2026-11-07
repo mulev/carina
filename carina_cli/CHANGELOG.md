@@ -24,26 +24,23 @@
   scaffolds the two entrypoints, a starter contract and the dev dependency
   the capture needs.
 - The test rig an existing app can adopt. `carina.yaml` takes a `scripts:`
-  key naming the facets carina owns: `runners`, `native` and `integration`.
-  `carina sync` writes exactly those files from the templates `carina new`
-  renders, leaves them executable, and adds the JUnit line the rendered
-  Kotlin test needs to its Gradle module. `validators.conf` is never one of
-  them — the runner is carina's, and the rows that decide when it runs are
-  the repo's. `carina doctor` reports one warning per file that no longer
-  matches, each with `fix: carina sync`. A second sync writes nothing. An
-  app with no `scripts:` key keeps every script it already has, which is
-  what makes the key an opt-in rather than a migration. The orchestrator
-  those runners call understands `--skip-native`, `--native-only`,
-  `--skip-android`, `--skip-ios`, `--android-device`, `--ios-device`,
-  `--ios-class`, `--no-rerun`, `--clean` and `--parallel`.
-- An app that declares the `integration` facet gets the product flavors its
-  rig builds. `carina sync`'s Android writer declares `prod` and `fixtures`
-  in the Gradle module, and the iOS writer adds the matching `Debug-`,
-  `Release-` and `Profile-` build configurations, a shared scheme per flavor
-  derived from the project's own `Runner.xcscheme`, and the flavored entries
-  in the `Podfile`'s configuration map. Each is a one-time write: a module
-  that already declares flavors is left alone, and the second sync writes
-  nothing. Without them the rig's `--flavor fixtures` had no variant to
+  key naming the facets carina owns: `runners` and `native`. `carina sync`
+  writes exactly those files from the templates `carina new` renders, leaves
+  them executable, and adds the JUnit line the rendered Kotlin test needs to
+  its Gradle module. `validators.conf` is never one of them — the runner is
+  carina's, and the rows that decide when it runs are the repo's.
+  `carina doctor` reports one warning per file that no longer matches, each
+  with `fix: carina sync`. A second sync writes nothing. An app with no
+  `scripts:` key keeps every script it already has, which is what makes the
+  key an opt-in rather than a migration.
+- An app that declares a `tests:` block's `flavor:` gets the product flavors
+  its device suites build. `carina sync`'s Android writer declares `prod` and
+  `fixtures` in the Gradle module, and the iOS writer adds the matching
+  `Debug-`, `Release-` and `Profile-` build configurations, a shared scheme
+  per flavor derived from the project's own `Runner.xcscheme`, and the
+  flavored entries in the `Podfile`'s configuration map. Each is a one-time
+  write: a module that already declares flavors is left alone, and the second
+  sync writes nothing. Without them `--flavor fixtures` had no variant to
   resolve, so every generated app's integration suite failed on Android.
 - `carina shots` names a flavor on the install and the drive when the target
   app declares product flavors, resolving `prod` from the app's own native

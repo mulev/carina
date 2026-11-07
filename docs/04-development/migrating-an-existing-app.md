@@ -299,24 +299,39 @@ One gap is still open:
   filename pattern, so it cannot be pointed at a consumer. Both apps kept their
   own locale scripts.
 
-The scripts were the other one, and they are not a gap any more. Declare the
-facets carina owns in `carina.yaml`:
+The scripts were the other one, and they are not a gap any more — carina runs
+the suites itself. Declare what your app's tests need:
 
 ```yaml
 scripts: [runners, native]
+
+tests:
+  flavor: fixtures
+  gradle_unit_task: ":app:testProdDebugUnitTest"
+  exclude_tags: [capture]
 ```
 
-Then sync, and read what the doctor says about it afterwards:
+Point `validators.conf` at carina — it stays your file, so you write these
+rows yourself:
+
+```
+phase-exit | suites | carina test all --skip-integration --no-rerun
+finalize   | all    | carina test all --parallel
+```
+
+Then delete your own runners, in the same commit:
 
 ```sh
-carina sync      # writes the runners, the native test sources and ./validate
+git rm scripts/run_all_tests.sh scripts/run_native_unit_tests.sh \
+       scripts/run_integration_tests.sh scripts/selftest_*.sh
+carina sync      # writes ./validate, the build-number script and the native test sources
 carina doctor    # names every one that has drifted since — fix: carina sync
 ```
 
 `validators.conf` stays yours. Carina writes the runner your rows call, never
 the rows that decide when they run. A second `carina sync` on a synced tree
 writes nothing, and a facet you do not declare is a file carina never touches:
-an app that keeps its own runners omits the key.
+an app that keeps its own scaffolding omits the key.
 
 ## Checklist
 

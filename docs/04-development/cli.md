@@ -134,11 +134,12 @@ of `ios`, `android`, `macos`, `windows`, `linux`, `web`. The doctor checks only
 the platforms listed here; one listed whose directory is missing is an error.
 
 `scripts:` is optional and lists the test-rig facets carina owns here:
-`runners` is the script set and `validate`, `native` is the Kotlin and XCTest
-scaffolding, `integration` is the device-bound rig. An entry outside that set
-is a schema error. **An absent key means carina owns nothing**: it writes no
-script and reports no drift, so an existing app keeps its own runners until it
-opts in.
+`runners` is `validate` and the build-number script, `native` is the Kotlin
+and XCTest scaffolding. An entry outside that set is a schema error, which is
+also what an app still declaring the retired `integration` facet gets — its
+scripts are `carina test integration`'s work now. **An absent key means carina
+owns nothing**: it writes no file and reports no drift, so an existing app
+keeps its own scaffolding until it opts in.
 
 `icons:` and `splash:` are the `flutter_launcher_icons` and
 `flutter_native_splash` blocks, verbatim. They are carried untyped on purpose:
@@ -429,11 +430,17 @@ One finding per undeclared package, sorted by name.
 |---|---|
 | every file the `scripts:` facets own carries what carina renders now | warning per file — fix: `carina sync` |
 
-Warning, not error, and the exit code stays 0. An app may keep a customised
-runner on purpose, and a carina release that re-renders one line of a script
-would otherwise turn `carina doctor` red for every app that has not re-synced
-— a red the app did nothing to earn is a red people stop reading. The same
-reasoning the icon and splash row above applies to a block `carina sync` owns.
+Warning, not error, and the exit code stays 0. An app may have edited its
+scaffolding on purpose — a project-specific assertion in the XCTest case, an
+extra line in the build-number script — and a carina release that re-renders
+one of them would otherwise turn `carina doctor` red for every app that has
+not re-synced — a red the app did nothing to earn is a red people stop
+reading. The same reasoning the icon and splash row above applies to a block
+`carina sync` owns.
+
+`validate` is the one a warning here is usually worth acting on: it is placed
+and never edited, so a difference means this app is running a runner carina no
+longer ships.
 
 The fix is always `carina sync`: the files are rendered from the brick, so
 there is nothing to hand-edit back into shape. A file the app does not have at
@@ -535,8 +542,8 @@ native projects, then reports the leftovers it cannot fix. It writes the
 supported toolchain too: the `.fvmrc` pin, the pubspec's `environment:` block,
 and every `subosito/flutter-action` step, which it points at
 `flutter-version-file: .fvmrc` instead of a version literal. It also writes the
-test-rig files `scripts:` declares — `validate`, the runner scripts and the
-native Kotlin and XCTest sources — and leaves the scripts executable, while
+test-rig files `scripts:` declares — `validate`, the build-number script and
+the native Kotlin and XCTest sources — and leaves the scripts executable, while
 never writing `validators.conf`, whose rows are the repo's own decision.
 Running it twice changes nothing the second time, and
 `--dry-run` exits 1 when a tree has drifted, which is what CI gates on. The

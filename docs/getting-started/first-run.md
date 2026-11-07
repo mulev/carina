@@ -115,8 +115,8 @@ The generated app carries its own runner:
 ```
 
 With `--integration-tests`, the device-bound suite runs through
-`scripts/run_integration_tests.sh`, which handles the asset flavor the fixture
-file needs.
+`carina test integration`, which handles the asset flavor the fixture file
+needs.
 
 ## Where to go next
 

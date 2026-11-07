@@ -128,10 +128,6 @@ lib/<item>.dart         your item: carina's seven members plus your fields
 lib/collection_screen.dart
 lib/l10n/app_en.arb     this app's strings; carina's are a separate set
 scripts/build_number.sh
-scripts/run_all_tests.sh
-scripts/run_native_unit_tests.sh   Kotlin + XCTest suites; only with a native platform
-scripts/selftest_all_tests_runner.sh  proves the orchestrator parses the flags validators.conf passes
-scripts/selftest_native_runner.sh  proves that runner fails when it cannot run
 test/app_config_test.dart    builds appConfig, so a boot that throws fails here
 test/collection_screen_test.dart
 ```
@@ -175,65 +171,52 @@ row with it. `dart format` skips dotted directories; the analyzer does too.
 
 ```
 phase-exit | static | dart format --output=none --set-exit-if-changed . && flutter analyze
-phase-exit | suites | ./scripts/run_all_tests.sh --no-rerun
-finalize   | all    | ./scripts/run_all_tests.sh --parallel
+phase-exit | suites | carina test all --skip-integration --no-rerun
+finalize   | all    | carina test all --skip-integration --parallel
 ```
 
-With `--integration-tests`, the `suites` row gains `--skip-integration`: that
-suite needs a device, and a row that cannot run is a failed row, never a quiet
-pass. `scripts/run_integration_tests.sh` holds that rule — no device means
-exit 1 and a message naming the flag that skips it on purpose — and
-`scripts/selftest_integration_runner.sh` proves the rule still holds, with a
-stubbed `flutter`, no device and no network.
+The suites row calls carina, which is where the runners live — the generated
+app ships no runner script of its own. Install the command once with
+`dart pub global activate carina_cli`, the same command that produced the
+repo.
+
+`--skip-integration` is on both rows because a default app has no
+`integration_test/`. A suite that does not exist cannot run, and a row that
+let carina select it would fail for the one reason nothing in the app can fix.
+With `--integration-tests` the `finalize` row drops the flag and runs the
+device suite, while `phase-exit` keeps it: that suite needs a device, and a
+row that cannot run is a failed row, never a quiet pass. `carina test
+integration` holds that rule — no device means exit 1 and a message naming the
+flag that skips it on purpose.
 
 `--no-rerun` reuses Android's Gradle build cache for the per-phase runs, while
-`finalize` keeps the runner's clean-rebuild default and runs the two native
-platforms concurrently with `--parallel`. Without a native platform both flags
-are no-ops, and they are still rendered: the row keeps working when a platform
-is added later. `scripts/selftest_all_tests_runner.sh` runs every row of this
-repo's own `validators.conf` against stubbed delegates, so a flag the config
-passes and the runner does not parse fails there rather than mid-stage.
+`finalize` keeps the clean-rebuild default and runs the two native platforms
+concurrently with `--parallel`. Without a native platform both flags are
+no-ops, and they are still rendered: the row keeps working when a platform is
+added later.
 
-The orchestrator parses every flag in every generated app and hands each one to
-the delegate that implements it:
+Every flag those rows pass is documented with the command that parses it:
+[`carina test all`](cli.md#carina-test-all), and under it
+[`carina test unit`](cli.md#carina-test-unit),
+[`carina test native`](cli.md#carina-test-native) and
+[`carina test integration`](cli.md#carina-test-integration).
 
-| Flag | Who implements it |
-|---|---|
-| `--skip-unit`, `--unit-only` | the orchestrator — the unit row is `flutter test` |
-| `--skip-native`, `--native-only` | the orchestrator; the row itself is `scripts/run_native_unit_tests.sh` |
-| `--skip-integration`, `--integration-only` | the orchestrator; the row is `scripts/run_integration_tests.sh` |
-| `--skip-android`, `--skip-ios`, `--ios-class <Class>` | forwarded to the native runner |
-| `--ios-device <udid>` | forwarded to the native runner, and names the integration device when no `--android-device` was given |
-| `--android-device <id>` | forwarded to the integration runner as its single `--device` |
-| `--no-rerun` | inverts the default: without it the native runner gets `--rerun`, a clean Gradle rebuild |
-| `--parallel` | forks the Android and iOS native branches; one device means one integration run, so nothing else forks |
-| `--clean` | deletes `test_logs/` before the run |
-| `--fail-fast` | stops after the first failing suite |
-| `--verbose` | forwarded to both delegates |
-| `--help`, `-h` | print the option list |
+An app generated with `--integration-tests` also declares the flavor those
+suites build, in `carina.yaml`:
 
-A delegate script that is missing or not executable is a FAIL row naming it,
-not a shorter table.
+```yaml
+tests:
+  flavor: fixtures
+  gradle_unit_task: ":app:testProdDebugUnitTest"
 
-An app with a native platform also gets `scripts/run_native_unit_tests.sh`,
-which runs the Android Kotlin suite through `:app:testDebugUnitTest` and the
-iOS suite through `xcodebuild test -only-testing:RunnerTests`, building for
-the simulator first because XCTest otherwise tests a stale bundle. The same
-rule holds: no JDK, no simulator and no Gradle wrapper each exit non-zero
-naming the flag that skips that suite on purpose, and
-`scripts/selftest_native_runner.sh` proves it with `gradlew`, `xcodebuild`
-and `xcrun` stubbed out.
+run:
+  flavor: prod
+```
 
-| Flag | What it does |
-|---|---|
-| `--skip-android` | leave the Gradle suite out on purpose — exits 0 |
-| `--skip-ios` | leave the XCTest suite out on purpose — exits 0 |
-| `--rerun` | `clean` plus `--rerun-tasks`, so Gradle recompiles instead of reporting UP-TO-DATE |
-| `--java-home <path>` | use this JDK; a path that is not a JDK 17+ fails the run rather than falling back |
-| `--ios-device <udid>` | test on this simulator instead of the first booted one |
-| `--ios-class <Class>` | narrow to `-only-testing:RunnerTests/<Class>` |
-| `--verbose` | stream full tool output instead of the signal lines |
-| `--help`, `-h` | print the option list |
+`pubspec.yaml` gates `integration_test/fixtures/` on the `fixtures` flavor, and
+Gradle emits no flavorless variant once a flavor exists — which is why the
+Kotlin unit task carries the flavor too. A flavorless app renders neither
+block and takes the defaults: no `--flavor`, and `:app:testDebugUnitTest`.
 
 `ledger` is written by `./validate run` and committed with the work it proves,
 which is why the generated `.gitignore` leaves it alone.
