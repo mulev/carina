@@ -132,6 +132,45 @@ flutter test --coverage                                   # with lcov output
 
 Every change to behaviour comes with a test that fails without it.
 
+### A test that spawns an SDK tool names it by absolute path
+
+`Process.run` resolves a bare `dart` or `flutter` through the child's `PATH`,
+and `~/.fvm-shim` resolves that by walking up from the *child's* working
+directory. A case that runs in a temp tree is outside every fvm project, so a
+bare name there is the machine's global SDK, which cannot read this repo's
+`sdk: ^3.12.0` — the suite then fails on a language-version error that has
+nothing to do with the change.
+
+In `carina_cli`, resolve it with `toolPath('dart', carinaRoot)`
+(`lib/src/proc/tool_paths.dart`, `test/helpers/sample_app.dart`). In the root
+package, use the file's own `_dart` final — the root package is published, so
+it does not take a dev-dependency on the CLI to share a constant.
+`test/package/pinned_sdk_spawn_test.dart` rejects a regression before a human
+reads the diff, the way the flureadium guard above does.
+
+### A test that triggers an Xcode build reclaims its derived data
+
+Xcode writes `~/Library/Developer/Xcode/DerivedData/<Workspace>-<hash>/` and
+keeps it after the tree it was built for is gone; the hash is never reused, so
+a suite that generates an app per run leaks one tree per run. That reached
+94 GB during the universal-runner epic, filled the volume and failed the
+`cli` validator row inside a generated app's own build.
+
+`carina_cli/test/integration/carina_new_validates_test.dart` sweeps the
+entries whose recorded workspace path lies inside its own workspace
+(`test/helpers/derived_data.dart`), then asserts nothing of its own is left.
+One app leaves two containers: `flutter build ios` opens
+`ios/Runner.xcworkspace`, whose container records its path in `info.plist`
+and holds the build products, and the project's implicit
+`ios/Runner.xcodeproj/project.xcworkspace`, whose container never gets an
+`info.plist` and names its path only in the build system's own cache. The
+helper reads both, because reading only the first leaves a dead container per
+generated app behind.
+
+`flutter build ios` takes no `-derivedDataPath` and `FLUTTER_XCODE_*` only
+injects build settings, so reclaiming it afterwards is the only lever —
+keep the sweep whenever you add a case that builds a native target.
+
 ## Documentation
 
 When you add a public API:
