@@ -624,6 +624,66 @@ a refused resolution is a failure, not a skip — and 2 when the invocation is
 wrong: no `carina.yaml` under `--root`, or a `carina.yaml` that does not
 parse.
 
+## `carina test native`
+
+```
+$ carina test native --skip-ios
+BUILD SUCCESSFUL in 4s
+✔ Android — :app:testDebugUnitTest passed in 12s
+‣ iOS — skipped (--skip-ios)
+```
+
+Runs the platform-native unit tests that live outside `flutter test`: Android's
+Kotlin/JVM tests behind a Gradle task, and iOS's Swift XCTest cases behind
+`xcodebuild`. Neither branch needs a physical device. Android's tests run on
+the JVM, so they need a JDK 17+ and nothing else; the iOS branch is
+**simulator-bound** — `xcodebuild test -destination id=<udid>` addresses a
+simulator, so a connected iPhone is not eligible and `--ios-device` takes a
+**simulator udid**. A simulator that is shut down is booted, and put back the
+way it was found: one carina booted is shut down afterwards, and one that was
+already up is re-booted if `xcodebuild` tore it down on its way out.
+
+The iOS branch builds before it tests — `flutter build ios --simulator
+--debug`, at the same `Debug` configuration as the test run. That build is
+mandatory, not an optimization: XCTest runs whatever bundle the derived data
+holds, so without it a changed test file is silently tested against a stale
+one.
+
+The JDK is resolved in five stages, first hit wins: `--java-home`, then
+`$JAVA_HOME`, then `/usr/libexec/java_home -v 17+`, then the JetBrains Runtime
+Android Studio bundles, then the `java` on `PATH` resolved through its
+symlink. `--java-home` is **authoritative** — a path that is not a JDK 17+
+fails the run rather than falling through to a JDK nobody named. There is no
+interactive prompt: this command runs from `validators.conf` and from CI,
+where there is no terminal to ask on.
+
+One [`tests:`](#tests) key reaches this command: `gradle_unit_task`, the task
+the Android branch runs. Every byte both branches print lands in
+`test_logs/native/run_<stamp>_<pid>/`, one file per step, together with the
+command line that produced it. The terminal gets far less: the build and test
+verdicts the tools print, because Gradle and `xcodebuild` bury the result
+under UP-TO-DATE tasks and code signing, plus one summary line per branch.
+`--verbose` streams everything instead.
+
+| Flag | What it does |
+|---|---|
+| `--skip-android` | Leave the Android branch out. A skip you asked for: exit 0. |
+| `--skip-ios` | Leave the iOS branch out. A skip you asked for: exit 0. |
+| `--rerun` | Force a clean Android rebuild: `clean` plus `--rerun-tasks`, so nothing is reported UP-TO-DATE and the tests run against a fresh build. `--no-rerun` is the default, and it is what a per-phase validator row wants — Gradle answers UP-TO-DATE on an unchanged tree, which is what makes the row affordable every phase. A finalize row wants the clean rebuild: it is the only mode that guarantees the tests actually executed. |
+| `--java-home <path>` | Use this JDK instead of detecting one. A path that is not a JDK 17+ fails the run. |
+| `--ios-device <udid>` | The simulator to test on, instead of picking one. Taken unchecked — you named it. |
+| `--ios-class <Class>` | Run one XCTest class, e.g. `CarPlayMediaIntentHandlerTests`, instead of the whole `RunnerTests` target. |
+| `--parallel` | Run the Android and iOS branches concurrently. Only when both are actually running; with one skipped there is nothing to overlap, so the run stays serial and the live view stays untagged. |
+| `--verbose`, `-v` | Stream every line both tools print instead of the signal lines. |
+
+Exit 0 when every branch asked for ran and passed, including a run where both
+were skipped on purpose. Exit 1 when a branch failed **or could not run** —
+no JDK, no Gradle wrapper, no Xcode, no simulator, a non-macOS host: each of
+those is an environment failure, and `--skip-android` and `--skip-ios` are the
+only skips worth 0. Exit 2 when the invocation is wrong: no `carina.yaml`
+under `--root`, or one that does not parse. A failing branch neither masks nor
+short-circuits the other — both run, and both are reported.
+
 ## `carina l10n update`
 
 ```
