@@ -62,10 +62,72 @@ void main() {
       run: runner.call,
     );
 
+    // `demo exit` leaves demo mode but leaves the device permitting it.
+    // Measured on a physical Redmi: `sysui_demo_allowed` was still 1 long
+    // after the run. The shell this ports never undid it either; carina is
+    // the golden implementation now, so it does.
     expect(runner.argv, [
       'adb -s emulator-5554 shell am broadcast '
           '-a com.android.systemui.demo -e command exit',
+      'adb -s emulator-5554 shell settings put global sysui_demo_allowed 0',
     ]);
+  });
+
+  group('restoreFrozenStatusBars', () {
+    const iphone = (key: 'iphone', deviceId: 'UDID-1', platform: 'ios');
+    const android = (
+      key: 'android',
+      deviceId: 'emulator-5554',
+      platform: 'android',
+    );
+
+    test('restores every device still frozen, and empties the list', () async {
+      // The shell this ports restored on *any* exit path — `trap
+      // restore_status_bars EXIT` over a file of frozen devices
+      // (`capture_web_screenshots.sh:145,160`). Carina had only a per-profile
+      // `finally` and a signal handler, so an exit that left either one
+      // behind left a device at 9:41 with nothing to clear it.
+      final runner = RecordingProcessRunner();
+      final frozen = [iphone, android];
+
+      final restored = await restoreFrozenStatusBars(frozen, run: runner.call);
+
+      expect(restored, isTrue);
+      expect(frozen, isEmpty);
+      expect(runner.argv.first, 'xcrun simctl status_bar UDID-1 clear');
+      expect(runner.argv, hasLength(3));
+    });
+
+    test(
+      'one device that will not restore does not strand the other',
+      () async {
+        final runner = RecordingProcessRunner(
+          (call) => call.arguments.contains('UDID-1')
+              ? ProcessResult(1, 2, '', 'device gone')
+              : ProcessResult(1, 0, '', ''),
+        );
+        final frozen = [iphone, android];
+
+        final restored = await restoreFrozenStatusBars(
+          frozen,
+          run: runner.call,
+        );
+
+        expect(restored, isFalse);
+        expect(frozen, isEmpty);
+        expect(
+          runner.argv.any((call) => call.contains('emulator-5554')),
+          isTrue,
+        );
+      },
+    );
+
+    test('an empty list spawns nothing', () async {
+      final runner = RecordingProcessRunner();
+
+      expect(await restoreFrozenStatusBars([], run: runner.call), isTrue);
+      expect(runner.argv, isEmpty);
+    });
   });
 
   test('a freeze that fails is loud, naming the device', () async {
@@ -162,6 +224,7 @@ void main() {
         'xcrun simctl status_bar UDID-1 clear',
         'adb -s emulator-5554 shell am broadcast '
             '-a com.android.systemui.demo -e command exit',
+        'adb -s emulator-5554 shell settings put global sysui_demo_allowed 0',
       ]);
       expect(watched.codes, [130]);
     });

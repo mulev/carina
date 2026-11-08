@@ -102,6 +102,7 @@ void main() {
           '-d emulator-5554',
       'adb -s emulator-5554 shell am broadcast '
           '-a com.android.systemui.demo -e command exit',
+      'adb -s emulator-5554 shell settings put global sysui_demo_allowed 0',
     ]);
 
     expect(

@@ -268,6 +268,15 @@ class ShotsCommand extends Command<int> {
       );
       return failed || !passed ? 1 : 0;
     } finally {
+      // The port of the shell's `trap restore_status_bars EXIT`
+      // (`capture_web_screenshots.sh:160`): whatever is still frozen when
+      // this command returns gets restored, by any path. The per-profile
+      // `finally` inside captureShotProfile covers the usual case; this
+      // covers the ones it never reaches, and the shell had both.
+      if (!await restoreFrozenStatusBars(frozen, run: _run)) {
+        print('  ! a status bar could not be restored; see the lines above.');
+      }
+
       // Not optional: a live `ProcessSignal.watch()` subscription holds the
       // event loop open, and `carina shots` would print its summary and hang.
       for (final handler in handlers) {

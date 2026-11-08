@@ -90,10 +90,53 @@ Future<bool> restoreStatusBar({
   required String udid,
   ProcessRunner run = Process.run,
 }) async {
-  final result = platform == 'ios'
-      ? await run('xcrun', ['simctl', 'status_bar', udid, 'clear'])
-      : await run('adb', _demo(udid, ['exit']));
-  return result.exitCode == 0;
+  if (platform == 'ios') {
+    final cleared = await run('xcrun', ['simctl', 'status_bar', udid, 'clear']);
+    return cleared.exitCode == 0;
+  }
+  final left = await run('adb', _demo(udid, ['exit']));
+  // `demo exit` leaves demo mode but leaves the device permitting it, and the
+  // flag outlives the run — measured as `sysui_demo_allowed` still 1 on a
+  // physical device long afterwards. The shell never undid it either.
+  final forbidden = await run('adb', [
+    '-s',
+    udid,
+    'shell',
+    'settings',
+    'put',
+    'global',
+    'sysui_demo_allowed',
+    '0',
+  ]);
+  return left.exitCode == 0 && forbidden.exitCode == 0;
+}
+
+/// Restores every device in [frozen], emptying it, and says whether all took.
+///
+/// The port of `trap restore_status_bars EXIT`
+/// (`fablum/scripts/capture_web_screenshots.sh:145,160`), which is the half
+/// phase 10 left out. The shell appended each frozen device to a file and
+/// restored the lot on *any* exit; carina had a `finally` inside one function
+/// and a signal handler, so a device frozen by a path either of them missed
+/// stayed at 9:41 with nothing left to clear it.
+///
+/// Every device is attempted even when an earlier one fails: one unreachable
+/// simulator must not strand the phone beside it.
+Future<bool> restoreFrozenStatusBars(
+  List<ResolvedProfile> frozen, {
+  ProcessRunner run = Process.run,
+}) async {
+  var allRestored = true;
+  for (final profile in frozen.toList()) {
+    final restored = await restoreStatusBar(
+      platform: profile.platform,
+      udid: profile.deviceId,
+      run: run,
+    );
+    allRestored = allRestored && restored;
+    frozen.remove(profile);
+  }
+  return allRestored;
 }
 
 /// Restores every status bar still frozen when this process is interrupted.
