@@ -102,6 +102,7 @@ class NativeTestCommand extends Command<int> {
     // Nothing above this line spawns, so nothing above it needs a host.
     return withProcessHost(starter: _starter, interrupts: _interrupts, (
       start,
+      _,
     ) async {
       final verdict = await runNativeSuite(
         NativeSuiteOptions(

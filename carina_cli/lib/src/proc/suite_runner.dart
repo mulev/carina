@@ -87,12 +87,26 @@ class SuiteRunner {
     final logFile = _log.fileFor(logName);
     final sink = logFile.openWrite();
     final tail = ListQueue<String>();
-    final process = await _starter(
-      executable,
-      arguments,
-      workingDirectory: workingDirectory,
-      environment: environment,
-    );
+    final Process process;
+    try {
+      process = await _starter(
+        executable,
+        arguments,
+        workingDirectory: workingDirectory,
+        environment: environment,
+      );
+    } on ProcessException catch (error) {
+      // A probe reports an absent tool as an exit code (`capture`); a suite
+      // has a sink open and a caller with cleanup still to do, so it reports
+      // a verdict. Throwing from here leaked the sink, skipped the device
+      // cleanup that runs after the app state was wiped, and exited 255.
+      await sink.close();
+      return SuiteVerdict.notRun(
+        label,
+        '$executable could not be started: ${error.message}',
+        logFile: logFile,
+      );
+    }
     // Both streams, because `2>&1 |` is what every fablum pipeline does: a
     // compiler error on stderr belongs in the same log, in place.
     final drained = Future.wait([

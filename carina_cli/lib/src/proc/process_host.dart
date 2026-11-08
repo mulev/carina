@@ -53,6 +53,15 @@ class ProcessHost {
   /// "misconfigured" in carina's CLI and in `./validate`.
   Future<int> get interrupted => _interrupted.future;
 
+  /// Whether an interrupt has been handled, read synchronously.
+  ///
+  /// [interrupted] says *that* the run ends; this says it in time for a
+  /// dispatch loop to stop handing out the next suite. Dart cannot cancel a
+  /// body already in flight, so without this the loop kept spawning children
+  /// on a host whose signal subscription was already cancelled, and the next
+  /// Ctrl-C orphaned them.
+  bool get stopped => _interrupted.isCompleted;
+
   /// Starts a child and tracks it until it exits.
   ///
   /// This method is itself a [ProcessStarter]: pass `host.start` as a
@@ -153,7 +162,7 @@ Future<void> killTree(
 /// away from the test runner itself. [interrupts] overrides both, which is how
 /// a test raises one.
 Future<int> withProcessHost(
-  Future<int> Function(ProcessStarter start) body, {
+  Future<int> Function(ProcessStarter start, ProcessHost host) body, {
   ProcessStarter? starter,
   Stream<ProcessSignal>? interrupts,
 }) async {
@@ -166,7 +175,7 @@ Future<int> withProcessHost(
     // `interrupted` completes with 130 once the children are signalled. No
     // summary is printed on that path, exactly as fablum's
     // `trap 'exit 2' INT TERM` (`run_all_tests.sh:128`) prints none.
-    return await Future.any([body(host.start), host.interrupted]);
+    return await Future.any([body(host.start, host), host.interrupted]);
   } finally {
     await host.dispose();
   }

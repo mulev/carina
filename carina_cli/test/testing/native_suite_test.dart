@@ -150,6 +150,40 @@ void main() {
     expect(run.terminal.text, contains('[ios] '));
   });
 
+  test(
+    'without --parallel the iOS branch waits for Android to finish',
+    () async {
+      // The inverse of the case above, and the one that was missing: an `async`
+      // call starts running before it is awaited, so building both futures up
+      // front ran both branches concurrently in *every* mode. Both then build
+      // under <app>/build at once, which is the clash gradle_unit_tests.dart
+      // records two measured crashes for.
+      final jdk = jdkHome();
+      final releaseGradle = Completer<int>();
+      var xcodebuildStarted = false;
+      final host = nativeHost(
+        jdk: jdk,
+        gradleExit: releaseGradle.future,
+        spy: (call) {
+          if (call.executable == 'xcodebuild') xcodebuildStarted = true;
+        },
+      );
+
+      final run = runSuite(nativeApp(), host, javaHome: jdk);
+      await pumpEventQueue();
+
+      expect(
+        xcodebuildStarted,
+        isFalse,
+        reason: 'iOS started while the Gradle branch was still running',
+      );
+
+      releaseGradle.complete(0);
+      expect((await run).code, 0);
+      expect(xcodebuildStarted, isTrue);
+    },
+  );
+
   test('--parallel with a skipped branch tags nothing', () async {
     final jdk = jdkHome();
     final host = nativeHost(jdk: jdk);

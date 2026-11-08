@@ -131,7 +131,7 @@ class AllCommand extends Command<int> {
     return withProcessHost(
       starter: _starter,
       interrupts: _interrupts,
-      (start) => _runAll(app, config, skipped, start),
+      (start, host) => _runAll(app, config, skipped, start, () => host.stopped),
     );
   }
 
@@ -141,6 +141,7 @@ class AllCommand extends Command<int> {
     CarinaYaml config,
     Set<TestSuiteId> skipped,
     ProcessStarter starter,
+    bool Function() stopped,
   ) async {
     // One run directory for all three suites — fablum's `test_logs/all_tests`
     // shape (:131-133) plus the pid that keeps two concurrent runs from
@@ -177,6 +178,7 @@ class AllCommand extends Command<int> {
             suiteDispatches(context),
             failFast: argResults!.flag('fail-fast'),
             log: tee,
+            stopped: stopped,
           );
     wall.stop();
 

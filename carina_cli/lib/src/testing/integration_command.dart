@@ -125,7 +125,8 @@ class IntegrationCommand extends Command<int> {
     return withProcessHost(
       starter: _starter,
       interrupts: _interrupts,
-      (start) => _runSuite(app, config, start),
+      (start, host) =>
+          _runSuite(app, config, start, stopped: () => host.stopped),
     );
   }
 
@@ -177,8 +178,9 @@ class IntegrationCommand extends Command<int> {
   Future<int> _runSuite(
     TargetApp app,
     CarinaYaml config,
-    ProcessStarter starter,
-  ) async {
+    ProcessStarter starter, {
+    bool Function() stopped = _neverStopped,
+  }) async {
     final verdict = await runIntegrationSuite(
       app: app,
       config: config,
@@ -197,6 +199,7 @@ class IntegrationCommand extends Command<int> {
       clean: argResults!.flag('clean'),
       parallel: argResults!.flag('parallel'),
       verbose: argResults!.flag('verbose'),
+      stopped: stopped,
     );
     return verdict.isFailure ? 1 : 0;
   }
@@ -226,6 +229,7 @@ Future<SuiteVerdict> runIntegrationSuite({
   bool clean = false,
   bool parallel = false,
   bool verbose = false,
+  bool Function() stopped = _neverStopped,
 }) async {
   // One snapshot of the simulators' boot states, shared with the scan that
   // classified the devices: a second instance would read simctl again and
@@ -269,5 +273,8 @@ Future<SuiteVerdict> runIntegrationSuite({
     clean: clean,
     parallel: parallel,
     verbose: verbose,
+    stopped: stopped,
   ).run();
 }
+
+bool _neverStopped() => false;

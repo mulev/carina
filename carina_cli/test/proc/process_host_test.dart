@@ -147,7 +147,10 @@ void main() {
     test('returns what the body returned', () async {
       final starter = RecordingProcessStarter();
 
-      final code = await withProcessHost(starter: starter.call, (start) async {
+      final code = await withProcessHost(starter: starter.call, (
+        start,
+        _,
+      ) async {
         await start('flutter', ['test']);
         return 7;
       });
@@ -168,7 +171,7 @@ void main() {
       final code = withProcessHost(
         starter: starter.call,
         interrupts: interrupts.stream,
-        (start) async {
+        (start, _) async {
           final child = await start('flutter', ['test']);
           return child.exitCode;
         },
@@ -190,7 +193,7 @@ void main() {
       await withProcessHost(
         starter: RecordingProcessStarter().call,
         interrupts: interrupts.stream,
-        (start) async => 0,
+        (start, _) async => 0,
       );
 
       expect(

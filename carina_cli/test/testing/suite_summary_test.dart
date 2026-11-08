@@ -123,6 +123,26 @@ void main() {
     }
   });
 
+  test('a run where every suite was skipped says so, not "all passed"', () {
+    // `carina test all --integration-only --skip-android --skip-ios` reaches
+    // here with three skips: the all-excluded guard in all_command.dart does
+    // not fire, because only two of the three *selection* flags were used.
+    // The verdict line is the only evidence the ledger keeps, and
+    // `ALL RUN SUITES PASSED: ` naming nothing is the last surviving form of
+    // the defect carina-jri was filed for.
+    final lines = summaryOf([
+      SuiteVerdict.skipped(TestSuiteId.unit.label, '--integration-only'),
+      SuiteVerdict.skipped(TestSuiteId.native.label, '--integration-only'),
+      SuiteVerdict.skipped(
+        TestSuiteId.integration.label,
+        'Android: --skip-android; iOS: --skip-ios',
+      ),
+    ]);
+
+    expect(lines.last, isNot(contains('ALL RUN SUITES PASSED')));
+    expect(lines.last, contains('NO SUITE RAN'));
+  });
+
   test('the verdict names every suite that failed', () {
     final lines = summaryOf([unit, native, skipped]);
 

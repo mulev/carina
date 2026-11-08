@@ -51,6 +51,32 @@ void main() {
     terminal: terminal,
   );
 
+  test(
+    'a tool that cannot be started is notRun, not a thrown exception',
+    () async {
+      // `toolPath` falls back to the bare name, so a dangling .fvm link or a CI
+      // image without flutter on PATH reaches here. Throwing left the log sink
+      // open and skipped the caller's device cleanup — which runs *after* the
+      // app state was already wiped — and killed the command with a stack
+      // trace instead of exit 1.
+      starter = RecordingProcessStarter(
+        (call) => throw ProcessException('flutter', const [], 'not found', 2),
+      );
+
+      final verdict = await runnerOn().run(
+        label: 'Unit tests',
+        logName: 'unit',
+        executable: 'flutter',
+        arguments: const ['test'],
+      );
+
+      expect(verdict.isFailure, isTrue);
+      expect(verdict.reason, contains('not found'));
+      // The sink was closed, so the file exists and is readable.
+      expect(File(p.join(log.directory.path, 'unit.log')).existsSync(), isTrue);
+    },
+  );
+
   test('the log file keeps every line, the terminal only the signal', () async {
     starter = RecordingProcessStarter(
       (call) => scriptedProcess(

@@ -177,7 +177,12 @@ Future<SuiteVerdict> runNativeSuite(NativeSuiteOptions options) async {
   final androidLog = options.log.branch('android');
   final iosLog = options.log.branch('ios');
 
-  final android = options.skipAndroid
+  // Lazy on purpose. An `async` function starts running at the call, not at
+  // the `await`, so building both futures here and awaiting them in order ran
+  // both branches concurrently in every mode — `--parallel` switched nothing.
+  // Two builds under <app>/build at once is the clash gradle_unit_tests.dart
+  // records two measured crashes for.
+  Future<SuiteVerdict> android() => options.skipAndroid
       ? Future.value(SuiteVerdict.skipped('Android', '--skip-android'))
       : _onBranch(
           options,
@@ -192,7 +197,7 @@ Future<SuiteVerdict> runNativeSuite(NativeSuiteOptions options) async {
             tag: parallel ? '[android] ' : null,
           ),
         );
-  final ios = options.skipIos
+  Future<SuiteVerdict> ios() => options.skipIos
       ? Future.value(SuiteVerdict.skipped('iOS', '--skip-ios'))
       : _onBranch(
           options,
@@ -209,8 +214,8 @@ Future<SuiteVerdict> runNativeSuite(NativeSuiteOptions options) async {
         );
 
   final verdicts = parallel
-      ? await Future.wait([android, ios])
-      : [await android, await ios];
+      ? await Future.wait([android(), ios()])
+      : [await android(), await ios()];
   return _report(verdicts, options, started);
 }
 

@@ -45,6 +45,7 @@ class IntegrationSuite {
     this._clean = false,
     this._parallel = false,
     this._verbose = false,
+    this._stopped = _neverStopped,
     IOSink? terminal,
   }) : _skips = [...skips],
        _terminal = terminal ?? stdout;
@@ -57,6 +58,7 @@ class IntegrationSuite {
   final DependencyResolution _dependencies;
   final SimulatorControl _simulators;
   final EmulatorControl _emulators;
+  final bool Function() _stopped;
   final List<SuiteVerdict> _skips;
   final String? _file;
   final bool _clean;
@@ -168,6 +170,13 @@ class IntegrationSuite {
     final verdicts = <SuiteVerdict>[];
     for (final target in ready) {
       if (target.platform != platform) continue;
+      // An interrupt kills the child it was holding, but nothing cancels this
+      // loop: without the check it moved straight to the next device and
+      // built there, on a host that is no longer watching for signals.
+      if (_stopped()) {
+        verdicts.add(SuiteVerdict.skipped(target.label, 'interrupted'));
+        continue;
+      }
       verdicts.addAll(await _runTarget(target, log, tag));
     }
     return verdicts;
@@ -357,3 +366,5 @@ class IntegrationSuite {
       '${target.platform}_'
       '${target.deviceId.replaceAll(RegExp('[^A-Za-z0-9]'), '_')}';
 }
+
+bool _neverStopped() => false;

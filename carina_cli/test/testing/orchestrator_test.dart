@@ -54,6 +54,45 @@ void main() {
     expect(lines, isEmpty);
   });
 
+  test(
+    'an interrupt stops the run instead of dispatching the next suite',
+    () async {
+      // Dart has no cancellation: an interrupt kills the current child and
+      // completes the exit code, but the loop that dispatched it carries on and
+      // spawns the next suite's children — on a host whose signal subscription
+      // is already cancelled, so the second Ctrl-C orphans them. The shell
+      // stopped on the first one (`trap 'kill_children; exit 2' INT TERM`).
+      final overlap = _Overlap();
+      final lines = <String>[];
+      var interrupted = false;
+
+      final verdicts = await runSuites(
+        [
+          dispatch(
+            TestSuiteId.unit,
+            run: () async {
+              interrupted = true;
+              return SuiteVerdict.failed(TestSuiteId.unit.label, exitCode: 130);
+            },
+          ),
+          dispatch(TestSuiteId.native, run: overlap.body(TestSuiteId.native)),
+          dispatch(
+            TestSuiteId.integration,
+            run: overlap.body(TestSuiteId.integration),
+          ),
+        ],
+        failFast: false,
+        stopped: () => interrupted,
+        log: lines.add,
+      );
+
+      expect(overlap.order, isEmpty, reason: 'a suite ran after the interrupt');
+      expect(verdicts, hasLength(3));
+      expect(verdicts.skip(1).every((verdict) => verdict.isSkipped), isTrue);
+      expect(lines.join('\n'), contains('interrupted'));
+    },
+  );
+
   test('a failing suite does not stop the ones after it', () async {
     final overlap = _Overlap();
 

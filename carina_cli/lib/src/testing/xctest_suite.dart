@@ -114,9 +114,17 @@ Future<SuiteVerdict> _buildThenTest({
     tag: tag,
   );
   if (built.isFailure) {
+    // Carried, not rebuilt. A timeout arrives here as `notRun` with the
+    // remedy in its reason, its duration and its log file; relabelling it
+    // `failed` threw all three away and the summary then printed an empty
+    // path, because it prints `logFile?.path ?? reason` and a `failed`
+    // verdict has no reason. Same mistake phase 16 deleted twice.
+    if (built.isSkipped) return built;
     return SuiteVerdict.failed(
       'iOS — build failed, XCTest not run',
       exitCode: built.exitCode,
+      duration: built.duration,
+      logFile: built.logFile,
     );
   }
 

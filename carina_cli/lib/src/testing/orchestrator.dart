@@ -27,15 +27,26 @@ Future<List<SuiteVerdict>> runSuites(
   List<SuiteDispatch> suites, {
   required bool failFast,
   required void Function(String line) log,
+  bool Function() stopped = _never,
 }) async {
   final verdicts = <SuiteVerdict>[];
   var stop = false;
   for (final suite in suites) {
-    if (suite.skipped || stop) {
-      // Both are the caller's decision — a flag, or the --fail-fast they
-      // passed — so both are `skipped`, which is not a failure. A suite the
-      // environment stopped comes back as `notRun`, from inside the suite.
-      final reason = suite.skipped ? '--skip' : 'fail-fast';
+    // `stopped()` is the interrupt. Dart cannot cancel a body that is already
+    // running, but it can stop this loop handing the next suite to a host
+    // whose signal subscription is already gone — which is how a second
+    // Ctrl-C used to orphan a fresh set of children.
+    final interrupted = stopped();
+    if (suite.skipped || stop || interrupted) {
+      // All three are the caller's decision — a flag, the --fail-fast they
+      // passed, or the interrupt they sent — so all three are `skipped`,
+      // which is not a failure. A suite the environment stopped comes back
+      // as `notRun`, from inside the suite.
+      final reason = interrupted
+          ? 'interrupted'
+          : suite.skipped
+          ? '--skip'
+          : 'fail-fast';
       log('‣ ${suite.id.label} — skipped ($reason)');
       verdicts.add(SuiteVerdict.skipped(suite.id.label, reason));
       continue;
@@ -46,6 +57,8 @@ Future<List<SuiteVerdict>> runSuites(
   }
   return verdicts;
 }
+
+bool _never() => false;
 
 /// `1` when any suite failed or could not run, `0` otherwise.
 ///

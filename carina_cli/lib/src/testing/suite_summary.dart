@@ -55,5 +55,10 @@ String _verdictLine(List<SuiteVerdict> verdicts) {
     for (final verdict in verdicts)
       if (!verdict.isSkipped) verdict.label,
   ];
+  // A green row whose evidence names no suite is not evidence. Reachable
+  // without every selection flag being set — `--integration-only` plus both
+  // platform skips leaves three skips and an all-excluded guard that never
+  // fires. Exit 0 stays correct, since every skip was asked for.
+  if (ran.isEmpty) return 'NO SUITE RAN: nothing was requested';
   return 'ALL RUN SUITES PASSED: ${ran.join(', ')}';
 }

@@ -71,6 +71,7 @@ class UnitCommand extends Command<int> {
     // Nothing above this line spawns, so nothing above it needs a host.
     return withProcessHost(starter: _starter, interrupts: _interrupts, (
       start,
+      _,
     ) async {
       // One run log per invocation, so the suite's output and anything the
       // resolution printed share a run directory.
