@@ -79,14 +79,31 @@ void main() {
     );
   });
 
-  test('a restore that fails is swallowed, so cleanup never masks', () async {
+  test('a restore that fails reports false instead of throwing', () async {
+    // Never throws: cleanup must not mask the failure it cleans up after.
+    // But silence was its own bug — a frozen clock outlives the run and only
+    // a human looking at the device ever found out (`carina-3f1`).
     final runner = RecordingProcessRunner(
       (call) => ProcessResult(1, 2, '', 'device gone'),
     );
 
-    await restoreStatusBar(platform: 'ios', udid: 'UDID-1', run: runner.call);
+    final restored = await restoreStatusBar(
+      platform: 'ios',
+      udid: 'UDID-1',
+      run: runner.call,
+    );
 
+    expect(restored, isFalse);
     expect(runner.argv, hasLength(1));
+  });
+
+  test('a restore that works reports true', () async {
+    final runner = RecordingProcessRunner();
+
+    expect(
+      await restoreStatusBar(platform: 'ios', udid: 'UDID-1', run: runner.call),
+      isTrue,
+    );
   });
 
   group('restoreStatusBarsOnSignal', () {

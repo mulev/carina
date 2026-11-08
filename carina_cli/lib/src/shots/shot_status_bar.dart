@@ -73,21 +73,27 @@ Future<void> freezeStatusBar({
   }
 }
 
-/// Puts the status bar back the way the device had it.
+/// Puts the status bar back the way the device had it, reporting whether it
+/// worked.
 ///
 /// Never throws: this runs from the command's `finally`, and a cleanup that
 /// masks the failure it was cleaning up after is worse than a status bar left
 /// frozen on a device that has already gone away.
-Future<void> restoreStatusBar({
+///
+/// It does not stay quiet either, which is the half this used to get wrong.
+/// A discarded exit code meant a device left at 9:41 with a fake battery
+/// outlived the run and nothing said so — found only by a human probing a
+/// simulator after a green capture (`carina-3f1`). The caller prints what
+/// `false` means; the decision to carry on belongs to the caller too.
+Future<bool> restoreStatusBar({
   required String platform,
   required String udid,
   ProcessRunner run = Process.run,
 }) async {
-  if (platform == 'ios') {
-    await run('xcrun', ['simctl', 'status_bar', udid, 'clear']);
-    return;
-  }
-  await run('adb', _demo(udid, ['exit']));
+  final result = platform == 'ios'
+      ? await run('xcrun', ['simctl', 'status_bar', udid, 'clear'])
+      : await run('adb', _demo(udid, ['exit']));
+  return result.exitCode == 0;
 }
 
 /// Restores every status bar still frozen when this process is interrupted.

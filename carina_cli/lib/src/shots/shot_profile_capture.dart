@@ -198,11 +198,22 @@ Future<bool> captureShotProfile(
     print('  ✗ ${profile.key}: $error');
     return false;
   } finally {
-    await restoreStatusBar(
+    final restored = await restoreStatusBar(
       platform: profile.platform,
       udid: profile.deviceId,
       run: run,
     );
+    if (!restored) {
+      // Not a thrown failure: this is the `finally` of a run that may already
+      // be reporting something worse. But it is said out loud, because the
+      // device is left at 9:41 with a fake battery and the next person to use
+      // it has no way to know why.
+      print(
+        '  ! ${profile.key}: status bar not restored on ${profile.deviceId}. '
+        'Clear it with: '
+        '${profile.platform == 'ios' ? 'xcrun simctl status_bar ${profile.deviceId} clear' : 'adb -s ${profile.deviceId} shell am broadcast -a com.android.systemui.demo -e command exit'}',
+      );
+    }
     frozen.remove(profile);
   }
 }

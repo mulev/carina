@@ -9,6 +9,7 @@ import '../devices/device_picker.dart';
 import '../devices/device_scan.dart';
 import '../doctor/target_app.dart';
 import '../new/flutter_toolchain.dart';
+import '../proc/deadline_runner.dart';
 import '../proc/process_host.dart';
 import '../proc/run_log.dart';
 import '../schema/carina_yaml.dart';
@@ -39,7 +40,12 @@ class ShotsCommand extends Command<int> {
   /// would take the Ctrl-C away from the test runner
   /// (`testing/all_command.dart:37-41`).
   ShotsCommand({ProcessRunner? run, ProcessStarter? start})
-    : _run = run ?? Process.run,
+    // Default spawns go through the deadline runner, never bare
+    // `Process.run`: a capture is a build plus a device drive, and without a
+    // deadline a wedged one runs until a human notices — measured once at
+    // over two hours, with an orphan left behind. An injected `run` is a
+    // suite's fake and is left exactly as given.
+    : _run = run ?? deadlineRunner(starter: start ?? Process.start),
       _start = start ?? Process.start,
       _signals = start == null ? null : const <Stream<ProcessSignal>>[] {
     argParser
