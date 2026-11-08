@@ -19,18 +19,19 @@ RecordingProcessStarter _android({
   String? appears = _fresh,
   int bootsAfter = 1,
 }) {
-  var spawned = false;
   var polls = 0;
   return RecordingProcessStarter((call) {
     if (call.executable == 'emulator') {
       if (call.arguments.contains('-list-avds')) {
         return scriptedProcess(stdout: [...avds, '']);
       }
-      spawned = true;
-      return scriptedProcess();
+      // The emulator itself is never started through this seam any more —
+      // see `_detachedCalls`. Reaching here would mean the tracked starter
+      // got it back, and with it the drain subscription that held the VM.
+      fail('the emulator must be started detached, not through the starter');
     }
     if (call.arguments.last == 'devices') {
-      final serials = [...attached, if (spawned && appears != null) appears];
+      final serials = [...attached, if (_spawned && appears != null) appears];
       return scriptedProcess(
         stdout: [
           'List of devices attached',
@@ -46,11 +47,23 @@ RecordingProcessStarter _android({
   });
 }
 
-EmulatorControl _control(RecordingProcessStarter starter) => EmulatorControl(
-  starter: starter.call,
-  bootTimeout: const Duration(milliseconds: 300),
-  poll: const Duration(milliseconds: 1),
-);
+/// Whether the detached spawn has run, and what it was asked for.
+var _spawned = false;
+final _detachedCalls = <String>[];
+
+EmulatorControl _control(RecordingProcessStarter starter) {
+  _spawned = false;
+  _detachedCalls.clear();
+  return EmulatorControl(
+    starter: starter.call,
+    detached: (executable, arguments) async {
+      _spawned = true;
+      _detachedCalls.add('$executable ${arguments.join(' ')}');
+    },
+    bootTimeout: const Duration(milliseconds: 300),
+    poll: const Duration(milliseconds: 1),
+  );
+}
 
 void main() {
   test('lists every AVD, one per line', () async {
@@ -83,7 +96,7 @@ void main() {
     expect(await emulators.ensureRunning('emulator-5554'), isTrue);
 
     expect(emulators.serialFor('emulator-5554'), 'emulator-5554');
-    expect(starter.argv, isNot(contains(startsWith('emulator -avd'))));
+    expect(_detachedCalls, isEmpty);
   });
 
   test('an AVD is started, waited for, and reported by serial', () async {
@@ -94,14 +107,9 @@ void main() {
 
     expect(emulators.serialFor(_avd), _fresh);
     final argv = starter.argv;
-    expect(argv, contains('emulator -avd $_avd'));
+    expect(_detachedCalls, ['emulator -avd $_avd']);
     expect(argv, contains('adb -s $_fresh wait-for-device'));
     expect(argv, contains('adb -s $_fresh shell getprop sys.boot_completed'));
-    expect(
-      argv.indexOf('emulator -avd $_avd'),
-      lessThan(argv.indexOf('adb -s $_fresh wait-for-device')),
-      reason: 'the serial can only be waited for once the AVD has started',
-    );
     expect(
       argv.indexOf('adb -s $_fresh wait-for-device'),
       lessThan(argv.indexOf('adb -s $_fresh shell getprop sys.boot_completed')),
@@ -114,7 +122,7 @@ void main() {
 
     expect(await _control(starter).ensureRunning('emulator-9999'), isFalse);
 
-    expect(starter.argv, isNot(contains(startsWith('emulator -avd'))));
+    expect(_detachedCalls, isEmpty);
   });
 
   test('an AVD that never appears gives up at the deadline', () async {

@@ -31,52 +31,46 @@ ProcessRunner deadlineRunner({
   required ProcessStarter starter,
   Duration timeout = shotsDeadline,
   bool Function(int pid)? killPid,
-}) =>
-    (
+}) => (executable, arguments, {workingDirectory, environment}) async {
+  final Process child;
+  try {
+    child = await starter(
       executable,
-      arguments, {
-      workingDirectory,
-      environment,
-    }) async {
-      final Process child;
-      try {
-        child = await starter(
-          executable,
-          arguments,
-          workingDirectory: workingDirectory,
-          environment: environment,
-        );
-      } on ProcessException catch (error) {
-        return ProcessResult(
-          0,
-          error.errorCode == 0 ? 1 : error.errorCode,
-          '',
-          error.message,
-        );
-      }
+      arguments,
+      workingDirectory: workingDirectory,
+      environment: environment,
+    );
+  } on ProcessException catch (error) {
+    return ProcessResult(
+      0,
+      error.errorCode == 0 ? 1 : error.errorCode,
+      '',
+      error.message,
+    );
+  }
 
-      // Both drained concurrently: a child writing past a pipe buffer on one
-      // stream blocks forever while only the other is read.
-      final output = Future.wait([
-        child.stdout.transform(const Utf8Decoder(allowMalformed: true)).join(),
-        child.stderr.transform(const Utf8Decoder(allowMalformed: true)).join(),
-      ]);
+  // Both drained concurrently: a child writing past a pipe buffer on one
+  // stream blocks forever while only the other is read.
+  final output = Future.wait([
+    child.stdout.transform(const Utf8Decoder(allowMalformed: true)).join(),
+    child.stderr.transform(const Utf8Decoder(allowMalformed: true)).join(),
+  ]);
 
-      try {
-        final code = await child.exitCode.timeout(timeout);
-        final streams = await output;
-        return ProcessResult(child.pid, code, streams[0], streams[1]);
-      } on TimeoutException {
-        // The tree, not the pid: a `flutter drive` that wedges has a build tool
-        // or a device daemon under it, and killing only the parent is what
-        // leaves the orphan behind.
-        await killTree(child, starter, killPid: killPid ?? Process.killPid);
-        return ProcessResult(
-          child.pid,
-          1,
-          '',
-          '$executable timed out after ${timeout.inMilliseconds}ms '
-              'and was killed with its children.',
-        );
-      }
-    };
+  try {
+    final code = await child.exitCode.timeout(timeout);
+    final streams = await output;
+    return ProcessResult(child.pid, code, streams[0], streams[1]);
+  } on TimeoutException {
+    // The tree, not the pid: a `flutter drive` that wedges has a build tool
+    // or a device daemon under it, and killing only the parent is what
+    // leaves the orphan behind.
+    await killTree(child, starter, killPid: killPid ?? Process.killPid);
+    return ProcessResult(
+      child.pid,
+      1,
+      '',
+      '$executable timed out after ${timeout.inMilliseconds}ms '
+          'and was killed with its children.',
+    );
+  }
+};

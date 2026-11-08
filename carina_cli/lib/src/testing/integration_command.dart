@@ -235,6 +235,27 @@ Future<SuiteVerdict> runIntegrationSuite({
   // classified the devices: a second instance would read simctl again and
   // could disagree with the targets this run was built from.
   final simulators = SimulatorControl(starter: starter);
+  final emulators = EmulatorControl(starter: starter);
+
+  // A named AVD is started *before* the scan, because the scan lists
+  // attached devices and a stopped AVD is not one. Without this the
+  // stopped-virtual tier was unreachable on Android, `ensureRunning` had no
+  // production caller at all, and `--android-device Pixel_8` answered "not
+  // attached" about a device carina knows how to start. The serial it comes
+  // up on is not knowable in advance, which is what `serialFor` is for.
+  var pinnedDevices = pinned;
+  if (androidDevice != null &&
+      !skipAndroid &&
+      (await emulators.avdNames()).contains(androidDevice)) {
+    if (!await emulators.ensureRunning(androidDevice)) {
+      return SuiteVerdict.notRun(
+        integrationSuiteLabel,
+        'the AVD $androidDevice did not finish booting',
+      );
+    }
+    final serial = emulators.serialFor(androidDevice);
+    if (serial != null) pinnedDevices = [...pinned, serial];
+  }
   final List<Device> attached;
   try {
     attached = await DeviceScan(
@@ -252,7 +273,7 @@ Future<SuiteVerdict> runIntegrationSuite({
     declared: config.platforms.intersection(const {'android', 'ios'}),
     attached: attached,
     interactive: hasTty(),
-    pinned: pinned,
+    pinned: pinnedDevices,
     androidDevice: androidDevice,
     iosDevice: iosDevice,
     allDevices: allDevices,
@@ -267,7 +288,7 @@ Future<SuiteVerdict> runIntegrationSuite({
     targets: resolved.targets,
     dependencies: dependencies,
     simulators: simulators,
-    emulators: EmulatorControl(starter: starter),
+    emulators: emulators,
     skips: resolved.skips,
     file: file,
     clean: clean,

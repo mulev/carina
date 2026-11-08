@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import '../proc/detached_process.dart';
 import '../proc/process_host.dart';
 
 /// Android AVDs, listed and started.
@@ -12,15 +13,19 @@ import '../proc/process_host.dart';
 /// afterwards, because a developer's emulator outliving a test run is the
 /// behaviour nobody complains about.
 class EmulatorControl {
-  /// [starter] spawns every child. [bootTimeout] and [poll] are injected so a
+  /// [starter] spawns the probes this reads answers from. [detached] starts
+  /// the emulator itself, which has to outlive the run — see
+  /// `proc/detached_process.dart`. [bootTimeout] and [poll] are injected so a
   /// suite proves the deadline without waiting on one.
   EmulatorControl({
     required this._starter,
+    this._detached = startDetached,
     this._bootTimeout = const Duration(minutes: 3),
     this._poll = const Duration(seconds: 2),
   });
 
   final ProcessStarter _starter;
+  final DetachedSpawn _detached;
   final Duration _bootTimeout;
   final Duration _poll;
   final _serials = <String, String>{};
@@ -57,13 +62,13 @@ class EmulatorControl {
     }
     if (!(await avdNames()).contains(idOrAvd)) return false;
 
-    final child = await _starter('emulator', ['-avd', idOrAvd]);
-    // The emulator keeps writing for as long as it runs, and a pipe nobody
-    // reads blocks it once the buffer fills. Discarded rather than captured:
-    // its log is the emulator's own business, and this run only needs the
-    // serial `adb` reports.
-    unawaited(child.stdout.drain<void>());
-    unawaited(child.stderr.drain<void>());
+    // Detached, with no pipes. A tracked child would need its streams
+    // drained, and a drain subscription keeps the Dart VM alive — the
+    // command would print its summary and hang until someone closed the
+    // emulator window. Leaving the pipes unread is worse: the emulator
+    // blocks once the buffer fills. Its log is its own business; this run
+    // only needs the serial `adb` reports.
+    await _detached('emulator', ['-avd', idOrAvd]);
 
     final serial = await _awaitNewSerial(before);
     if (serial == null) return false;

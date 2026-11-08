@@ -2,6 +2,15 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+/// The longest a one-shot probe may take before it is killed.
+///
+/// Probes answer a question — which devices are attached, which simulators
+/// exist, where the JDK is — and all of them are fast on a healthy machine.
+/// Two minutes is far past any of them and short enough that a hung one is
+/// noticed rather than waited out. Every suite deadline sits downstream of
+/// a probe, so none of them can bound it.
+const captureDeadline = Duration(minutes: 2);
+
 /// How a child process is started. `Process.start` satisfies it; a suite
 /// passes a fake and reads back the argv.
 ///
@@ -224,6 +233,7 @@ Future<({int exitCode, String stdout, String stderr})> capture(
   List<String> arguments, {
   String? workingDirectory,
   Map<String, String>? environment,
+  Duration timeout = captureDeadline,
 }) async {
   final Process process;
   try {
@@ -245,13 +255,32 @@ Future<({int exitCode, String stdout, String stderr})> capture(
   }
   // Both streams drained concurrently: a child writing more than a pipe
   // buffer to stderr blocks forever if only stdout is read.
-  final collected = await Future.wait([
-    process.stdout.transform(const Utf8Decoder(allowMalformed: true)).join(),
-    process.stderr.transform(const Utf8Decoder(allowMalformed: true)).join(),
-  ]);
-  return (
-    exitCode: await process.exitCode,
-    stdout: collected[0],
-    stderr: collected[1],
-  );
+  //
+  // Bounded, because every command begins with one of these. `flutter
+  // devices --machine` is the first thing a run does, and an orphaned
+  // `flutter_tester` from an earlier run makes it hang — the shell reaped
+  // those on exit (`run_all_tests.sh:120-128`: "they make `flutter devices`
+  // hang and hold onto ports"), carina does not, and this epic measured one
+  // alive 34 minutes. The suite deadlines sit downstream of here, so without
+  // this a probe hangs ahead of anything that could time it out.
+  try {
+    final collected = await Future.wait([
+      process.stdout.transform(const Utf8Decoder(allowMalformed: true)).join(),
+      process.stderr.transform(const Utf8Decoder(allowMalformed: true)).join(),
+    ]).timeout(timeout);
+    return (
+      exitCode: await process.exitCode.timeout(timeout),
+      stdout: collected[0],
+      stderr: collected[1],
+    );
+  } on TimeoutException {
+    await killTree(process, starter);
+    return (
+      exitCode: 1,
+      stdout: '',
+      stderr:
+          '$executable did not answer within '
+          '${timeout.inSeconds}s and was killed with its children.',
+    );
+  }
 }

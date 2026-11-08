@@ -274,4 +274,34 @@ void main() {
     expect(starter.calls.single.workingDirectory, '/app');
     expect(starter.calls.single.environment, {'LANG': 'C'});
   });
+
+  test('a probe that never answers is killed, not waited out', () async {
+    // Every command opens with `flutter devices --machine` through here, and
+    // an orphaned flutter_tester from an earlier run makes that hang — the
+    // shell reaped those on exit, carina does not, and this epic measured one
+    // alive 34 minutes. Every suite deadline is downstream of a probe, so
+    // without this the hang happens before anything can time it out.
+    final wedged = Completer<int>();
+    addTearDown(() {
+      if (!wedged.isCompleted) wedged.complete(0);
+    });
+    final starter = RecordingProcessStarter(
+      (call) => call.executable == 'flutter'
+          ? (
+              stdout: const <String>[],
+              stderr: const <String>[],
+              exitCode: wedged.future,
+            )
+          : scriptedProcess(),
+    );
+
+    final result = await capture(starter.call, 'flutter', const [
+      'devices',
+      '--machine',
+    ], timeout: const Duration(milliseconds: 50));
+
+    expect(result.exitCode, isNot(0));
+    expect(result.stderr, contains('did not answer'));
+    expect(starter.started.first.killedWith, isNotNull);
+  });
 }

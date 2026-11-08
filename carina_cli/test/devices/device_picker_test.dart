@@ -1,18 +1,8 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:carina_cli/src/devices/device.dart';
 import 'package:carina_cli/src/devices/device_picker.dart';
-import 'package:carina_cli/src/devices/simulator.dart';
 import 'package:test/test.dart';
-
-import '../helpers/recording_process_starter.dart';
-
-const _shutDown = 'A9B8C7D6-9999-8888-7777-666655554444';
-
-final String _snapshot = File(
-  'test/devices/fixtures/simctl_devices.json',
-).readAsStringSync();
 
 Device _device(
   String id, {
@@ -167,48 +157,5 @@ void main() {
 
   test('the tty probe answers without throwing', () {
     expect(hasTty(), isA<bool>());
-  });
-
-  test('the picked simulator is booted before the build starts', () async {
-    final starter = RecordingProcessStarter(
-      (call) => scriptedProcess(
-        stdout: call.arguments.contains('list') ? [_snapshot] : const [],
-      ),
-    );
-    final simulators = SimulatorControl(starter: starter.call);
-    final taken = pickDevice([
-      _device(_shutDown, virtual: true, running: false),
-    ], interactive: false)!;
-
-    expect(await simulators.ensureBooted(taken.id), isTrue);
-    await starter.call('flutter', ['test', '-d', taken.id]);
-
-    // The index, not the presence: booting after the build is the bug this
-    // assertion exists for, and a presence check is green on it.
-    expect(
-      starter.argv.indexWhere((line) => line.contains('bootstatus')),
-      lessThan(
-        starter.argv.indexWhere((line) => line.contains('flutter test')),
-      ),
-    );
-  });
-
-  test('a simulator that will not boot spends no build', () async {
-    final starter = RecordingProcessStarter(
-      (call) => scriptedProcess(
-        stdout: call.arguments.contains('list') ? [_snapshot] : const [],
-        exitCode: call.arguments.contains('bootstatus') ? 1 : 0,
-      ),
-    );
-    final simulators = SimulatorControl(starter: starter.call);
-    final taken = pickDevice([
-      _device(_shutDown, virtual: true, running: false),
-    ], interactive: false)!;
-
-    if (await simulators.ensureBooted(taken.id)) {
-      await starter.call('flutter', ['test', '-d', taken.id]);
-    }
-
-    expect(starter.argv, isNot(contains(contains('flutter test'))));
   });
 }
