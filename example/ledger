@@ -1,3 +1,2 @@
-# stage=phase-exit conf=2764319022-1925 commit=c9877e0 dirty=yes started=2026-11-07T12:11:06Z finished=2026-11-07T12:17:43Z finished_epoch=1794053864 rows=static,suites
-static	PASS	2026-11-07T12:11:43Z	✔ flutter analyze . passed in 16s
-suites	PASS	2026-11-07T12:17:43Z	ALL RUN SUITES PASSED: Unit / widget tests, Native unit tests
+# stage=finalize conf=2764319022-1925 commit=1b6c383 dirty=yes started=2026-11-08T10:28:29Z finished=2026-11-08T10:39:05Z finished_epoch=1794134345 rows=all
+all	PASS	2026-11-08T10:39:05Z	ALL RUN SUITES PASSED: Unit / widget tests, Native unit tests, Integration tests
