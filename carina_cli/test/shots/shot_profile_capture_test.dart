@@ -126,6 +126,26 @@ void main() {
     expect(await capture(host), isFalse);
   });
 
+  test('a stale PNG from an earlier run never satisfies the gate', () async {
+    // What an earlier run left behind, for a shot this run fails to take
+    // (`selftest_capture_web_screenshots.sh` case 8a).
+    File('$root/build/carina_shots/en/iphone/S02.png')
+      ..createSync(recursive: true)
+      ..writeAsBytesSync([137, 80, 78, 71]);
+    final host = shotsHost(root: root, missing: {'iphone/S02'}).run;
+    final printed = <String>[];
+
+    final delivered = await recordPrints(printed, () => capture(host));
+
+    expect(delivered, isFalse);
+    expect(printed, contains('MISSING en iphone S02'));
+    expect(
+      File('$root/store_assets/1.2.0/en/iphone/S02.png').existsSync(),
+      isFalse,
+      reason: 'a picture of the previous run is not this run\'s shot',
+    );
+  });
+
   test('a run missing one shot prints the gap, then the count', () async {
     final host = shotsHost(root: root, missing: {'iphone/S02'}).run;
     final printed = <String>[];

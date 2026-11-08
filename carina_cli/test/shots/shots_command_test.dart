@@ -97,6 +97,32 @@ void main() {
     expect(host.run.argv, isEmpty);
   });
 
+  test(
+    'a profile the --shots list leaves with nothing fails before any device',
+    () async {
+      // S02 is an iphone shot, so --shots S02 leaves the android profile with
+      // an empty gate. Capturing it would photograph nothing and report a
+      // complete run (`selftest_capture_web_screenshots.sh` case 4b).
+      final root = createShotsProject();
+      final host = shotsHost(root: root);
+
+      final run = await runShots([
+        'shots',
+        '--root',
+        root,
+        '--locales',
+        'en',
+        '--shots',
+        'S02',
+      ], host);
+
+      expect(run.code, 2);
+      expect(run.out, contains('android'));
+      expect(host.run.argv, isEmpty);
+      expect(host.start.argv, isEmpty);
+    },
+  );
+
   test('profiles are captured in declaration order', () async {
     final root = createShotsProject();
     final host = shotsHost(root: root);
@@ -119,6 +145,33 @@ void main() {
                 : 'android',
           ),
       ['iphone', 'android'],
+    );
+  });
+
+  test('a relative --out lands under --root', () async {
+    // The shell runner resolved --out against $PWD; carina resolves it
+    // against --root, which is what makes one Makefile line work from any
+    // directory (`shots_command.dart:155-157`).
+    final root = createShotsProject();
+    final host = shotsHost(root: root);
+
+    final run = await runShots([
+      'shots',
+      '--root',
+      root,
+      '--locales',
+      'en',
+      '--profile',
+      'iphone',
+      '--out',
+      'store_assets',
+    ], host);
+
+    expect(run.code, 0, reason: run.out);
+    expect(
+      File('$root/store_assets/1.2.0/en/iphone/S01.png').existsSync(),
+      isTrue,
+      reason: 'resolved against this process, the tree would land in cwd',
     );
   });
 
