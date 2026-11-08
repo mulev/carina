@@ -915,7 +915,10 @@ here: they belong to the subcommand that implements them, which is where a
 Exit 0 when every suite that ran passed, 1 when one failed or could not run,
 2 when the invocation is wrong — every suite excluded by flags, no
 `carina.yaml` under `--root`, or one that does not parse — and 130 on a
-Ctrl-C, which kills every live child and its descendants before returning.
+Ctrl-C, which kills every live child and its descendants before returning
+and starts none of the suites still queued behind it. Interrupting a three
+suite run during the first one ends the run, rather than killing that suite
+and moving on to the next two.
 
 `--skip-android --skip-ios` is **not** exit 2 here, unlike at the leaf
 commands: the unit suite has no platform branches, so it still runs and the
@@ -928,6 +931,11 @@ actually did:
   ‣ SKIP  Integration tests       (Android: explicitly skipped; iOS: explicitly skipped)
 ALL RUN SUITES PASSED: Unit / widget tests
 ```
+
+When *every* suite skips, the verdict reads `NO SUITE RAN` and the exit code
+is 1. `ALL RUN SUITES PASSED` over an empty list would be a pass nothing
+earned, and a `validators.conf` row whose flags exclude everything is a row
+that checks nothing — worth a red build rather than a silent green one.
 
 The orchestration rules, the log layout and the `validators.conf` rows an app
 should carry are in
@@ -1200,7 +1208,11 @@ the streamed output and the exit code without spawning anything.
 - `capture` runs a one-shot probe and returns its whole output. A tool that is
   not installed comes back as a non-zero exit code with the OS message in
   `stderr`, never as a thrown `ProcessException` — every caller is asking
-  whether something is there.
+  whether something is there. It is bounded by `captureDeadline` (two
+  minutes) and kills the tree on expiry: every run opens with a probe, and
+  `flutter devices --machine` hangs when an orphaned `flutter_tester` from an
+  earlier run is still alive. The suite deadlines are downstream of the
+  probe, so none of them can bound it.
 - `SuiteRunner.run` runs one child and reports the verdict its exit code
   states. The log file keeps every byte; the terminal gets the noise-filtered
   view, optionally tagged so two parallel branches stay readable. Nothing
@@ -1216,3 +1228,9 @@ the streamed output and the exit code without spawning anything.
 - `toolPath('flutter', appRoot)` resolves the app's pinned
   `.fvm/flutter_sdk/bin/flutter`, or the bare name when the app carries no
   link. Only SDK tools go through it; `xcrun`, `adb` and `gradlew` stay bare.
+- `startDetached` is the one spawn that outlives the command: an emulator has
+  to keep running after `carina` exits. It is its own seam
+  (`proc/detached_process.dart`) rather than a flag on `ProcessStarter`,
+  because a detached child is not signallable and must never land in
+  `ProcessHost`'s live list, where `terminateAll` would kill the emulator a
+  later run expects to find booted.
