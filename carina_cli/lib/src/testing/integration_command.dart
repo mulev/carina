@@ -230,12 +230,13 @@ Future<SuiteVerdict> runIntegrationSuite({
   bool parallel = false,
   bool verbose = false,
   bool Function() stopped = _neverStopped,
+  EmulatorControl? avds,
 }) async {
   // One snapshot of the simulators' boot states, shared with the scan that
   // classified the devices: a second instance would read simctl again and
   // could disagree with the targets this run was built from.
   final simulators = SimulatorControl(starter: starter);
-  final emulators = EmulatorControl(starter: starter);
+  final emulators = avds ?? EmulatorControl(starter: starter);
 
   // A named AVD is started *before* the scan, because the scan lists
   // attached devices and a stopped AVD is not one. Without this the
