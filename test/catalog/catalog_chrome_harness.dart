@@ -27,20 +27,24 @@ const Size paneWindow = Size(1400, 900);
 
 /// Pumps [child] under carina's theme in a window of [size].
 ///
-/// No localization delegates: `test/flutter_test_config.dart` pins the locale
-/// to English and carina falls back to its English strings, so a case asserts
-/// the words a reader sees without registering anything.
+/// No localization delegates by default: `test/flutter_test_config.dart` pins
+/// the locale to English and carina falls back to its English strings, so a
+/// case asserts the words a reader sees without registering anything. A case
+/// that needs a table carina has no fallback for — language names — hands it
+/// over in [delegates].
 Future<void> pumpChrome(
   WidgetTester tester,
   Widget child, {
   Size size = phoneWindow,
   TextScaler textScaler = TextScaler.noScaling,
   TargetPlatform? platform,
+  List<LocalizationsDelegate<dynamic>> delegates = const [],
 }) async {
   pinWindow(size);
   await tester.pumpWidget(
     MaterialApp(
       theme: CarinaTheme.light().copyWith(platform: platform),
+      localizationsDelegates: delegates,
       home: Scaffold(
         body: MediaQuery(
           data: MediaQueryData(size: size, textScaler: textScaler),

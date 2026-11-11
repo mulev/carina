@@ -8,6 +8,7 @@ import '../design_system/theme/typography.dart';
 import '../images/remote_image_cache.dart';
 import '../items/cover_source.dart';
 import '../items/item_kind.dart';
+import '../l10n/language_display.dart';
 import '../services/external_link_launcher.dart';
 import 'catalog_entry.dart';
 import 'catalog_link.dart';
@@ -199,6 +200,7 @@ class CatalogEntryRow extends StatelessWidget {
 
   Widget _row(BuildContext context) {
     final url = entry.coverUrl;
+    final code = entry.language;
     final mark = _mark(context.carinaColors);
     return Padding(
       padding: const EdgeInsets.only(bottom: CarinaSpacing.sm),
@@ -222,7 +224,9 @@ class CatalogEntryRow extends StatelessWidget {
         imageCache: imageCache,
         categories: entry.subjectLabels,
         categoryActions: _subjectActions(),
-        badgeLabel: entry.language,
+        // The code the source published, named in the reader's own language.
+        // One nothing can name comes back as itself rather than mislabeled.
+        badgeLabel: code == null ? null : localizedLanguageName(context, code),
         isNavigation: entry.isNavigationEntry,
         isDownloading: status.isAcquiring,
         downloadProgress: status.progress,

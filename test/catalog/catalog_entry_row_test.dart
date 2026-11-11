@@ -3,7 +3,9 @@
 // own words again: the row draws the mark a host hands it for a cap the host
 // owns, while the tap-time gate stays an injected predicate.
 import 'package:carina/catalog.dart';
+import 'package:carina/collection.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_localized_locales/flutter_localized_locales.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/donor_item_kinds.dart';
@@ -42,6 +44,7 @@ void main() {
     void Function(CatalogLink)? onWayOut,
     VoidCallback? onRetry,
     RecordingLauncher? launch,
+    List<LocalizationsDelegate<dynamic>> delegates = const [],
   }) => pumpChrome(
     tester,
     CatalogEntryRow(
@@ -59,6 +62,7 @@ void main() {
       onWayOut: onWayOut,
       externalLaunch: (launch ?? RecordingLauncher()).call,
     ),
+    delegates: delegates,
   );
 
   group('what a tap does', () {
@@ -181,6 +185,48 @@ void main() {
 
       await tester.tap(find.text('Fiction'));
       expect(opened, ['/fiction']);
+    });
+  });
+
+  group('the language badge', () {
+    CatalogEntry spokenIn(String? code) => catalogEntry(
+      id: '1',
+      title: 'An item',
+      language: code,
+      links: [catalogLink(href: 'https://source.test/1.epub')],
+    );
+
+    // What an app registers for language names. Without it nothing can name a
+    // code, and a row that resolved one would read the same as a row that
+    // passed it straight through.
+    final namesLanguages = <LocalizationsDelegate<dynamic>>[
+      LocaleNamesLocalizationsDelegate(),
+    ];
+
+    testWidgets('a code is drawn as its name in the reader\'s locale', (
+      tester,
+    ) async {
+      await pumpRow(tester, spokenIn('fr'), delegates: namesLanguages);
+      await tester.pumpAndSettle();
+
+      expect(find.text('French'), findsOneWidget);
+      expect(find.text('fr'), findsNothing);
+    });
+
+    testWidgets('a code nothing can name is drawn as itself', (tester) async {
+      await pumpRow(tester, spokenIn('zz'), delegates: namesLanguages);
+      await tester.pumpAndSettle();
+
+      expect(find.text('zz'), findsOneWidget);
+    });
+
+    testWidgets('a row that declares no language draws no badge', (
+      tester,
+    ) async {
+      await pumpRow(tester, spokenIn(null), delegates: namesLanguages);
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(ItemRowMetadata.badgeKey), findsNothing);
     });
   });
 
