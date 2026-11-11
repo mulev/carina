@@ -11,6 +11,7 @@ import 'catalog_acquisition_row.dart';
 import 'catalog_body.dart';
 import 'catalog_browse_controllers.dart';
 import 'catalog_entry.dart';
+import 'catalog_entry_row.dart';
 import 'catalog_item_page.dart';
 import 'catalog_link.dart';
 import 'catalog_session.dart';
@@ -39,6 +40,8 @@ class CatalogBrowseSpec {
     this.holdsItem = entryOffersAcquisition,
     this.rememberPrimaryWayIn,
     this.ownedLabel,
+    this.capMarkOf,
+    this.capListenable,
     this.acquisition,
     this.rowKindOf,
     this.linkKindOf,
@@ -101,6 +104,14 @@ class CatalogBrowseSpec {
 
   /// What an owned row is marked with, in the app's words.
   final String? ownedLabel;
+
+  /// What a row the app's own cap refuses is marked with, in the app's words.
+  /// Null is an app with no cap, which marks nothing.
+  final CatalogCapMarkOf? capMarkOf;
+
+  /// The cap itself, as something to listen to: a cap that moves while a level
+  /// is on screen re-marks the rows already drawn.
+  final Listenable? capListenable;
 
   /// How this surface's acquisitions are read and acted on.
   final CatalogRowAcquisition? acquisition;

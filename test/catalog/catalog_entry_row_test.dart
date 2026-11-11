@@ -1,6 +1,7 @@
 // Ported from fablum's opds_entry_card_test.dart, opds_catalog_row_test.dart
-// and opds_entry_card_owned_test.dart. The donor's unlock badge is gone: the
-// gate is Phase 24's injected predicate and never a word this row draws.
+// and opds_entry_card_owned_test.dart. The donor's unlock badge is the app's
+// own words again: the row draws the mark a host hands it for a cap the host
+// owns, while the tap-time gate stays an injected predicate.
 import 'package:carina/catalog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -33,6 +34,8 @@ void main() {
     bool isLinkOut = false,
     bool isOwned = false,
     String? ownedLabel = 'In your collection',
+    CatalogCapMarkOf? capMarkOf,
+    Listenable? capListenable,
     CatalogAcquisitionStatus status = const CatalogAcquisitionStatus(),
     void Function(CatalogEntry)? onOpenItem,
     void Function(CatalogEntry)? onOpenLevel,
@@ -46,6 +49,8 @@ void main() {
       isLinkOut: isLinkOut,
       isOwned: isOwned,
       ownedLabel: ownedLabel,
+      capMarkOf: capMarkOf,
+      capListenable: capListenable,
       kind: epubKind,
       status: status,
       onRetry: onRetry,
@@ -176,6 +181,65 @@ void main() {
 
       await tester.tap(find.text('Fiction'));
       expect(opened, ['/fiction']);
+    });
+  });
+
+  group('the cap mark', () {
+    testWidgets('a row with no cap is the row it always was', (tester) async {
+      await pumpRow(tester, item('1'));
+
+      expect(find.text('Unlock to add'), findsNothing);
+      // An app with no cap gets no builder over its rows either: the tree is
+      // the one it rendered before the slot existed.
+      expect(
+        find.descendant(
+          of: find.byType(CatalogEntryRow),
+          matching: find.byType(ListenableBuilder),
+        ),
+        findsNothing,
+      );
+    });
+
+    testWidgets('a row the app\'s cap refuses carries its words', (
+      tester,
+    ) async {
+      await pumpRow(tester, item('1'), capMarkOf: (_) => 'Unlock to add');
+
+      expect(find.text('Unlock to add'), findsOneWidget);
+    });
+
+    testWidgets('the mark follows the cap while the row is on screen', (
+      tester,
+    ) async {
+      // The app's own cap, as the listenable a host hands the row.
+      final cap = ValueNotifier(false);
+      addTearDown(cap.dispose);
+      await pumpRow(
+        tester,
+        item('1'),
+        capMarkOf: (_) => cap.value ? 'Unlock to add' : null,
+        capListenable: cap,
+      );
+      expect(find.text('Unlock to add'), findsNothing);
+
+      cap.value = true;
+      await tester.pump();
+
+      expect(find.text('Unlock to add'), findsOneWidget);
+    });
+
+    testWidgets('a row the collection holds is not a row the cap refuses', (
+      tester,
+    ) async {
+      await pumpRow(
+        tester,
+        item('1'),
+        isOwned: true,
+        capMarkOf: (_) => 'Unlock to add',
+      );
+
+      expect(find.text('In your collection'), findsOneWidget);
+      expect(find.text('Unlock to add'), findsNothing);
     });
   });
 

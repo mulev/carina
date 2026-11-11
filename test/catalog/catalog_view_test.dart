@@ -51,11 +51,15 @@ void main() {
     Size size = phoneWindow,
     CatalogSession? session,
     void Function(GlobalKey)? onSwitchSource,
+    CatalogCapMarkOf? capMarkOf,
+    Listenable? capListenable,
   }) async {
     final spec = browseSpec(
       source: source,
       controllers: controllersFor(matches: owned),
       session: session,
+      capMarkOf: capMarkOf,
+      capListenable: capListenable,
     );
     await pumpChrome(
       tester,
@@ -124,6 +128,25 @@ void main() {
     );
 
     expect(find.text('In your collection'), findsOneWidget);
+  });
+
+  testWidgets('the app\'s own cap marks its rows and moves them with it', (
+    tester,
+  ) async {
+    final cap = ValueNotifier(false);
+    addTearDown(cap.dispose);
+    await pumpSession(
+      tester,
+      source: openSource(),
+      capMarkOf: (_) => cap.value ? 'Unlock to add' : null,
+      capListenable: cap,
+    );
+    expect(find.text('Unlock to add'), findsNothing);
+
+    cap.value = true;
+    await tester.pump();
+
+    expect(find.text('Unlock to add'), findsWidgets);
   });
 
   testWidgets('a root that would not open is the whole screen\'s ending', (

@@ -44,6 +44,12 @@ final class CatalogAcquisitionStatus {
 typedef CatalogAcquisitionStatusOf =
     CatalogAcquisitionStatus Function(CatalogEntry entry);
 
+/// Reads the mark an app's own cap puts on one row, in the app's words.
+///
+/// Answers null where the cap allows this row, and an app with no cap at all
+/// hands the row no reader.
+typedef CatalogCapMarkOf = String? Function(CatalogEntry entry);
+
 /// One entry as a list row carrying its acquisition state.
 ///
 /// Deciding *what a row is* and deciding *which entries are rows* are
@@ -59,6 +65,8 @@ class CatalogEntryRow extends StatelessWidget {
     this.isLinkOut = false,
     this.isOwned = false,
     this.ownedLabel,
+    this.capMarkOf,
+    this.capListenable,
     this.kind,
     this.status = const CatalogAcquisitionStatus(),
     this.onRetry,
@@ -86,6 +94,16 @@ class CatalogEntryRow extends StatelessWidget {
   /// What an owned row is marked with, in the app's words. Null draws no mark
   /// even where [isOwned] is true.
   final String? ownedLabel;
+
+  /// What a row the app's own cap refuses is marked with, in the app's words.
+  /// Null — the default — draws no cap mark at all, which is what an app
+  /// without a cap passes.
+  final CatalogCapMarkOf? capMarkOf;
+
+  /// The cap itself, as something to listen to. The mark is re-read whenever
+  /// it fires, so a cap that moves while the list is on screen re-marks the
+  /// rows already drawn. Null reads [capMarkOf] once per build of this row.
+  final Listenable? capListenable;
 
   /// What the app says this row is. Null draws no kind chip.
   final ItemKind? kind;
@@ -152,10 +170,36 @@ class CatalogEntryRow extends StatelessWidget {
     };
   }
 
+  /// The one mark this row carries, with the colour that says which it is.
+  ///
+  /// Owned first: a row the collection already holds is not an acquisition, so
+  /// the app's cap has nothing to say about it. One source for the mark,
+  /// because the words drawn and the words announced are the same words.
+  (String, Color)? _mark(CarinaColorScheme colors) {
+    if (isOwned) {
+      final held = ownedLabel;
+      return held == null ? null : (held, colors.tertiaryLabel);
+    }
+    final capped = capMarkOf?.call(entry);
+    return capped == null ? null : (capped, colors.primary);
+  }
+
   @override
   Widget build(BuildContext context) {
+    final cap = capListenable;
+    if (cap == null) return _row(context);
+    // The cap moves under the row: an item acquired from another surface
+    // changes what the app allows while this list is on screen, so a mark read
+    // once would be stale by the time the reader looks at it.
+    return ListenableBuilder(
+      listenable: cap,
+      builder: (context, _) => _row(context),
+    );
+  }
+
+  Widget _row(BuildContext context) {
     final url = entry.coverUrl;
-    final mark = isOwned ? ownedLabel : null;
+    final mark = _mark(context.carinaColors);
     return Padding(
       padding: const EdgeInsets.only(bottom: CarinaSpacing.sm),
       child: CarinaItemRow(
@@ -193,14 +237,12 @@ class CatalogEntryRow extends StatelessWidget {
         trailingWidget: mark == null
             ? null
             : Text(
-                mark,
-                style: CarinaTypography.caption1.copyWith(
-                  color: context.carinaColors.tertiaryLabel,
-                ),
+                mark.$1,
+                style: CarinaTypography.caption1.copyWith(color: mark.$2),
               ),
         // Drawn as words and announced as part of the row, so the one label
         // carries it instead of a second node after it.
-        trailingSemanticLabel: mark,
+        trailingSemanticLabel: mark?.$1,
       ),
     );
   }

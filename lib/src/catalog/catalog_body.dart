@@ -80,6 +80,8 @@ class CatalogBody extends StatefulWidget {
     this.visibleEntries,
     this.ownedItems,
     this.ownedLabel,
+    this.capMarkOf,
+    this.capListenable,
     this.acquisition,
     this.kindOf,
     this.opensItem = entryOffersAcquisition,
@@ -119,6 +121,14 @@ class CatalogBody extends StatefulWidget {
 
   /// What an owned row is marked with, in the app's words.
   final String? ownedLabel;
+
+  /// What a row the app's own cap refuses is marked with, in the app's words.
+  /// Null is an app with no cap, which marks nothing.
+  final CatalogCapMarkOf? capMarkOf;
+
+  /// The cap itself, as something to listen to: the rows re-read it whenever
+  /// it fires.
+  final Listenable? capListenable;
 
   /// How this surface's acquisitions are read and acted on.
   final CatalogRowAcquisition? acquisition;
@@ -373,6 +383,8 @@ class _CatalogBodyState extends State<CatalogBody> {
       isLinkOut: isLinkOut,
       isOwned: widget.ownedItems?.contains(entry) ?? false,
       ownedLabel: widget.ownedLabel,
+      capMarkOf: widget.capMarkOf,
+      capListenable: widget.capListenable,
       kind: widget.kindOf?.call(entry),
       status: acquisition?.statusOf(entry) ?? const CatalogAcquisitionStatus(),
       onRetry: acquisition?.onRetry == null

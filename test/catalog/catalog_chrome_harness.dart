@@ -107,6 +107,8 @@ CatalogBrowseSpec browseSpec({
   CatalogEntryPredicate holdsItem = entryOffersAcquisition,
   CatalogPreferredLink? preferredLink,
   String? ownedLabel = 'In your collection',
+  CatalogCapMarkOf? capMarkOf,
+  Listenable? capListenable,
 }) => CatalogBrowseSpec(
   source: source,
   initialUrl: initialUrl,
@@ -120,6 +122,8 @@ CatalogBrowseSpec browseSpec({
   acquireLabel: 'Add to collection',
   openLabel: 'Open',
   ownedLabel: ownedLabel,
+  capMarkOf: capMarkOf,
+  capListenable: capListenable,
   acquisition: acquisition,
   canAcquire: canAcquire,
   onAcquire: onAcquire,

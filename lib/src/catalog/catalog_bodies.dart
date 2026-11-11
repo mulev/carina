@@ -30,6 +30,8 @@ extension _CatalogBodies on _CatalogViewState {
     searchController: _spec.controllers.search,
     ownedItems: _spec.controllers.ownedItems,
     ownedLabel: _spec.ownedLabel,
+    capMarkOf: _spec.capMarkOf,
+    capListenable: _spec.capListenable,
     acquisition: _spec.acquisition,
     kindOf: _spec.rowKindOf,
     opensItem: _spec.holdsItem,
