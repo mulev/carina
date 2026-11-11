@@ -265,8 +265,12 @@ crumb wears and a builder taking the host's scroll controller.
 3. **The injected collaborators.** `CatalogSource` answers the requests and
    `OwnedItemLookup` answers which rows you already hold.
 4. **The words.** `labelOf`, `acquireLabel`, `openLabel`, `ownedLabel`,
-   `kindFootnote`, `rowKindOf`, `linkKindOf` and `preferredLink` are the app's:
-   carina ships no media-type table and no format preference.
+   `capMarkOf`, `kindFootnote`, `rowKindOf`, `linkKindOf` and `preferredLink`
+   are the app's: carina ships no media-type table and no format preference.
+   `capMarkOf` answers the words a row your own cap refuses carries, and
+   `capListenable` is that cap as something to listen to, so a cap that moves
+   while a level is on screen re-marks the rows already drawn. An app with no
+   cap passes neither and its rows are the rows it always drew.
 5. **Not mounting it.** The facet is one import. An app that browses nothing
    links none of it.
 
