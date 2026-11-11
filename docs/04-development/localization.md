@@ -245,6 +245,6 @@ than the European one, then language alone, so `de_AT` still reads German, then
 English.
 
 Language names for a reader — the list in a language picker, the chip on a
-collection item — come from `localizedLanguageName` and `shortLanguageLabel`,
-which read `flutter_localized_locales`. Those names need no ARB key of their
-own; the package already translates them.
+collection item, the badge on a catalog row — come from `localizedLanguageName`
+and `shortLanguageLabel`, which read `flutter_localized_locales`. Those names
+need no ARB key of their own; the package already translates them.
