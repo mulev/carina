@@ -4,13 +4,20 @@
 import 'dart:async';
 
 import 'package:carina/catalog.dart';
+import 'package:carina/guidance.dart';
+import 'package:carina/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../guidance/fake_guidance_ledger.dart';
+import '../guidance/fake_guidance_progress_tracker.dart';
+import '../guidance/recording_presenter.dart';
 import 'catalog_chrome_harness.dart';
 import 'catalog_feed_builders.dart';
 
 void main() {
+  setUpAll(CarinaLogger.enableTestMode);
+
   const front = 'https://source.test/front';
   const popular = 'https://source.test/popular';
 
@@ -123,6 +130,86 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(CatalogSheet), findsOneWidget);
+    });
+  });
+
+  // The catalog's name is what a one-time note points at, and the key that
+  // finds it is the host's: carina reserves one of its own only where the
+  // host reserved none.
+  group('the anchor a host reserves', () {
+    testWidgets('guidance finds the source name the host reserved', (
+      tester,
+    ) async {
+      const surface = GuidanceSurface('catalog', earnedCap: 1);
+      final anchorKey = GlobalKey(debugLabel: 'source name');
+      final presenter = RecordingPresenter();
+
+      await pumpChrome(
+        tester,
+        Stack(
+          fit: StackFit.expand,
+          children: [
+            CatalogPage(
+              // The saved name and the name the source answers with are the
+              // same here: the host measures the box when it offers, so a
+              // rename mid-load would move the edge this case reads.
+              spec: browseSpec(
+                source: openSource(),
+                controllers: controllersFor(),
+                initialTitle: 'A source',
+              ),
+              anchorKey: anchorKey,
+              onSwitchSource: (_) {},
+            ),
+            GuidanceHost(
+              engine: GuidanceEngine(
+                ledger: FakeGuidanceLedger(),
+                tracker: FakeGuidanceProgressTracker(),
+                catalog: [
+                  GuidanceLesson(
+                    id: 'lesson_catalog_switcher',
+                    surface: surface,
+                    tier: GuidanceTier.earned,
+                    copy: (context) => 'Switch between your catalogs here.',
+                  ),
+                ],
+                earnedBudget: 1,
+              ),
+              surface: surface,
+              presenter: presenter,
+              anchorFor: (_) => anchorKey,
+            ),
+          ],
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Measured through the host, not read off the key: what the lesson
+      // points at is the box the name occupies.
+      expect(presenter.last?.target, tester.getRect(find.byType(CatalogTitle)));
+    });
+
+    testWidgets('a host that reserves no anchor browses unchanged', (
+      tester,
+    ) async {
+      GlobalKey? handedBack;
+
+      await pumpChrome(
+        tester,
+        CatalogPage(
+          spec: specFor(openSource()),
+          onSwitchSource: (key) => handedBack = key,
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('A source'));
+
+      // Carina's own key, still on the name the switcher hangs from.
+      expect(handedBack, isNotNull);
+      expect(
+        tester.getRect(find.byKey(handedBack!)),
+        tester.getRect(find.byType(CatalogTitle)),
+      );
     });
   });
 

@@ -18,6 +18,7 @@ class CatalogSheet extends StatelessWidget {
     required this.scrollController,
     super.key,
     this.onSwitchSource,
+    this.anchorKey,
   });
 
   /// What this session browses.
@@ -29,6 +30,10 @@ class CatalogSheet extends StatelessWidget {
 
   /// Opens the list of saved sources, handed the key it hangs from.
   final void Function(GlobalKey anchorKey)? onSwitchSource;
+
+  /// The key this host wants on the source's name, so a one-time note can
+  /// point at it. Null leaves the name with a key of carina's own.
+  final GlobalKey? anchorKey;
 
   /// Raises a browsing session as a modal sheet.
   static Future<void> show({
@@ -49,6 +54,7 @@ class CatalogSheet extends StatelessWidget {
     spec: spec,
     scrollController: scrollController,
     onSwitchSource: onSwitchSource,
+    anchorKey: anchorKey,
     chrome: _frame,
   );
 

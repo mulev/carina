@@ -48,6 +48,7 @@ class CatalogView extends StatefulWidget {
     super.key,
     this.scrollController,
     this.onSwitchSource,
+    this.anchorKey,
   });
 
   /// What this session browses, and the words carina does not own.
@@ -63,6 +64,11 @@ class CatalogView extends StatefulWidget {
   /// the chevron off the source's name.
   final void Function(GlobalKey anchorKey)? onSwitchSource;
 
+  /// The host's key for the source's name, so a one-time note can point at
+  /// it. Null leaves carina with a key of its own, which is all the switcher
+  /// needs.
+  final GlobalKey? anchorKey;
+
   @override
   State<CatalogView> createState() => _CatalogViewState();
 }
@@ -71,8 +77,10 @@ class _CatalogViewState extends State<CatalogView> {
   bool _frontPageLoadStarted = false;
 
   /// The source name's own box, so the wide-window switcher hangs off the name
-  /// that opened it.
-  final GlobalKey _sourceNameKey = GlobalKey();
+  /// that opened it. The host's where it reserved one: a note points at the
+  /// name through the key the app holds, and one control wears one key.
+  GlobalKey get _sourceNameKey => widget.anchorKey ?? _ownSourceNameKey;
+  final GlobalKey _ownSourceNameKey = GlobalKey();
 
   /// The response whose rows have been looked up in the collection, so a
   /// rebuild does not re-ask about the same page.
