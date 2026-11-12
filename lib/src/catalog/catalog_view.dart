@@ -197,6 +197,10 @@ class _CatalogViewState extends State<CatalogView> {
     final isSingleColumn = _layout.isSingleColumn;
     if (_wasSingleColumn != null && _wasSingleColumn != isSingleColumn) {
       _levels.keepPlaceAcrossBand();
+      // And put it back. Nothing else will: a crossing refetches nothing, so
+      // no load finishes to carry the restore, and the new band's list would
+      // stand at zero until the reader scrolled it themselves.
+      _applyRestoredOffset();
     }
     _wasSingleColumn = isSingleColumn;
     if (_frontPageLoadStarted) return;
