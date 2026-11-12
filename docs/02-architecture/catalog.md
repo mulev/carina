@@ -108,8 +108,23 @@ final record = CatalogCapabilities.fromStoredJson(row.capabilities);
 await db.write(row.id, record.refreshedFrom(root, kindsOf: myKindsOf).encode());
 ```
 
-`fromStoredJson` never throws: a missing, unreadable or older-schema document
-reads back as `stranger`. `refreshedFrom` re-derives only what one response can
+`fromStoredJson` never throws: a missing or unreadable document reads back as
+`stranger`, and so does one written against a schema version this reader does
+not know. The versions it knows are read rather than rejected — today's 3,
+carina's first 1, and the 2 fablum shipped before the extraction, whose
+`dialect` and `booksWayIn` are this document's `sourceDialect` and
+`primaryWayIn`. A reader-added source therefore keeps its timeout, its language
+codes and its search template across the upgrade instead of reverting to a
+stranger's answers.
+
+The numbering is fablum's, continued rather than restarted, because fablum
+used 1 and 2 before carina existed. Its 1 is the one document this reader
+refuses: fablum renumbered to 2 precisely because the kinds a version-1
+document declares stopped meaning what they say, so such a record stays a
+stranger and is re-derived. The `dialect` key is the tell — no document carina
+writes carries it.
+
+`refreshedFrom` re-derives only what one response can
 prove — the dialect that read it, the language codes and kinds its rows
 declare, and a primary way in the response itself marks — and only ever widens
 the two collections. One response that happens to hold none of a kind is not
