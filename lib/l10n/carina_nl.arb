@@ -108,5 +108,6 @@
   "helpTitle": "Help",
   "helpFaq": "Veelgestelde vragen",
   "helpFaqSearchHint": "Zoek vragen...",
-  "helpFaqNoResults": "Geen overeenkomende vragen gevonden."
+  "helpFaqNoResults": "Geen overeenkomende vragen gevonden.",
+  "catalogOnlyUnsupportedFormat": "{source} publiceert dit alleen als {format}, en dat bestandstype kan deze app niet openen."
 }

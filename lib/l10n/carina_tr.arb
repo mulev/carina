@@ -108,5 +108,6 @@
   "helpTitle": "Yardım",
   "helpFaq": "Sık sorulan sorular",
   "helpFaqSearchHint": "Soru ara...",
-  "helpFaqNoResults": "Eşleşen soru bulunamadı."
+  "helpFaqNoResults": "Eşleşen soru bulunamadı.",
+  "catalogOnlyUnsupportedFormat": "{source} bunu yalnızca {format} biçiminde yayımlamış; bu uygulama o biçimi açamıyor."
 }

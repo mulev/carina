@@ -108,5 +108,6 @@
   "helpTitle": "Abi",
   "helpFaq": "KKK",
   "helpFaqSearchHint": "Otsi küsimusi...",
-  "helpFaqNoResults": "Sobivaid küsimusi ei leitud."
+  "helpFaqNoResults": "Sobivaid küsimusi ei leitud.",
+  "catalogOnlyUnsupportedFormat": "{source} avaldas selle ainult vormingus {format}, mida see rakendus avada ei oska."
 }

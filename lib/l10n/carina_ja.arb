@@ -108,5 +108,6 @@
   "helpTitle": "ヘルプ",
   "helpFaq": "よくある質問",
   "helpFaqSearchHint": "質問を検索...",
-  "helpFaqNoResults": "一致する質問が見つかりません。"
+  "helpFaqNoResults": "一致する質問が見つかりません。",
+  "catalogOnlyUnsupportedFormat": "{source} はこれを {format} 形式でのみ公開しています。この形式はこのアプリでは開けません。"
 }

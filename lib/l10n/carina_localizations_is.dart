@@ -159,6 +159,11 @@ class CarinaLocalizationsIs extends CarinaLocalizations {
   }
 
   @override
+  String catalogOnlyUnsupportedFormat(String source, String format) {
+    return '$source gaf þetta aðeins út á sniðinu $format, sem þetta forrit getur ekki opnað.';
+  }
+
+  @override
   String get catalogOtherFormats => 'Önnur snið';
 
   @override

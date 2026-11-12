@@ -108,5 +108,6 @@
   "helpTitle": "Ayuda",
   "helpFaq": "Preguntas frecuentes",
   "helpFaqSearchHint": "Buscar preguntas...",
-  "helpFaqNoResults": "No se encontraron preguntas coincidentes."
+  "helpFaqNoResults": "No se encontraron preguntas coincidentes.",
+  "catalogOnlyUnsupportedFormat": "{source} solo ha publicado esto en formato {format}, que esta aplicación no puede abrir."
 }

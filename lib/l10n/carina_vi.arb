@@ -108,5 +108,6 @@
   "helpTitle": "Trợ giúp",
   "helpFaq": "Câu hỏi thường gặp",
   "helpFaqSearchHint": "Tìm câu hỏi...",
-  "helpFaqNoResults": "Không tìm thấy câu hỏi phù hợp."
+  "helpFaqNoResults": "Không tìm thấy câu hỏi phù hợp.",
+  "catalogOnlyUnsupportedFormat": "{source} chỉ phát hành mục này ở định dạng {format}, mà ứng dụng này không mở được."
 }

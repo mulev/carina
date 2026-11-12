@@ -161,6 +161,11 @@ class CarinaLocalizationsHu extends CarinaLocalizations {
   }
 
   @override
+  String catalogOnlyUnsupportedFormat(String source, String format) {
+    return 'A(z) $source csak $format formátumban tette közzé ezt, amelyet ez az alkalmazás nem tud megnyitni.';
+  }
+
+  @override
   String get catalogOtherFormats => 'Más formátumok';
 
   @override

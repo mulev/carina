@@ -108,5 +108,6 @@
   "helpTitle": "Ajuda",
   "helpFaq": "Preguntes freqüents",
   "helpFaqSearchHint": "Cerca preguntes...",
-  "helpFaqNoResults": "No s'han trobat preguntes coincidents."
+  "helpFaqNoResults": "No s'han trobat preguntes coincidents.",
+  "catalogOnlyUnsupportedFormat": "{source} ha publicat això només en format {format}, que aquesta aplicació no pot obrir."
 }

@@ -108,5 +108,6 @@
   "helpTitle": "Ajutor",
   "helpFaq": "Întrebări frecvente",
   "helpFaqSearchHint": "Caută întrebări...",
-  "helpFaqNoResults": "Nu s-au găsit întrebări potrivite."
+  "helpFaqNoResults": "Nu s-au găsit întrebări potrivite.",
+  "catalogOnlyUnsupportedFormat": "{source} a publicat acest element doar în formatul {format}, pe care această aplicație nu îl poate deschide."
 }

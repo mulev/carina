@@ -25,8 +25,10 @@ import 'owned_items.dart';
 
 /// Which of an entry's acquisition links the page's own button would take.
 ///
-/// Carina has no preference of its own: the default is the first link the
-/// source listed, and an app with a format order says so by passing its own.
+/// Carina has no preference of its own: with no function at all the page takes
+/// the first link the source listed, and an app with a format order says so by
+/// passing its own. Returning null is that app saying it can take none of
+/// them — the page then says so rather than offering a button that would lie.
 typedef CatalogPreferredLink = CatalogLink? Function(List<CatalogLink> links);
 
 /// One entry, as the page the source's own response already describes: its
@@ -75,7 +77,9 @@ class CatalogItemPage extends StatelessWidget {
   /// The app's kind for an acquisition link.
   final CatalogLinkKind? kindOf;
 
-  /// Which link the primary button takes. Null takes the first one listed.
+  /// Which link the primary button takes. No function takes the first link the
+  /// source listed; a function that returns null says this app can take none
+  /// of the ones the source published.
   final CatalogPreferredLink? preferredLink;
 
   /// What the primary button says while the item is not held, in the app's
@@ -115,8 +119,9 @@ class CatalogItemPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.carinaL10n;
     final links = entry.acquisitionLinks;
-    final chosen =
-        preferredLink?.call(links) ?? (links.isEmpty ? null : links.first);
+    final chosen = preferredLink == null
+        ? (links.isEmpty ? null : links.first)
+        : preferredLink!(links);
     final others = [
       for (final link in links)
         if (!identical(link, chosen)) link,
@@ -283,12 +288,27 @@ class CatalogItemPage extends StatelessWidget {
     );
   }
 
-  /// What a source that published nothing to take gets: its own name and no
-  /// button that would lie.
-  Widget _nothingToAcquire(BuildContext context) => Text(
-    context.carinaL10n.catalogNothingToAcquire,
-    style: CarinaTypography.body.copyWith(
-      color: context.carinaColors.secondaryLabel,
-    ),
-  );
+  /// What a source with nothing this app can take gets: no button that would
+  /// lie, and the sentence for the case it actually is.
+  ///
+  /// Two cases, never one line for both. A source that published no file at
+  /// all gets a sentence naming no format, because there is none to name. A
+  /// source whose files are all in a format this app cannot open gets its own
+  /// name and that format, which is the only thing that tells the reader why a
+  /// page with files on it offers nothing to take.
+  Widget _nothingToAcquire(BuildContext context) {
+    final l10n = context.carinaL10n;
+    final published = entry.acquisitionLinks;
+    return Text(
+      published.isEmpty
+          ? l10n.catalogNothingToAcquire
+          : l10n.catalogOnlyUnsupportedFormat(
+              sourceName,
+              labelOf(published.first),
+            ),
+      style: CarinaTypography.body.copyWith(
+        color: context.carinaColors.secondaryLabel,
+      ),
+    );
+  }
 }

@@ -424,6 +424,12 @@ abstract class CarinaLocalizations {
   /// **'{source} published nothing to show.'**
   String catalogNothingToShow(String source);
 
+  /// Shown on an item page when every file the source published for the item is in a format the app cannot open. {source} is the source's own name and {format} the app's word for the file; neither is translated.
+  ///
+  /// In en, this message translates to:
+  /// **'{source} published this only as {format}, which this app cannot open.'**
+  String catalogOnlyUnsupportedFormat(String source, String format);
+
   /// Heading of the item page section holding the acquisition links the primary button does not take
   ///
   /// In en, this message translates to:

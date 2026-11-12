@@ -108,5 +108,6 @@
   "helpTitle": "مساعدة",
   "helpFaq": "الأسئلة الشائعة",
   "helpFaqSearchHint": "ابحث في الأسئلة...",
-  "helpFaqNoResults": "لم يتم العثور على أسئلة مطابقة."
+  "helpFaqNoResults": "لم يتم العثور على أسئلة مطابقة.",
+  "catalogOnlyUnsupportedFormat": "لم ينشر {source} هذا إلا بتنسيق {format}، وهو تنسيق لا يستطيع هذا التطبيق فتحه."
 }

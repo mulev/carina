@@ -161,6 +161,11 @@ class CarinaLocalizationsNl extends CarinaLocalizations {
   }
 
   @override
+  String catalogOnlyUnsupportedFormat(String source, String format) {
+    return '$source publiceert dit alleen als $format, en dat bestandstype kan deze app niet openen.';
+  }
+
+  @override
   String get catalogOtherFormats => 'Andere formaten';
 
   @override

@@ -108,5 +108,6 @@
   "helpTitle": "Súgó",
   "helpFaq": "Gyakori kérdések",
   "helpFaqSearchHint": "Kérdések keresése...",
-  "helpFaqNoResults": "Nem található egyező kérdés."
+  "helpFaqNoResults": "Nem található egyező kérdés.",
+  "catalogOnlyUnsupportedFormat": "A(z) {source} csak {format} formátumban tette közzé ezt, amelyet ez az alkalmazás nem tud megnyitni."
 }

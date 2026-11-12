@@ -161,6 +161,11 @@ class CarinaLocalizationsEu extends CarinaLocalizations {
   }
 
   @override
+  String catalogOnlyUnsupportedFormat(String source, String format) {
+    return '$source(e)k hau $format formatuan baino ez du argitaratu, eta aplikazio honek ezin du formatu hori ireki.';
+  }
+
+  @override
   String get catalogOtherFormats => 'Beste formatu batzuk';
 
   @override

@@ -179,6 +179,26 @@ void main() {
     expect(find.text('Add to collection'), findsNothing);
   });
 
+  testWidgets('a source that published only a format the app cannot take '
+      'names both', (tester) async {
+    await pumpPage(
+      tester,
+      entry: itemWith(
+        links: [catalogLink(href: '/1.pdf', type: 'PDF', title: 'PDF')],
+      ),
+      preferredLink: (_) => null,
+    );
+
+    expect(
+      find.text(
+        'A source published this only as PDF, which this app cannot open.',
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('Add to collection'), findsNothing);
+    expect(find.text('No download formats available'), findsNothing);
+  });
+
   testWidgets('the other files are one section away', (tester) async {
     await pumpPage(
       tester,

@@ -161,6 +161,11 @@ class CarinaLocalizationsUr extends CarinaLocalizations {
   }
 
   @override
+  String catalogOnlyUnsupportedFormat(String source, String format) {
+    return '$source نے یہ صرف $format میں شائع کیا ہے، جسے یہ ایپ نہیں کھول سکتی۔';
+  }
+
+  @override
   String get catalogOtherFormats => 'دیگر فارمیٹ';
 
   @override

@@ -108,5 +108,6 @@
   "helpTitle": "Помош",
   "helpFaq": "Чести прашања",
   "helpFaqSearchHint": "Пребарај прашања...",
-  "helpFaqNoResults": "Не се пронајдени соодветни прашања."
+  "helpFaqNoResults": "Не се пронајдени соодветни прашања.",
+  "catalogOnlyUnsupportedFormat": "{source} го објави ова само во формат {format}, кој оваа апликација не може да го отвори."
 }

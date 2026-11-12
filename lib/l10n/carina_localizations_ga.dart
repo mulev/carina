@@ -165,6 +165,11 @@ class CarinaLocalizationsGa extends CarinaLocalizations {
   }
 
   @override
+  String catalogOnlyUnsupportedFormat(String source, String format) {
+    return 'Níor fhoilsigh $source é seo ach i bhformáid $format, nach féidir leis an aip seo a oscailt.';
+  }
+
+  @override
   String get catalogOtherFormats => 'Formáidí eile';
 
   @override

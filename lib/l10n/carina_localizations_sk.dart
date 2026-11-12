@@ -164,6 +164,11 @@ class CarinaLocalizationsSk extends CarinaLocalizations {
   }
 
   @override
+  String catalogOnlyUnsupportedFormat(String source, String format) {
+    return '$source to zverejnil len vo formáte $format, ktorý táto aplikácia neotvorí.';
+  }
+
+  @override
   String get catalogOtherFormats => 'Ďalšie formáty';
 
   @override

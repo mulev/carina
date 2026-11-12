@@ -163,6 +163,11 @@ class CarinaLocalizationsMt extends CarinaLocalizations {
   }
 
   @override
+  String catalogOnlyUnsupportedFormat(String source, String format) {
+    return '$source ippubblika dan biss fil-format $format, li din l-app ma tistax tiftaħ.';
+  }
+
+  @override
   String get catalogOtherFormats => 'Formati oħra';
 
   @override

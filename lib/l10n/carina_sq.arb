@@ -108,5 +108,6 @@
   "helpTitle": "Ndihmë",
   "helpFaq": "Pyetjet e shpeshta",
   "helpFaqSearchHint": "Kërko pyetje...",
-  "helpFaqNoResults": "Nuk u gjetën pyetje përputhuese."
+  "helpFaqNoResults": "Nuk u gjetën pyetje përputhuese.",
+  "catalogOnlyUnsupportedFormat": "{source} e ka publikuar këtë vetëm në formatin {format}, që ky aplikacion nuk mund ta hapë."
 }

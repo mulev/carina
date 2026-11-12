@@ -108,5 +108,6 @@
   "helpTitle": "Pomoć",
   "helpFaq": "Česta pitanja",
   "helpFaqSearchHint": "Pretraži pitanja...",
-  "helpFaqNoResults": "Nisu pronađena odgovarajuća pitanja."
+  "helpFaqNoResults": "Nisu pronađena odgovarajuća pitanja.",
+  "catalogOnlyUnsupportedFormat": "{source} je ovo objavio samo u formatu {format}, koji ova aplikacija ne može otvoriti."
 }

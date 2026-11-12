@@ -108,5 +108,6 @@
   "helpTitle": "Palīdzība",
   "helpFaq": "Biežie jautājumi",
   "helpFaqSearchHint": "Meklēt jautājumus...",
-  "helpFaqNoResults": "Nav atrasts neviens atbilstošs jautājums."
+  "helpFaqNoResults": "Nav atrasts neviens atbilstošs jautājums.",
+  "catalogOnlyUnsupportedFormat": "{source} to publicējis tikai {format} formātā, ko šī lietotne nevar atvērt."
 }

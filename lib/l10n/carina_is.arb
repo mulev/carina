@@ -108,5 +108,6 @@
   "helpTitle": "Hjálp",
   "helpFaq": "Algengar spurningar",
   "helpFaqSearchHint": "Leita að spurningum...",
-  "helpFaqNoResults": "Engar samsvarandi spurningar fundust."
+  "helpFaqNoResults": "Engar samsvarandi spurningar fundust.",
+  "catalogOnlyUnsupportedFormat": "{source} gaf þetta aðeins út á sniðinu {format}, sem þetta forrit getur ekki opnað."
 }

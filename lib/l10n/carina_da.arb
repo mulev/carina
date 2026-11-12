@@ -108,5 +108,6 @@
   "helpTitle": "Hjælp",
   "helpFaq": "Ofte stillede spørgsmål",
   "helpFaqSearchHint": "Søg i spørgsmål...",
-  "helpFaqNoResults": "Ingen matchende spørgsmål fundet."
+  "helpFaqNoResults": "Ingen matchende spørgsmål fundet.",
+  "catalogOnlyUnsupportedFormat": "{source} har kun udgivet dette i formatet {format}, som denne app ikke kan åbne."
 }

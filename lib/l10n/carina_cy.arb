@@ -108,5 +108,6 @@
   "helpTitle": "Cymorth",
   "helpFaq": "Cwestiynau cyffredin",
   "helpFaqSearchHint": "Chwilio cwestiynau...",
-  "helpFaqNoResults": "Ni ddaethpwyd o hyd i gwestiynau cyfatebol."
+  "helpFaqNoResults": "Ni ddaethpwyd o hyd i gwestiynau cyfatebol.",
+  "catalogOnlyUnsupportedFormat": "Dim ond ar ffurf {format} y cyhoeddodd {source} hwn, ac ni all yr ap hwn ei agor."
 }

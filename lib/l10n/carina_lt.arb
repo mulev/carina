@@ -108,5 +108,6 @@
   "helpTitle": "Pagalba",
   "helpFaq": "DUK",
   "helpFaqSearchHint": "Ieškoti klausimų...",
-  "helpFaqNoResults": "Nerasta atitinkančių klausimų."
+  "helpFaqNoResults": "Nerasta atitinkančių klausimų.",
+  "catalogOnlyUnsupportedFormat": "{source} paskelbė tai tik {format} formatu, kurio ši programa atverti negali."
 }

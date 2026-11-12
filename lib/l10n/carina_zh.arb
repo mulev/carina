@@ -108,5 +108,6 @@
   "helpTitle": "帮助",
   "helpFaq": "常见问题",
   "helpFaqSearchHint": "搜索问题...",
-  "helpFaqNoResults": "未找到匹配的问题。"
+  "helpFaqNoResults": "未找到匹配的问题。",
+  "catalogOnlyUnsupportedFormat": "{source} 只以 {format} 格式发布了这个项目，此应用无法打开该格式。"
 }

@@ -108,5 +108,6 @@
   "helpTitle": "Βοήθεια",
   "helpFaq": "Συχνές ερωτήσεις",
   "helpFaqSearchHint": "Αναζήτηση ερωτήσεων...",
-  "helpFaqNoResults": "Δεν βρέθηκαν σχετικές ερωτήσεις."
+  "helpFaqNoResults": "Δεν βρέθηκαν σχετικές ερωτήσεις.",
+  "catalogOnlyUnsupportedFormat": "Ο {source} το δημοσίευσε μόνο σε μορφή {format}, την οποία αυτή η εφαρμογή δεν μπορεί να ανοίξει."
 }

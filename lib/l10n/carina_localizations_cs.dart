@@ -163,6 +163,11 @@ class CarinaLocalizationsCs extends CarinaLocalizations {
   }
 
   @override
+  String catalogOnlyUnsupportedFormat(String source, String format) {
+    return '$source to zveřejnil jen ve formátu $format, který tato aplikace neotevře.';
+  }
+
+  @override
   String get catalogOtherFormats => 'Další formáty';
 
   @override

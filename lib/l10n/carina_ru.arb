@@ -108,5 +108,6 @@
   "helpTitle": "Справка",
   "helpFaq": "Частые вопросы",
   "helpFaqSearchHint": "Поиск вопросов...",
-  "helpFaqNoResults": "Подходящих вопросов не найдено."
+  "helpFaqNoResults": "Подходящих вопросов не найдено.",
+  "catalogOnlyUnsupportedFormat": "{source} опубликовал это только в формате {format}, который это приложение открыть не может."
 }

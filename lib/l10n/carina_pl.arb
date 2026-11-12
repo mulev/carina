@@ -108,5 +108,6 @@
   "helpTitle": "Pomoc",
   "helpFaq": "Najczęstsze pytania",
   "helpFaqSearchHint": "Szukaj pytań...",
-  "helpFaqNoResults": "Nie znaleziono pasujących pytań."
+  "helpFaqNoResults": "Nie znaleziono pasujących pytań.",
+  "catalogOnlyUnsupportedFormat": "{source} opublikował to tylko w formacie {format}, którego ta aplikacja nie otworzy."
 }

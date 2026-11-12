@@ -160,6 +160,11 @@ class CarinaLocalizationsEn extends CarinaLocalizations {
   }
 
   @override
+  String catalogOnlyUnsupportedFormat(String source, String format) {
+    return '$source published this only as $format, which this app cannot open.';
+  }
+
+  @override
   String get catalogOtherFormats => 'Other formats';
 
   @override

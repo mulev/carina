@@ -108,5 +108,6 @@
   "helpTitle": "Għajnuna",
   "helpFaq": "Mistoqsijiet frekwenti",
   "helpFaqSearchHint": "Fittex mistoqsijiet...",
-  "helpFaqNoResults": "Ma nstab l-ebda mistoqsija li taqbel."
+  "helpFaqNoResults": "Ma nstab l-ebda mistoqsija li taqbel.",
+  "catalogOnlyUnsupportedFormat": "{source} ippubblika dan biss fil-format {format}, li din l-app ma tistax tiftaħ."
 }

@@ -159,6 +159,11 @@ class CarinaLocalizationsFi extends CarinaLocalizations {
   }
 
   @override
+  String catalogOnlyUnsupportedFormat(String source, String format) {
+    return '$source julkaisi tämän vain muodossa $format, jota tämä sovellus ei osaa avata.';
+  }
+
+  @override
   String get catalogOtherFormats => 'Muut muodot';
 
   @override

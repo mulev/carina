@@ -162,6 +162,11 @@ class CarinaLocalizationsLv extends CarinaLocalizations {
   }
 
   @override
+  String catalogOnlyUnsupportedFormat(String source, String format) {
+    return '$source to publicējis tikai $format formātā, ko šī lietotne nevar atvērt.';
+  }
+
+  @override
   String get catalogOtherFormats => 'Citi formāti';
 
   @override

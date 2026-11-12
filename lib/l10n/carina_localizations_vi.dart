@@ -158,6 +158,11 @@ class CarinaLocalizationsVi extends CarinaLocalizations {
   }
 
   @override
+  String catalogOnlyUnsupportedFormat(String source, String format) {
+    return '$source chỉ phát hành mục này ở định dạng $format, mà ứng dụng này không mở được.';
+  }
+
+  @override
   String get catalogOtherFormats => 'Định dạng khác';
 
   @override

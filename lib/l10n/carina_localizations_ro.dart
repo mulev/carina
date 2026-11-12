@@ -163,6 +163,11 @@ class CarinaLocalizationsRo extends CarinaLocalizations {
   }
 
   @override
+  String catalogOnlyUnsupportedFormat(String source, String format) {
+    return '$source a publicat acest element doar în formatul $format, pe care această aplicație nu îl poate deschide.';
+  }
+
+  @override
   String get catalogOtherFormats => 'Alte formate';
 
   @override

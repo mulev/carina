@@ -108,5 +108,6 @@
   "helpTitle": "Aiuto",
   "helpFaq": "Domande frequenti",
   "helpFaqSearchHint": "Cerca domande...",
-  "helpFaqNoResults": "Nessuna domanda corrispondente trovata."
+  "helpFaqNoResults": "Nessuna domanda corrispondente trovata.",
+  "catalogOnlyUnsupportedFormat": "{source} pubblica questo solo in formato {format}, che questa app non può aprire."
 }

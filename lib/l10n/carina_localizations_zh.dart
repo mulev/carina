@@ -152,6 +152,11 @@ class CarinaLocalizationsZh extends CarinaLocalizations {
   }
 
   @override
+  String catalogOnlyUnsupportedFormat(String source, String format) {
+    return '$source 只以 $format 格式发布了这个项目，此应用无法打开该格式。';
+  }
+
+  @override
   String get catalogOtherFormats => '其他格式';
 
   @override
@@ -557,6 +562,11 @@ class CarinaLocalizationsZhTw extends CarinaLocalizationsZh {
   @override
   String catalogNothingToShow(String source) {
     return '$source沒有發布可顯示的內容。';
+  }
+
+  @override
+  String catalogOnlyUnsupportedFormat(String source, String format) {
+    return '$source 只以 $format 格式發布這個項目，此應用程式無法開啟該格式。';
   }
 
   @override

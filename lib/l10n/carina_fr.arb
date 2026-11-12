@@ -108,5 +108,6 @@
   "helpTitle": "Aide",
   "helpFaq": "FAQ",
   "helpFaqSearchHint": "Rechercher des questions...",
-  "helpFaqNoResults": "Aucune question correspondante trouvée."
+  "helpFaqNoResults": "Aucune question correspondante trouvée.",
+  "catalogOnlyUnsupportedFormat": "{source} ne publie ceci qu'au format {format}, que cette application ne peut pas ouvrir."
 }

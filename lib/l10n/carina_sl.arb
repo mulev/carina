@@ -108,5 +108,6 @@
   "helpTitle": "Pomoč",
   "helpFaq": "Pogosta vprašanja",
   "helpFaqSearchHint": "Iskanje vprašanj...",
-  "helpFaqNoResults": "Ustreznih vprašanj ni bilo mogoče najti."
+  "helpFaqNoResults": "Ustreznih vprašanj ni bilo mogoče najti.",
+  "catalogOnlyUnsupportedFormat": "{source} je to objavil samo v zapisu {format}, ki ga ta aplikacija ne zna odpreti."
 }

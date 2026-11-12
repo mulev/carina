@@ -108,5 +108,6 @@
   "helpTitle": "Nápověda",
   "helpFaq": "Časté dotazy",
   "helpFaqSearchHint": "Hledat otázky...",
-  "helpFaqNoResults": "Nebyly nalezeny žádné odpovídající otázky."
+  "helpFaqNoResults": "Nebyly nalezeny žádné odpovídající otázky.",
+  "catalogOnlyUnsupportedFormat": "{source} to zveřejnil jen ve formátu {format}, který tato aplikace neotevře."
 }

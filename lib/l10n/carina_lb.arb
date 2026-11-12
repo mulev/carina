@@ -108,5 +108,6 @@
   "helpTitle": "Hëllef",
   "helpFaq": "Dacks gestallte Froen",
   "helpFaqSearchHint": "Froen sichen...",
-  "helpFaqNoResults": "Keng passend Froe fonnt."
+  "helpFaqNoResults": "Keng passend Froe fonnt.",
+  "catalogOnlyUnsupportedFormat": "{source} huet dëst nëmmen als {format} verëffentlecht, an dëse Format kann dës App net opmaachen."
 }

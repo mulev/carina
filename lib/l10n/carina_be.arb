@@ -108,5 +108,6 @@
   "helpTitle": "Даведка",
   "helpFaq": "Частыя пытанні",
   "helpFaqSearchHint": "Пошук пытанняў...",
-  "helpFaqNoResults": "Адпаведных пытанняў не знойдзена."
+  "helpFaqNoResults": "Адпаведных пытанняў не знойдзена.",
+  "catalogOnlyUnsupportedFormat": "{source} апублікаваў гэта толькі ў фармаце {format}, а такі фармат гэта праграма адкрыць не можа."
 }

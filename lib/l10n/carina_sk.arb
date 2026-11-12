@@ -108,5 +108,6 @@
   "helpTitle": "Pomocník",
   "helpFaq": "Časté otázky",
   "helpFaqSearchHint": "Hľadať otázky...",
-  "helpFaqNoResults": "Nenašli sa žiadne zodpovedajúce otázky."
+  "helpFaqNoResults": "Nenašli sa žiadne zodpovedajúce otázky.",
+  "catalogOnlyUnsupportedFormat": "{source} to zverejnil len vo formáte {format}, ktorý táto aplikácia neotvorí."
 }

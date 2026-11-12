@@ -108,5 +108,6 @@
   "helpTitle": "Помощ",
   "helpFaq": "Чести въпроси",
   "helpFaqSearchHint": "Търсене на въпроси...",
-  "helpFaqNoResults": "Не са намерени съвпадащи въпроси."
+  "helpFaqNoResults": "Не са намерени съвпадащи въпроси.",
+  "catalogOnlyUnsupportedFormat": "{source} публикува това само във формат {format}, който това приложение не може да отвори."
 }

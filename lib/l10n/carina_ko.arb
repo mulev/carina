@@ -108,5 +108,6 @@
   "helpTitle": "도움말",
   "helpFaq": "자주 묻는 질문",
   "helpFaqSearchHint": "질문 검색...",
-  "helpFaqNoResults": "일치하는 질문을 찾을 수 없습니다."
+  "helpFaqNoResults": "일치하는 질문을 찾을 수 없습니다.",
+  "catalogOnlyUnsupportedFormat": "{source}은(는) 이 항목을 {format} 형식으로만 공개했고, 이 앱은 그 형식을 열 수 없습니다."
 }

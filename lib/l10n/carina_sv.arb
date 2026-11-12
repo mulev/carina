@@ -108,5 +108,6 @@
   "helpTitle": "Hjälp",
   "helpFaq": "Vanliga frågor",
   "helpFaqSearchHint": "Sök frågor...",
-  "helpFaqNoResults": "Inga matchande frågor hittades."
+  "helpFaqNoResults": "Inga matchande frågor hittades.",
+  "catalogOnlyUnsupportedFormat": "{source} har bara publicerat det här i formatet {format}, som den här appen inte kan öppna."
 }

@@ -108,5 +108,6 @@
   "helpTitle": "Ohje",
   "helpFaq": "Usein kysyttyä",
   "helpFaqSearchHint": "Hae kysymyksiä...",
-  "helpFaqNoResults": "Vastaavia kysymyksiä ei löytynyt."
+  "helpFaqNoResults": "Vastaavia kysymyksiä ei löytynyt.",
+  "catalogOnlyUnsupportedFormat": "{source} julkaisi tämän vain muodossa {format}, jota tämä sovellus ei osaa avata."
 }

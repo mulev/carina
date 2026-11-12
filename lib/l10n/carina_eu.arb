@@ -108,5 +108,6 @@
   "helpTitle": "Laguntza",
   "helpFaq": "Ohiko galderak",
   "helpFaqSearchHint": "Bilatu galderak...",
-  "helpFaqNoResults": "Ez da galdera bat datorrik aurkitu."
+  "helpFaqNoResults": "Ez da galdera bat datorrik aurkitu.",
+  "catalogOnlyUnsupportedFormat": "{source}(e)k hau {format} formatuan baino ez du argitaratu, eta aplikazio honek ezin du formatu hori ireki."
 }

@@ -164,6 +164,11 @@ class CarinaLocalizationsCy extends CarinaLocalizations {
   }
 
   @override
+  String catalogOnlyUnsupportedFormat(String source, String format) {
+    return 'Dim ond ar ffurf $format y cyhoeddodd $source hwn, ac ni all yr ap hwn ei agor.';
+  }
+
+  @override
   String get catalogOtherFormats => 'Fformatau eraill';
 
   @override

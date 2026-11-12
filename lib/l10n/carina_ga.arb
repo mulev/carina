@@ -108,5 +108,6 @@
   "helpTitle": "Cabhair",
   "helpFaq": "Ceisteanna coitianta",
   "helpFaqSearchHint": "Cuardaigh ceisteanna...",
-  "helpFaqNoResults": "Níor aimsíodh aon cheist chomhoiriúnach."
+  "helpFaqNoResults": "Níor aimsíodh aon cheist chomhoiriúnach.",
+  "catalogOnlyUnsupportedFormat": "Níor fhoilsigh {source} é seo ach i bhformáid {format}, nach féidir leis an aip seo a oscailt."
 }

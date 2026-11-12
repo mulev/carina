@@ -160,6 +160,11 @@ class CarinaLocalizationsBg extends CarinaLocalizations {
   }
 
   @override
+  String catalogOnlyUnsupportedFormat(String source, String format) {
+    return '$source публикува това само във формат $format, който това приложение не може да отвори.';
+  }
+
+  @override
   String get catalogOtherFormats => 'Други формати';
 
   @override

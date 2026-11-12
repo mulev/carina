@@ -108,5 +108,6 @@
   "helpTitle": "עזרה",
   "helpFaq": "שאלות נפוצות",
   "helpFaqSearchHint": "חיפוש שאלות...",
-  "helpFaqNoResults": "לא נמצאו שאלות תואמות."
+  "helpFaqNoResults": "לא נמצאו שאלות תואמות.",
+  "catalogOnlyUnsupportedFormat": "{source} פרסם את זה בפורמט {format} בלבד, והאפליקציה הזו לא יכולה לפתוח אותו."
 }

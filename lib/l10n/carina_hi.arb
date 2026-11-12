@@ -108,5 +108,6 @@
   "helpTitle": "सहायता",
   "helpFaq": "सामान्य प्रश्न",
   "helpFaqSearchHint": "प्रश्न खोजें...",
-  "helpFaqNoResults": "कोई मिलता-जुलता प्रश्न नहीं मिला।"
+  "helpFaqNoResults": "कोई मिलता-जुलता प्रश्न नहीं मिला।",
+  "catalogOnlyUnsupportedFormat": "{source} ने इसे सिर्फ़ {format} में प्रकाशित किया है, जिसे यह ऐप नहीं खोल सकता."
 }

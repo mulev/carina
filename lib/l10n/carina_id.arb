@@ -108,5 +108,6 @@
   "helpTitle": "Bantuan",
   "helpFaq": "Pertanyaan umum",
   "helpFaqSearchHint": "Cari pertanyaan...",
-  "helpFaqNoResults": "Tidak ditemukan pertanyaan yang cocok."
+  "helpFaqNoResults": "Tidak ditemukan pertanyaan yang cocok.",
+  "catalogOnlyUnsupportedFormat": "{source} hanya menerbitkan ini dalam format {format}, yang tidak bisa dibuka aplikasi ini."
 }

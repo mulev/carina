@@ -108,5 +108,6 @@
   "helpTitle": "مدد",
   "helpFaq": "عام سوالات",
   "helpFaqSearchHint": "سوالات تلاش کریں...",
-  "helpFaqNoResults": "کوئی مماثل سوال نہیں ملا۔"
+  "helpFaqNoResults": "کوئی مماثل سوال نہیں ملا۔",
+  "catalogOnlyUnsupportedFormat": "{source} نے یہ صرف {format} میں شائع کیا ہے، جسے یہ ایپ نہیں کھول سکتی۔"
 }
