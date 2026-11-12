@@ -25,9 +25,15 @@ class GuidanceEngine {
     required this.catalog,
     required this.earnedBudget,
     this.inhibitors = const [],
-    this.offerCap = 2,
+    this.offerCap = maxOffers,
     this.analytics,
   });
+
+  /// How many times one lesson may be offered when an app names no cap.
+  ///
+  /// Named rather than written into the default, so a test or a screen can
+  /// say "the cap" without re-stating the number carina chose.
+  static const int maxOffers = 2;
 
   /// What has already been taught.
   final GuidanceLedger ledger;

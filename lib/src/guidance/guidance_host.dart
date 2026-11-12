@@ -11,6 +11,7 @@ import 'guidance_engine.dart';
 import 'guidance_lesson.dart';
 import 'guidance_presenter.dart';
 import 'guidance_surface.dart';
+import 'note/inline_note_presenter.dart';
 
 /// Renders whichever lesson [GuidanceHost.engine] allows on
 /// [GuidanceHost.surface], or nothing at all.
@@ -42,7 +43,7 @@ class GuidanceHost extends StatefulWidget {
   const GuidanceHost({
     required this.engine,
     required this.surface,
-    required this.presenter,
+    this.presenter = const InlineNotePresenter(),
     super.key,
     this.anchorFor,
     this.onShown,
@@ -59,7 +60,9 @@ class GuidanceHost extends StatefulWidget {
   /// The surface this host speaks for.
   final GuidanceSurface surface;
 
-  /// How a lesson is drawn.
+  /// How a lesson is drawn. The inline note unless the app says otherwise:
+  /// it is what a screen with no opinion wants, and the spotlight is the
+  /// deliberate exception.
   final GuidancePresenter presenter;
 
   /// The widget the presentation points at, per lesson.

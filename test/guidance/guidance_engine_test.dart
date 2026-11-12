@@ -409,6 +409,17 @@ void main() {
 
       expect(ledger.statuses[lesson.id], GuidanceLedgerStatus.shown);
     });
+
+    test('an app that sets no cap gets the declared default', () async {
+      final engine = GuidanceEngine(
+        ledger: ledger,
+        tracker: tracker,
+        catalog: [readerLesson()],
+        earnedBudget: earnedBudget,
+      );
+
+      expect(engine.offerCap, GuidanceEngine.maxOffers);
+    });
   });
 
   group('markTaught', () {

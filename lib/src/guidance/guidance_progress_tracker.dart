@@ -34,16 +34,30 @@ class GuidanceProgressTracker {
   /// resolved by its boolean value before any counter prefix is considered.
   /// The counter and state prefixes must not nest in each other: both hold
   /// numbers, so nothing could tell which one a key belongs to, and [reset]
-  /// would clear the state it exists to keep.
+  /// would clear the state it exists to keep. [stateKeys] is the way out for
+  /// an app whose releases already wrote a state value *inside* its counter
+  /// prefix — fablum's `tip_progress_book_count`: the key is named outright,
+  /// so [set] writes it, [snapshot] reads it back under its own name and
+  /// [reset] keeps it, wherever it sits.
   GuidanceProgressTracker({
     this._counterPrefix = 'carina_guidance_counter_',
     this._statePrefix = 'carina_guidance_state_',
     this._usedPrefix = 'carina_guidance_used_',
-  });
+    Map<String, String> stateKeys = const {},
+  }) : _stateKeys = stateKeys,
+       _stateNames = {
+         for (final MapEntry(:key, :value) in stateKeys.entries) value: key,
+       };
 
   final String _counterPrefix;
   final String _statePrefix;
   final String _usedPrefix;
+
+  /// Counter name ⇒ the stored key the app already uses for it.
+  final Map<String, String> _stateKeys;
+
+  /// The same, read back: stored key ⇒ counter name.
+  final Map<String, String> _stateNames;
 
   /// The feature most recently recorded as used, for a host with a
   /// presentation on screen right now.
@@ -92,7 +106,7 @@ class GuidanceProgressTracker {
   /// shelf, how many catalogs are saved.
   Future<void> set(String counter, num value) async {
     final prefs = await SharedPreferences.getInstance();
-    await _write(prefs, '$_statePrefix$counter', value);
+    await _write(prefs, _stateKeys[counter] ?? '$_statePrefix$counter', value);
   }
 
   /// Records that the user found [feature] on their own.
@@ -121,6 +135,10 @@ class GuidanceProgressTracker {
       // zero — losing the one fact that disqualifies a lesson.
       if (key.startsWith(_usedPrefix) && (prefs.getBool(key) ?? false)) {
         used.add(GuidanceFeature(key.substring(_usedPrefix.length)));
+      } else if (_stateNames.containsKey(key)) {
+        // Ahead of both prefixes: a named key may sit inside either, and the
+        // name the app asked for is the name it reads back.
+        counters[_stateNames[key]!] = _read(prefs, key);
       } else if (key.startsWith(_counterPrefix)) {
         counters[key.substring(_counterPrefix.length)] = _read(prefs, key);
       } else if (key.startsWith(_statePrefix)) {
@@ -146,7 +164,8 @@ class GuidanceProgressTracker {
           .getKeys()
           .where(
             (key) =>
-                key.startsWith(_counterPrefix) || key.startsWith(_usedPrefix),
+                !_stateNames.containsKey(key) &&
+                (key.startsWith(_counterPrefix) || key.startsWith(_usedPrefix)),
           )
           .toList();
       for (final key in keys) {

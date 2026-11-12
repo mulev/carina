@@ -320,4 +320,42 @@ void main() {
       },
     );
   });
+
+  // fablum's 2.x releases filed the shelf size beside the counters, under
+  // `tip_progress_book_count`. Carina keys state off a prefix, and that one
+  // cannot nest inside the counter prefix — so the key is named outright.
+  group('a state key an app already named', () {
+    GuidanceProgressTracker legacy() => GuidanceProgressTracker(
+      counterPrefix: 'tip_progress_',
+      statePrefix: 'tip_state_',
+      usedPrefix: 'tip_progress_used_',
+      stateKeys: const {'book_count': 'tip_progress_book_count'},
+    );
+
+    test('reads the value the app already stored there', () async {
+      SharedPreferences.setMockInitialValues({'tip_progress_book_count': 12});
+
+      expect((await legacy().snapshot()).counter('book_count'), 12);
+    });
+
+    test('writes back to that key and not under the state prefix', () async {
+      await legacy().set('book_count', 4);
+
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getInt('tip_progress_book_count'), 4);
+      expect(prefs.get('tip_state_book_count'), isNull);
+    });
+
+    test('a re-arm keeps it, inside the counter prefix or not', () async {
+      final tracker = legacy();
+      await tracker.increment('chapters_read');
+      await tracker.set('book_count', 4);
+
+      await tracker.reset();
+
+      final progress = await tracker.snapshot();
+      expect(progress.counter('chapters_read'), 0);
+      expect(progress.counter('book_count'), 4);
+    });
+  });
 }

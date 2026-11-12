@@ -127,6 +127,35 @@ void main() {
     expect(ledger.statuses[lesson.id], isNull);
   });
 
+  testWidgets('draws the inline note when no presenter is named', (
+    tester,
+  ) async {
+    // Every host in an app that has not chosen otherwise draws its lessons
+    // as the inline note, so naming it at each mount is ceremony.
+    final anchor = GlobalKey();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: CarinaTheme.light(),
+        home: Scaffold(
+          body: Stack(
+            children: [
+              SizedBox.expand(child: Container(key: anchor)),
+              GuidanceHost(
+                engine: engineWith([lesson]),
+                surface: reader,
+                anchorFor: (lesson) => anchor,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byType(GuidanceNote), findsOneWidget);
+    expect(find.text('contents copy'), findsOneWidget);
+  });
+
   testWidgets('renders nothing when the engine refuses', (tester) async {
     ledger.statuses[lesson.id] = GuidanceLedgerStatus.shown;
 
