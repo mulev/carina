@@ -267,6 +267,11 @@ crumb wears and a builder taking the host's scroll controller.
 4. **The words.** `labelOf`, `acquireLabel`, `openLabel`, `ownedLabel`,
    `capMarkOf`, `kindFootnote`, `rowKindOf`, `linkKindOf` and `preferredLink`
    are the app's: carina ships no media-type table and no format preference.
+   `preferredLink` answers both ways — the link your button takes, or null for
+   "this app can take none of these", which the item page says in a sentence
+   naming the source and the format it does hold rather than offering a button
+   that would fail. An item page for a source that published no file at all
+   says the other sentence, which names no format because there is none.
    `capMarkOf` answers the words a row your own cap refuses carries, and
    `capListenable` is that cap as something to listen to, so a cap that moves
    while a level is on screen re-marks the rows already drawn. An app with no
