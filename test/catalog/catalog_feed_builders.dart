@@ -114,11 +114,20 @@ class FakeCatalogSource implements CatalogSource {
   /// Every address asked for, in order, including the ones that failed.
   final List<String> requested = [];
 
+  /// The record each fetch was given, by the address it was asked for. A
+  /// caller that spends the wrong record spends the wrong timeout, and that
+  /// is the only place it shows.
+  final Map<String, CatalogCapabilities> caps = {};
+
   /// What [probe] answers.
   CatalogCapabilities capabilities = CatalogCapabilities.stranger;
 
   /// How many times [probe] was called.
   int probes = 0;
+
+  /// What [probe] throws instead of answering. A record no caller can read is
+  /// main's "swallowed into stranger" case.
+  Object? probeFailure;
 
   /// The answer [feeds] has no entry for. A case that asks for an address it
   /// never scripted is a bug in the case, so the default is a refusal.
@@ -131,6 +140,7 @@ class FakeCatalogSource implements CatalogSource {
   }) {
     final url = address.toString();
     requested.add(url);
+    this.caps[url] = caps;
     final held = pending[url];
     if (held != null) return held.future;
     final failure = failures[url];
@@ -160,6 +170,8 @@ class FakeCatalogSource implements CatalogSource {
   @override
   Future<CatalogCapabilities> probe(Uri root) {
     probes++;
+    final thrown = probeFailure;
+    if (thrown != null) return Future<CatalogCapabilities>.error(thrown);
     return Future.value(capabilities);
   }
 }

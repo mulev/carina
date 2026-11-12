@@ -198,12 +198,45 @@ void main() {
       expect(controller.state, CatalogFrontPageState.open);
     });
 
-    test('the record is read once per open, after the root', () async {
+    test('the record is read once per open, before the root', () async {
       final source = stranger();
       final controller = controllerOn(source);
       await controller.load();
       expect(source.probes, 1);
       expect(controller.capabilities, CatalogCapabilities.stranger);
+    });
+  });
+
+  group('the record the root request spends', () {
+    FakeCatalogSource recorded() => FakeCatalogSource()
+      ..capabilities = const CatalogCapabilities(
+        requestTimeout: Duration(seconds: 20),
+      )
+      ..feeds[front] = catalogFeed(entries: [item('a')]);
+
+    test('is the source\'s own, not the stranger\'s', () async {
+      final source = recorded();
+      await controllerOn(source).load();
+
+      expect(
+        source.caps[front]!.requestTimeout,
+        const Duration(seconds: 20),
+        reason: 'the root is what the recorded timeout was recorded for',
+      );
+    });
+
+    test('is the stranger when the record cannot be read', () async {
+      final source = recorded()..probeFailure = StateError('no database');
+      final controller = controllerOn(source);
+
+      await controller.load();
+
+      // Main's `capabilitiesFor` swallows every failure into the stranger
+      // (`opds_service.dart:99-111` at fablum's 3eb75a2e), so no caller can
+      // fail on it and the source still opens.
+      expect(controller.state, CatalogFrontPageState.open);
+      expect(controller.capabilities, CatalogCapabilities.stranger);
+      expect(source.caps[front], CatalogCapabilities.stranger);
     });
   });
 

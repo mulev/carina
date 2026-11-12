@@ -37,6 +37,26 @@ const _dialectSensitiveFeed = '''<?xml version="1.0" encoding="UTF-8"?>
   </entry>
 </feed>''';
 
+/// A feed whose one row offers an EPUB, for the record's kinds.
+const _epubFeed = '''<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>urn:uuid:test</id>
+  <title>Test Catalog</title>
+  <entry>
+    <id>urn:x:1</id>
+    <title>A book</title>
+    <link rel="http://opds-spec.org/acquisition"
+          type="application/epub+zip" href="https://source.test/1.epub"/>
+  </entry>
+</feed>''';
+
+/// An app that reads one kind off a link's media type, which is all carina
+/// ever sees of an app's registry.
+Set<String> _epubKinds(CatalogEntry entry) => {
+  for (final link in entry.acquisitionLinks)
+    if (link.type?.contains('epub') ?? false) 'epub',
+};
+
 String _feedWithEntries(int count) =>
     '''<?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
@@ -265,6 +285,60 @@ void main() {
       );
 
       await source.fetch(Uri.parse(_catalog));
+
+      expect(refreshed, isEmpty);
+    });
+
+    test('a kind the record did not list widens it', () async {
+      // Carina resolves no kind itself; the app's reader does, and without it
+      // a record's kinds could never grow past what the app wrote at add
+      // time (`opds_service.dart:188-196` at fablum's 3eb75a2e).
+      final refreshed = <CatalogCapabilities>[];
+      final source = OpdsCatalogSource(
+        http: HttpService(
+          userAgent: _userAgent,
+          httpClient: MockClient((request) async {
+            sent.add(request);
+            return http.Response(_epubFeed, 200);
+          }),
+        ),
+        kindsOf: _epubKinds,
+        onCapabilitiesRefreshed: (_, caps) => refreshed.add(caps),
+      );
+
+      await source.fetch(
+        Uri.parse(_catalog),
+        caps: const CatalogCapabilities(sourceDialect: 'standard'),
+      );
+
+      expect(refreshed.single.kinds, {'epub'});
+    });
+
+    test('a kind the record declines is not learned back into it', () async {
+      // Main rewrote the record from the feed it had already filtered
+      // (`opds_service.dart:188-196`), so a row the record declines cannot
+      // put its own kind back into the record by being fetched.
+      final refreshed = <CatalogCapabilities>[];
+      final source = OpdsCatalogSource(
+        http: HttpService(
+          userAgent: _userAgent,
+          httpClient: MockClient((request) async {
+            sent.add(request);
+            return http.Response(_epubFeed, 200);
+          }),
+        ),
+        kindsOf: _epubKinds,
+        onCapabilitiesRefreshed: (_, caps) => refreshed.add(caps),
+      );
+
+      await source.fetch(
+        Uri.parse(_catalog),
+        caps: const CatalogCapabilities(
+          sourceDialect: 'standard',
+          kinds: {'audiobook'},
+          kindsAreRecorded: true,
+        ),
+      );
 
       expect(refreshed, isEmpty);
     });

@@ -145,9 +145,14 @@ class CatalogFrontPageController extends ChangeNotifier {
     _itemError = null;
     _askedWayIn = null;
     _notify();
+    // The record first, because the root request is what spends its timeout:
+    // a source recorded as slow gets the seconds it was recorded with, and
+    // the source joins the two into one request either way.
+    final capabilities = _capabilities = await _probe();
+    if (_disposed) return;
     final CatalogFeed root;
     try {
-      root = await _source.fetch(Uri.parse(sourceUrl));
+      root = await _source.fetch(Uri.parse(sourceUrl), caps: capabilities);
     } on Object catch (error) {
       _rootError = _typed(error, sourceUrl);
       _state = CatalogFrontPageState.noRoot;
@@ -160,8 +165,6 @@ class CatalogFrontPageController extends ChangeNotifier {
       for (final entry in root.entries)
         if (_isWayIn(entry)) entry,
     ];
-    _capabilities = await _probe();
-    if (_disposed) return;
 
     // The root lists items itself: no second request, and no way in to name.
     if (root.entries.any(holdsItem)) {
@@ -184,7 +187,25 @@ class CatalogFrontPageController extends ChangeNotifier {
   /// The one retry the "no items" state offers. It never re-fetches the root.
   Future<void> retryItems() => _loadItems();
 
-  Future<CatalogCapabilities> _probe() => _source.probe(Uri.parse(sourceUrl));
+  /// This source's record, or the stranger's answers where it could not be
+  /// read at all.
+  ///
+  /// Nothing about a record is allowed to stop a source being browsed: a
+  /// locked database, a document this build cannot read, a probe that would
+  /// not answer — each leaves the careful answer to every question and the
+  /// source still opens.
+  Future<CatalogCapabilities> _probe() async {
+    try {
+      return await _source.probe(Uri.parse(sourceUrl));
+    } on Object catch (error) {
+      CarinaLogger.warning(
+        'no record for $sourceUrl — stranger',
+        channel: 'CATALOG',
+        error: error,
+      );
+      return CatalogCapabilities.stranger;
+    }
+  }
 
   Future<void> _loadItems() async {
     final capabilities = _capabilities ??= await _probe();

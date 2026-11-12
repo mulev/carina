@@ -264,7 +264,11 @@ void main() {
       asked = [];
       await source.probe(Uri.parse(_root));
 
-      expect(asked, [_root, _description]);
+      // The description is asked again, which is the open question. The root
+      // is not: the probe reads the parse the first one paid for, from the
+      // same cache a fetch reads (`CAT-11`), and main's own root cache did
+      // the same within its five minutes.
+      expect(asked, [_description]);
       expect(recorded, isEmpty);
     });
 

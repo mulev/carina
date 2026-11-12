@@ -26,6 +26,11 @@ const kGutenbergWalk = <String>[
   'https://www.gutenberg.org/ebooks/1342.opds',
 ];
 
+/// The search description this catalog's root points at. A probe of a source
+/// nothing is stored about fetches it once; it is not a second reading of the
+/// root, which is what the budget above is about.
+const kSearchDescription = 'https://www.gutenberg.org/catalog/osd-books.xml';
+
 /// The way out of [feed] the catalog titled [title].
 String wayIn(CatalogFeed feed, String title) =>
     feed.entries.firstWhere((e) => e.title == title).navigationLink!.href;
@@ -63,6 +68,30 @@ void main() {
     await source.fetch(Uri.parse(wayIn(root, 'Popular')));
 
     expect(catalog.requestedUrls, [kGutenbergWalk[0], kGutenbergWalk[1]]);
+  });
+
+  test('a cold open asks for the root once, probe first', () async {
+    final catalog = OpdsFixtureCatalog.install();
+    final CatalogSource source = catalog.source;
+
+    // The order the chrome uses: the record for a source nothing is stored
+    // about, then the root it was read for.
+    final record = await source.probe(Uri.parse(kGutenbergWalk[0]));
+    await source.fetch(Uri.parse(kGutenbergWalk[0]), caps: record);
+
+    expect(catalog.requestedUrls, [kGutenbergWalk[0], kSearchDescription]);
+  });
+
+  test('a cold open asks for the root once, root first', () async {
+    final catalog = OpdsFixtureCatalog.install();
+    final CatalogSource source = catalog.source;
+
+    // The other order, which a host that fetches before it probes uses. The
+    // probe reads the parse the fetch already paid for.
+    await source.fetch(Uri.parse(kGutenbergWalk[0]));
+    await source.probe(Uri.parse(kGutenbergWalk[0]));
+
+    expect(catalog.requestedUrls, [kGutenbergWalk[0], kSearchDescription]);
   });
 
   test('no address is asked for twice in one walk', () async {

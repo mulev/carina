@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 import '../catalog/catalog_capabilities.dart';
+import '../catalog/catalog_entry.dart';
 import '../catalog/catalog_feed.dart';
 import '../catalog/catalog_fetch_error.dart';
 import '../catalog/catalog_source.dart';
@@ -12,6 +13,12 @@ import 'opds_entry_dialect.dart';
 import 'opds_parse_isolate.dart';
 import 'opds_search_template.dart';
 
+/// One response read: what the source sent, and which dialect read it.
+///
+/// Both answers come out of one request, and both are cached, so a probe
+/// behind a fetch knows the dialect without re-parsing the body.
+typedef _Read = ({CatalogFeed feed, String dialect});
+
 /// Answers a [CatalogSource] request by fetching and parsing OPDS.
 ///
 /// Holds no record of its own: the caller passes the record in and stores what
@@ -21,13 +28,25 @@ class OpdsCatalogSource implements CatalogSource {
   ///
   /// [http] defaults to the app-wide service; a test passes one over a mock
   /// client. [cacheTtl] bounds how long a parsed feed answers without a
-  /// request.
+  /// request. [kindsOf] is the app reading a row's kinds, without which a
+  /// record can never learn what a source holds.
   OpdsCatalogSource({
     HttpService? http,
     this._dialects = defaultDialects,
     this._cacheTtl = _defaultCacheTtl,
+    this.kindsOf = _noKinds,
     this.onCapabilitiesRefreshed,
   }) : _http = http ?? HttpService.instance;
+
+  /// What a row declares itself to be, in the app's own kind ids.
+  ///
+  /// Carina has no registry to resolve one with, so an app that keeps records
+  /// passes its own reader and the record widens as the source is browsed;
+  /// the default answers nothing, and a record then only ever learns the
+  /// languages, the dialect and the way in.
+  final CatalogEntryKinds kindsOf;
+
+  static Set<String> _noKinds(CatalogEntry entry) => const {};
 
   /// Called with a record the app should store for [address].
   ///
@@ -70,21 +89,29 @@ class OpdsCatalogSource implements CatalogSource {
   final HttpService _http;
   final Map<String, OpdsEntryDialect> _dialects;
   final Duration _cacheTtl;
-  final Map<String, ({CatalogFeed feed, DateTime fetchedAt})> _cache = {};
+  final Map<String, ({_Read read, DateTime fetchedAt})> _cache = {};
 
   /// The feed fetches that have gone out and not yet answered, by address.
-  final Map<String, Future<CatalogFeed>> _inFlight = {};
+  final Map<String, Future<_Read>> _inFlight = {};
 
   @override
   Future<CatalogFeed> fetch(
     Uri address, {
     CatalogCapabilities caps = CatalogCapabilities.stranger,
-  }) async {
+  }) async => (await _read(address, caps)).feed;
+
+  /// The response at [address] and the dialect that read it, from the cache,
+  /// from the request already in flight, or from a request of its own.
+  ///
+  /// Both callers come through here, so a probe behind a root fetch re-reads
+  /// the parse that fetch paid for, and a fetch behind a probe does the same:
+  /// a cold open asks for the root once whichever of the two asks first.
+  Future<_Read> _read(Uri address, CatalogCapabilities caps) async {
     final url = address.toString();
     final cached = _cache[url];
     if (cached != null &&
         DateTime.now().difference(cached.fetchedAt) < _cacheTtl) {
-      return cached.feed;
+      return cached.read;
     }
 
     // One request per address at a time. A cover walk may ask a row's page for
@@ -103,18 +130,13 @@ class OpdsCatalogSource implements CatalogSource {
 
   @override
   Future<CatalogCapabilities> probe(Uri root) async {
-    final url = root.toString();
-    final (feed, dialect) = await _parse(
-      await _body(root, root, timeout: _strangerTimeout),
-      url,
-      null,
-    );
-    // Kinds are the app's: this source has no registry to resolve one, so it
-    // widens nothing and leaves `kindsAreRecorded` false. The chrome re-derives
-    // them from the rows it draws.
+    final (:feed, :dialect) = await _read(root, CatalogCapabilities.stranger);
+    // Kinds are read with the app's own reader, which a source that keeps no
+    // records leaves unset; `kindsAreRecorded` stays false either way, so an
+    // absent kind still means "not yet seen".
     final refreshed = CatalogCapabilities.stranger.refreshedFrom(
       feed,
-      kindsOf: (_) => const <String>{},
+      kindsOf: kindsOf,
       parsedWith: dialect,
     );
     final search = await _searchTemplate(feed, root);
@@ -147,18 +169,19 @@ class OpdsCatalogSource implements CatalogSource {
     );
   }
 
-  Future<CatalogFeed> _fetch(Uri address, CatalogCapabilities caps) async {
+  Future<_Read> _fetch(Uri address, CatalogCapabilities caps) async {
     final url = address.toString();
     final (feed, dialect) = await _parse(
       await _body(address, address, timeout: caps.requestTimeout),
       url,
       caps.sourceDialect,
     );
-    _cache[url] = (feed: feed, fetchedAt: DateTime.now());
+    final read = (feed: feed, dialect: dialect);
+    _cache[url] = (read: read, fetchedAt: DateTime.now());
     // Dart maps keep insertion order, so the first key is the oldest write.
     if (_cache.length > _maxCachedFeeds) _cache.remove(_cache.keys.first);
     _refresh(address, caps, feed, dialect);
-    return feed;
+    return read;
   }
 
   /// Hands the app a widened record, if this response widened one.
@@ -169,8 +192,9 @@ class OpdsCatalogSource implements CatalogSource {
   /// it would replace a record carrying a search template and a way in with
   /// one carrying neither.
   ///
-  /// Kinds stay the app's: this source has no registry to resolve one, so it
-  /// widens languages, the dialect and the way in, and leaves kinds alone.
+  /// Kinds widen from the rows this record offers, never from the rows the
+  /// response carried: a kind the record declines to list would otherwise be
+  /// learned straight back into it by the next fetch.
   void _refresh(
     Uri address,
     CatalogCapabilities caps,
@@ -182,7 +206,9 @@ class OpdsCatalogSource implements CatalogSource {
     if (identical(caps, CatalogCapabilities.stranger)) return;
     final next = caps.refreshedFrom(
       feed,
-      kindsOf: (_) => const <String>{},
+      kindsOf: (entry) => caps.offersEntry(entry, kindsOf: kindsOf)
+          ? kindsOf(entry)
+          : const <String>{},
       parsedWith: dialect,
     );
     if (next.encode() == caps.encode()) return;
