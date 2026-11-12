@@ -149,9 +149,14 @@ catalog's search service. The source stores nothing — the caller keeps what
 comes back, and `onCapabilitiesRefreshed` says which answers are worth
 keeping.
 
-It says nothing about kinds. Which of your app's kinds a row is belongs to your
-`ItemKindRegistry`, so `kinds` comes back empty and `kindsAreRecorded` false,
-and the chrome widens the record from the rows it draws.
+It resolves no kind itself. Which of your app's kinds a row is belongs to your
+`ItemKindRegistry`, so the source takes a `kindsOf` reader from you: without
+one `kinds` comes back empty and `kindsAreRecorded` false, and with one the
+record widens as the catalog is browsed. It widens over the rows the record
+already offers, never over every row in the response — a kind the record
+declines must not be able to learn itself straight back in. `kindsAreRecorded`
+is never derived here; only an app that knows a catalog's whole list may set
+it.
 
 A search service is resolved the cheap way first: a feed's own search link that
 already carries `{searchTerms}` is read inline and costs no request. Only a

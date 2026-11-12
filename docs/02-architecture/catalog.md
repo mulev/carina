@@ -304,6 +304,20 @@ crumb wears and a builder taking the host's scroll controller.
    keeps the page it was built with. `retryTooltip` is the word on a failed
    row's retry and `retrySemanticLabel` the sentence announced for it; an app
    with one string for both sends only the tooltip.
+   `acquirableLinks` is which of a source's files this app can take at all,
+   in the order it shows them: without it the item page lists every
+   acquisition link the source published, and a format you cannot open is a
+   row to tap and a transfer that cannot finish. `rowFileTypeOf` is the word
+   a row carries for the file it offers — a source that titled its file
+   "EPUB (no images)" is telling the reader something your word for the
+   format would lose. `kindFootnote` reads the offer and the source's own
+   name, so an app can say what a source does *not* hold; the offer's
+   `kindsAreRecorded` is the only thing that makes such a sentence safe,
+   because on a stranger an absent kind means "not yet seen".
+   `CatalogFeed.saysNothingFound` takes the same `holdsItem` predicate the
+   rest of the facet does: a one-row answer whose only file is a format you
+   cannot open is the source saying nothing matched, and a relation test
+   would read it as an ordinary list of one.
 5. **Not mounting it.** The facet is one import. An app that browses nothing
    links none of it.
 
@@ -324,6 +338,22 @@ request for the items behind its primary way in. Walking back to the front page
 costs nothing, a rebuild costs nothing, and opening a row whose files are
 already on it costs nothing. `test/catalog/acceptance/catalog_request_budget_test.dart`
 pins every one of those numbers.
+
+The record is read **before** the root, not after it: the root request is what
+spends the timeout the record names, and a response that widens the record can
+only do so when it was given one. The two are still one request — the OPDS
+dialect serves `probe` and `fetch` from the same cache, so whichever asks
+first pays for the parse and the other reads it
+(`test/opds/opds_catalog_source_request_budget_test.dart`). A record that
+cannot be read at all is `CatalogCapabilities.stranger` and never a failure:
+nothing about a record may stop a source being browsed.
+
+### The saved-source list is live
+
+`CatalogSwitcher.show` takes the rows as a `ValueListenable`, not a snapshot.
+A reachability verdict that lands after the list opens belongs on its row, and
+a source the app removed has to leave the list rather than keep a row that
+still opens. The app holds the notifier; carina draws whatever is in it.
 
 ## Boundaries
 
