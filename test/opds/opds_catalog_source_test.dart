@@ -397,7 +397,7 @@ void main() {
       expect(sent.single.url.toString(), 'https://source.test/s?q=jane+austen');
     });
 
-    test('folds same-work results into one entry', () async {
+    test('hands back the entries the catalog sent, unfolded', () async {
       const body = '''<?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>urn:uuid:results</id>
@@ -415,8 +415,8 @@ void main() {
         caps: const CatalogCapabilities(searchTemplate: template),
       );
 
-      expect(feed.entries, hasLength(2));
-      expect(feed.entries.first.mergedMembers, hasLength(1));
+      expect(feed.entries.map((entry) => entry.id), ['a', 'b', 'c']);
+      expect(feed.entries.expand((entry) => entry.mergedMembers), isEmpty);
       expect(feed.title, 'Search');
     });
 

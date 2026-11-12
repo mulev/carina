@@ -22,6 +22,5 @@ export 'src/opds/opds_entry_dialect.dart';
 export 'src/opds/opds_feed_parser.dart';
 export 'src/opds/opds_language_names.dart';
 export 'src/opds/opds_parse_isolate.dart';
-export 'src/opds/opds_search_result_merger.dart';
 export 'src/opds/opds_search_template.dart';
 export 'src/opds/opds_subject_vocabulary.dart';

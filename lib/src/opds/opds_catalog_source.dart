@@ -10,7 +10,6 @@ import '../utils/carina_logger.dart';
 import 'gutenberg_entry_dialect.dart';
 import 'opds_entry_dialect.dart';
 import 'opds_parse_isolate.dart';
-import 'opds_search_result_merger.dart';
 import 'opds_search_template.dart';
 
 /// Answers a [CatalogSource] request by fetching and parsing OPDS.
@@ -134,19 +133,9 @@ class OpdsCatalogSource implements CatalogSource {
       caps.searchTemplate,
       'caps.searchTemplate',
     );
-    final feed = await fetch(
+    return fetch(
       OpdsSearchTemplate(template: template, examples: const []).expand(terms),
       caps: caps,
-    );
-    return CatalogFeed(
-      id: feed.id,
-      title: feed.title,
-      entries: const OpdsSearchResultMerger().merge(feed.entries),
-      links: feed.links,
-      author: feed.author,
-      subtitle: feed.subtitle,
-      icon: feed.icon,
-      updated: feed.updated,
     );
   }
 

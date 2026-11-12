@@ -1,10 +1,10 @@
 // New in carina: the opt-in boundary itself, asserted at source level.
 //
 // An app opts into OPDS by importing `package:carina/opds.dart`. An app that
-// never does must not reference the parser, the dialects, the language table
-// or the merger — which is only true while nothing reachable from
-// `carina.dart` names the facet. This is a source-level assertion, not a
-// measurement; Phase 31 measures the binary.
+// never does must not reference the parser, the dialects or the language
+// table — which is only true while nothing reachable from `carina.dart` names
+// the facet. This is a source-level assertion, not a measurement; Phase 31
+// measures the binary.
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
