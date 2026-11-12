@@ -50,7 +50,13 @@ abstract class CollectionView<T extends CarinaItem> extends StatefulWidget {
   /// Pull-to-refresh. Null renders no indicator.
   final RefreshCallback? onRefresh;
 
-  /// Keys the first cell so a guidance overlay can measure and point at it.
+  /// Keys the first **item** cell so a guidance overlay can measure and point
+  /// at it.
+  ///
+  /// Never a placeholder and never a cell in edit mode: a lesson about the
+  /// first item has to keep its anchor while an import or a failed download
+  /// sits at the head of the collection, and a lesson about the long-press
+  /// menu must not point at a cell whose menu has stood down.
   final GlobalKey? firstCellKey;
 
   /// The card this presentation lays out: a tile for the grid, a row for the
@@ -170,7 +176,12 @@ class CollectionViewState<T extends CarinaItem>
         ? drawn
         : ItemContextMenu(actions: widget.actions(item), child: drawn);
 
-    final key = index == 0 ? widget.firstCellKey : null;
+    // The first *item*, never the placeholder above it, and never while the
+    // menu has stood down: a guidance lesson teaches a gesture this cell
+    // answers.
+    final key = isEditing || index != widget.placeholders.length
+        ? null
+        : widget.firstCellKey;
     // The key goes on a KeyedSubtree *around* the menu, never inside it: the
     // menu builds its child in three tree locations at once and a GlobalKey in
     // there trips "Multiple widgets used the same GlobalKey".

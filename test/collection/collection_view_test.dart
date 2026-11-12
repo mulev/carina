@@ -209,6 +209,59 @@ void main() {
       );
     });
 
+    testWidgets('firstCellKey keys the first item, not a placeholder', (
+      tester,
+    ) async {
+      final anchor = GlobalKey();
+
+      await pump(
+        tester,
+        CollectionGrid<TestItem>(
+          key: const ValueKey('grid'),
+          items: items,
+          actions: (item) => [ItemAction(label: 'Water', onInvoke: () {})],
+          onOpen: (_) {},
+          placeholders: const [SizedBox(key: Key('in-flight'))],
+          firstCellKey: anchor,
+        ),
+      );
+
+      expect(find.byKey(anchor), findsOneWidget);
+      expect(
+        tester.getRect(find.byKey(anchor)),
+        tester.getRect(tileOf('Alpha')),
+      );
+      expect(
+        tester.getRect(find.byKey(anchor)),
+        isNot(tester.getRect(find.byKey(const Key('in-flight')))),
+      );
+    });
+
+    testWidgets('edit mode takes the anchor off the cell', (tester) async {
+      final anchor = GlobalKey();
+      final selection = CollectionSelection();
+      addTearDown(selection.dispose);
+
+      await pump(
+        tester,
+        CollectionGrid<TestItem>(
+          key: const ValueKey('grid'),
+          items: items,
+          actions: (item) => [ItemAction(label: 'Water', onInvoke: () {})],
+          onOpen: (_) {},
+          selection: selection,
+          firstCellKey: anchor,
+        ),
+      );
+
+      expect(find.byKey(anchor), findsOneWidget);
+
+      selection.toggleEditing();
+      await tester.pump();
+
+      expect(find.byKey(anchor), findsNothing);
+    });
+
     testWidgets('swapping the selection instance rewires the listener', (
       tester,
     ) async {

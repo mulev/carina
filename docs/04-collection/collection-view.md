@@ -126,10 +126,13 @@ See [layout.md](../layout.md).
 - `emptyState` replaces the whole collection when there are no placeholders and
   no items.
 - `onRefresh` adds pull-to-refresh. Null renders no indicator.
-- `firstCellKey` keys the first cell so a guidance overlay can measure it. It
-  sits on a `KeyedSubtree` *around* the menu, never inside: the context menu
-  builds its child in three tree locations at once, and a `GlobalKey` in there
-  trips "Multiple widgets used the same GlobalKey".
+- `firstCellKey` keys the first **item** cell so a guidance overlay can measure
+  it — never a placeholder, and never a cell in edit mode. A lesson about the
+  first item keeps its anchor while an import or a failed download sits at the
+  head of the collection, and loses it while the long press it teaches has
+  stood down. The key sits on a `KeyedSubtree` *around* the menu, never
+  inside: the context menu builds its child in three tree locations at once,
+  and a `GlobalKey` in there trips "Multiple widgets used the same GlobalKey".
 
 ## `ItemContextMenu` and its sheet
 
