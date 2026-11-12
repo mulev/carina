@@ -70,11 +70,17 @@ CarinaConfig(
   lockOrientation: false,
   onReady: openDatabaseAndSeed,
   onResumed: scanDocumentsFolder,
+  onDispose: unbindCarContent,
 );
 ```
 
 `onReady` is the work the splash waits for. The splash clears when both it and
 the floor are done, so a fast cold start does not flash.
+
+`onDispose` is its mirror at the other end: carina's shell calls it as it is
+torn down, before unhooking its own listeners, so whatever the app bound in
+`onReady` — a listener, a timer, a platform binding — comes back off while
+everything it bound against is still standing.
 
 ### Tier 2 — theme tokens
 
