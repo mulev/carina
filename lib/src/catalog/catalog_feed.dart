@@ -74,7 +74,12 @@ class CatalogFeed {
   /// Both addresses are absolute by the time a source hands them over, so this
   /// compares addresses and never reads the sentence: the title is the
   /// source's own words in the source's own language.
-  bool get saysNothingFound {
+  ///
+  /// [holdsItem] is the app's own reading of the one row. A row the app can
+  /// open is a result, however the source related it; a row offering only
+  /// files this app cannot take is not, and a relation test would call that
+  /// an ordinary list of one.
+  bool saysNothingFound({required CatalogEntryPredicate holdsItem}) {
     if (entries.length != 1) return false;
     final starts = [
       for (final link in links)
@@ -82,7 +87,7 @@ class CatalogFeed {
     ];
     if (starts.isEmpty) return false;
     final only = entries.single;
-    if (only.acquisitionLinks.isNotEmpty) return false;
+    if (holdsItem(only)) return false;
     final targets = [
       for (final link in only.links)
         if (link.rel == CatalogLinkRel.subsection) link,

@@ -31,6 +31,16 @@ import 'owned_items.dart';
 /// them — the page then says so rather than offering a button that would lie.
 typedef CatalogPreferredLink = CatalogLink? Function(List<CatalogLink> links);
 
+/// Which of an entry's acquisition links this app can take at all, in the
+/// order it shows them.
+///
+/// With no function the page lists every acquisition link the source
+/// published, which is right for an app that can open anything. An app with a
+/// format table says so here, and the files it cannot open are not offered as
+/// taps that would start something it cannot finish.
+typedef CatalogAcquirableLinks =
+    List<CatalogLink> Function(List<CatalogLink> links);
+
 /// One entry, as the page the source's own response already describes: its
 /// cover, its author, the file the app would take and what it weighs, one
 /// button, the source's description, and the other files.
@@ -54,6 +64,7 @@ class CatalogItemPage extends StatelessWidget {
     this.ownedItems,
     this.status = const CatalogAcquisitionStatus(),
     this.kindOf,
+    this.acquirableLinks,
     this.preferredLink,
     this.imageCache,
     this.scrollController,
@@ -81,6 +92,10 @@ class CatalogItemPage extends StatelessWidget {
   /// source listed; a function that returns null says this app can take none
   /// of the ones the source published.
   final CatalogPreferredLink? preferredLink;
+
+  /// Which of the source's acquisition links this app can take. No function
+  /// lists every one the source published.
+  final CatalogAcquirableLinks? acquirableLinks;
 
   /// What the primary button says while the item is not held, in the app's
   /// words.
@@ -118,7 +133,11 @@ class CatalogItemPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.carinaL10n;
-    final links = entry.acquisitionLinks;
+    final published = entry.acquisitionLinks;
+    // The files this app can take, in its own order. Everything below — the
+    // one the button takes, the ones under "other formats" — comes out of
+    // this list, so a tap can never start something the app cannot finish.
+    final links = acquirableLinks?.call(published) ?? published;
     final chosen = preferredLink == null
         ? (links.isEmpty ? null : links.first)
         : preferredLink!(links);

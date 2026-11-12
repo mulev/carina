@@ -106,13 +106,22 @@ void main() {
       links: [catalogNavigationLink(href: '/front')],
     );
 
+    /// An app that can open one format, which is every app with a reader in
+    /// it. Carina's own default accepts any acquisition relation at all.
+    bool opensEpub(CatalogEntry entry) => entry.acquisitionLinks.any(
+      (link) => link.type?.contains('epub') ?? false,
+    );
+
     test("one row leading back to the source's own front page", () {
-      expect(answer([backToFrontPage()]).saysNothingFound, isTrue);
+      expect(
+        answer([backToFrontPage()]).saysNothingFound(holdsItem: opensEpub),
+        isTrue,
+      );
     });
 
     test('a response with no start link cannot be saying it', () {
       final feed = catalogFeed(entries: [backToFrontPage()]);
-      expect(feed.saysNothingFound, isFalse);
+      expect(feed.saysNothingFound(holdsItem: opensEpub), isFalse);
     });
 
     test('a row that leads somewhere else is a result', () {
@@ -120,7 +129,7 @@ void main() {
         id: 'r',
         links: [catalogNavigationLink(href: '/shelf')],
       );
-      expect(answer([row]).saysNothingFound, isFalse);
+      expect(answer([row]).saysNothingFound(holdsItem: opensEpub), isFalse);
     });
 
     test('a row that offers a file is an item, whatever it is titled', () {
@@ -129,19 +138,36 @@ void main() {
         title: 'No records found.',
         links: [
           catalogNavigationLink(href: '/front'),
-          catalogLink(href: '/f'),
+          catalogLink(href: '/f.epub', type: 'application/epub+zip'),
         ],
       );
-      expect(answer([row]).saysNothingFound, isFalse);
+      expect(answer([row]).saysNothingFound(holdsItem: opensEpub), isFalse);
+    });
+
+    test('a row offering only a file this app cannot open is not', () {
+      // Main decided this with a format test, not a relation test
+      // (`opds_feed.dart:52-61` at fablum's 3eb75a2e): a one-row answer whose
+      // only file is a format the app cannot open is the source saying
+      // nothing matched, and reading it as an ordinary list of one leaves the
+      // reader with a row they cannot do anything with and no sentence.
+      final row = catalogEntry(
+        id: 'r',
+        title: 'No records found.',
+        links: [
+          catalogNavigationLink(href: '/front'),
+          catalogLink(href: '/f.mobi', type: 'application/x-mobipocket-ebook'),
+        ],
+      );
+      expect(answer([row]).saysNothingFound(holdsItem: opensEpub), isTrue);
     });
 
     test('two rows are two results', () {
       final feed = answer([backToFrontPage(), backToFrontPage()]);
-      expect(feed.saysNothingFound, isFalse);
+      expect(feed.saysNothingFound(holdsItem: opensEpub), isFalse);
     });
 
     test('an empty response said nothing: the body answers that itself', () {
-      expect(answer(const []).saysNothingFound, isFalse);
+      expect(answer(const []).saysNothingFound(holdsItem: opensEpub), isFalse);
     });
   });
 

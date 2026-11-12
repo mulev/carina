@@ -11,6 +11,7 @@ import 'catalog_acquisition_row.dart';
 import 'catalog_browse_controllers.dart';
 import 'catalog_entry.dart';
 import 'catalog_entry_row.dart';
+import 'catalog_filter_pill_row.dart';
 import 'catalog_item_page.dart';
 import 'catalog_link.dart';
 import 'catalog_row_acquisition.dart';
@@ -44,7 +45,9 @@ class CatalogBrowseSpec {
     this.capListenable,
     this.acquisition,
     this.rowKindOf,
+    this.rowFileTypeOf,
     this.linkKindOf,
+    this.acquirableLinks,
     this.preferredLink,
     this.canAcquire,
     this.onAcquire,
@@ -96,8 +99,16 @@ class CatalogBrowseSpec {
   /// The app's kind for a row, drawn as the row's chip.
   final ItemKind? Function(CatalogEntry entry)? rowKindOf;
 
+  /// The app's word for the file a row offers, drawn beside the kind chip.
+  /// Null draws none, which is an app whose rows name no file.
+  final String? Function(CatalogEntry entry)? rowFileTypeOf;
+
   /// The app's kind for an acquisition link, drawn on the item page.
   final CatalogLinkKind? linkKindOf;
+
+  /// Which of a source's acquisition links this app can take at all. Null
+  /// offers every one the source published.
+  final CatalogAcquirableLinks? acquirableLinks;
 
   /// Which link an item page's own button takes.
   final CatalogPreferredLink? preferredLink;
@@ -139,8 +150,12 @@ class CatalogBrowseSpec {
   /// on and nothing else.
   final String? deviceLanguageCode;
 
-  /// A line under the kind picker's list, in the app's words.
-  final String? kindFootnote;
+  /// A line under the kind picker's list, in the app's words, read off what
+  /// this source can be asked and what it is called.
+  ///
+  /// Null draws none — carina knows nothing about formats a source does or
+  /// does not hold, and an app that says something about one says it here.
+  final CatalogKindFootnote? kindFootnote;
 
   /// The thresholds this session's bands are read from.
   final CarinaBreakpoints breakpoints;

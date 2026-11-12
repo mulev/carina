@@ -144,7 +144,8 @@ class CatalogFilterSlot {
         !levels.isLoading &&
         levels.error == null &&
         !controllers.search.hasActiveSearch &&
-        (feed.saysNothingFound || shownEntries.isEmpty);
+        (feed.saysNothingFound(holdsItem: frontPage.holdsItem) ||
+            shownEntries.isEmpty);
   }
 
   /// What the line above a narrowed list says: the source's own half where the

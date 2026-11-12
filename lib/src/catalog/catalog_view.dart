@@ -294,7 +294,7 @@ class _CatalogViewState extends State<CatalogView> {
         languageAnswer: _filters.answers.languageCode,
         kindAnswer: _filters.answers.kind,
         deviceLanguageCode: _spec.deviceLanguageCode,
-        kindFootnote: _spec.kindFootnote,
+        kindFootnote: _spec.kindFootnote?.call(offer, _frontPage.sourceTitle),
         onLanguageChanged: _filters.answerLanguage,
         onKindChanged: _filters.answerKind,
       ),

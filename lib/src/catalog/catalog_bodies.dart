@@ -34,6 +34,7 @@ extension _CatalogBodies on _CatalogViewState {
     capListenable: _spec.capListenable,
     acquisition: _spec.acquisition,
     kindOf: _spec.rowKindOf,
+    fileTypeOf: _spec.rowFileTypeOf,
     opensItem: _spec.holdsItem,
     imageCache: _spec.imageCache,
     sourceUrl: sourceUrl,

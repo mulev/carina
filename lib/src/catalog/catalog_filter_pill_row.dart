@@ -8,6 +8,14 @@ import 'catalog_filter_offer.dart';
 import 'catalog_filter_picker_sheet.dart';
 import 'catalog_filter_pill.dart';
 
+/// A line under the kind picker's list, in the app's own words.
+///
+/// [offer] is what this source can be asked and [sourceTitle] its own name,
+/// so an app can say something about what the source does *not* hold — which
+/// is only ever safe where the record says it is complete.
+typedef CatalogKindFootnote =
+    String? Function(CatalogFilterOffer offer, String sourceTitle);
+
 /// The filter questions one source can be asked, as pills.
 ///
 /// It **wraps**: two answered pills in a fixed row overflow a 360-point phone,

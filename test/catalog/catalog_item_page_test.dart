@@ -35,6 +35,7 @@ void main() {
     required CatalogEntry entry,
     CatalogFeed? feed,
     OwnedItems? ownedItems,
+    CatalogAcquirableLinks? acquirableLinks,
     CatalogPreferredLink? preferredLink,
     CatalogAcquisitionStatus status = const CatalogAcquisitionStatus(),
   }) async {
@@ -51,6 +52,7 @@ void main() {
         status: status,
         labelOf: (link) => link.type ?? 'File',
         kindOf: (_) => epubKind,
+        acquirableLinks: acquirableLinks,
         preferredLink: preferredLink,
         acquireLabel: 'Add to collection',
         openLabel: 'Open',
@@ -233,6 +235,31 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('PDF'));
     expect(recorded.acquired, ['/1.pdf']);
+  });
+
+  testWidgets('a file this app cannot take is not offered at all', (
+    tester,
+  ) async {
+    // Main built the page's split from `downloadableLinks` — the links it
+    // could open, in its own order (`opds_book_page.dart:76-79` at fablum's
+    // 3eb75a2e). Listing the rest offers a tap that starts an import that
+    // cannot finish.
+    await pumpPage(
+      tester,
+      entry: itemWith(
+        links: [
+          catalogLink(href: '/1.epub', title: 'EPUB'),
+          catalogLink(href: '/1.mobi', title: 'MOBI'),
+        ],
+      ),
+      acquirableLinks: (links) => [
+        for (final link in links)
+          if (link.href.endsWith('.epub')) link,
+      ],
+    );
+
+    expect(find.text('Other formats (1)'), findsNothing);
+    expect(find.text('MOBI'), findsNothing);
   });
 
   testWidgets('the source\'s description is drawn in its own words', (

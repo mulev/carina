@@ -192,6 +192,7 @@ extension _CatalogItemHost on _CatalogViewState {
             const CatalogAcquisitionStatus(),
         labelOf: _spec.labelOf,
         kindOf: _spec.linkKindOf,
+        acquirableLinks: _spec.acquirableLinks,
         preferredLink: _spec.preferredLink,
         acquireLabel: _spec.acquireLabel,
         openLabel: _spec.openLabel,

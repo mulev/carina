@@ -40,6 +40,7 @@ void main() {
     CatalogCapMarkOf? capMarkOf,
     Listenable? capListenable,
     CatalogAcquisitionStatus status = const CatalogAcquisitionStatus(),
+    String? fileType,
     void Function(CatalogEntry)? onOpenItem,
     void Function(CatalogEntry)? onOpenLevel,
     void Function(CatalogLink)? onWayOut,
@@ -57,6 +58,7 @@ void main() {
       capMarkOf: capMarkOf,
       capListenable: capListenable,
       kind: epubKind,
+      fileType: fileType,
       status: status,
       onRetry: onRetry,
       onOpenItem: onOpenItem ?? (_) {},
@@ -217,6 +219,23 @@ void main() {
 
       await tester.tap(find.text('Fiction'));
       expect(opened, ['/fiction']);
+    });
+
+    testWidgets('the file word is the app\'s, drawn beside the chip', (
+      tester,
+    ) async {
+      // Main drew the source's own title for the file it offers
+      // (`opds_entry_card.dart:106-117` at fablum's 3eb75a2e): a catalog that
+      // titled its file "EPUB (no images)" says so on the row.
+      await pumpRow(tester, item('1'), fileType: 'EPUB (no images)');
+
+      expect(find.text('EPUB (no images)'), findsOneWidget);
+    });
+
+    testWidgets('a row with no file word draws none', (tester) async {
+      await pumpRow(tester, item('1'));
+
+      expect(find.text('EPUB (no images)'), findsNothing);
     });
   });
 

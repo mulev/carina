@@ -48,6 +48,7 @@ class CatalogBody extends StatefulWidget {
     this.capListenable,
     this.acquisition,
     this.kindOf,
+    this.fileTypeOf,
     this.opensItem = entryOffersAcquisition,
     this.imageCache,
     this.onWayOut,
@@ -99,6 +100,10 @@ class CatalogBody extends StatefulWidget {
 
   /// What the app says a row is. Null draws no kind chip.
   final ItemKind? Function(CatalogEntry entry)? kindOf;
+
+  /// The app's word for the file a row offers, drawn beside the chip. Null
+  /// draws none.
+  final String? Function(CatalogEntry entry)? fileTypeOf;
 
   /// Whether a row opens an item page rather than a level.
   final CatalogEntryPredicate opensItem;
@@ -258,7 +263,9 @@ class _CatalogBodyState extends State<CatalogBody> {
     // with: an empty response, and the one row whose only way forward is the
     // source's own front page.
     if (search.hasActiveSearch &&
-        (rows.isEmpty || (feed != null && feed.saysNothingFound))) {
+        (rows.isEmpty ||
+            (feed != null &&
+                feed.saysNothingFound(holdsItem: widget.opensItem)))) {
       return CarinaEmptyState(
         title: l10n.catalogSearchNothingFound(
           widget.sourceName,
@@ -350,6 +357,7 @@ class _CatalogBodyState extends State<CatalogBody> {
       capMarkOf: widget.capMarkOf,
       capListenable: widget.capListenable,
       kind: widget.kindOf?.call(entry),
+      fileType: widget.fileTypeOf?.call(entry),
       status: acquisition?.statusOf(entry) ?? const CatalogAcquisitionStatus(),
       onRetry: acquisition?.onRetry == null
           ? null

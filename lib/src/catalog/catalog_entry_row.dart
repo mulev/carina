@@ -69,6 +69,7 @@ class CatalogEntryRow extends StatelessWidget {
     this.capMarkOf,
     this.capListenable,
     this.kind,
+    this.fileType,
     this.status = const CatalogAcquisitionStatus(),
     this.onRetry,
     this.onDismiss,
@@ -109,6 +110,11 @@ class CatalogEntryRow extends StatelessWidget {
 
   /// What the app says this row is. Null draws no kind chip.
   final ItemKind? kind;
+
+  /// The row's own word for the file it offers — the source's own title for
+  /// it where it wrote one. Null draws no file word, which is what a row
+  /// whose files live a level down has to say.
+  final String? fileType;
 
   /// This row's acquisition, right now.
   final CatalogAcquisitionStatus status;
@@ -222,6 +228,7 @@ class CatalogEntryRow extends StatelessWidget {
             ? Uri.tryParse(entry.navigationLink!.href)?.host
             : null,
         kind: kind,
+        fileType: fileType,
         // A catalog row is never a local copy, so a kind that streams shows
         // the live dot wherever the app declared one.
         kindSemanticLabel: kind?.displayName,
