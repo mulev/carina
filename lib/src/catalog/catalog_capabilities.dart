@@ -8,9 +8,9 @@ import 'catalog_link.dart';
 
 /// What one source can be asked, as a storable document.
 ///
-/// Absent, unreadable, or written against a different [schema] all read back
-/// as [stranger], so a source the app knows nothing about still opens and
-/// still browses — with the careful answer to every question.
+/// Absent, unreadable, or written against a [schema] this reader does not
+/// know all read back as [stranger], so a source the app knows nothing about
+/// still opens and still browses — with the careful answer to every question.
 ///
 /// Kinds are the app's, held as the ids of its own declared kinds. Carina
 /// never resolves one into a format: the document is a record of what a source
@@ -34,10 +34,20 @@ class CatalogCapabilities {
     this.requestTimeout = const Duration(seconds: 12),
   });
 
-  /// Bumped whenever a field's meaning changes. A document carrying any other
-  /// value is read as [stranger]: records are re-derived on the next root
-  /// fetch, never migrated.
-  static const int schema = 1;
+  /// The version this reader writes. Bumped whenever a field's meaning
+  /// changes.
+  ///
+  /// The numbering is the donor's, continued rather than restarted: a shipped
+  /// fablum wrote version 2 of this same document, so carina's own first shape
+  /// is 3 and a future bump can never collide with a meaning already in the
+  /// field.
+  static const int schema = 3;
+
+  /// The versions [fromStoredJson] reads. 3 and 1 are this class's own
+  /// shapes; 2 is the donor's, which differs only in the two key names read
+  /// below. A document carrying any other value is read as [stranger] and
+  /// re-derived on the next root fetch.
+  static const Set<int> _readableSchemas = {1, 2, 3};
 
   /// Which dialect reads this source's responses, as the dialect named itself.
   ///
@@ -156,20 +166,30 @@ class CatalogCapabilities {
   /// The document as it goes into storage.
   String encode() => jsonEncode(toJson());
 
-  /// Reads one stored document.
+  /// Reads one stored document, whichever version wrote it.
   ///
   /// Returns [stranger] for null, for empty, for anything that is not a JSON
-  /// object, for a missing or different [schema], and for a document whose
-  /// fields carry the wrong types. Never throws.
+  /// object, for a [schema] this reader does not know, and for a document
+  /// whose fields carry the wrong types. Never throws.
   static CatalogCapabilities fromStoredJson(String? source) {
     if (source == null || source.isEmpty) return stranger;
     try {
       final decoded = jsonDecode(source);
       if (decoded is! Map<String, dynamic>) return stranger;
-      if (decoded['schema'] != schema) return stranger;
+      if (!_readableSchemas.contains(decoded['schema'])) return stranger;
+      // Version 1 is two documents: this class's own first shape, and the one
+      // the donor wrote before renumbering to 2 — which it did *because* its
+      // kinds stopped meaning what they say. Reading that one back would
+      // import the stale meaning, so it keeps the donor's answer: a stranger,
+      // re-derived on the next root fetch. `dialect` is the tell, because no
+      // document of this class's own ever carries that key.
+      if (decoded['schema'] == 1 && decoded['dialect'] != null) return stranger;
       final tokens = decoded['kindQueryTokens'];
       return CatalogCapabilities(
-        sourceDialect: decoded['sourceDialect'] as String?,
+        // Version 2 — the donor's — spells these two `dialect` and
+        // `booksWayIn`. Every other key it writes is already this one's.
+        sourceDialect:
+            (decoded['sourceDialect'] ?? decoded['dialect']) as String?,
         languageQueryToken: decoded['languageQueryToken'] as String?,
         languageIndexUrl: decoded['languageIndexUrl'] as String?,
         languageCodes: _strings(decoded['languageCodes']),
@@ -181,7 +201,8 @@ class CatalogCapabilities {
                 entry.key as String: entry.value as String,
         },
         kindsAreRecorded: decoded['kindsAreRecorded'] as bool? ?? false,
-        primaryWayIn: decoded['primaryWayIn'] as String?,
+        primaryWayIn:
+            (decoded['primaryWayIn'] ?? decoded['booksWayIn']) as String?,
         searchTemplate: decoded['searchTemplate'] as String?,
         searchExamples: _strings(decoded['searchExamples']),
         authKind: decoded['authKind'] as String?,

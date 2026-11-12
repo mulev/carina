@@ -194,6 +194,95 @@ void main() {
     });
   });
 
+  group('a document written before the extraction', () {
+    // The donor's own bytes: keys and order as fablum's shipped
+    // `OpdsCapabilities.toJson` wrote them (fablum@3eb75a2e:
+    // lib/features/opds/models/opds_capabilities.dart:140-162). The extraction
+    // renamed two of them — `dialect` became `sourceDialect`, `booksWayIn`
+    // became `primaryWayIn` — and renumbered the document.
+    const donor =
+        '{"schema":2,'
+        '"dialect":"gutenberg",'
+        '"languageQueryToken":"l.",'
+        '"languageIndexUrl":null,'
+        '"languageCodes":["en","fr"],'
+        '"kinds":["epub","audio"],'
+        '"kindQueryTokens":{"audio":"cat.audio"},'
+        '"kindsAreRecorded":true,'
+        '"booksWayIn":"/ebooks/search/?sort_order=downloads",'
+        '"searchTemplate":"/ebooks/search.opds/?query={searchTerms}",'
+        '"searchExamples":["austen","verne"],'
+        '"authKind":null,'
+        '"timeoutMs":30000}';
+
+    test('keeps every answer the source paid for', () {
+      final read = CatalogCapabilities.fromStoredJson(donor);
+      expect(read.requestTimeout, const Duration(seconds: 30));
+      expect(read.languageCodes, ['en', 'fr']);
+      expect(read.searchTemplate, '/ebooks/search.opds/?query={searchTerms}');
+      expect(read.languageQueryToken, 'l.');
+      expect(read.languageIndexUrl, isNull);
+      expect(read.searchExamples, ['austen', 'verne']);
+      expect(read.authKind, isNull);
+      // Opaque ids, stored by the app and handed back as they were stored.
+      expect(read.kinds, {'epub', 'audio'});
+      expect(read.kindQueryTokens, {'audio': 'cat.audio'});
+      expect(read.kindsAreRecorded, isTrue);
+      // The two renamed keys.
+      expect(read.sourceDialect, 'gutenberg');
+      expect(read.primaryWayIn, '/ebooks/search/?sort_order=downloads');
+    });
+
+    test("carina's own version 1 still reads", () {
+      const first =
+          '{"schema":1,'
+          '"sourceDialect":"standard",'
+          '"languageCodes":["de"],'
+          '"kinds":["epub"],'
+          '"kindsAreRecorded":true,'
+          '"primaryWayIn":"/popular",'
+          '"searchTemplate":"/search?q={searchTerms}",'
+          '"timeoutMs":20000}';
+      final read = CatalogCapabilities.fromStoredJson(first);
+      expect(read.sourceDialect, 'standard');
+      expect(read.primaryWayIn, '/popular');
+      expect(read.languageCodes, ['de']);
+      expect(read.kinds, {'epub'});
+      expect(read.searchTemplate, '/search?q={searchTerms}');
+      expect(read.requestTimeout, const Duration(seconds: 20));
+    });
+
+    test(
+      "the donor's version 1 is a stranger: its kinds mean something else",
+      () {
+        // fablum 3.0.x numbered its own document 1 as well, and the bump to 2
+        // was made because "documents written against schema 1 declare kinds
+        // that phases 6 to 8 changed the meaning of" (fablum@b5ec1c4af). Its
+        // key names are the tell: `dialect` is written by no carina document.
+        const older =
+            '{"schema":1,'
+            '"dialect":"gutenberg",'
+            '"languageQueryToken":"l.",'
+            '"languageIndexUrl":null,'
+            '"languageCodes":["en"],'
+            '"kinds":["epub","audio"],'
+            '"kindQueryTokens":{},'
+            '"kindsAreRecorded":true,'
+            '"perBookPagesAffordable":true,'
+            '"booksWayIn":"/ebooks/search/?sort_order=downloads",'
+            '"searchTemplate":"/ebooks/search.opds/?query={searchTerms}",'
+            '"searchExamples":[],'
+            '"authKind":null,'
+            '"timeoutMs":30000,'
+            '"audioDirectoryPath":null}';
+        expect(
+          CatalogCapabilities.fromStoredJson(older).encode(),
+          CatalogCapabilities.stranger.encode(),
+        );
+      },
+    );
+  });
+
   group('copyWith', () {
     test('replaces only what it is given', () {
       const record = CatalogCapabilities(
