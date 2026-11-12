@@ -16,16 +16,15 @@ import 'package:carina/opds.dart';
 | `OpdsFeedParser` | One Atom document into one `CatalogFeed` |
 | `parseOpdsFeed` / `OpdsFeedParseRequest` | The same parse, on a background isolate |
 | `OpdsSearchTemplate` | An OpenSearch description, reconciled with the catalog's own origin |
-| `OpdsSearchResultMerger` | Same-work search results folded into one entry |
 | `OpdsLanguageNames` / `OpdsSubjectVocabulary` | The two tables this protocol's catalogues are written against |
 
 ## Opting in
 
 Nothing in `package:carina/carina.dart` imports this facet. `runCarina()` never
 constructs the source and never registers it, so an app that browses something
-else does not reference the parser, the dialects, the language table or the
-merger, and the tree shaker drops all of it. Wiring is handing the source to
-the catalog, where the app already builds its browse spec:
+else does not reference the parser, the dialects or the language table, and the
+tree shaker drops all of it. Wiring is handing the source to the catalog, where
+the app already builds its browse spec:
 
 ```dart
 CatalogPage(
