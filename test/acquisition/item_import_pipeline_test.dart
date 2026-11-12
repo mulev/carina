@@ -51,6 +51,9 @@ class _StubRunner implements ItemProcessingRunner {
   bool isProcessing(String id) => false;
 
   @override
+  Future<ProcessedFile>? inFlight(String id) => null;
+
+  @override
   Future<void> dispose() async {}
 }
 

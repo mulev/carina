@@ -100,6 +100,13 @@ Two `process` calls with the same id share one future, which is what the
 donor's active-processing map bought. The id is free again the moment that
 future completes, however it completed.
 
+`inFlight(id)` hands that future back. A surface that read an id out of
+`inFlightIds` — a collection drawing a placeholder per running import — awaits
+it to clear that one placeholder the moment its run ends, instead of waiting
+for its next whole-collection load. It answers null once the id is free, and
+it never completes with an error: a processor that throws comes back as a
+`ProcessingFailed` outcome.
+
 ## Admission: carina ships no policy
 
 ```dart

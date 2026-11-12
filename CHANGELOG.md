@@ -255,6 +255,15 @@ again here rather than continuing from it.
   first time it runs `carina sync`. An app generated before this change gets
   the packaged file on its next sync; the flat leftover is reported, not
   deleted, because moving source is the developer's call.
+- `CollectionView.firstCellKey` now keys the first **item** cell rather than
+  the first cell, and keys nothing while the collection is editing. A guidance
+  lesson about the first item keeps its anchor while an import or a failed
+  download sits at the head of the grid, and loses it while the long press it
+  teaches has stood down.
+- Added `ItemProcessingRunner.inFlight(id)`, the run behind one in-flight id.
+  A collection drawing a placeholder per running import can clear that
+  placeholder when its own run ends; before this, `inFlightIds` said what was
+  running and nothing said when one finished.
 
 ## 0.0.1
 

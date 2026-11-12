@@ -278,6 +278,20 @@ void main() {
     expect(runner.inFlightIds, isEmpty);
   });
 
+  test('the run behind an id is awaitable until it ends', () async {
+    final source = writeSource('book.epub', 'Frankenstein');
+    final runner = runnerWith({
+      _epub: KindProcessors(background: slowProcessor),
+    });
+
+    final started = runner.process('1', source, _epub);
+    final watched = runner.inFlight('1');
+
+    expect(identical(watched, started), isTrue);
+    await watched;
+    expect(runner.inFlight('1'), isNull);
+  });
+
   test('an id is reusable once its processing finished', () async {
     final source = writeSource('book.epub', 'Frankenstein');
     final runner = runnerWith({

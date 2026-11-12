@@ -98,6 +98,14 @@ class ItemProcessingRunner {
   /// Whether [id] is being processed right now.
   bool isProcessing(String id) => _inFlight.containsKey(id);
 
+  /// The run processing [id], or null when nothing is.
+  ///
+  /// A surface that read [id] out of [inFlightIds] awaits this to learn when
+  /// that one run ended, instead of waiting for its next whole-collection
+  /// load. The future never completes with an error: [_run] turns every throw
+  /// into a `ProcessingFailed` outcome.
+  Future<ProcessedFile>? inFlight(String id) => _inFlight[id];
+
   /// Copies [sourcePath] into the store, hashes it, and runs [kind]'s
   /// processor over the copy.
   ///
