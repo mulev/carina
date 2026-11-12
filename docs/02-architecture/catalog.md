@@ -247,6 +247,11 @@ CatalogPage(
 frame and nothing else: the trail, the filters, the search, the paging and the
 open item live in the session, so the two can never drift apart.
 
+Both also take an `anchorKey`: a `GlobalKey` your app holds, put on the
+source's name so a one-time note can point at it — hand the same key to
+`GuidanceHost.anchorFor`. Pass none and the name still opens the switcher; the
+key it hangs from is then carina's own.
+
 | Surface | Draws |
 |---|---|
 | `CatalogFrontPage` | A source's own table of contents: its ways in, its items, its search field |
