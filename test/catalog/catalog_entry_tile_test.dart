@@ -132,4 +132,37 @@ void main() {
         .toList();
     expect(sizes.first, sizes.last);
   });
+
+  testWidgets('the cell extent is exactly the tile it holds', (tester) async {
+    late double extent;
+    await pumpChrome(
+      tester,
+      Align(
+        alignment: Alignment.topLeft,
+        child: SizedBox(
+          width: 150,
+          child: Builder(
+            builder: (context) {
+              extent = CatalogEntryTile.extentFor(context, 150);
+              return CatalogEntryTile(entry: entry());
+            },
+          ),
+        ),
+      ),
+    );
+
+    // The grid sizes every cell from `extentFor` and the tile fills whatever
+    // cell it is given, so the honest comparison is against what the tile's
+    // own column asks for. Anything `extentFor` counts on top of that is dead
+    // space in every row — 26 points of it cost a landscape iPad a whole row.
+    expect(
+      extent,
+      moreOrLessEquals(
+        tester
+            .renderObject<RenderBox>(find.byType(CatalogEntryTile))
+            .getMaxIntrinsicHeight(150),
+        epsilon: 0.05,
+      ),
+    );
+  });
 }

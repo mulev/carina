@@ -51,20 +51,20 @@ class CatalogEntryTile extends StatelessWidget {
   /// instead of fetching.
   final RemoteImageCache? imageCache;
 
-  /// The main-axis extent one tile needs at [tileWidth]: the cover, the mark
-  /// line, and the strip the collection's own tile reserves.
+  /// The main-axis extent one tile needs at [tileWidth]: the cover and the
+  /// strip the collection's own tile reserves.
+  ///
+  /// [CarinaItemTile.stripHeight] already reserves a chip line with a gap
+  /// above it, and this tile's mark sits in exactly that slot — so the strip
+  /// is the whole answer. Adding a mark line on top of it handed every cell a
+  /// chip line and a gap it never draws, which cost a landscape iPad a whole
+  /// row of books.
   ///
   /// The grid feeds this to the layout facet, so the catalog declares no width
   /// and no cell height of its own.
   static double extentFor(BuildContext context, double tileWidth) =>
       tileWidth / CarinaItemTile.coverAspectRatio +
-      markHeight(context) +
       CarinaItemTile.stripHeight(context);
-
-  /// The height the owned mark's line takes, drawn or not, so a marked tile
-  /// and an unmarked one are the same size.
-  static double markHeight(BuildContext context) =>
-      CarinaChip.heightFor(MediaQuery.textScalerOf(context)) + CarinaSpacing.sm;
 
   @override
   Widget build(BuildContext context) {
