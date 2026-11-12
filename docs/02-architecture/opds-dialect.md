@@ -146,7 +146,8 @@ which is the catalog's answer, not a crash.
 One root fetch produces the record: the dialect that read it, the language
 codes the rows declared, the first way in whose own link offers items, and the
 catalog's search service. The source stores nothing — the caller keeps what
-comes back.
+comes back, and `onCapabilitiesRefreshed` says which answers are worth
+keeping.
 
 It says nothing about kinds. Which of your app's kinds a row is belongs to your
 `ItemKindRegistry`, so `kinds` comes back empty and `kindsAreRecorded` false,
@@ -155,12 +156,20 @@ and the chrome widens the record from the rows it draws.
 A search service is resolved the cheap way first: a feed's own search link that
 already carries `{searchTerms}` is read inline and costs no request. Only a
 link that does not carries the cost of fetching an OpenSearch description. Any
-failure answers with the record minus a template, never with an error — a
-catalog that publishes no search is a catalog without a search field, not a
-failure. `OpdsSearchTemplate` adopts only the path and query of whatever the
-description names, under the catalog's own scheme and authority: a description
-may name any host it likes, and one well-known catalog names a mobile host that
-appears in none of its own feeds.
+failure answers with the record minus a template, never with an error.
+`OpdsSearchTemplate` adopts only the path and query of whatever the description
+names, under the catalog's own scheme and authority: a description may name any
+host it likes, and one well-known catalog names a mobile host that appears in
+none of its own feeds.
+
+A record without a template means two different things, and `probe` tells them
+apart rather than leaving both as null. A catalog that advertises no search has
+none, and that record reaches `onCapabilitiesRefreshed`: store it and never ask
+again. A catalog that advertised a search this probe could not resolve — a
+description that would not come, would not parse, or named a stranger's site —
+reaches it not at all. The record still comes back for this session, but
+nothing says to keep it, so the next open asks again. One unreachable moment is
+not a catalog without a search box.
 
 ## No format table lives here
 
