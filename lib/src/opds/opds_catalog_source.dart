@@ -29,13 +29,15 @@ class OpdsCatalogSource implements CatalogSource {
     this.onCapabilitiesRefreshed,
   }) : _http = http ?? HttpService.instance;
 
-  /// Called when a successful fetch widened the record it was given.
+  /// Called with a record the app should store for [address].
   ///
-  /// A catalog that gains a language, a kind or a dialect is otherwise only
-  /// learned about at add time, so a filter the source does offer is never
-  /// offered to the user. The app decides whether the address names a catalog
-  /// it saved — a sub-page fetch reaches here too, and writing that record
-  /// would store a page as if it were a catalog.
+  /// Two things reach it: a successful fetch that widened the record it was
+  /// given, and a probe that could answer everything it asked. A catalog that
+  /// gains a language, a kind or a dialect is otherwise only learned about at
+  /// add time, so a filter the source does offer is never offered to the
+  /// user. The app decides whether the address names a catalog it saved — a
+  /// sub-page fetch reaches here too, and writing that record would store a
+  /// page as if it were a catalog.
   final void Function(Uri address, CatalogCapabilities refreshed)?
   onCapabilitiesRefreshed;
 
@@ -116,12 +118,18 @@ class OpdsCatalogSource implements CatalogSource {
       parsedWith: dialect,
     );
     final search = await _searchTemplate(feed, root);
-    return search == null
+    final template = search.template;
+    final record = template == null
         ? refreshed
         : refreshed.copyWith(
-            searchTemplate: search.template,
-            searchExamples: search.examples,
+            searchTemplate: template.template,
+            searchExamples: template.examples,
           );
+    // A catalog that advertised a search this probe could not resolve is a
+    // question still open, not an answer: recording it would say "no search"
+    // for ever over one unreachable moment.
+    if (search.answered) onCapabilitiesRefreshed?.call(root, record);
+    return record;
   }
 
   @override
@@ -251,32 +259,44 @@ class OpdsCatalogSource implements CatalogSource {
   /// when it already carries `{searchTerms}` and fetched as a description
   /// document when it does not.
   ///
-  /// Any failure to resolve one answers null rather than throwing: a catalog
-  /// whose description was briefly unreachable gets another chance next
-  /// launch, and one that publishes none is a catalog without a search field,
-  /// not a failure.
-  Future<OpdsSearchTemplate?> _searchTemplate(
+  /// Any failure to resolve one answers a null template rather than throwing:
+  /// a catalog whose description was briefly unreachable is not a failure,
+  /// and neither is one that publishes no search at all.
+  ///
+  /// `answered` tells those two apart. It is false exactly where the catalog
+  /// advertised a search this probe could not turn into a template — a
+  /// description that would not come, would not parse, or named a stranger's
+  /// site — so the caller can leave the question open and ask again, rather
+  /// than writing down an answer the catalog never gave.
+  Future<({OpdsSearchTemplate? template, bool answered})> _searchTemplate(
     CatalogFeed feed,
     Uri root,
   ) async {
     final link = feed.searchLink;
-    if (link == null) return null;
+    if (link == null) return (template: null, answered: true);
 
     // An inline template is republished by every root fetch, so it is read
     // from the feed rather than fetched: this path makes no request at all.
     if (link.href.contains('{searchTerms}')) {
       final reconciled = OpdsSearchTemplate.reconcile(link.href, root);
       return reconciled == null
-          ? null
-          : OpdsSearchTemplate(template: reconciled, examples: const []);
+          ? (template: null, answered: false)
+          : (
+              template: OpdsSearchTemplate(
+                template: reconciled,
+                examples: const [],
+              ),
+              answered: true,
+            );
     }
 
     final String body;
     try {
       body = await _body(Uri.parse(link.href), root, timeout: _strangerTimeout);
     } on Object {
-      return null;
+      return (template: null, answered: false);
     }
-    return OpdsSearchTemplate.fromDescription(body, root);
+    final described = OpdsSearchTemplate.fromDescription(body, root);
+    return (template: described, answered: described != null);
   }
 }

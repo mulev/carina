@@ -48,20 +48,27 @@ void main() {
   late List<String> asked;
 
   /// A source answering each address in [bodies]; anything else is a 404.
-  OpdsCatalogSource sourceAnswering(Map<String, (String, int)> bodies) =>
-      OpdsCatalogSource(
-        http: HttpService(
-          userAgent: _userAgent,
-          httpClient: MockClient((request) async {
-            final url = request.url.toString();
-            asked.add(url);
-            final answer = bodies[url];
-            return answer == null
-                ? http.Response('not found', 404)
-                : http.Response(answer.$1, answer.$2);
-          }),
-        ),
-      );
+  ///
+  /// [onCapabilitiesRefreshed] is the app's write path: what reaches it is
+  /// what the app would store.
+  OpdsCatalogSource sourceAnswering(
+    Map<String, (String, int)> bodies, {
+    void Function(Uri address, CatalogCapabilities refreshed)?
+    onCapabilitiesRefreshed,
+  }) => OpdsCatalogSource(
+    http: HttpService(
+      userAgent: _userAgent,
+      httpClient: MockClient((request) async {
+        final url = request.url.toString();
+        asked.add(url);
+        final answer = bodies[url];
+        return answer == null
+            ? http.Response('not found', 404)
+            : http.Response(answer.$1, answer.$2);
+      }),
+    ),
+    onCapabilitiesRefreshed: onCapabilitiesRefreshed,
+  );
 
   setUp(() => asked = []);
 
@@ -226,5 +233,89 @@ void main() {
         expect(asked, [_root]);
       },
     );
+  });
+
+  group('what a probe hands the app to record', () {
+    late List<(Uri, CatalogCapabilities)> recorded;
+
+    setUp(() => recorded = []);
+
+    OpdsCatalogSource recording(Map<String, (String, int)> bodies) =>
+        sourceAnswering(
+          bodies,
+          onCapabilitiesRefreshed: (address, caps) =>
+              recorded.add((address, caps)),
+        );
+
+    test('a description that would not come is not written down', () async {
+      // The whole of CAT-6. A refusal recorded as "no search" is a catalog
+      // whose search box never comes back, so nothing is recorded at all and
+      // the next open asks again — which is what main did.
+      final source = recording({
+        _root: (_rootFeed(searchHref: _description), 200),
+        _description: ('Forbidden', 403),
+      });
+
+      final record = await source.probe(Uri.parse(_root));
+
+      expect(recorded, isEmpty);
+      expect(record.searchTemplate, isNull);
+
+      asked = [];
+      await source.probe(Uri.parse(_root));
+
+      expect(asked, [_root, _description]);
+      expect(recorded, isEmpty);
+    });
+
+    test('a description naming a stranger is not written down', () async {
+      final record = await recording({
+        _root: (_rootFeed(searchHref: _description), 200),
+        _description: (
+          '''
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
+  <Url type="application/atom+xml"
+       template="https://elsewhere.example/search?q={searchTerms}"/>
+</OpenSearchDescription>''',
+          200,
+        ),
+      }).probe(Uri.parse(_root));
+
+      expect(recorded, isEmpty);
+      expect(record.searchTemplate, isNull);
+    });
+
+    test('a catalog that advertises none records that it has none', () async {
+      final record = await recording({
+        _root: (readFixtureString('handwritten/searchless_catalog.xml'), 200),
+      }).probe(Uri.parse(_root));
+
+      expect(recorded, hasLength(1));
+      expect(recorded.single.$1, Uri.parse(_root));
+      expect(recorded.single.$2.searchTemplate, isNull);
+      expect(record.searchTemplate, isNull);
+    });
+
+    test('a service that answered is written down with it', () async {
+      await recording({
+        _root: (_rootFeed(searchHref: _description), 200),
+        _description: (
+          '''
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
+  <Url type="application/atom+xml"
+       template="http://source.test/search?q={searchTerms}"/>
+  <Query role="example" searchTerms="jules verne"/>
+</OpenSearchDescription>''',
+          200,
+        ),
+      }).probe(Uri.parse(_root));
+
+      expect(recorded, hasLength(1));
+      expect(
+        recorded.single.$2.searchTemplate,
+        'https://source.test/search?q={searchTerms}',
+      );
+      expect(recorded.single.$2.searchExamples, ['jules verne']);
+    });
   });
 }
