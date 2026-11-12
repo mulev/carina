@@ -296,6 +296,14 @@ crumb wears and a builder taking the host's scroll controller.
    `capListenable` is that cap as something to listen to, so a cap that moves
    while a level is on screen re-marks the rows already drawn. An app with no
    cap passes neither and its rows are the rows it always drew.
+   `CatalogRowAcquisition` carries the same pair for transfers:
+   `statusListenable` is the download manager as something to listen to, so an
+   item page open while its own add runs turns its button into the progress
+   bar and back — on the phone that page is a route of its own, which no
+   rebuild of the surface behind it would reach. A surface that passes none
+   keeps the page it was built with. `retryTooltip` is the word on a failed
+   row's retry and `retrySemanticLabel` the sentence announced for it; an app
+   with one string for both sends only the tooltip.
 5. **Not mounting it.** The facet is one import. An app that browses nothing
    links none of it.
 
