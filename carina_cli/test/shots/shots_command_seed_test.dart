@@ -1,25 +1,27 @@
 import 'dart:io';
 
-import 'package:carina_cli/src/shots/shot_profile_capture.dart';
 import 'package:test/test.dart';
 
 import '../helpers/shots_project.dart';
 
 /// `carina shots --seed-test`: the mode that stages a fixture and checks it
 /// with the app's own seed test instead of photographing anything.
+///
+/// The pair below is an app whose profiles outrun its contract: three
+/// profiles declared, and a shot list that names only two of them.
 const _withIpad = '''
 {
-  "profiles": {
-    "iphone":  {"platform": "ios",     "match": "iPhone"},
-    "ipad":    {"platform": "ios",     "match": "iPad"},
-    "android": {"platform": "android", "match": "android"}
-  },
   "shots": {
     "S01": {"slug": "collection-grid", "state": "Grid",
             "devices": ["iphone", "android"], "theme": "light"}
   }
 }
 ''';
+
+const _ipadProfiles = '''
+    iphone: {platform: ios, match: iPhone}
+    ipad: {platform: ios, match: iPad}
+    android: {platform: android, match: android}''';
 
 const _ipadDevice = (
   id: 'UDID-2',
@@ -48,7 +50,7 @@ void main() {
     expect(run.code, 0, reason: run.out);
     expect(
       host.run.argv,
-      contains('flutter test --no-pub $shotSeedEntrypoint -d UDID-1'),
+      contains('flutter test --no-pub $shotsSeedEntrypoint -d UDID-1'),
     );
     expect(host.run.argv, isNot(contains(startsWith('flutter drive'))));
     expect(host.run.argv, isNot(contains(contains('status_bar'))));
@@ -81,7 +83,7 @@ void main() {
     expect(
       host.run.argv,
       contains(
-        'flutter test --no-pub $shotSeedEntrypoint --flavor prod -d UDID-1',
+        'flutter test --no-pub $shotsSeedEntrypoint --flavor prod -d UDID-1',
       ),
     );
   });
@@ -93,14 +95,18 @@ void main() {
     final run = await runShots(['shots', '--root', root, '--seed-test'], host);
 
     expect(run.code, 2);
-    expect(run.out, contains(shotSeedEntrypoint));
+    expect(run.out, contains(shotsSeedEntrypoint));
     expect(host.run.argv, isEmpty);
     expect(host.start.argv, isEmpty);
   });
 
   test('the "no shot for this profile" gate does not fire in seed '
       'mode', () async {
-    final root = createShotsProject(contract: _withIpad, seedTest: true);
+    final root = createShotsProject(
+      contract: _withIpad,
+      profiles: _ipadProfiles,
+      seedTest: true,
+    );
     final host = shotsHost(root: root, devices: [...shotsDevices, _ipadDevice]);
 
     final run = await runShots([
@@ -115,13 +121,16 @@ void main() {
     expect(run.code, 0, reason: run.out);
     expect(
       host.run.argv,
-      contains('flutter test --no-pub $shotSeedEntrypoint -d UDID-2'),
+      contains('flutter test --no-pub $shotsSeedEntrypoint -d UDID-2'),
     );
   });
 
   test('without --seed-test a profile the contract has no shot for is '
       'refused', () async {
-    final root = createShotsProject(contract: _withIpad);
+    final root = createShotsProject(
+      contract: _withIpad,
+      profiles: _ipadProfiles,
+    );
     final host = shotsHost(root: root, devices: [...shotsDevices, _ipadDevice]);
 
     final run = await runShots([

@@ -237,7 +237,7 @@ void main() {
     expect(host.argv.first, 'xcrun simctl uninstall UDID-1 dev.example.demo');
     expect(
       host.argv.last,
-      'flutter test --no-pub $shotSeedEntrypoint -d UDID-1',
+      'flutter test --no-pub $shotsSeedEntrypoint -d UDID-1',
     );
     expect(host.argv, isNot(contains(startsWith('flutter drive'))));
     expect(host.argv, isNot(contains(contains('status_bar'))));

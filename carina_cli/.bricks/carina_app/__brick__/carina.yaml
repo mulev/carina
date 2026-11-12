@@ -43,6 +43,14 @@ tests:
 # The flavor a debug launch names, for the same reason.
 run:
   flavor: prod
+
+# The devices `carina shots` photographs this app on. Carina ships no device
+# list, so an app that captures store assets names its own here; the shot
+# contract says which shots exist, never what hardware a key runs on.
+shots:
+  profiles:
+    iphone: {platform: ios, match: iPhone}
+    android: {platform: android, match: android}
 {{/integration_tests}}
 
 # Artwork is yours: a freshly generated app has none, so there is nothing to

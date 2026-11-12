@@ -11,14 +11,6 @@ import 'shot_drive.dart';
 import 'shot_fixture_staging.dart';
 import 'shot_status_bar.dart';
 
-/// The test `carina shots --seed-test` runs, relative to the app root.
-///
-/// Hardcoded, like the capture target `shot_drive.dart` names: the app owns
-/// the file, carina owns the path, and the two are siblings
-/// (`fablum/scripts/capture_web_screenshots.sh:313`).
-const String shotSeedEntrypoint =
-    'integration_test/store_assets_seed_test.dart';
-
 /// Puts [profile]'s device back to a first install with this run's fixtures
 /// on it.
 ///
@@ -61,6 +53,7 @@ Future<void> prepareShotDevice(
     dartDefines: dartDefines,
     contractPath: contract,
     fixturesDir: fixtures,
+    fixtureDirName: config.shots.fixtureDir,
     run: run,
   );
 }
@@ -258,7 +251,7 @@ Future<bool> runShotSeedTest(
   final result = await run('flutter', [
     'test',
     '--no-pub',
-    shotSeedEntrypoint,
+    config.shots.seedEntrypoint,
     if (flavor != null) '--flavor',
     ?flavor,
     '-d',

@@ -13,6 +13,7 @@ import '../proc/deadline_runner.dart';
 import '../proc/process_host.dart';
 import '../proc/run_log.dart';
 import '../schema/carina_yaml.dart';
+import '../schema/shots_config.dart';
 import '../sync/fixture_flavors.dart';
 import 'shot_delivery.dart';
 import 'shot_device_scan.dart';
@@ -97,8 +98,9 @@ class ShotsCommand extends Command<int> {
         'seed-test',
         negatable: false,
         help:
-            'Stage the fixtures, then run $shotSeedEntrypoint on each '
-            'resolved device instead of capturing. Writes no PNG.',
+            "Stage the fixtures, then run the app's own seed test "
+            '(`shots.seed_entrypoint`) on each resolved device instead of '
+            'capturing. Writes no PNG.',
       );
   }
 
@@ -134,16 +136,6 @@ class ShotsCommand extends Command<int> {
       print('  ✗ no shot contract at ${contract.path}.');
       return 2;
     }
-    if (seed) {
-      final seedTest = File(p.join(root, shotSeedEntrypoint));
-      if (!seedTest.existsSync()) {
-        print(
-          '  ✗ no seed test at ${seedTest.path}. A seed run runs the app\'s '
-          'own $shotSeedEntrypoint; write it, then run this again.',
-        );
-        return 2;
-      }
-    }
     if (!_dependsOnCarinaShots(app)) {
       print(
         '  ✗ ${app.pubspec} has no carina_shots dev_dependency, so the '
@@ -160,7 +152,22 @@ class ShotsCommand extends Command<int> {
     final Map<String, String?> flavors;
     try {
       final source = contract.readAsStringSync();
-      profiles = _selected(parseProfiles(source));
+      config = CarinaYaml.parse(
+        File(app.carinaYaml).readAsStringSync(),
+        path: app.carinaYaml,
+      );
+      // The hardware is the host's answer, so it is read from the app's own
+      // config and never from the contract: that file says which shots exist
+      // and which profile key each belongs to, and the website mirrors it.
+      if (config.shots.profiles.isEmpty) {
+        print(
+          '  ✗ ${app.carinaYaml} declares no shot profile. Add a `shots:` '
+          'block naming the platform and the device each profile is '
+          'captured on.',
+        );
+        return 2;
+      }
+      profiles = _selected(config.shots.profiles);
       explicit = _explicitDevices(profiles.keys.toSet());
       fixtures = _fixturesDir(root);
       flavors = shotFlavors(app, {
@@ -174,13 +181,19 @@ class ShotsCommand extends Command<int> {
             only: _ids(argResults!.option('shots')!),
           ),
       };
-      config = CarinaYaml.parse(
-        File(app.carinaYaml).readAsStringSync(),
-        path: app.carinaYaml,
-      );
     } on Object catch (error) {
       print('  ✗ $error');
       return 2;
+    }
+    if (seed) {
+      final seedTest = File(p.join(root, config.shots.seedEntrypoint));
+      if (!seedTest.existsSync()) {
+        print(
+          '  ✗ no seed test at ${seedTest.path}. A seed run runs the app\'s '
+          'own ${config.shots.seedEntrypoint}; write it, then run this again.',
+        );
+        return 2;
+      }
     }
     // A seed run captures nothing, so a profile with no shot is not its
     // problem (`capture_web_screenshots.sh:416-424`).

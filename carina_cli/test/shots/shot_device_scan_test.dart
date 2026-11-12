@@ -2,22 +2,18 @@ import 'dart:io';
 
 import 'package:carina_cli/src/devices/device.dart';
 import 'package:carina_cli/src/shots/shot_device_scan.dart';
+import 'package:carina_cli/src/schema/shots_config.dart';
 import 'package:test/test.dart';
 
 final List<Device> _devices = parseMachineDevices(
   File('test/shots/fixtures/devices.json').readAsStringSync(),
 );
 
-const _contract = '''
-{"profiles": {"iphone":  {"platform": "ios",     "match": "iPhone"},
-              "ipad":    {"platform": "ios",     "match": "iPad"},
-              "android": {"platform": "android", "match": "android"}},
- "shots": {"S01": {"slug": "a", "state": "b",
-                   "devices": ["iphone", "ipad", "android"],
-                   "theme": "light"}}}
-''';
-
-Map<String, ShotProfile> get _profiles => parseProfiles(_contract);
+const Map<String, ShotProfile> _profiles = {
+  'iphone': (platform: 'ios', match: 'iPhone'),
+  'ipad': (platform: 'ios', match: 'iPad'),
+  'android': (platform: 'android', match: 'android'),
+};
 
 Device _device(
   String id, {
@@ -33,20 +29,6 @@ Device _device(
 );
 
 void main() {
-  group('parseProfiles', () {
-    test('reads the profiles block in declaration order', () {
-      expect(_profiles.keys, ['iphone', 'ipad', 'android']);
-      expect(_profiles['android'], (platform: 'android', match: 'android'));
-    });
-
-    test('rejects a contract with no profiles block', () {
-      expect(
-        () => parseProfiles('{"shots": {}}'),
-        throwsA(isA<FormatException>()),
-      );
-    });
-  });
-
   group('resolveProfiles', () {
     test('resolves each profile to a distinct device', () {
       final scan = resolveProfiles(_profiles, _devices);

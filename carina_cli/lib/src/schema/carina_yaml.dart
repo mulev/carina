@@ -1,6 +1,7 @@
 import 'package:yaml/yaml.dart';
 
 import 'run_config.dart';
+import 'shots_config.dart';
 import 'tests_config.dart';
 import 'yaml_readers.dart';
 
@@ -97,6 +98,7 @@ class CarinaYaml {
     required this.scripts,
     required this.tests,
     required this.run,
+    required this.shots,
     required this.icons,
     required this.splash,
     required this.subsystems,
@@ -149,6 +151,7 @@ class CarinaYaml {
           : const <String>{},
       tests: CarinaTestsConfig.read(doc, path),
       run: CarinaRunConfig.read(doc, path),
+      shots: CarinaShotsConfig.read(doc, path),
       icons: yamlMap(doc['icons'], 'icons', path),
       splash: yamlMap(doc['splash'], 'splash', path),
       subsystems: declaredSubsystems(doc, path),
@@ -216,6 +219,12 @@ class CarinaYaml {
   /// Every value is null when the block is absent, which is the default an
   /// app that declares nothing gets.
   final CarinaRunConfig run;
+
+  /// What `carina shots` photographs this app on, from `shots:`.
+  ///
+  /// Empty of profiles when the key is absent, which is how an app says it
+  /// captures no store assets.
+  final CarinaShotsConfig shots;
 
   /// The `flutter_launcher_icons` block, verbatim.
   final Map<String, Object?> icons;

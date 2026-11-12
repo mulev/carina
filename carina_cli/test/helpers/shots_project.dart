@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:args/command_runner.dart';
-import 'package:carina_cli/src/shots/shot_profile_capture.dart';
+import 'package:carina_cli/src/schema/shots_config.dart';
 import 'package:carina_cli/src/shots/shots_command.dart';
 import 'package:test/test.dart';
 
@@ -14,10 +14,6 @@ import 'recording_process_starter.dart';
 /// The contract every `carina shots` case captures against.
 const shotsContract = '''
 {
-  "profiles": {
-    "iphone":  {"platform": "ios",     "match": "iPhone"},
-    "android": {"platform": "android", "match": "android"}
-  },
   "shots": {
     "S01": {"slug": "collection-grid", "state": "Grid",
             "devices": ["iphone", "android"], "theme": "light"},
@@ -27,7 +23,16 @@ const shotsContract = '''
 }
 ''';
 
-/// The devices the scan sees, matching [shotsContract]'s two profiles.
+/// The `shots.profiles` block every case declares, matching [shotsDevices].
+const shotsProfiles = '''
+    iphone: {platform: ios, match: iPhone}
+    android: {platform: android, match: android}''';
+
+/// The seed entrypoint [createShotsProject] writes, which is carina's own
+/// default: a project that names no `shots.seed_entrypoint` takes this one.
+final shotsSeedEntrypoint = const CarinaShotsConfig().seedEntrypoint;
+
+/// The devices the scan sees, matching [shotsProfiles]'s two profiles.
 const List<StubDevice> shotsDevices = [
   (id: 'UDID-1', name: 'iPhone 16 Pro', platform: 'ios', virtual: true),
   (
@@ -55,11 +60,13 @@ typedef ShotsHost = ({
 /// device. [flavors] declares that many product flavors in both native
 /// projects, the way an app with an integration rig does; the default is the
 /// flavorless app. [version] is what `carina.yaml` declares, so a case can
-/// hand the delivery a `+build` suffix. [seedTest] writes the seed
-/// entrypoint `carina shots --seed-test` runs.
+/// hand the delivery a `+build` suffix. [profiles] is the `shots.profiles`
+/// block, which is where the hardware a profile key runs on is declared.
+/// [seedTest] writes the seed entrypoint `carina shots --seed-test` runs.
 String createShotsProject({
   bool withCarinaShots = true,
   String contract = shotsContract,
+  String profiles = shotsProfiles,
   List<String> flavors = const [],
   String version = '1.2.0',
   bool seedTest = false,
@@ -105,6 +112,10 @@ splash:
 
 subsystems:
   collection: true
+
+shots:
+  profiles:
+$profiles
 ''');
   Directory(
     '${root.path}/integration_test/store_assets/fixtures',
@@ -116,7 +127,7 @@ subsystems:
     '${root.path}/integration_test/store_assets/shots.json',
   ).writeAsStringSync(contract);
   if (seedTest) {
-    File('${root.path}/$shotSeedEntrypoint')
+    File('${root.path}/$shotsSeedEntrypoint')
       ..createSync(recursive: true)
       ..writeAsStringSync('void main() {}\n');
   }

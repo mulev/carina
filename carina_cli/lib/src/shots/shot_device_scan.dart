@@ -1,14 +1,5 @@
-import 'dart:convert';
-
 import '../devices/device.dart';
-
-/// One device profile the app's contract declares.
-///
-/// Read here rather than imported from `carina_shots`: that package depends
-/// on `flutter_test`, and `carina_cli` stays pure Dart so
-/// `dart pub global activate` never resolves the Flutter SDK. The two sides
-/// share the file format, not a library.
-typedef ShotProfile = ({String platform, String match});
+import '../schema/shots_config.dart';
 
 /// One profile with the device it will be captured on.
 typedef ResolvedProfile = ({String key, String deviceId, String platform});
@@ -18,33 +9,11 @@ class ScanResult {
   /// Pairs [resolved] profiles with the reasons the rest are [unresolved].
   const ScanResult(this.resolved, this.unresolved);
 
-  /// One device per profile, in the contract's declaration order.
+  /// One device per profile, in the config's declaration order.
   final List<ResolvedProfile> resolved;
 
   /// Profile key to why no device was taken for it.
   final Map<String, String> unresolved;
-}
-
-/// The `profiles` block of a shot contract, in declaration order.
-///
-/// Throws [FormatException] when there is none: carina ships no device list,
-/// so an app that declares none has said nothing about what to capture on.
-Map<String, ShotProfile> parseProfiles(String contractJson) {
-  final declared =
-      (jsonDecode(contractJson) as Map<String, dynamic>)['profiles'];
-  if (declared is! Map<String, dynamic> || declared.isEmpty) {
-    throw const FormatException(
-      'the contract declares no profiles; add a "profiles" block naming the '
-      'platform and the device each profile is captured on',
-    );
-  }
-  return {
-    for (final entry in declared.entries)
-      entry.key: (
-        platform: (entry.value as Map<String, dynamic>)['platform'] as String,
-        match: (entry.value as Map<String, dynamic>)['match'] as String,
-      ),
-  };
 }
 
 /// One attached device per profile, out of the devices a scan found.

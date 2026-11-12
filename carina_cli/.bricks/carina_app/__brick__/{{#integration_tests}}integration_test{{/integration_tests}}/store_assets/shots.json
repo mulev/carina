@@ -1,8 +1,4 @@
 {
-  "profiles": {
-    "iphone": {"platform": "ios", "match": "iPhone"},
-    "android": {"platform": "android", "match": "android"}
-  },
   "shots": {
     "S01": {
       "slug": "collection-grid",

@@ -23,6 +23,25 @@ void main() {
     expect(run.out, contains('--locales'));
   });
 
+  test('an app that declares no profile is refused, naming the '
+      'block', () async {
+    final root = createShotsProject(profiles: '');
+    final host = shotsHost(root: root);
+
+    final run = await runShots([
+      'shots',
+      '--root',
+      root,
+      '--locales',
+      'en',
+    ], host);
+
+    expect(run.code, 2);
+    expect(run.out, contains('shots:'));
+    expect(host.run.argv, isEmpty);
+    expect(host.start.argv, isEmpty);
+  });
+
   test('an unknown profile fails before any device is touched', () async {
     final root = createShotsProject();
     final host = shotsHost(root: root);

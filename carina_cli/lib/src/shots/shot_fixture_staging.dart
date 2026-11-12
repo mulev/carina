@@ -2,10 +2,11 @@ import 'dart:io';
 
 import '../new/flutter_toolchain.dart';
 
-/// The directory the harness reads its contract and fixtures from, inside the
-/// installed app's documents directory. Mirrors `shotFixtureDirName` in
-/// `carina_shots`; the two packages share the layout, not a library.
-const String shotFixtureDirName = 'carina_shot_fixtures';
+/// The directory an app reads its contract and fixtures from, inside the
+/// installed app's documents directory, when it declares none of its own.
+/// Mirrors `shotFixtureRoot()` in `carina_shots`; the two packages share the
+/// layout, not a library.
+const String defaultShotFixtureDirName = 'carina_shot_fixtures';
 
 /// Puts the contract and the app's fixture tree where the harness finds them.
 ///
@@ -27,6 +28,10 @@ const String shotFixtureDirName = 'carina_shot_fixtures';
 ///
 /// [flavor] is named for a flavored app, which has no flavorless variant for
 /// either command to resolve.
+///
+/// [fixtureDirName] is the directory the app reads back on the device —
+/// `shots.fixture_dir` in its `carina.yaml`, which an app that keeps its own
+/// fixture-root helper names here so both sides say the same word.
 Future<void> stageShotFixtures({
   required String platform,
   required String deviceId,
@@ -36,6 +41,7 @@ Future<void> stageShotFixtures({
   required List<String> dartDefines,
   required String contractPath,
   required String? fixturesDir,
+  String fixtureDirName = defaultShotFixtureDirName,
   ProcessRunner run = Process.run,
 }) async {
   if (platform != 'ios' && platform != 'android') {
@@ -74,7 +80,7 @@ Future<void> stageShotFixtures({
       applicationId,
       'data',
     ]);
-    final staged = '${container.trim()}/Documents/$shotFixtureDirName';
+    final staged = '${container.trim()}/Documents/$fixtureDirName';
     await _step(run, 'rm', ['-rf', staged]);
     await _step(run, 'mkdir', ['-p', staged]);
     if (fixturesDir != null) {
@@ -84,7 +90,7 @@ Future<void> stageShotFixtures({
     return;
   }
 
-  const pushed = '/data/local/tmp/$shotFixtureDirName';
+  final pushed = '/data/local/tmp/$fixtureDirName';
   await _step(run, 'adb', ['-s', deviceId, 'shell', 'rm', '-rf', pushed]);
   if (fixturesDir != null) {
     await _step(run, 'adb', ['-s', deviceId, 'push', fixturesDir, pushed]);
@@ -102,7 +108,7 @@ Future<void> stageShotFixtures({
     '-s',
     deviceId,
     'shell',
-    "run-as $applicationId sh -c 'rm -rf app_flutter/$shotFixtureDirName; "
+    "run-as $applicationId sh -c 'rm -rf app_flutter/$fixtureDirName; "
         'mkdir -p app_flutter; cp -r $pushed app_flutter/\'',
   ]);
 }
