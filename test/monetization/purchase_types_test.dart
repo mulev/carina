@@ -19,6 +19,32 @@ void main() {
       expect(product.rawPrice, 2.99);
       expect(product.currencyCode, 'GBP');
     });
+
+    test(
+      'carries the store currency symbol, and empty where none was given',
+      () {
+        const withSymbol = CarinaProduct(
+          id: 'unlock',
+          title: 'Unlock',
+          description: 'Everything, forever',
+          price: '£2.99',
+          rawPrice: 2.99,
+          currencyCode: 'GBP',
+          currencySymbol: '£',
+        );
+        const without = CarinaProduct(
+          id: 'unlock',
+          title: 'Unlock',
+          description: 'Everything, forever',
+          price: '£2.99',
+          rawPrice: 2.99,
+          currencyCode: 'GBP',
+        );
+
+        expect(withSymbol.currencySymbol, '£');
+        expect(without.currencySymbol, isEmpty);
+      },
+    );
   });
 
   group('CarinaPurchase', () {

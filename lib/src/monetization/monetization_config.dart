@@ -74,6 +74,8 @@ class MonetizationConfig {
     this.storeAvailableOverride,
     this.productIdOverride,
     this.productPriceOverride,
+    this.productTitleOverride,
+    this.productDescriptionOverride,
     this.entitlementOverride,
     this.purchaseOutcome = ForcedPurchaseOutcome.real,
     this.restoreOutcome = ForcedRestoreOutcome.real,
@@ -101,6 +103,16 @@ class MonetizationConfig {
   /// Replaces the loaded product's price string.
   final String? productPriceOverride;
 
+  /// Replaces the loaded product's name.
+  ///
+  /// A forced store has no product behind it, so without this the paywall has
+  /// no name to print. Apps that force a store for review builds or for a
+  /// screenshot pass supply the three the store would have answered with.
+  final String? productTitleOverride;
+
+  /// Replaces the loaded product's description.
+  final String? productDescriptionOverride;
+
   /// Forces the entitlement answer every surface reads. Null leaves it to the
   /// app's rule.
   final bool? entitlementOverride;
@@ -125,6 +137,8 @@ class MonetizationConfig {
     bool? storeAvailableOverride,
     String? productIdOverride,
     String? productPriceOverride,
+    String? productTitleOverride,
+    String? productDescriptionOverride,
     bool? entitlementOverride,
     ForcedPurchaseOutcome? purchaseOutcome,
     ForcedRestoreOutcome? restoreOutcome,
@@ -137,6 +151,9 @@ class MonetizationConfig {
         storeAvailableOverride ?? this.storeAvailableOverride,
     productIdOverride: productIdOverride ?? this.productIdOverride,
     productPriceOverride: productPriceOverride ?? this.productPriceOverride,
+    productTitleOverride: productTitleOverride ?? this.productTitleOverride,
+    productDescriptionOverride:
+        productDescriptionOverride ?? this.productDescriptionOverride,
     entitlementOverride: entitlementOverride ?? this.entitlementOverride,
     purchaseOutcome: purchaseOutcome ?? this.purchaseOutcome,
     restoreOutcome: restoreOutcome ?? this.restoreOutcome,

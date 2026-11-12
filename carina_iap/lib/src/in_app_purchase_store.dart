@@ -109,6 +109,7 @@ class InAppPurchaseStore implements PurchaseStore {
     price: details.price,
     rawPrice: details.rawPrice,
     currencyCode: details.currencyCode,
+    currencySymbol: details.currencySymbol,
   );
 
   CarinaStoreError? _toCarinaError(IAPError? error) => error == null

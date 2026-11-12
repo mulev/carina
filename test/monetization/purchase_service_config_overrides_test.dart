@@ -220,5 +220,71 @@ void main() {
       await subscription.cancel();
       service.dispose();
     });
+
+    test(
+      'a forced product carries the configured name and description',
+      () async {
+        final emptyStore = FakePurchaseStore();
+        final service = CarinaPurchaseService(
+          store: emptyStore,
+          entitlement: entitlement,
+          config: const MonetizationConfig(
+            productIds: {testProductId},
+            storeAvailableOverride: true,
+            productTitleOverride: 'Lifetime unlock',
+            productDescriptionOverride: 'Everything, forever',
+            productPriceOverride: r'$9.99',
+          ),
+        );
+        await service.initialize();
+
+        expect(service.productDetails?.title, 'Lifetime unlock');
+        expect(service.productDetails?.description, 'Everything, forever');
+        service.dispose();
+        await emptyStore.dispose();
+      },
+    );
+
+    test('a forced product without the two overrides stays empty', () async {
+      final emptyStore = FakePurchaseStore();
+      final service = CarinaPurchaseService(
+        store: emptyStore,
+        entitlement: entitlement,
+        config: const MonetizationConfig(
+          productIds: {testProductId},
+          storeAvailableOverride: true,
+        ),
+      );
+      await service.initialize();
+
+      expect(service.productDetails?.title, isEmpty);
+      expect(service.productDetails?.description, isEmpty);
+      service.dispose();
+      await emptyStore.dispose();
+    });
+
+    test(
+      'a per-call restore timeout is used instead of the config one',
+      () async {
+        final service = await build(
+          const MonetizationConfig(
+            productIds: {testProductId},
+            restoreTimeout: Duration(seconds: 30),
+          ),
+        );
+        final states = <PurchaseState>[];
+        final subscription = service.stateStream.listen(states.add);
+
+        final restored = await service
+            .restorePurchases(restoreTimeout: const Duration(milliseconds: 1))
+            .timeout(const Duration(seconds: 2));
+        await pumpEventQueue();
+
+        expect(restored, isFalse);
+        expect(states, [PurchaseState.restoring, PurchaseState.idle]);
+        await subscription.cancel();
+        service.dispose();
+      },
+    );
   });
 }

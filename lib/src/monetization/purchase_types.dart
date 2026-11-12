@@ -8,6 +8,7 @@ final class CarinaProduct {
     required this.price,
     required this.rawPrice,
     required this.currencyCode,
+    this.currencySymbol = '',
   });
 
   /// The identifier the app configured and the store knows the product by.
@@ -27,6 +28,12 @@ final class CarinaProduct {
 
   /// The ISO 4217 code of the currency [price] is in, e.g. `GBP`.
   final String currencyCode;
+
+  /// The glyph that currency is written with, e.g. `£`.
+  ///
+  /// Empty where the store did not say. An app formatting its own price from
+  /// [rawPrice] needs it; [price] already carries it.
+  final String currencySymbol;
 }
 
 /// Where one purchase got to.

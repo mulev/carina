@@ -49,9 +49,9 @@ class CarinaPurchaseService {
 
   /// The product to charge for, with the configured overrides applied.
   ///
-  /// Carina supplies no title, description or price of its own: an override
-  /// with no loaded product behind it leaves those empty rather than inventing
-  /// an app's wording.
+  /// Carina invents no title, description or price of its own: a forced store
+  /// shows what the app declared through [MonetizationConfig], and empty
+  /// strings where it declared nothing.
   CarinaProduct? get productDetails {
     if (_config.storeAvailableOverride == false) return null;
     final base = _products.isEmpty ? null : _products.first;
@@ -62,11 +62,13 @@ class CarinaPurchaseService {
     if (!overridden) return base;
     return CarinaProduct(
       id: _config.productIdOverride ?? base?.id ?? '',
-      title: base?.title ?? '',
-      description: base?.description ?? '',
+      title: _config.productTitleOverride ?? base?.title ?? '',
+      description:
+          _config.productDescriptionOverride ?? base?.description ?? '',
       price: _config.productPriceOverride ?? base?.price ?? '',
       rawPrice: base?.rawPrice ?? 0,
       currencyCode: base?.currencyCode ?? '',
+      currencySymbol: base?.currencySymbol ?? '',
     );
   }
 
@@ -147,7 +149,14 @@ class CarinaPurchaseService {
   }
 
   /// Asks the store for an owned purchase, and grants when it finds one.
-  Future<bool> restorePurchases() async {
+  ///
+  /// [restoreTimeout] is how long this one call waits before calling the
+  /// restore empty. [Duration.zero] — the default, and what every surface
+  /// carina draws passes — means [MonetizationConfig.restoreTimeout]: a
+  /// restore given no time at all is not a restore.
+  Future<bool> restorePurchases({
+    Duration restoreTimeout = Duration.zero,
+  }) async {
     switch (_config.restoreOutcome) {
       case ForcedRestoreOutcome.restored:
         _setState(PurchaseState.restoring);
@@ -195,7 +204,7 @@ class CarinaPurchaseService {
     }
 
     final outcome = await completer.future.timeout(
-      _config.restoreTimeout,
+      restoreTimeout == Duration.zero ? _config.restoreTimeout : restoreTimeout,
       onTimeout: () {
         // Resolve the completer itself, not just the future awaited here: a
         // re-entrant caller is waiting on the completer and would otherwise

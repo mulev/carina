@@ -144,9 +144,12 @@ delivers canceled and failed updates with an empty `productId`, and those are
 treated as ours so the state machine can leave `purchasing`.
 
 A restore resolves through a single completer. A second tap waits on the first
-call rather than starting a second store round, and `restoreTimeout` (3 seconds
-by default) resolves the completer itself, so a re-entrant caller cannot hang on
-a restore that only ever timed out.
+call rather than starting a second store round, and `restoreTimeout` resolves
+the completer itself, so a re-entrant caller cannot hang on a restore that only
+ever timed out. The timeout is `MonetizationConfig.restoreTimeout` (3 seconds by
+default); a caller that carries its own passes
+`restorePurchases(restoreTimeout:)`, where `Duration.zero` — the default, and
+what every surface carina draws passes — means "use the configured one".
 
 ## Stored state
 
@@ -224,7 +227,8 @@ seam the count rule and the format rule go through.
 deliberate: a debug-only entitlement bypass compiled into a published framework
 is a security hole in every app that depends on it. The overrides —
 `storeAvailableOverride`, `productIdOverride`, `productPriceOverride`,
-`entitlementOverride`, `purchaseOutcome`, `restoreOutcome` — are plain
+`productTitleOverride`, `productDescriptionOverride`, `entitlementOverride`,
+`purchaseOutcome`, `restoreOutcome` — are plain
 configuration the service reads unconditionally. A release build never sets
 them; the debug overlay and the test suites set them the same way.
 
