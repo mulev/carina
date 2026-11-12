@@ -38,6 +38,7 @@ CarinaConfig _config({
   CarinaThemeOverrides? themeOverrides,
   Future<void> Function()? onReady,
   Future<void> Function()? onResumed,
+  VoidCallback? onDispose,
 }) => CarinaConfig(
   appId: 'dev.madbunnies.test',
   appName: 'Test',
@@ -52,6 +53,7 @@ CarinaConfig _config({
   themeOverrides: themeOverrides,
   onReady: onReady,
   onResumed: onResumed,
+  onDispose: onDispose,
 );
 
 MaterialApp _materialApp(WidgetTester tester) =>
@@ -344,6 +346,73 @@ void main() {
       expect(log, ['ran']);
       final prefs = await SharedPreferences.getInstance();
       expect(prefs.getBool('carina.migration.first_v1'), isTrue);
+    });
+  });
+
+  group('CarinaApp teardown', () {
+    testWidgets('a host onDispose runs when the shell goes, once', (
+      tester,
+    ) async {
+      var calls = 0;
+      await tester.pumpWidget(
+        CarinaApp(config: _config(onDispose: () => calls++)),
+      );
+      await _drainSplashFloor(tester);
+
+      expect(calls, 0, reason: 'a mounted shell has torn nothing down');
+
+      await tester.pumpWidget(const SizedBox.shrink());
+
+      expect(calls, 1);
+    });
+
+    testWidgets('a config that supplies none tears down unchanged', (
+      tester,
+    ) async {
+      await tester.pumpWidget(CarinaApp(config: _config()));
+      await _drainSplashFloor(tester);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+
+      expect(tester.takeException(), isNull);
+      expect(find.byType(MaterialApp), findsNothing);
+    });
+
+    testWidgets('a shell torn down twice calls it once', (tester) async {
+      var calls = 0;
+      final config = _config(onDispose: () => calls++);
+      final key = GlobalKey();
+      await tester.pumpWidget(
+        Center(
+          child: CarinaApp(key: key, config: config),
+        ),
+      );
+      await _drainSplashFloor(tester);
+      final shell = tester.state<State<CarinaApp>>(find.byType(CarinaApp));
+
+      // Moved, not torn down: deactivate/activate is the one lifecycle pair
+      // that can run more than once for a single shell, so a hook hung there
+      // fires on every move.
+      await tester.pumpWidget(
+        Center(
+          child: Padding(
+            padding: EdgeInsets.zero,
+            child: CarinaApp(key: key, config: config),
+          ),
+        ),
+      );
+
+      expect(
+        tester.state<State<CarinaApp>>(find.byType(CarinaApp)),
+        same(shell),
+        reason: 'the move kept one shell, so its teardown is still ahead',
+      );
+      expect(calls, 0, reason: 'a move is not a teardown');
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pumpWidget(const SizedBox.shrink());
+
+      expect(calls, 1);
     });
   });
 }

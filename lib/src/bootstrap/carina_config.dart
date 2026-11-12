@@ -32,6 +32,7 @@ final class CarinaConfig {
     this.createBinding,
     this.onReady,
     this.onResumed,
+    this.onDispose,
     this.lockOrientation = true,
     this.splashMinimumDuration = const Duration(seconds: 2),
   });
@@ -95,6 +96,13 @@ final class CarinaConfig {
   /// Called on every `AppLifecycleState.resumed`. Both donor apps rescan their
   /// documents folder here.
   final Future<void> Function()? onResumed;
+
+  /// Unhooks whatever the app bound for the life of the running shell — a
+  /// listener it added in [onReady], a timer, a platform binding. Carina's
+  /// shell calls it as it is torn down, before unhooking its own listeners,
+  /// so the callback still finds everything it bound against standing. Null
+  /// for an app with nothing to unbind.
+  final VoidCallback? onDispose;
 
   /// Whether `runCarina` installs the window orientation lock.
   final bool lockOrientation;

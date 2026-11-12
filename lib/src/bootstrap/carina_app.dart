@@ -122,6 +122,10 @@ class _CarinaAppState extends State<CarinaApp> with WidgetsBindingObserver {
 
   @override
   void dispose() {
+    // The host first, while the shell it bound against is still whole: its
+    // callback unhooks listeners, timers and bindings that reach carina's own
+    // singletons. Carina's unhooks below depend on nothing the host does.
+    widget.config.onDispose?.call();
     LocaleNotifier.instance.removeListener(_rebuild);
     ThemeModeNotifier.instance.removeListener(_rebuild);
     WidgetsBinding.instance.removeObserver(this);
