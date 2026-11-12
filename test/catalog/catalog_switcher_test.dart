@@ -34,21 +34,32 @@ void main() {
   ];
 
   group('the list', () {
-    Future<({List<String> chosen, List<String> removed})> pumpList(
+    Future<
+      ({
+        List<String> chosen,
+        List<String> removed,
+        ValueNotifier<List<CatalogSourceRecord>> live,
+      })
+    >
+    pumpList(
       WidgetTester tester, {
       bool withRemoval = true,
+      String? removeTooltip,
     }) async {
       final chosen = <String>[];
       final removed = <String>[];
+      final live = ValueNotifier<List<CatalogSourceRecord>>(records);
+      addTearDown(live.dispose);
       await pumpChrome(
         tester,
         CatalogSwitcherList(
-          records: records,
+          records: live,
+          removeTooltip: removeTooltip,
           onChosen: (record) => chosen.add(record.id),
           onRemove: withRemoval ? (record) => removed.add(record.id) : null,
         ),
       );
-      return (chosen: chosen, removed: removed);
+      return (chosen: chosen, removed: removed, live: live);
     }
 
     testWidgets('every saved source is a row, in the app\'s own order', (
@@ -125,6 +136,54 @@ void main() {
 
       expect(find.byIcon(Icons.delete_outline), findsNothing);
     });
+
+    testWidgets('a verdict that lands while the list is open reaches it', (
+      tester,
+    ) async {
+      final recorded = await pumpList(tester);
+      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+
+      recorded.live.value = [
+        for (final record in records)
+          if (record.isReachable == null)
+            CatalogSourceRecord(
+              id: record.id,
+              title: record.title,
+              address: record.address,
+              isReachable: false,
+            )
+          else
+            record,
+      ];
+      await tester.pump();
+
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+      expect(find.text('third.test · not answering today'), findsOneWidget);
+    });
+
+    testWidgets('a source the app removed leaves the list', (tester) async {
+      final recorded = await pumpList(tester);
+
+      recorded.live.value = [
+        for (final record in records)
+          if (record.id != '2') record,
+      ];
+      await tester.pump();
+
+      expect(find.text('Another source'), findsNothing);
+      expect(find.text('A source'), findsOneWidget);
+    });
+
+    testWidgets('the removal control carries the app\'s own word', (
+      tester,
+    ) async {
+      await pumpList(tester, removeTooltip: 'Delete');
+
+      expect(
+        tester.widget<Tooltip>(find.byType(Tooltip).first).message,
+        'Delete',
+      );
+    });
   });
 
   group('which container the switcher opens in', () {
@@ -153,7 +212,7 @@ void main() {
       unawaited(
         CatalogSwitcher.show(
           context: context,
-          records: records,
+          records: ValueNotifier(records),
           anchorKey: withAnchor ? key : null,
           onChosen: (record) => chosen.add(record.id),
         ),

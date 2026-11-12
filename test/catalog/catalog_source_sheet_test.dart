@@ -34,7 +34,10 @@ void main() {
         },
       ),
     );
-    final chosen = CatalogSourceSheet.show(context: context, records: records);
+    final chosen = CatalogSourceSheet.show(
+      context: context,
+      records: ValueNotifier(records),
+    );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
     return chosen;

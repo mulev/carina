@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../design_system/components/filter_menu.dart';
@@ -21,10 +22,11 @@ abstract final class CatalogSwitcher {
   /// Shows [records] and calls [onChosen] with the row that was picked.
   static Future<void> show({
     required BuildContext context,
-    required List<CatalogSourceRecord> records,
+    required ValueListenable<List<CatalogSourceRecord>> records,
     required ValueChanged<CatalogSourceRecord> onChosen,
     GlobalKey? anchorKey,
     ValueChanged<CatalogSourceRecord>? onRemove,
+    String? removeTooltip,
     CarinaBreakpoints breakpoints = const CarinaBreakpoints(),
   }) async {
     final anchor = _anchorRect(anchorKey);
@@ -34,6 +36,7 @@ abstract final class CatalogSwitcher {
         context: context,
         records: records,
         onRemove: onRemove,
+        removeTooltip: removeTooltip,
       );
       if (chosen != null) onChosen(chosen);
       return;
@@ -56,6 +59,7 @@ abstract final class CatalogSwitcher {
           child: CatalogSwitcherList(
             records: records,
             onRemove: onRemove,
+            removeTooltip: removeTooltip,
             onChosen: (record) {
               dismiss();
               onChosen(record);

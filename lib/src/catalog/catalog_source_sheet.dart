@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../design_system/components/bottom_sheet.dart';
@@ -11,8 +12,9 @@ abstract final class CatalogSourceSheet {
   /// picked, or null when the sheet was dismissed.
   static Future<CatalogSourceRecord?> show({
     required BuildContext context,
-    required List<CatalogSourceRecord> records,
+    required ValueListenable<List<CatalogSourceRecord>> records,
     ValueChanged<CatalogSourceRecord>? onRemove,
+    String? removeTooltip,
   }) => CarinaBottomSheet.show<CatalogSourceRecord>(
     context: context,
     builder: (scrollController) => CarinaBottomSheet(
@@ -21,6 +23,7 @@ abstract final class CatalogSourceSheet {
         records: records,
         scrollController: scrollController,
         onRemove: onRemove,
+        removeTooltip: removeTooltip,
         // The sheet is a route, so choosing a row is what pops it.
         onChosen: (record) => Navigator.of(context).pop(record),
       ),

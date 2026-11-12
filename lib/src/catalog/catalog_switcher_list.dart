@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../design_system/components/icon_button.dart';
@@ -59,11 +60,16 @@ class CatalogSwitcherList extends StatelessWidget {
     required this.onChosen,
     super.key,
     this.onRemove,
+    this.removeTooltip,
     this.scrollController,
   });
 
-  /// The saved sources, in the app's own order.
-  final List<CatalogSourceRecord> records;
+  /// The saved sources, in the app's own order, as the app keeps them now.
+  ///
+  /// A list rather than a snapshot: a reachability verdict that lands while
+  /// this list is open belongs on its row, and a source the app removed
+  /// leaves the list rather than staying on it and still opening.
+  final ValueListenable<List<CatalogSourceRecord>> records;
 
   /// Called with the row the reader picked.
   final ValueChanged<CatalogSourceRecord> onChosen;
@@ -72,6 +78,10 @@ class CatalogSwitcherList extends StatelessWidget {
   /// and what removal means, is the app's. Null draws no removal control at
   /// all.
   final ValueChanged<CatalogSourceRecord>? onRemove;
+
+  /// The removal control's own word, in the app's vocabulary. Null uses
+  /// carina's, which names a source rather than whatever the app calls one.
+  final String? removeTooltip;
 
   /// Null in the anchored menu, where the list owns its own scrolling.
   final ScrollController? scrollController;
@@ -84,19 +94,22 @@ class CatalogSwitcherList extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => ListView.builder(
-    controller: scrollController,
-    // The menu's card sizes to its rows; a sheet hands the list a height of
-    // its own.
-    shrinkWrap: scrollController == null,
-    padding: EdgeInsets.fromLTRB(
-      CarinaSpacing.sm,
-      CarinaSpacing.sm,
-      CarinaSpacing.sm,
-      CarinaSpacing.sm + MediaQuery.paddingOf(context).bottom,
+  Widget build(BuildContext context) => ValueListenableBuilder(
+    valueListenable: records,
+    builder: (context, rows, _) => ListView.builder(
+      controller: scrollController,
+      // The menu's card sizes to its rows; a sheet hands the list a height of
+      // its own.
+      shrinkWrap: scrollController == null,
+      padding: EdgeInsets.fromLTRB(
+        CarinaSpacing.sm,
+        CarinaSpacing.sm,
+        CarinaSpacing.sm,
+        CarinaSpacing.sm + MediaQuery.paddingOf(context).bottom,
+      ),
+      itemCount: rows.length,
+      itemBuilder: (context, index) => _row(context, rows[index]),
     ),
-    itemCount: records.length,
-    itemBuilder: (context, index) => _row(context, records[index]),
   );
 
   Widget _row(BuildContext context, CatalogSourceRecord record) {
@@ -151,7 +164,7 @@ class CatalogSwitcherList extends StatelessWidget {
                   CarinaIconButton(
                     // Without it the control is a tap target with no label —
                     // the one thing a labelled-target guideline is for.
-                    tooltip: l10n.catalogRemoveSource,
+                    tooltip: removeTooltip ?? l10n.catalogRemoveSource,
                     icon: Icons.delete_outline,
                     onPressed: () => remove(record),
                   ),
