@@ -170,31 +170,42 @@ extension _CatalogItemHost on _CatalogViewState {
         },
       );
     }
-    return CatalogItemPage(
-      entry: view.entry,
-      feed: view.feed,
-      sourceName: _frontPage.sourceTitle,
-      ownedItems: _spec.controllers.ownedItems,
-      status:
-          _spec.acquisition?.statusOf(view.entry) ??
-          const CatalogAcquisitionStatus(),
-      labelOf: _spec.labelOf,
-      kindOf: _spec.linkKindOf,
-      preferredLink: _spec.preferredLink,
-      acquireLabel: _spec.acquireLabel,
-      openLabel: _spec.openLabel,
-      imageCache: _spec.imageCache,
-      scrollController: controller,
-      launch: _spec.externalLaunch,
-      onAcquire: (link) =>
-          unawaited(_acquisitions.acquire(view.entry, link, context)),
-      onOpenOwned: (item) => unawaited(_spec.onOpenOwned?.call(item)),
-      onNavigate: (crumb) {
-        closeItemHere();
-        navigateToCrumb(crumb);
-      },
+    final transfers = _spec.acquisition?.statusListenable;
+    if (transfers == null) return _itemPage(view, controller);
+    // The sheet is a route of its own, so a rebuild of this surface never
+    // reaches the page inside it. The page follows the transfers from in
+    // here, which is the one place both hosts build it through.
+    return ListenableBuilder(
+      listenable: transfers,
+      builder: (_, _) => _itemPage(view, controller),
     );
   }
+
+  Widget _itemPage(CatalogItemView view, ScrollController? controller) =>
+      CatalogItemPage(
+        entry: view.entry,
+        feed: view.feed,
+        sourceName: _frontPage.sourceTitle,
+        ownedItems: _spec.controllers.ownedItems,
+        status:
+            _spec.acquisition?.statusOf(view.entry) ??
+            const CatalogAcquisitionStatus(),
+        labelOf: _spec.labelOf,
+        kindOf: _spec.linkKindOf,
+        preferredLink: _spec.preferredLink,
+        acquireLabel: _spec.acquireLabel,
+        openLabel: _spec.openLabel,
+        imageCache: _spec.imageCache,
+        scrollController: controller,
+        launch: _spec.externalLaunch,
+        onAcquire: (link) =>
+            unawaited(_acquisitions.acquire(view.entry, link, context)),
+        onOpenOwned: (item) => unawaited(_spec.onOpenOwned?.call(item)),
+        onNavigate: (crumb) {
+          closeItemHere();
+          navigateToCrumb(crumb);
+        },
+      );
 
   /// Puts the open item on screen and completes when it is closed.
   Future<void> showItemHere({

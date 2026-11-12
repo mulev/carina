@@ -8,12 +8,12 @@ import '../items/item_kind_registry.dart';
 import '../layout/carina_breakpoints.dart';
 import '../services/external_link_launcher.dart';
 import 'catalog_acquisition_row.dart';
-import 'catalog_body.dart';
 import 'catalog_browse_controllers.dart';
 import 'catalog_entry.dart';
 import 'catalog_entry_row.dart';
 import 'catalog_item_page.dart';
 import 'catalog_link.dart';
+import 'catalog_row_acquisition.dart';
 import 'catalog_session.dart';
 import 'catalog_source.dart';
 

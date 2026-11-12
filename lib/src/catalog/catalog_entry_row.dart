@@ -77,6 +77,7 @@ class CatalogEntryRow extends StatelessWidget {
     this.imageCache,
     this.opensItem = entryOffersAcquisition,
     this.retryTooltip,
+    this.retrySemanticLabel,
     this.cancelLabel,
     this.externalLaunch = launchUrl,
   });
@@ -139,6 +140,10 @@ class CatalogEntryRow extends StatelessWidget {
 
   /// Tooltip on the retry affordance, in the app's words.
   final String? retryTooltip;
+
+  /// Announced for the retry affordance. Null announces [retryTooltip], which
+  /// is what an app with one word for both gets.
+  final String? retrySemanticLabel;
 
   /// Announced for the cancel affordance, in the app's words.
   final String? cancelLabel;
@@ -243,7 +248,10 @@ class CatalogEntryRow extends StatelessWidget {
         onCancelDownload: status.canCancel ? onCancel : null,
         cancelSemanticLabel: cancelLabel,
         retryTooltip: retryTooltip,
-        retrySemanticLabel: retryTooltip,
+        // A word on the affordance and a sentence in the ear are two
+        // different jobs; an app with one string for both says so by sending
+        // nothing for the second.
+        retrySemanticLabel: retrySemanticLabel ?? retryTooltip,
         onTap: _tapHandler(),
         trailingWidget: mark == null
             ? null

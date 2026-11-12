@@ -18,47 +18,11 @@ import 'catalog_feed.dart';
 import 'catalog_fetch_error.dart';
 import 'catalog_grouped_entry_list.dart';
 import 'catalog_link.dart';
+import 'catalog_row_acquisition.dart';
 import 'catalog_search_controller.dart';
 import 'catalog_search_examples.dart';
 import 'catalog_status_line.dart';
 import 'owned_items.dart';
-
-/// How one surface's acquisitions are read and acted on by the rows that draw
-/// them.
-///
-/// One value rather than six parameters threaded through three widgets: a
-/// surface that wires Phase 19's download manager in answers all of it from
-/// the same object, and a surface that acquires nothing passes null.
-@immutable
-class CatalogRowAcquisition {
-  /// Reads status through [statusOf] and acts through the callbacks.
-  const CatalogRowAcquisition({
-    required this.statusOf,
-    this.onRetry,
-    this.onDismiss,
-    this.onCancel,
-    this.retryTooltip,
-    this.cancelLabel,
-  });
-
-  /// This row's transfer, right now.
-  final CatalogAcquisitionStatusOf statusOf;
-
-  /// Retries a failed transfer.
-  final void Function(CatalogEntry entry)? onRetry;
-
-  /// Dismisses a failed transfer.
-  final void Function(CatalogEntry entry)? onDismiss;
-
-  /// Cancels a running transfer.
-  final void Function(CatalogEntry entry)? onCancel;
-
-  /// Tooltip on the retry affordance, in the app's words.
-  final String? retryTooltip;
-
-  /// Announced for the cancel affordance, in the app's words.
-  final String? cancelLabel;
-}
 
 /// The loading, error, empty, list and pagination states of one level.
 class CatalogBody extends StatefulWidget {
@@ -397,6 +361,7 @@ class _CatalogBodyState extends State<CatalogBody> {
           ? null
           : () => acquisition!.onCancel!(entry),
       retryTooltip: acquisition?.retryTooltip,
+      retrySemanticLabel: acquisition?.retrySemanticLabel,
       cancelLabel: acquisition?.cancelLabel,
       imageCache: widget.imageCache,
       opensItem: widget.opensItem,

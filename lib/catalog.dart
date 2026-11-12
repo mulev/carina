@@ -52,6 +52,7 @@ export 'src/catalog/catalog_open_item.dart';
 export 'src/catalog/catalog_page.dart';
 export 'src/catalog/catalog_page_presentation.dart';
 export 'src/catalog/catalog_rail.dart';
+export 'src/catalog/catalog_row_acquisition.dart';
 export 'src/catalog/catalog_search_controller.dart';
 export 'src/catalog/catalog_search_examples.dart';
 export 'src/catalog/catalog_session.dart';
