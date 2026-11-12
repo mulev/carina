@@ -90,4 +90,25 @@ void main() {
     expect(override.isSupported(const Locale('pt', 'BR')), isTrue);
     expect(override.isSupported(const Locale('sw')), isFalse);
   });
+
+  testWidgets('a screen under the override draws in its first frame', (
+    tester,
+  ) async {
+    // `Localizations` renders nothing until every delegate has loaded, so an
+    // override whose `load` is asynchronous blanks the whole app for a frame
+    // — and a tap in that frame lands on nothing.
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: <LocalizationsDelegate<dynamic>>[
+          CarinaLocalizationsOverride(_englishOnly),
+          ...CarinaLocalizations.localizationsDelegates,
+        ],
+        supportedLocales: CarinaLocalizations.supportedLocales,
+        home: const Scaffold(body: Text('drawn')),
+      ),
+    );
+
+    expect(find.text('drawn'), findsOneWidget);
+  });
 }

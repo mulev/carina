@@ -25,9 +25,20 @@ class CarinaLocalizationsOverride
   bool isSupported(Locale locale) =>
       CarinaLocalizations.delegate.isSupported(locale);
 
+  /// Wraps whatever the generated delegate answers, **without** making the
+  /// answer asynchronous.
+  ///
+  /// `CarinaLocalizations.delegate.load` returns a `SynchronousFuture`, and
+  /// `.then` over one stays synchronous while an `async` method does not.
+  /// That matters for every screen under this delegate: `Localizations`
+  /// renders nothing until all of its delegates have loaded, so one that
+  /// resolves a frame late leaves the whole app blank for that frame — and a
+  /// tap in it lands on nothing.
   @override
-  Future<CarinaLocalizations> load(Locale locale) async =>
-      wrap(locale, await CarinaLocalizations.delegate.load(locale));
+  Future<CarinaLocalizations> load(Locale locale) => CarinaLocalizations
+      .delegate
+      .load(locale)
+      .then((base) => wrap(locale, base));
 
   @override
   bool shouldReload(CarinaLocalizationsOverride old) => old.wrap != wrap;
