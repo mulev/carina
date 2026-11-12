@@ -62,6 +62,14 @@ tests:
   exclude_tags: [capture]
   noise: '^(🐛|💡|⚠|\[\[|onPageChanged:)'
 
+shots:
+  profiles:
+    iphone: {platform: ios, match: iPhone}
+    ipad: {platform: ios, match: iPad}
+    android: {platform: android, match: android}
+  seed_entrypoint: integration_test/web_screenshots_seed_test.dart
+  fixture_dir: web_shot_fixtures
+
 icons:
   android: "launcher_icon"
   ios: true
@@ -196,6 +204,21 @@ transcript directory `carina run` creates on each launch, so its value differs
 every time and no static file can hold it — the app reads it through
 `String.fromEnvironment` in `runCarina`. That is why a third key is rejected
 rather than ignored.
+
+### `shots:`
+
+Optional, and so is every key in it: an app that photographs nothing declares
+no block. A key outside the set is a schema error.
+
+| Key | Default | Must be | Is |
+|---|---|---|---|
+| `profiles` | `{}` | a mapping of key to `{platform, match}` | the devices this app's listing shows. `platform` picks the family out of `flutter devices --machine`; `match` is a case-insensitive substring of a device's name, id or platform. `carina shots` refuses an app that declares none — carina ships no device list |
+| `seed_entrypoint` | `integration_test/store_assets_seed_test.dart` | a string | the test `carina shots --seed-test` runs instead of capturing |
+| `fixture_dir` | `carina_shot_fixtures` | a string | the directory inside the installed app's documents directory the contract and fixtures are staged into. The app reads the same name back on the device — `shotFixtureRoot()` from `carina_shots`, or its own helper |
+
+The profiles are **not** in the shot contract: that file is what a website or
+a listing pipeline mirrors, and it says which shots exist, not what hardware a
+profile key runs on.
 
 ## `carina_l10n.yaml`
 
@@ -585,7 +608,7 @@ the app's harness package `carina_shots` as a `dev_dependency`. A flavored
 app is installed and driven with its own `prod` flavor — carina reads the
 flavors the native projects declare — and `--flavor` names one for an app
 whose flavors are named otherwise. `--seed-test` swaps the capture for the
-app's own `integration_test/store_assets_seed_test.dart`, which is the mode
+app's own `shots.seed_entrypoint`, which is the mode
 for writing a fixture rather than shipping one. The contract format, the six
 seams of the capture loop and every flag are in
 [store-assets.md](store-assets.md).

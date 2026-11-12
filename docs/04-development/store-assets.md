@@ -47,6 +47,37 @@ below and a starter contract.
 **`carina_shots` is a `dev_dependency`, never a `dependency`.** Under
 `dependencies` it ships `flutter_test` to users.
 
+## What the app declares in `carina.yaml`
+
+The hardware a capture runs on, and the two paths carina would otherwise have
+to guess, live in the app's own config:
+
+```yaml
+shots:
+  profiles:
+    iphone: {platform: ios, match: iPhone}
+    ipad: {platform: ios, match: iPad}
+    android: {platform: android, match: android}
+  # Both optional; the defaults are carina's own convention.
+  seed_entrypoint: integration_test/store_assets_seed_test.dart
+  fixture_dir: carina_shot_fixtures
+```
+
+- **`profiles`** is the app's answer to "which devices does this app's listing
+  show". `platform` picks the family out of `flutter devices --machine`;
+  `match` is a case-insensitive substring of a device's name, id or platform.
+  Carina ships no device list, so an app that declares none is refused before
+  any device is touched.
+- **`seed_entrypoint`** is the test `--seed-test` runs instead of capturing.
+- **`fixture_dir`** is the directory inside the installed app's documents
+  directory that the contract and the fixtures are staged into. The app reads
+  the same name back on the device — `shotFixtureRoot()` from `carina_shots`,
+  or its own helper when it names its own directory here.
+
+This is deliberately not in the contract: the contract is the file a website
+or a listing pipeline mirrors, and it says which shots exist, not what
+hardware a profile key runs on.
+
 ## The shot contract
 
 One file, `integration_test/store_assets/shots.json`, says what this app
@@ -54,11 +85,6 @@ photographs and on what.
 
 ```jsonc
 {
-  "profiles": {
-    "iphone":  {"platform": "ios",     "match": "iPhone"},
-    "ipad":    {"platform": "ios",     "match": "iPad"},
-    "android": {"platform": "android", "match": "android"}
-  },
   "shots": {
     "S01": {"slug": "collection-grid", "state": "Collection grid, counter visible",
             "devices": ["iphone", "ipad", "android"], "theme": "light"},
@@ -68,18 +94,14 @@ photographs and on what.
 }
 ```
 
-- **`profiles`** is the app's answer to "which devices does this app's listing
-  show". `platform` picks the family out of `flutter devices --machine`;
-  `match` is a case-insensitive substring of a device's name, id or platform.
 - **`shots`** is every screenshot, keyed by the id a scene registers under.
   `slug` is the name a listing refers to it by, `state` is what the screen
-  shows, `devices` are the profiles it is captured on.
+  shows, `devices` are the profile keys it is captured on.
 - **`optional: true`** keeps a shot out of the delivery gate. It is captured
   like any other; it just does not fail the run when it is absent.
 
-A shot naming a profile the contract does not declare is a `FormatException`
-at parse time, before any device is touched — a typo there would otherwise
-capture nothing for that key and report a complete run.
+A shot naming a profile the app does not declare is captured by nothing: no
+run has that key, so the shot is never expected and never delivered.
 
 ## The fixture the app stages
 
@@ -207,7 +229,7 @@ carina shots --locales en,de,fr
 | `--fixtures <path>` | `integration_test/store_assets/fixtures` | The directory staged onto the device |
 | `--flavor <name>` | the app's own `prod`, when it declares flavors | The product flavor the install and the drive build |
 | `--parallel` | off | Capture the resolved platforms concurrently, one branch per platform; profiles that share a platform still run one after another |
-| `--seed-test` | off | Stage the fixtures, then run `integration_test/store_assets_seed_test.dart` on each resolved device instead of capturing; writes no PNG |
+| `--seed-test` | off | Stage the fixtures, then run the app's `shots.seed_entrypoint` on each resolved device instead of capturing; writes no PNG |
 
 **The flavor is read off the app, not configured.** A flavored app has no
 flavorless variant — Gradle emits no task once a `productFlavor` exists, and
@@ -258,8 +280,8 @@ finished, and the transcripts are then replayed in the contract's own profile
 order, so the output reads the same whichever device was faster.
 
 **`--seed-test` writes a fixture rather than shipping one.** It stages the
-fixtures and runs the app's own
-`integration_test/store_assets_seed_test.dart` on each resolved device:
+fixtures and runs the app's own `shots.seed_entrypoint` on each resolved
+device:
 no status-bar override, no `flutter drive`, no PNG. The seed test asserts
 that what was staged is what the scenes expect, which is the check a capture
 cannot make for you. `--locales` is not required for it, and a profile the
@@ -275,8 +297,8 @@ cannot be overridden and its screenshots would not match the rest.
 | Symptom | Cause | Fix |
 |---|---|---|
 | `No shot fixtures are staged` | the entrypoint was run by hand | run it through `carina shots`, which stages them |
-| `the contract declares no profiles` | the `profiles` block is missing | add it; carina ships no device list |
-| `S01 is captured on "ipad", which the contract does not declare` | a typo in a shot's `devices` | fix the key, or declare the profile |
+| `declares no shot profile` | `carina.yaml` has no `shots.profiles` block | add it; carina ships no device list |
+| a shot nothing captures | a typo in a shot's `devices` | fix the key, or declare the profile in `shots.profiles` |
 | `no device matching "iPad" on ios` | nothing is booted for that profile | boot it, or pass `--device ipad=<id>` |
 | `2 devices match "iPhone"` | two simulators are up | pick one at the prompt; with no terminal to ask on, pass `--device iphone=<id>` |
 | `is a physical iOS device` | an iPhone is plugged in | use a simulator |
