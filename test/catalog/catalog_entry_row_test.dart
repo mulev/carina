@@ -33,6 +33,7 @@ void main() {
   Future<void> pumpRow(
     WidgetTester tester,
     CatalogEntry entry, {
+    CatalogEntryPredicate? opensItem,
     bool isLinkOut = false,
     bool isOwned = false,
     String? ownedLabel = 'In your collection',
@@ -49,6 +50,7 @@ void main() {
     tester,
     CatalogEntryRow(
       entry: entry,
+      opensItem: opensItem ?? entryOffersAcquisition,
       isLinkOut: isLinkOut,
       isOwned: isOwned,
       ownedLabel: ownedLabel,
@@ -64,6 +66,36 @@ void main() {
     ),
     delegates: delegates,
   );
+
+  group('the thumbnail', () {
+    testWidgets('a level with no cover draws the folder glyph', (tester) async {
+      await pumpRow(tester, level('1'));
+
+      expect(find.byIcon(Icons.folder), findsOneWidget);
+      expect(find.byType(GeneratedCoverArt), findsNothing);
+    });
+
+    testWidgets('a navigation row with no cover draws the folder glyph '
+        'even when it opens an item', (tester) async {
+      await pumpRow(tester, level('2'), opensItem: (_) => true);
+
+      expect(find.byIcon(Icons.folder), findsOneWidget);
+      expect(find.byType(GeneratedCoverArt), findsNothing);
+      expect(
+        find.byIcon(Icons.chevron_right),
+        findsOneWidget,
+        reason: 'the row still leads somewhere',
+      );
+    });
+
+    testWidgets('a row with no navigation link draws the art made from its '
+        'title', (tester) async {
+      await pumpRow(tester, item('3'));
+
+      expect(find.byIcon(Icons.folder), findsNothing);
+      expect(find.byType(GeneratedCoverArt), findsOneWidget);
+    });
+  });
 
   group('what a tap does', () {
     testWidgets('a row with files opens the item page', (tester) async {

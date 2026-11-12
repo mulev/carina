@@ -227,6 +227,13 @@ class CatalogEntryRow extends StatelessWidget {
         // The code the source published, named in the reader's own language.
         // One nothing can name comes back as itself rather than mislabeled.
         badgeLabel: code == null ? null : localizedLanguageName(context, code),
+        // A row with a navigation link leads somewhere, whether or not it also
+        // opens an item: it takes the chevron, and with no cover of its own it
+        // takes the folder glyph. A catalog that publishes its files one level
+        // down therefore draws folders for its books until it sends a
+        // thumbnail, which is what the donor app drew too
+        // (`lib/design_system/components/cards/entry_card_cover.dart` at
+        // fablum's `3eb75a2e`, priority 3 ahead of the generated art).
         isNavigation: entry.isNavigationEntry,
         isDownloading: status.isAcquiring,
         downloadProgress: status.progress,
