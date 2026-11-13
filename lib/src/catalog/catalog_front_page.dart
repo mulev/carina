@@ -61,9 +61,11 @@ class CatalogFrontPage extends StatelessWidget {
     required CatalogSearchController search,
     required ValueChanged<String> onSubmitted,
     required VoidCallback onCancel,
+    Key? key,
   }) {
     if (!search.hasSearchService) return null;
     return Focus(
+      key: key,
       canRequestFocus: false,
       skipTraversal: true,
       onFocusChange: (hasFocus) {

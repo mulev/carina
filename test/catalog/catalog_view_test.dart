@@ -3,6 +3,7 @@
 // opds_catalog_error_and_refresh_test.dart — the suite that is the oracle for
 // one browsing session end to end.
 import 'package:carina/catalog.dart';
+import 'package:carina/design_system.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -254,6 +255,54 @@ void main() {
     // The chrome builder in this suite draws no title widget, so the chevron
     // appears only in the rail's own name — which the single column has not.
     expect(find.byType(CatalogView), findsOneWidget);
+  });
+
+  testWidgets('a rail the keyboard leaves nothing of still sends the query '
+      'the reader typed', (tester) async {
+    const searched = 'https://source.test/search?q=austen';
+    final source = openSource()
+      ..capabilities = const CatalogCapabilities(
+        sourceDialect: 'test',
+        searchTemplate: 'https://source.test/search?q={searchTerms}',
+      );
+    source.feeds[searched] = catalogFeed(
+      title: 'Books: austen',
+      entries: [item('3')],
+    );
+    final spec = browseSpec(source: source, controllers: controllersFor());
+    Future<void> mountIn(Size window) => pumpChrome(
+      tester,
+      CatalogView(spec: spec, chrome: (context, chrome, body) => body),
+      size: window,
+    );
+
+    await mountIn(const Size(1376, 1032));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(CarinaSearchField));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'austen');
+
+    // The keyboard takes the window. An integration suite pins the window's
+    // `devicePixelRatio` while the view reports its insets in physical pixels,
+    // so the `Scaffold` is left with nothing to give the rail (`fablum-4v3d`)
+    // — and the reader on a 1280x360 freeform window meets the same rail. The
+    // window itself does not change, which is what the surface reads for its
+    // band: it is still the wide one, with a rail of no height.
+    tester.view.viewInsets = const FakeViewPadding(bottom: 1032);
+    addTearDown(tester.view.resetViewInsets);
+    await tester.pump();
+
+    // The field is still there, still holding what was typed into it and
+    // still holding focus: the element moved rather than being remade, so the
+    // connection the reader's next keystroke — or their search key — arrives
+    // on is the one that is still open.
+    final editable = tester.widget<EditableText>(find.byType(EditableText));
+    expect(editable.controller.text, 'austen');
+    expect(editable.focusNode.hasFocus, isTrue);
+
+    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await tester.pumpAndSettle();
+    expect(source.requested, contains(searched));
   });
 
   testWidgets('a session disposes the controllers it was handed', (

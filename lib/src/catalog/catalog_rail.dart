@@ -65,8 +65,18 @@ class CatalogRail extends StatelessWidget {
             ],
           )
         // One scrolling piece: the head cannot stand in a window this short,
-        // and the ways in are what the reader came to the rail for.
-        : ListView(children: [..._head(), _waysInChips()]),
+        // and the ways in are what the reader came to the rail for. It scrolls
+        // as one child rather than as a list, because a list is virtualised
+        // however short it is: in a window a keyboard has left nothing of, a
+        // `ListView` builds none of its head, and disposing it takes the field
+        // the reader is typing into — and the text input connection their next
+        // keystroke would arrive on — with it (`fablum-4v3d`).
+        : SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [..._head(), _waysInChips()],
+            ),
+          ),
   );
 
   /// The source's name, its field and its pills — pinned above the ways in

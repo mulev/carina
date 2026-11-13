@@ -83,13 +83,39 @@ void main() {
   ) async {
     await pumpRail(
       tester,
-      height: 300,
+      height: 200,
       search: const Text('field'),
       pills: const Text('pills'),
     );
 
     // One scrollable, holding the head as well as the chips.
-    expect(find.byType(ListView), findsOneWidget);
+    expect(find.byType(Scrollable), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(Scrollable),
+        matching: find.text('field'),
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('a window the keyboard left nothing of still builds the head', (
+    tester,
+  ) async {
+    // A keyboard over an integration suite's pinned `devicePixelRatio` is read
+    // as an inset the size of the window, and the rail gets nothing at all
+    // (`fablum-4v3d`). The head is built all the same — a scrolling list this
+    // short is virtualised, and the field it drops is the one the reader is
+    // typing into.
+    await pumpRail(
+      tester,
+      height: 0,
+      search: const Text('field'),
+      pills: const Text('pills'),
+    );
+
+    expect(find.text('field'), findsOneWidget);
+    expect(find.text('pills'), findsOneWidget);
   });
 
   testWidgets('a tall window keeps the head out of the scrollable', (

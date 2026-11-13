@@ -82,6 +82,16 @@ class _CatalogViewState extends State<CatalogView> {
   GlobalKey get _sourceNameKey => widget.anchorKey ?? _ownSourceNameKey;
   final GlobalKey _ownSourceNameKey = GlobalKey();
 
+  /// The search field's own identity, kept for this surface's lifetime.
+  ///
+  /// The field moves between the front page's slot and the rail, and the rail
+  /// reflows it into another shape when the window gets short — a keyboard
+  /// over a pinned `devicePixelRatio` leaves it nothing (`fablum-4v3d`). A
+  /// global key moves the element rather than remaking it, so the query being
+  /// typed, the focus and the text input connection it would arrive on all
+  /// survive the move.
+  final GlobalKey _searchFieldKey = GlobalKey();
+
   /// The response whose rows have been looked up in the collection, so a
   /// rebuild does not re-ask about the same page.
   CatalogFeed? _markedItems;
@@ -264,6 +274,7 @@ class _CatalogViewState extends State<CatalogView> {
     final field = wide || _levels.onFrontPage
         ? CatalogFrontPage.searchFieldFor(
             context,
+            key: _searchFieldKey,
             search: _spec.controllers.search,
             onSubmitted: (query) => unawaited(_levels.search(query)),
             onCancel: _levels.clearSearch,
