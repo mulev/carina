@@ -28,26 +28,37 @@ class HelpSheet {
   /// Identifies the FAQ view inside the sheet.
   static const faqKey = Key('help_view_faq');
 
-  /// Opens the sheet over what [content] builds, and completes when it closes.
+  /// Opens the sheet over the content an app hands in, and completes when it
+  /// closes.
   ///
-  /// [content] is a builder rather than a value because an answer can quote
-  /// something that moves — a quota, a count, a setting — and the sheet is
-  /// open while it moves. [refreshOn] is what says it moved: the sheet
-  /// rebuilds on it and asks [content] again.
+  /// Two shapes, one of them required. [content] is a value, for an app whose
+  /// help says the same thing from the moment the sheet opens to the moment
+  /// it closes. [contentBuilder] is asked again on every build, for an app
+  /// whose answer quotes something that moves — a quota, a count, a setting —
+  /// while the sheet is open; [refreshOn] is what says it moved.
   static Future<void> show(
     BuildContext context, {
-    required HelpContent Function(BuildContext context) content,
+    HelpContent? content,
+    HelpContent Function(BuildContext context)? contentBuilder,
     Listenable? refreshOn,
-  }) => CarinaBottomSheet.show(
-    context: context,
-    initialChildSize: 0.85,
-    maxChildSize: 0.85,
-    builder: (scrollController) => _HelpSheetContent(
-      content: content,
-      refreshOn: refreshOn,
-      scrollController: scrollController,
-    ),
-  );
+  }) {
+    assert(
+      (content == null) != (contentBuilder == null),
+      'HelpSheet.show takes content or contentBuilder, never both and never '
+      'neither.',
+    );
+    final build = contentBuilder ?? (_) => content!;
+    return CarinaBottomSheet.show(
+      context: context,
+      initialChildSize: 0.85,
+      maxChildSize: 0.85,
+      builder: (scrollController) => _HelpSheetContent(
+        content: build,
+        refreshOn: refreshOn,
+        scrollController: scrollController,
+      ),
+    );
+  }
 }
 
 class _HelpSheetContent extends StatefulWidget {

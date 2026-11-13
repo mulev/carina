@@ -124,7 +124,7 @@ Widget buildHelpTestApp({
       body: ElevatedButton(
         onPressed: () => HelpSheet.show(
           context,
-          content: (_) => content ?? sampleHelpContent(),
+          contentBuilder: (_) => content ?? sampleHelpContent(),
           refreshOn: refreshOn,
         ),
         child: const Text('Open Help'),

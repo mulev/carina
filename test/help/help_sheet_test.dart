@@ -48,7 +48,7 @@ void main() {
                 onPressed: () => HelpSheet.show(
                   context,
                   refreshOn: quota,
-                  content: (_) => HelpContent(
+                  contentBuilder: (_) => HelpContent(
                     sections: [
                       HelpSection(
                         rows: [
@@ -78,6 +78,47 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Room for 3'), findsOneWidget);
+    });
+
+    testWidgets('opens over a content value an app hands in ready-built', (
+      tester,
+    ) async {
+      // The shape an app with nothing moving behind the sheet uses, and the
+      // one carina shipped before `refreshOn` existed. A builder is what an
+      // app needs when an answer quotes something that moves; an app without
+      // one must not have to wrap its content in a closure to keep compiling.
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: CarinaTheme.light(),
+          home: Builder(
+            builder: (context) => Scaffold(
+              body: ElevatedButton(
+                onPressed: () => HelpSheet.show(
+                  context,
+                  content: HelpContent(
+                    sections: [
+                      HelpSection(
+                        rows: [
+                          HelpActionRow(
+                            icon: Icons.inbox,
+                            label: 'Built once',
+                            onTap: () {},
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                child: const Text('Open Help'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('Open Help'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Built once'), findsOneWidget);
     });
 
     testWidgets('tapping the FAQ row swaps to the FAQ view', (tester) async {
