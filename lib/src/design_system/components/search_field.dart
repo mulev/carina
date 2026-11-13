@@ -13,7 +13,8 @@ import '../theme/typography.dart';
 /// The placeholder and the cancel label come from [MaterialLocalizations],
 /// which [MaterialApp] installs and [TextField] already requires as an
 /// ancestor — carina's design system sits upstream of its own localizations,
-/// so a string it needs is either the platform's or the caller's.
+/// so a string it needs is either the platform's or the caller's. [hint] and
+/// [cancelLabel] are where the caller says it in the app's own words.
 class CarinaSearchField extends StatefulWidget {
   /// Standard search field with animated cancel button.
   const CarinaSearchField({
@@ -23,6 +24,7 @@ class CarinaSearchField extends StatefulWidget {
     this.onCancel,
     this.controller,
     this.hint,
+    this.cancelLabel,
     this.autofocus = false,
     this.showCancelButton = true,
   });
@@ -34,6 +36,7 @@ class CarinaSearchField extends StatefulWidget {
     this.onSubmitted,
     this.controller,
     this.hint,
+    this.cancelLabel,
     this.autofocus = false,
   }) : onCancel = null,
        showCancelButton = false;
@@ -52,6 +55,10 @@ class CarinaSearchField extends StatefulWidget {
 
   /// Placeholder text. Defaults to the platform's localized search label.
   final String? hint;
+
+  /// The word on the cancel control, drawn and announced. Defaults to the
+  /// platform's localized cancel label, which is not every app's own word.
+  final String? cancelLabel;
 
   /// Whether the field takes focus when it is first built.
   final bool autofocus;
@@ -106,6 +113,7 @@ class _CarinaSearchFieldState extends State<CarinaSearchField> {
   Widget build(BuildContext context) {
     final colors = context.carinaColors;
     final strings = MaterialLocalizations.of(context);
+    final cancel = widget.cancelLabel ?? strings.cancelButtonLabel;
     return Row(
       children: [
         Expanded(
@@ -140,7 +148,7 @@ class _CarinaSearchFieldState extends State<CarinaSearchField> {
                 child: Semantics(
                   button: true,
                   enabled: true,
-                  label: strings.cancelButtonLabel,
+                  label: cancel,
                   child: InkWell(
                     onTap: _handleCancel,
                     borderRadius: BorderRadius.circular(CarinaSpacing.sm),
@@ -148,7 +156,7 @@ class _CarinaSearchFieldState extends State<CarinaSearchField> {
                       height: CarinaSpacing.minTouchTarget,
                       child: Center(
                         child: Text(
-                          strings.cancelButtonLabel,
+                          cancel,
                           style: CarinaTypography.body.copyWith(
                             color: colors.primary,
                           ),

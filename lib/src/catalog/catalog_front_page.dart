@@ -71,6 +71,10 @@ class CatalogFrontPage extends StatelessWidget {
       },
       child: CarinaSearchField(
         hint: context.carinaL10n.catalogSearchHint,
+        // Carina's own word, not the platform's: an app that replaces carina's
+        // strings expects its own vocabulary on a carina surface, and
+        // `MaterialLocalizations` is outside that replacement.
+        cancelLabel: context.carinaL10n.commonCancel,
         onChanged: (_) {},
         onSubmitted: onSubmitted,
         onCancel: onCancel,

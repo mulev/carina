@@ -25,6 +25,7 @@ class ItemTileCover extends StatelessWidget {
     this.progress,
     this.isCompleted = false,
     this.coverKey,
+    this.placeholder,
   });
 
   /// The art to draw.
@@ -46,6 +47,11 @@ class ItemTileCover extends StatelessWidget {
   /// art without the metadata strip beneath it.
   final GlobalKey? coverKey;
 
+  /// Drawn over the fill surface when there is no art: no cover file, or one
+  /// that failed to decode. Null draws the fill alone — the glyph that says
+  /// "nothing here" belongs to the app's domain, not to a framework.
+  final Widget? placeholder;
+
   /// The desaturation applied to a completed item's art. Exposed so an app
   /// that draws its own cover surface matches the collection grid.
   static const ColorFilter completedFilter = ColorFilter.matrix(<double>[
@@ -60,7 +66,9 @@ class ItemTileCover extends StatelessWidget {
     final colors = context.carinaColors;
     final shadows = context.carinaShadows;
     final path = cover is FileCover ? (cover! as FileCover).path : null;
-    final fallback = ColoredBox(color: colors.fill);
+    final fallback = placeholder == null
+        ? ColoredBox(color: colors.fill)
+        : ColoredBox(color: colors.fill, child: placeholder);
 
     Widget art = LayoutBuilder(
       builder: (context, constraints) => Container(

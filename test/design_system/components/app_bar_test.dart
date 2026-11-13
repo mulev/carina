@@ -213,6 +213,29 @@ void main() {
         );
       });
 
+      testWidgets('searchTooltip overrides the open-search wording', (
+        tester,
+      ) async {
+        await tester.pumpWidget(
+          wrap(
+            CarinaAppBar.withSearch(
+              onSearchChanged: (_) {},
+              onSearchToggle: () {},
+              isSearchActive: false,
+              searchTooltip: 'Find a book',
+            ),
+          ),
+        );
+
+        // The platform's word and the app's read alike in English and
+        // differently in sixteen other languages, which is why this slot
+        // exists at all.
+        expect(
+          tester.widget<Tooltip>(find.byType(Tooltip)).message,
+          'Find a book',
+        );
+      });
+
       testWidgets('searchButtonKey bounds the toggle, not the bar', (
         tester,
       ) async {

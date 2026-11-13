@@ -15,14 +15,22 @@ import 'locale_override_panel.dart';
 /// )
 /// ```
 abstract final class CarinaDebugActions {
-  /// Carina's two domain-free actions, in the order they are listed.
-  static const List<CarinaDebugAction> builtIn = [
-    CarinaDebugAction(label: 'Fire toasts', panelBuilder: _fireToastsPanel),
-    CarinaDebugAction(
-      label: 'Locale override',
-      panelBuilder: _localeOverridePanel,
-    ),
-  ];
+  /// Carina's toast gallery.
+  static const CarinaDebugAction fireToasts = CarinaDebugAction(
+    label: 'Fire toasts',
+    panelBuilder: _fireToastsPanel,
+  );
+
+  /// Carina's locale switcher.
+  static const CarinaDebugAction localeOverride = CarinaDebugAction(
+    label: 'Locale override',
+    panelBuilder: _localeOverridePanel,
+  );
+
+  /// Both of them, in the order they are listed. Named individually above so
+  /// an app whose menu has a settled order can place them in it rather than
+  /// having carina's two decide where the app's own begin.
+  static const List<CarinaDebugAction> builtIn = [fireToasts, localeOverride];
 }
 
 Widget _fireToastsPanel(BuildContext _) => const CarinaFireToastsPanel();

@@ -98,5 +98,29 @@ void main() {
       expect(textField.autofocus, isTrue);
       expect(find.text('Find a book'), findsOneWidget);
     });
+
+    testWidgets('cancelLabel replaces the platform word, drawn and announced', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        wrap(
+          CarinaSearchField(
+            onChanged: (_) {},
+            autofocus: true,
+            cancelLabel: 'Abbrechen',
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Cancel'), findsNothing);
+      expect(find.text('Abbrechen'), findsOneWidget);
+      expect(
+        tester
+            .widgetList<Semantics>(find.byType(Semantics))
+            .any((node) => node.properties.label == 'Abbrechen'),
+        isTrue,
+      );
+    });
   });
 }

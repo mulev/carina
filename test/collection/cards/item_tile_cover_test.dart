@@ -121,6 +121,28 @@ void main() {
       expect(fillSurface, findsOneWidget);
     });
 
+    testWidgets(
+      'draws the app\'s placeholder over the fill when there is no art',
+      (tester) async {
+        await tester.pumpWidget(
+          wrap(const ItemTileCover(placeholder: Text('📖'))),
+        );
+
+        expect(fillSurface, findsOneWidget);
+        expect(find.text('📖'), findsOneWidget);
+      },
+    );
+
+    testWidgets('draws nothing of its own when no placeholder is given', (
+      tester,
+    ) async {
+      await tester.pumpWidget(wrap(const ItemTileCover()));
+
+      // The glyph that says "nothing here" is the app's domain; a framework
+      // that picked one would be picking it for every app.
+      expect(find.byType(Text), findsNothing);
+    });
+
     testWidgets('renders the progress strip only when progress exists', (
       tester,
     ) async {

@@ -16,8 +16,8 @@ enum _CarinaAppBarMode { standard, search, action }
 /// - Action: special action mode (delete/edit)
 ///
 /// The search mode's own chrome — the field placeholder and the toggle
-/// tooltips — comes from [MaterialLocalizations], with [searchHint] and
-/// [closeSearchTooltip] as the caller's override seam.
+/// tooltips — comes from [MaterialLocalizations], with [searchHint],
+/// [searchTooltip] and [closeSearchTooltip] as the caller's override seam.
 class CarinaAppBar extends StatelessWidget implements PreferredSizeWidget {
   /// Standard app bar with title and optional actions.
   const CarinaAppBar({
@@ -37,6 +37,7 @@ class CarinaAppBar extends StatelessWidget implements PreferredSizeWidget {
        searchQuery = null,
        searchHint = null,
        closeSearchTooltip = null,
+       searchTooltip = null,
        searchButtonKey = null,
        leadingAction = null,
        trailingAction = null,
@@ -51,6 +52,7 @@ class CarinaAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.searchQuery,
     this.searchHint,
     this.closeSearchTooltip,
+    this.searchTooltip,
     this.searchButtonKey,
     this.title,
     this.actions,
@@ -86,6 +88,7 @@ class CarinaAppBar extends StatelessWidget implements PreferredSizeWidget {
        searchQuery = null,
        searchHint = null,
        closeSearchTooltip = null,
+       searchTooltip = null,
        searchButtonKey = null;
 
   final _CarinaAppBarMode _mode;
@@ -134,6 +137,10 @@ class CarinaAppBar extends StatelessWidget implements PreferredSizeWidget {
   /// Tooltip for the toggle while search is active. Defaults to the platform's
   /// localized close tooltip.
   final String? closeSearchTooltip;
+
+  /// Tooltip for the toggle while search is closed. Defaults to the platform's
+  /// localized search label, which is not every app's own word for it.
+  final String? searchTooltip;
 
   /// Key applied to the search toggle, so a guidance spotlight anchors that
   /// one button rather than the whole bar.
@@ -242,7 +249,7 @@ class CarinaAppBar extends StatelessWidget implements PreferredSizeWidget {
             onPressed: onSearchToggle,
             tooltip: isSearchActive
                 ? (closeSearchTooltip ?? strings.closeButtonTooltip)
-                : strings.searchFieldLabel,
+                : (searchTooltip ?? strings.searchFieldLabel),
           ),
 
           // Additional actions

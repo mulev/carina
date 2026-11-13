@@ -43,6 +43,7 @@ class CarinaItemTile extends StatefulWidget {
     this.badgeSemanticLabel,
     this.progressSemanticLabel,
     this.coverKey,
+    this.coverPlaceholder,
   });
 
   /// The item's name. Rendered verbatim — an empty string renders an empty
@@ -121,6 +122,12 @@ class CarinaItemTile extends StatefulWidget {
   /// Key applied to the cover container inside [ItemTileCover], so a guidance
   /// tip can spotlight the art without the metadata strip.
   final GlobalKey? coverKey;
+
+  /// Drawn where the art would be when the item has no cover file, or one
+  /// that will not decode. Null draws the neutral fill surface alone: what a
+  /// missing cover should look like is the app's domain, and a framework that
+  /// picked a glyph would be picking one for every app.
+  final Widget? coverPlaceholder;
 
   /// Aspect ratio of the cover. A grid delegate sizes a cell from this and
   /// [stripHeight]; both come from here so the two cannot drift.
@@ -215,6 +222,7 @@ class _CarinaItemTileState extends State<CarinaItemTile> {
                         progress: widget.progress,
                         isCompleted: widget.isCompleted,
                         coverKey: widget.coverKey,
+                        placeholder: widget.coverPlaceholder,
                       ),
                       if (widget.showDeleteButton)
                         Positioned(
