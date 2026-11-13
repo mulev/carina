@@ -77,6 +77,29 @@ void main() {
     expect(find.text('Any language'), findsNothing);
   });
 
+  testWidgets('an answered language pill reads the language\'s name', (
+    tester,
+  ) async {
+    // No `LocaleNames` delegate here, as on a screen an app mounts on its own
+    // synchronous list: the name still comes from the table the catalog's own
+    // entries are parsed against, never the bare code.
+    await pumpRow(tester, languageAnswer: 'fr');
+
+    expect(find.text('Language · French'), findsOneWidget);
+  });
+
+  testWidgets('the language picker lists names, not codes', (tester) async {
+    final recorded = await pumpRow(tester);
+
+    await tester.tap(find.text('Any language'));
+    await tester.pumpAndSettle();
+    expect(find.text('English'), findsOneWidget);
+    await tester.tap(find.text('French').last);
+    await tester.pumpAndSettle();
+
+    expect(recorded.languages, ['fr']);
+  });
+
   testWidgets('an answered kind pill reads the app\'s own word', (
     tester,
   ) async {

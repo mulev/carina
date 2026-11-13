@@ -139,5 +139,5 @@ extension _CatalogBodies on _CatalogViewState {
   );
 
   String? _languageName(BuildContext context, String? code) =>
-      code == null ? null : localizedLanguageName(context, code);
+      code == null ? null : catalogLanguageName(context, code);
 }

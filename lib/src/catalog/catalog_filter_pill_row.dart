@@ -75,7 +75,7 @@ class CatalogFilterPillRow extends StatelessWidget {
             label: languageAnswer == null
                 ? l10n.catalogPillAnyLanguage
                 : l10n.catalogPillLanguageAnswer(
-                    localizedLanguageName(context, languageAnswer!),
+                    catalogLanguageName(context, languageAnswer!),
                   ),
             dropLabel: languageAnswer == null
                 ? null
@@ -109,7 +109,7 @@ class CatalogFilterPillRow extends StatelessWidget {
     final l10n = context.carinaL10n;
     final named = [
       for (final code in offer.languageCodes)
-        (code: code, name: localizedLanguageName(context, code)),
+        (code: code, name: catalogLanguageName(context, code)),
     ]..sort((a, b) => a.name.compareTo(b.name));
     final chosen = await CatalogFilterPickerSheet.show<String>(
       context: context,

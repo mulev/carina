@@ -55,11 +55,12 @@ void main() {
 
     await tester.tap(find.text('Any language'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('fr').last);
+    await tester.tap(find.text('French').last);
     await tester.pumpAndSettle();
 
-    // The source's own spelling, from its own record: the token and the
-    // code, in the query parameter it documents.
+    // The picker's row is the language's name; the address is the source's
+    // own spelling, from its own record: the token and the code, in the
+    // query parameter it documents.
     expect(source.requested.last, contains('query=langfr'));
   });
 
@@ -70,14 +71,14 @@ void main() {
 
     await tester.tap(find.text('Any language'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('fr').last);
+    await tester.tap(find.text('French').last);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Anything'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('EPUB').last);
     await tester.pumpAndSettle();
 
-    expect(find.text('No EPUB in fr'), findsOneWidget);
+    expect(find.text('No EPUB in French'), findsOneWidget);
     expect(find.text('Drop the kind'), findsOneWidget);
   });
 
@@ -86,7 +87,7 @@ void main() {
 
     await tester.tap(find.text('Any language'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('fr').last);
+    await tester.tap(find.text('French').last);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Anything'));
     await tester.pumpAndSettle();
@@ -96,7 +97,7 @@ void main() {
     await tester.tap(find.text('Drop the kind'));
     await tester.pumpAndSettle();
 
-    expect(find.text('No EPUB in fr'), findsNothing);
+    expect(find.text('No EPUB in French'), findsNothing);
   });
 
   testWidgets('dropping every answer costs no request at all', (tester) async {
@@ -105,7 +106,7 @@ void main() {
 
     await tester.tap(find.text('Any language'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('fr').last);
+    await tester.tap(find.text('French').last);
     await tester.pumpAndSettle();
     final asked = source.requested.length;
 

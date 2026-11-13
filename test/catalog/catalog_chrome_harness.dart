@@ -29,9 +29,10 @@ const Size paneWindow = Size(1400, 900);
 ///
 /// No localization delegates by default: `test/flutter_test_config.dart` pins
 /// the locale to English and carina falls back to its English strings, so a
-/// case asserts the words a reader sees without registering anything. A case
-/// that needs a table carina has no fallback for — language names — hands it
-/// over in [delegates].
+/// case asserts the words a reader sees without registering anything —
+/// language names included, which fall back to the catalog's own English
+/// table. A case that wants the device's localized names hands the
+/// `LocaleNames` delegate over in [delegates].
 Future<void> pumpChrome(
   WidgetTester tester,
   Widget child, {
