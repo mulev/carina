@@ -51,6 +51,7 @@ void main() {
     Size size = phoneWindow,
     CatalogSession? session,
     void Function(GlobalKey)? onSwitchSource,
+    ScrollController? scrollController,
     CatalogCapMarkOf? capMarkOf,
     Listenable? capListenable,
   }) async {
@@ -65,6 +66,7 @@ void main() {
       tester,
       CatalogView(
         spec: spec,
+        scrollController: scrollController,
         onSwitchSource: onSwitchSource,
         chrome: (context, chrome, body) => Column(
           children: [
@@ -201,6 +203,45 @@ void main() {
     await pumpSession(tester, source: openSource(), session: session);
 
     expect(find.byType(CatalogTrailBar), findsOneWidget);
+  });
+
+  testWidgets('a restored level comes back scrolled where it was left', (
+    tester,
+  ) async {
+    final session = CatalogSession()
+      ..remember(
+        front,
+        const CatalogPlace(
+          crumbs: [
+            CatalogCrumb(url: front, title: 'A source'),
+            CatalogCrumb(url: popular, title: 'Popular'),
+          ],
+          offset: 120,
+        ),
+      );
+    // Long enough that 120 points down is a place the list can be put back
+    // to: two rows have nowhere to go, and a clamp to zero would pass for
+    // the wrong reason.
+    final source = openSource(
+      items: catalogFeed(
+        title: 'Popular',
+        entries: [for (var i = 1; i <= 40; i++) item('$i')],
+      ),
+    );
+    final list = ScrollController();
+    addTearDown(list.dispose);
+
+    await pumpSession(
+      tester,
+      source: source,
+      session: session,
+      scrollController: list,
+    );
+
+    expect(list.offset, closeTo(120, 1));
+    // And the place says so: the level reopened at zero and wrote that back,
+    // so a restore nothing records survives only until the next switch.
+    expect(session.placeFor(front)!.offset, closeTo(120, 1));
   });
 
   testWidgets('the switcher is offered only where a host can switch', (

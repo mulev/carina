@@ -23,13 +23,15 @@ class CatalogLevels extends ChangeNotifier {
   /// [capabilities] is consulted on every load rather than read once, because
   /// a record that has not arrived yet must narrow nothing. [frontPageItems]
   /// answers the front page's own rows, for the one navigation that re-draws
-  /// them without asking the source for anything.
+  /// them without asking the source for anything. [onLevelLoaded] is the
+  /// host's own cue that a level's list has arrived.
   CatalogLevels({
     required this.source,
     required this.controllers,
     required this.stack,
     this.capabilities = _unknownSource,
     this.frontPageItems = _noItems,
+    this.onLevelLoaded,
   }) {
     final place = stack.session.placeFor(stack.rootUrl);
     if (place == null) return;
@@ -55,6 +57,14 @@ class CatalogLevels extends ChangeNotifier {
 
   /// The front page's own rows, right now.
   final List<CatalogEntry> Function() frontPageItems;
+
+  /// Told that a level's list has arrived, once per load.
+  ///
+  /// Nothing here owns a scroll controller, so the restore a loaded level
+  /// asks for is a call back out to the host that drew the list: without it
+  /// the offset a restored place is waiting on is never asked for again, and
+  /// the reader comes back to the top.
+  final VoidCallback? onLevelLoaded;
 
   static CatalogCapabilities _unknownSource() => CatalogCapabilities.stranger;
 
@@ -327,6 +337,9 @@ class CatalogLevels extends ChangeNotifier {
       _feed = feed;
       _isLoading = false;
       _notify();
+      // After the rebuild it asked for, so the host's post-frame jump lands on
+      // the list this response drew.
+      onLevelLoaded?.call();
       // One lookup for the level, and nothing else once the response arrives.
       await controllers.ownedItems.refreshFor(feed.entries);
     } on Object catch (error) {

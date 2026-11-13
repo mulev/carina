@@ -134,6 +134,9 @@ class _CatalogViewState extends State<CatalogView> {
       capabilities: () =>
           _frontPage.capabilities ?? CatalogCapabilities.stranger,
       frontPageItems: () => _frontPage.items?.entries ?? const [],
+      // A restored level is asked for without being waited on, so the list it
+      // draws is the only cue that the place can be put back.
+      onLevelLoaded: _applyRestoredOffset,
     );
     _filters = CatalogFilterSlot(
       _levels,
