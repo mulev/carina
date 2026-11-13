@@ -34,6 +34,7 @@ void main() {
     OwnedItems? ownedItems,
     CatalogStatusLineSpec? statusLineSpec,
     bool canGroup = false,
+    CatalogEntryPredicate? opensItemPage,
     VoidCallback? onLoadMore,
     bool isLoadingNextPage = false,
     void Function(CatalogEntry)? onOpenItem,
@@ -49,6 +50,7 @@ void main() {
     CatalogBody(
       feed: feed,
       visibleEntries: visibleEntries,
+      opensItemPage: opensItemPage,
       isLoading: isLoading,
       error: error,
       searchController: search ?? CatalogSearchController(),
@@ -276,6 +278,48 @@ void main() {
         find.text('The 2 items on this screen, by Subject'),
         findsOneWidget,
       );
+    });
+
+    testWidgets('a row that links sideways keeps the host\'s own line', (
+      tester,
+    ) async {
+      await pumpBody(
+        tester,
+        canGroup: true,
+        // A row that offers a file and leads to the author's other books: an
+        // item by [CatalogBody.opensItem], a way in by [opensItemPage]. The
+        // narrower answer is the one grouping reads, so the source's own shape
+        // stands and the line under the trail is still the host's.
+        opensItemPage: (_) => false,
+        feed: catalogFeed(
+          entries: [
+            for (final id in ['1', '2'])
+              catalogEntry(
+                id: id,
+                title: 'Item $id',
+                summary: '18 books',
+                subjects: [catalogSubject('Fiction')],
+                links: [
+                  catalogLink(href: '/$id.epub'),
+                  catalogLink(
+                    href: '/author/$id',
+                    rel: CatalogLinkRel.related,
+                    title: 'Other books by this author',
+                  ),
+                ],
+              ),
+          ],
+        ),
+        statusLineSpec: const CatalogStatusLineSpec(
+          kind: CatalogListKind.wayIn,
+          subject: 'Popular',
+        ),
+      );
+
+      expect(find.text("Popular · the catalog's own order"), findsOneWidget);
+      expect(find.text('The 2 items on this screen, by Subject'), findsNothing);
+      // And the same answer decides the note: a way in draws the source's own.
+      expect(find.text('18 books'), findsNWidgets(2));
     });
   });
 

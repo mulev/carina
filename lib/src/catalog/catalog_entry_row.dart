@@ -77,6 +77,7 @@ class CatalogEntryRow extends StatelessWidget {
     this.onWayOut,
     this.imageCache,
     this.opensItem = entryOffersAcquisition,
+    this.opensItemPage,
     this.retryTooltip,
     this.retrySemanticLabel,
     this.cancelLabel,
@@ -143,6 +144,12 @@ class CatalogEntryRow extends StatelessWidget {
 
   /// Whether this row opens an item page rather than a level.
   final CatalogEntryPredicate opensItem;
+
+  /// Whether this row's own navigation link is that item's page rather than a
+  /// level. Null leaves the question to [opensItem]; where an app answers it,
+  /// a row that links sideways keeps the source's note even though it offers
+  /// a file.
+  final CatalogEntryPredicate? opensItemPage;
 
   /// Tooltip on the retry affordance, in the app's words.
   final String? retryTooltip;
@@ -220,7 +227,7 @@ class CatalogEntryRow extends StatelessWidget {
         subtitle: entry.author,
         // The source's own note, on levels only: on an item row it repeats
         // what the row already shows.
-        summary: entry.isNavigationEntry && !opensItem(entry)
+        summary: entry.isNavigationEntry && !(opensItemPage ?? opensItem)(entry)
             ? entry.summary
             : null,
         isLinkOut: isLinkOut,

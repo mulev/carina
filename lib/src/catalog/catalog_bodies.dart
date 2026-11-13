@@ -36,6 +36,7 @@ extension _CatalogBodies on _CatalogViewState {
     kindOf: _spec.rowKindOf,
     fileTypeOf: _spec.rowFileTypeOf,
     opensItem: _spec.holdsItem,
+    opensItemPage: _spec.opensItemPage,
     imageCache: _spec.imageCache,
     sourceUrl: sourceUrl,
     sourceName: _frontPage.sourceTitle,

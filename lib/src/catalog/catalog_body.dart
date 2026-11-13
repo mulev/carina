@@ -50,6 +50,7 @@ class CatalogBody extends StatefulWidget {
     this.kindOf,
     this.fileTypeOf,
     this.opensItem = entryOffersAcquisition,
+    this.opensItemPage,
     this.imageCache,
     this.onWayOut,
     this.onExampleTap,
@@ -107,6 +108,17 @@ class CatalogBody extends StatefulWidget {
 
   /// Whether a row opens an item page rather than a level.
   final CatalogEntryPredicate opensItem;
+
+  /// Whether a row's own navigation link is that item's page, rather than a
+  /// level of its own.
+  ///
+  /// The narrower half of [opensItem], and the one that tells a way in from a
+  /// row that merely links sideways: a source whose item rows carry a
+  /// `related` link to the author's shelf publishes no ways in of its own, and
+  /// a row that leads somewhere else is a way in however many files it offers.
+  /// Null leaves both questions to [opensItem], which is carina's own answer
+  /// where an app names no page shape.
+  final CatalogEntryPredicate? opensItemPage;
 
   /// Where a remote cover's bytes are read through.
   final RemoteImageCache? imageCache;
@@ -227,7 +239,7 @@ class _CatalogBodyState extends State<CatalogBody> {
       entries,
       hasActiveSearch: widget.searchController.hasActiveSearch,
       chosenAxis: _axis,
-      holdsItem: widget.opensItem,
+      holdsItem: widget.opensItemPage ?? widget.opensItem,
     );
   }
 
@@ -373,6 +385,7 @@ class _CatalogBodyState extends State<CatalogBody> {
       cancelLabel: acquisition?.cancelLabel,
       imageCache: widget.imageCache,
       opensItem: widget.opensItem,
+      opensItemPage: widget.opensItemPage,
       onWayOut: widget.onWayOut,
       onOpenItem: widget.onOpenItem,
       onOpenLevel: widget.onOpenLevel,

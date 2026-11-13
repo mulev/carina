@@ -39,6 +39,7 @@ class CatalogBrowseSpec {
     required this.acquireLabel,
     required this.openLabel,
     this.holdsItem = entryOffersAcquisition,
+    this.opensItemPage,
     this.rememberPrimaryWayIn,
     this.ownedLabel,
     this.capMarkOf,
@@ -84,6 +85,16 @@ class CatalogBrowseSpec {
 
   /// Which rows are items rather than ways in.
   final CatalogEntryPredicate holdsItem;
+
+  /// Which rows' own navigation link is that item's page rather than a level
+  /// of its own.
+  ///
+  /// The narrower half of [holdsItem]: it decides whether a response published
+  /// ways in at all, and whether a row keeps the source's own note. A source
+  /// whose item rows link sideways — to the author's other books — publishes
+  /// ways in by that signal, and its list stays in the order it sent. Null
+  /// leaves both to [holdsItem].
+  final CatalogEntryPredicate? opensItemPage;
 
   /// Told the way in a discovery walk found, for the app to write into the
   /// record it keeps for this source.
