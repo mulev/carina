@@ -35,13 +35,18 @@ text the caller did not hand them. They take it from Flutter's own
 | What | Comes from | Override |
 |---|---|---|
 | Search placeholder | `MaterialLocalizations.searchFieldLabel` | `CarinaSearchField.hint`, `CarinaAppBar.searchHint` |
-| Cancel label on the search field | `MaterialLocalizations.cancelButtonLabel` | none — it is the platform's word for the platform's control |
-| Search toggle tooltip (inactive) | `MaterialLocalizations.searchFieldLabel` | none |
+| Cancel label on the search field | `MaterialLocalizations.cancelButtonLabel` | `CarinaSearchField.cancelLabel` |
+| Search toggle tooltip (inactive) | `MaterialLocalizations.searchFieldLabel` | `CarinaAppBar.searchTooltip` |
 | Search toggle tooltip (active) | `MaterialLocalizations.closeButtonTooltip` (`Close`) | `CarinaAppBar.closeSearchTooltip`, e.g. `'Close search'` |
 
 The reason is the dependency graph: the design system sits upstream of
 `CarinaLocalizations`, so a string it needs is either the platform's or a
-parameter. An app that wants its own wording passes it at the call site.
+parameter. An app that wants its own wording passes it at the call site —
+every row above has a parameter for exactly that, because the platform's word
+and the app's read alike in English and differently elsewhere. Carina's own
+catalog passes `CarinaLocalizations.commonCancel` into the search field for
+the same reason: an app replacing carina's strings can reach that, and it
+cannot reach `MaterialLocalizations`.
 
 ## `CarinaButton`
 

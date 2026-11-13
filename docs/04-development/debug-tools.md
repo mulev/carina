@@ -126,7 +126,10 @@ const CarinaDebugAction({required String label, required WidgetBuilder panelBuil
 | Fire toasts | A 1–5 stepper that fires that many toasts, for checking stacking and safe-area behaviour on a device |
 | Locale override | Every locale `CarinaLocalizations` supports; tapping one switches the running app to it |
 
-`CarinaDebugActions.builtIn` is a `const` list in that order. The locale panel
+`CarinaDebugActions.builtIn` is a `const` list in that order, and
+`CarinaDebugActions.fireToasts` and `.localeOverride` name the two
+individually — an app whose menu has a settled order places them in it rather
+than having carina's two decide where the app's own begin. The locale panel
 writes to `LocaleNotifier` from the `services` facet, so the override only
 reaches the screen when the app's `MaterialApp` reads
 `LocaleNotifier.instance.locale` and rebuilds on its notifications:

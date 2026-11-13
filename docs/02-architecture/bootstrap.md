@@ -253,10 +253,11 @@ The rules the runner enforces:
   the next launch.
 - A pass that throws is reported to `onError` and does not stop the ones behind
   it. `CarinaApp` wires `onError` to the crash reporter.
-- Between two passes that both ran there is a settle delay, three seconds by
-  default, so the second does not contend with the first. A pass that was
-  skipped by its flag pays nothing — the donor waited unconditionally, which
-  cost every steady-state launch three seconds for nothing.
+- Between one pass and the next there is a settle delay, three seconds by
+  default, paid whether or not the first one did any work. The delay is not
+  only about the pass before it: the frames after the first are still being
+  built, and an upgrading install — every earlier pass already flagged — would
+  otherwise run its one remaining pass straight into them.
 
 This runner is about app data. The item store's own schema versioning is a
 different thing, runs inside the store when it opens, and is described in

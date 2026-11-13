@@ -6,7 +6,8 @@ FAQ. Carina ships the structure; the app ships every word in it.
 ```dart
 HelpSheet.show(
   context,
-  content: HelpContent(
+  // A builder, called on every build of the sheet.
+  content: (context) => HelpContent(
     sections: [
       HelpSection(
         title: l.helpFeedbackTitle,                    // your ARB
@@ -41,8 +42,16 @@ HelpSheet.show(
       ),
     ],
   ),
+  // Optional: what says an answer's facts moved while the sheet is open.
+  // The sheet rebuilds on it and asks `content` again.
+  refreshOn: unlockService,
 );
 ```
+
+`content` is a builder rather than a value because an answer can quote
+something that moves — a free-tier quota, a count of anything — and the sheet
+is open while it moves. A sheet whose answers are fixed passes no `refreshOn`
+and rebuilds only on a view change.
 
 ## What carina will not hold
 

@@ -79,6 +79,11 @@ differently because they draw different things:
 The tile draws art the app already holds on disk; the row is the catalog
 surface, so it is the one that resolves remote art.
 
+Every "neutral fill" above is the tile's one surface, and
+`CarinaItemTile.coverPlaceholder` is what the app draws over it — the glyph
+that says "nothing here". Carina picks none: for a library it is a book, for a
+comic shelf a page, and a framework that chose one would be choosing for both.
+
 A remote cover needs bytes, and carina ships no app-wide image cache (see
 [image-pipeline.md](../02-architecture/image-pipeline.md)). `CarinaItemRow` and
 `ItemRowCover` therefore take a `RemoteImageCache?` and forward it to

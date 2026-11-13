@@ -264,6 +264,34 @@ again here rather than continuing from it.
   A collection drawing a placeholder per running import can clear that
   placeholder when its own run ends; before this, `inFlightIds` said what was
   running and nothing said when one finished.
+- Added `CarinaAppBar.searchTooltip` and `CarinaSearchField.cancelLabel`. Both
+  labels fell back to `MaterialLocalizations` with no way to say them in the
+  app's own words, which read identically in English and differently in
+  sixteen and eight other languages. The catalog's own search field now passes
+  carina's `commonCancel` rather than the platform's word, so an app that
+  replaces carina's strings reaches it.
+- Added `CarinaItemTile.coverPlaceholder`, drawn over the fill surface when an
+  item has no cover file or one that will not decode. A framework may not pick
+  the glyph that says "nothing here"; before this an app could not either.
+- Named `CarinaDebugActions.fireToasts` and `.localeOverride` individually.
+  `builtIn` still lists both, but an app whose developer menu has a settled
+  order can now place them in it instead of having carina's two decide where
+  the app's own begin.
+- `HelpSheet.show` now takes a `HelpContent` **builder** and an optional
+  `refreshOn` listenable, and rebuilds the sheet on it. An answer that quotes
+  something which moves — a quota, a count — followed a snapshot taken when
+  the sheet opened.
+- An expanded FAQ answer is no longer wrapped in a left alignment, so it falls
+  back to `ExpansionTile`'s centred default, and FAQ search matches the query
+  as typed rather than trimmed: a trailing space narrows again instead of
+  being dropped.
+- `CarinaStartupMigrations` now pays `settleDelay` between one pass and the
+  next whether or not the first did any work. The delay is about the frames
+  still being built, not only about the pass before it, so an upgrading
+  install no longer starts its second pass straight into its own first frames.
+- A startup registration that fails is now reported through `CarinaLogger`
+  rather than `debugPrint`, so an app whose sink forwards errors to its crash
+  reporter hears about a subsystem that never came up.
 
 ## 0.0.1
 
