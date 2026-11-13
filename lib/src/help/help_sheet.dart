@@ -28,16 +28,25 @@ class HelpSheet {
   /// Identifies the FAQ view inside the sheet.
   static const faqKey = Key('help_view_faq');
 
-  /// Opens the sheet over [content] and completes when it closes.
+  /// Opens the sheet over what [content] builds, and completes when it closes.
+  ///
+  /// [content] is a builder rather than a value because an answer can quote
+  /// something that moves — a quota, a count, a setting — and the sheet is
+  /// open while it moves. [refreshOn] is what says it moved: the sheet
+  /// rebuilds on it and asks [content] again.
   static Future<void> show(
     BuildContext context, {
-    required HelpContent content,
+    required HelpContent Function(BuildContext context) content,
+    Listenable? refreshOn,
   }) => CarinaBottomSheet.show(
     context: context,
     initialChildSize: 0.85,
     maxChildSize: 0.85,
-    builder: (scrollController) =>
-        _HelpSheetContent(content: content, scrollController: scrollController),
+    builder: (scrollController) => _HelpSheetContent(
+      content: content,
+      refreshOn: refreshOn,
+      scrollController: scrollController,
+    ),
   );
 }
 
@@ -45,9 +54,11 @@ class _HelpSheetContent extends StatefulWidget {
   const _HelpSheetContent({
     required this.content,
     required this.scrollController,
+    this.refreshOn,
   });
 
-  final HelpContent content;
+  final HelpContent Function(BuildContext context) content;
+  final Listenable? refreshOn;
   final ScrollController scrollController;
 
   @override
@@ -67,33 +78,39 @@ class _HelpSheetContentState extends State<_HelpSheetContent> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    // The donor read `Platform.isAndroid` from `dart:io`, which throws on web
-    // and cannot be driven from a widget test.
-    final isAndroid = defaultTargetPlatform == TargetPlatform.android;
-    return PopScope(
-      canPop: !isAndroid || _view == _HelpView.hub,
-      onPopInvokedWithResult: (didPop, _) {
-        if (!didPop && isAndroid) _show(_HelpView.hub);
-      },
-      child: CarinaBottomSheet(
-        titleWidget: _buildTitle(context),
-        content: switch (_view) {
-          _HelpView.hub => HelpHubView(
-            key: HelpSheet.hubKey,
-            content: widget.content,
-            onOpenFaq: () => _show(_HelpView.faq),
-            scrollController: widget.scrollController,
-          ),
-          _HelpView.faq => HelpFaqView(
-            key: HelpSheet.faqKey,
-            entries: widget.content.faq,
-            scrollController: widget.scrollController,
-          ),
+  Widget build(BuildContext context) => ListenableBuilder(
+    // Nothing to listen to is the common case: a sheet whose answers are
+    // fixed rebuilds on a view change and no more.
+    listenable: widget.refreshOn ?? Listenable.merge(const []),
+    builder: (context, _) {
+      final content = widget.content(context);
+      // The donor read `Platform.isAndroid` from `dart:io`, which throws on
+      // web and cannot be driven from a widget test.
+      final isAndroid = defaultTargetPlatform == TargetPlatform.android;
+      return PopScope(
+        canPop: !isAndroid || _view == _HelpView.hub,
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop && isAndroid) _show(_HelpView.hub);
         },
-      ),
-    );
-  }
+        child: CarinaBottomSheet(
+          titleWidget: _buildTitle(context),
+          content: switch (_view) {
+            _HelpView.hub => HelpHubView(
+              key: HelpSheet.hubKey,
+              content: content,
+              onOpenFaq: () => _show(_HelpView.faq),
+              scrollController: widget.scrollController,
+            ),
+            _HelpView.faq => HelpFaqView(
+              key: HelpSheet.faqKey,
+              entries: content.faq,
+              scrollController: widget.scrollController,
+            ),
+          },
+        ),
+      );
+    },
+  );
 
   Widget _buildTitle(BuildContext context) {
     final colors = context.carinaColors;

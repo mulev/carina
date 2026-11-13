@@ -2,6 +2,7 @@
 // `:101-118` — the title, the swap to the FAQ view and the way back. The
 // Android case has no donor test: fablum reads `Platform.isAndroid`, which a
 // widget test cannot drive, so the behaviour shipped untested upstream.
+import 'package:carina/design_system.dart';
 import 'package:carina/help.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -30,6 +31,53 @@ void main() {
       expect(find.text('Help'), findsOneWidget);
       expect(find.byKey(HelpSheet.hubKey), findsOneWidget);
       expect(find.byIcon(Icons.arrow_back_ios_new), findsNothing);
+    });
+
+    testWidgets('asks for its content again when refreshOn notifies', (
+      tester,
+    ) async {
+      final quota = ValueNotifier<int>(5);
+      addTearDown(quota.dispose);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: CarinaTheme.light(),
+          home: Builder(
+            builder: (context) => Scaffold(
+              body: ElevatedButton(
+                onPressed: () => HelpSheet.show(
+                  context,
+                  refreshOn: quota,
+                  content: (_) => HelpContent(
+                    sections: [
+                      HelpSection(
+                        rows: [
+                          HelpActionRow(
+                            icon: Icons.inbox,
+                            label: 'Room for ${quota.value}',
+                            onTap: () {},
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                child: const Text('Open Help'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('Open Help'));
+      await tester.pumpAndSettle();
+      expect(find.text('Room for 5'), findsOneWidget);
+
+      // The sheet is open while the number moves — the case a snapshot taken
+      // when it opened could not answer.
+      quota.value = 3;
+      await tester.pumpAndSettle();
+
+      expect(find.text('Room for 3'), findsOneWidget);
     });
 
     testWidgets('tapping the FAQ row swaps to the FAQ view', (tester) async {

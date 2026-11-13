@@ -106,13 +106,14 @@ class _FaqGroup extends StatelessWidget {
             iconColor: colors.secondaryLabel,
             collapsedIconColor: colors.tertiaryLabel,
             children: [
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  entry.answer,
-                  style: CarinaTypography.subheadline.copyWith(
-                    color: colors.secondaryLabel,
-                  ),
+              // No alignment wrapper: `ExpansionTile` centres its children,
+              // which is what an answer short enough to fit one line did in
+              // the app this view came from. A wrapper here would left-align
+              // that one case and nothing else.
+              Text(
+                entry.answer,
+                style: CarinaTypography.subheadline.copyWith(
+                  color: colors.secondaryLabel,
                 ),
               ),
               if (entry.link case final link?)

@@ -42,6 +42,25 @@ void main() {
       expect(find.textContaining('Tap the + button'), findsOneWidget);
     });
 
+    testWidgets('a short answer is centred, as ExpansionTile centres it', (
+      tester,
+    ) async {
+      await pumpHelpView(tester, faqView());
+
+      await tester.tap(find.text('How do I add an item?'));
+      await tester.pumpAndSettle();
+
+      // Visible wherever an answer fits one line — a wide window or a short
+      // translation. Wrapping it in a left alignment would pin it to the edge
+      // in exactly that case and change nothing in any other.
+      final answer = find.textContaining('Tap the + button');
+      final list = find.byType(ListView).first;
+      expect(
+        tester.getCenter(answer).dx,
+        moreOrLessEquals(tester.getCenter(list).dx, epsilon: 1),
+      );
+    });
+
     testWidgets('an entry collapses on a second tap', (tester) async {
       await pumpHelpView(tester, faqView());
       final question = find.text('How do I add an item?');

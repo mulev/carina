@@ -103,9 +103,11 @@ Future<void> pumpHelpView(
   await tester.pumpAndSettle();
 }
 
-/// Builds a host app whose single button opens the help sheet over [content].
+/// Builds a host app whose single button opens the help sheet over [content],
+/// rebuilding it whenever [refreshOn] notifies.
 Widget buildHelpTestApp({
   HelpContent? content,
+  Listenable? refreshOn,
   EdgeInsets viewPadding = EdgeInsets.zero,
 }) => MaterialApp(
   theme: CarinaTheme.light(),
@@ -120,8 +122,11 @@ Widget buildHelpTestApp({
   home: Builder(
     builder: (context) => Scaffold(
       body: ElevatedButton(
-        onPressed: () =>
-            HelpSheet.show(context, content: content ?? sampleHelpContent()),
+        onPressed: () => HelpSheet.show(
+          context,
+          content: (_) => content ?? sampleHelpContent(),
+          refreshOn: refreshOn,
+        ),
         child: const Text('Open Help'),
       ),
     ),

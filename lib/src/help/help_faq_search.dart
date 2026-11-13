@@ -19,13 +19,14 @@ class HelpFaqGroup {
 /// A query matches an entry when it appears in the question or in the answer —
 /// the donor behaviour, where searching "top-right corner" finds the entry
 /// whose answer says it. A group the query empties is dropped with its header.
-/// Matching ignores case and surrounding whitespace; a blank query matches
-/// everything.
+/// Matching ignores case and nothing else: the query is matched as typed, so
+/// a trailing space narrows rather than being quietly dropped, and a query of
+/// spaces alone matches the entries that contain one.
 List<HelpFaqGroup> groupFaqEntries(
   List<HelpFaqEntry> entries, {
   String query = '',
 }) {
-  final needle = query.trim().toLowerCase();
+  final needle = query.toLowerCase();
   // Dart maps iterate in insertion order, which is what makes
   // first-appearance grouping need no sort.
   final byCategory = <String?, List<HelpFaqEntry>>{};

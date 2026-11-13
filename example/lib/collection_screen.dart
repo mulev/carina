@@ -96,8 +96,7 @@ class _PlantCollectionScreenState extends State<PlantCollectionScreen> {
             key: PlantCollectionScreen.helpButtonKey,
             icon: const Icon(Icons.help_outline),
             tooltip: l10n.helpTooltip,
-            onPressed: () =>
-                HelpSheet.show(context, content: gardenHelp(context)),
+            onPressed: () => HelpSheet.show(context, content: gardenHelp),
           ),
         ],
       ),

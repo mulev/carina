@@ -92,16 +92,23 @@ void main() {
       expect(questionsIn(groups.single), ['Which formats are supported?']);
     });
 
-    test('matching ignores surrounding whitespace', () {
-      final groups = groupFaqEntries(entries, query: '  offline  ');
-
-      expect(questionsIn(groups.single), ['Does it work offline?']);
+    test('matching keeps surrounding whitespace', () {
+      // As typed, not trimmed: a trailing space is a narrowing the user made
+      // on purpose, and dropping it silently widens their search.
+      expect(groupFaqEntries(entries, query: '  offline  '), isEmpty);
+      expect(questionsIn(groupFaqEntries(entries, query: 'offline').single), [
+        'Does it work offline?',
+      ]);
     });
 
-    test('a blank query is the same as no query', () {
+    test('a query of spaces matches what contains one', () {
+      final all = groupFaqEntries(entries).map((g) => g.title).toList();
+
+      // Every sample question has a space in it, so a single space matches
+      // them all — raw matching, not a blank-query special case.
       expect(
-        groupFaqEntries(entries, query: '   ').map((g) => g.title).toList(),
-        groupFaqEntries(entries).map((g) => g.title).toList(),
+        groupFaqEntries(entries, query: ' ').map((g) => g.title).toList(),
+        all,
       );
     });
 
