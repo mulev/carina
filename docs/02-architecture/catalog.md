@@ -262,6 +262,16 @@ key it hangs from is then carina's own.
 | `CatalogItemPage` | One row as the page the source's own response already describes |
 | `CatalogSwitcherList` | Every saved source, with its tick and its removal |
 
+The rail pins its head — the name, the field and the pills — above the ways in
+wherever the window can hold it, and scrolls the whole thing where it cannot.
+The short shape scrolls as **one child**, not as a list: a list is virtualised
+however short it is, and in a window a keyboard has left nothing of it builds
+none of its head, which disposes the search field the reader is typing into and
+the text input connection their next keystroke would arrive on. The field also
+carries one `GlobalKey` for the surface's lifetime, so moving between the front
+page's slot and the rail moves its element rather than remaking it. Both are
+pinned by `test/catalog/catalog_rail_test.dart` and `catalog_view_test.dart`.
+
 ### Where the open item goes
 
 Above the layout facet's pane threshold the open item is a right-hand pane;
@@ -318,6 +328,14 @@ crumb wears and a builder taking the host's scroll controller.
    rest of the facet does: a one-row answer whose only file is a format you
    cannot open is the source saying nothing matched, and a relation test
    would read it as an ordinary list of one.
+   `opensItemPage` is the narrower half of `holdsItem`, and the one question
+   that decides whether a response published ways in at all: does *this row's
+   own navigation link* lead to that item's page, rather than to a level? A
+   source whose item rows carry a `related` link to the author's other books
+   answers no, so its list keeps the order the source sent it and its rows keep
+   the source's own note — where `holdsItem` alone would read "it offers a
+   file" as "it is an item" and let carina group a list the source had already
+   shaped. An app that answers nothing leaves both questions to `holdsItem`.
 5. **Not mounting it.** The facet is one import. An app that browses nothing
    links none of it.
 
