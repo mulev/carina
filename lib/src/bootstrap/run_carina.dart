@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../layout/window_orientation_lock.dart';
+import '../utils/carina_logger.dart';
 import '../observability/observability.dart';
 import 'carina_app.dart';
 import 'carina_config.dart';
@@ -71,9 +72,16 @@ Future<CarinaBootResult> bootCarina(CarinaConfig config) async {
   // Subsystems come up before the trace and the handlers that report into them.
   final failed = await CarinaRegistry.register(
     config.services,
-    // A failed observability registration has left the no-ops in place by this
-    // point, so this is a line in the boot log, not a crash report.
-    onError: (id, error, stack) => debugPrint('[carina] $id failed: $error'),
+    // Through the logger, so an app whose sink forwards errors to its crash
+    // reporter hears about a subsystem that never came up. The sink reads the
+    // registry per call, so a failed observability registration — the one
+    // case where there is nothing to report into — drops the line instead of
+    // reporting it into no-ops.
+    onError: (id, error, stack) => CarinaLogger.error(
+      '$id failed to register',
+      error: error,
+      stackTrace: stack,
+    ),
   );
 
   final trace = Observability.performanceMonitor.startTrace('app_startup')

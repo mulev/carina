@@ -58,16 +58,20 @@ final class CarinaStartupMigrations {
   /// must never crash startup, and an unflagged pass retries next launch.
   final void Function(String id, Object error, StackTrace stack)? onError;
 
-  /// Paid between two passes that both ran, so the second does not contend
-  /// with the first for the cores the first frames need. A pass that was
-  /// flag-skipped created no contention, so it pays nothing.
+  /// Paid between one pass and the next, whether or not the first one did any
+  /// work.
+  ///
+  /// A skipped pass costs nothing itself, but the delay is not only about the
+  /// pass before it: the frames after the first one are still being built,
+  /// and a pass that starts immediately contends with them. An app that
+  /// upgrades — every pass before this release already flagged — would
+  /// otherwise run the next pass straight into its own first frames.
   final Duration settleDelay;
 
   /// Runs every pass whose flag is unset, in list order.
   Future<void> runPending() async {
     for (var i = 0; i < migrations.length; i++) {
       final migration = migrations[i];
-      var ran = false;
       try {
         if (!await _hasRun(migration.id)) {
           final ranBeforeCarina = await migration.alreadyRan?.call() ?? false;
@@ -78,13 +82,12 @@ final class CarinaStartupMigrations {
             // Only a completed pass is flagged: an interrupted first run
             // retries.
             await _markRun(migration.id);
-            ran = true;
           }
         }
       } on Object catch (error, stack) {
         onError?.call(migration.id, error, stack);
       }
-      if (ran && i < migrations.length - 1) {
+      if (i < migrations.length - 1) {
         await Future<void>.delayed(settleDelay);
       }
     }

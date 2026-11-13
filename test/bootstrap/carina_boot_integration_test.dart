@@ -4,6 +4,7 @@ import 'dart:ui' show PlatformDispatcher;
 import 'package:carina/carina.dart';
 import 'package:carina/observability.dart';
 import 'package:carina/services.dart';
+import 'package:carina/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -157,6 +158,33 @@ void main() {
     expect(find.text('home'), findsOneWidget);
   });
 
+  testWidgets('a failed registration is reported through the logger', (
+    tester,
+  ) async {
+    final errors = <String>[];
+    CarinaLogger.sink = _CollectingSink(errors);
+    // Forwarding is off in debug mode and in test mode, which is how every
+    // other suite keeps the console quiet. This case is about the seam, so it
+    // opens it for its own duration.
+    CarinaLogger.debugModeOverride = false;
+    CarinaLogger.disableTestMode();
+    addTearDown(() {
+      CarinaLogger.sink = const NoOpCarinaLogSink();
+      CarinaLogger.debugModeOverride = null;
+      CarinaLogger.enableTestMode();
+    });
+
+    await bootAndSettle(
+      tester,
+      config(<String>[], registrationFails: StateError('no backend')),
+    );
+
+    // `debugPrint` left it in the console only; an app whose sink forwards
+    // errors to its crash reporter has to hear about a subsystem that never
+    // came up.
+    expect(errors.any((message) => message.contains('observability')), isTrue);
+  });
+
   group('package:carina/carina.dart', () {
     test('resolves the whole bootstrap surface', () {
       expect(const CarinaSlots(home: _home).home, isNotNull);
@@ -205,3 +233,20 @@ void main() {
 Future<void> _noop() async {}
 
 void _noopSync() {}
+
+/// Keeps the message of every error record the logger hands it.
+class _CollectingSink implements CarinaLogSink {
+  _CollectingSink(this.errors);
+
+  final List<String> errors;
+
+  @override
+  void write(
+    CarinaLogLevel level,
+    String message, {
+    Object? error,
+    StackTrace? stackTrace,
+  }) {
+    if (level == CarinaLogLevel.error) errors.add(message);
+  }
+}

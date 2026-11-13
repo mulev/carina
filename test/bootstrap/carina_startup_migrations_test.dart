@@ -137,7 +137,7 @@ void main() {
       });
     });
 
-    test('pays no settle delay when a pass was flag-skipped', () {
+    test('settles after a flag-skipped pass too', () {
       fakeAsync((async) {
         final log = <String>[];
         var done = false;
@@ -158,6 +158,12 @@ void main() {
         ).runPending().then((_) => done = true);
 
         async.flushMicrotasks();
+        // The delay is about the frames still being built, not only about the
+        // pass before it: an upgrading install whose first pass is flagged
+        // would otherwise start the second straight into its own first frames.
+        expect(log, isEmpty, reason: 'the skipped pass still settles');
+
+        async.elapse(const Duration(seconds: 3));
         expect(log, ['cover']);
         expect(done, isTrue);
       });
