@@ -54,7 +54,7 @@ the row.
 
 That extends to content the donor treated as chrome. An empty `title` renders an
 empty line and a null `subtitle` renders an empty line — carina does not ship
-the word "Unknown". A missing cover draws a neutral fill surface, not a book
+the word "Unknown". A missing cover draws the card's own surface, not a book
 emoji: a glyph that names a domain is content too.
 
 Each card composes exactly one semantics node from the words it was handed, in
@@ -71,16 +71,17 @@ differently because they draw different things:
 | | `CarinaItemTile` → `ItemTileCover` | `CarinaItemRow` → `ItemRowCover` |
 |---|---|---|
 | `FileCover` | drawn, decoded at the laid-out box's pixel height | falls through to generated art |
-| `AssetCover` | neutral fill | drawn |
-| `NetworkCover` | neutral fill | drawn — `data:` from its own bytes, `http` through `imageCache` |
-| `GeneratedCover` | neutral fill | art derived from `title` |
-| `null` | neutral fill | folder glyph when `isNavigation`, else generated art |
+| `AssetCover` | card surface | drawn |
+| `NetworkCover` | card surface | drawn — `data:` from its own bytes, `http` through `imageCache` |
+| `GeneratedCover` | card surface | art derived from `title` |
+| `null` | card surface | folder glyph when `isNavigation`, else generated art |
 
 The tile draws art the app already holds on disk; the row is the catalog
 surface, so it is the one that resolves remote art.
 
-Every "neutral fill" above is the tile's one surface, and
-`CarinaItemTile.coverPlaceholder` is what the app draws over it — the glyph
+Every "card surface" above is the tile's own backdrop — `secondaryBackground`,
+the colour the cover container already carries — and
+`CarinaItemTile.coverPlaceholder` is what the app draws over it: the glyph
 that says "nothing here". Carina picks none: for a library it is a book, for a
 comic shelf a page, and a framework that chose one would be choosing for both.
 

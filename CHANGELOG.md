@@ -270,9 +270,10 @@ again here rather than continuing from it.
   sixteen and eight other languages. The catalog's own search field now passes
   carina's `commonCancel` rather than the platform's word, so an app that
   replaces carina's strings reaches it.
-- Added `CarinaItemTile.coverPlaceholder`, drawn over the fill surface when an
-  item has no cover file or one that will not decode. A framework may not pick
-  the glyph that says "nothing here"; before this an app could not either.
+- Added `CarinaItemTile.coverPlaceholder`, drawn over the card's own surface
+  when an item has no cover file or one that will not decode. A framework may
+  not pick the glyph that says "nothing here"; before this an app could not
+  either.
 - Named `CarinaDebugActions.fireToasts` and `.localeOverride` individually.
   `builtIn` still lists both, but an app whose developer menu has a settled
   order can now place them in it instead of having carina's two decide where
