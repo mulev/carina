@@ -198,6 +198,11 @@ than in a widget because the pills move between the front page and the row
 above a narrowed list, and state in either would be thrown away with the
 widget that held it.
 
+`CatalogFilterPillRow` owns no padding of its own: the session insets it once,
+`fromLTRB(md, 0, md, sm)` — 12 points either side, 8 under it — so the front
+page, a narrowed level and the rail all leave the same gap between the pills
+and whatever is drawn below them.
+
 ## Marking what you already have
 
 ```dart

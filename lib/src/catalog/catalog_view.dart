@@ -301,7 +301,12 @@ class _CatalogViewState extends State<CatalogView> {
     final offer = _filters.offer;
     if (offer == null || _filters.nothingToNarrow) return null;
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: CarinaSpacing.md),
+      padding: const EdgeInsets.fromLTRB(
+        CarinaSpacing.md,
+        0,
+        CarinaSpacing.md,
+        CarinaSpacing.sm,
+      ),
       child: CatalogFilterPillRow(
         offer: offer,
         sourceTitle: _frontPage.sourceTitle,

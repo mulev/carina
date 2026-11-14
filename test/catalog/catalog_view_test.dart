@@ -14,6 +14,16 @@ void main() {
   const front = 'https://source.test/front';
   const popular = 'https://source.test/popular';
 
+  // A source that answers both filter questions, so both pills are drawn.
+  const narrowing = CatalogCapabilities(
+    sourceDialect: 'test',
+    languageQueryToken: 'lang',
+    languageCodes: ['en', 'fr'],
+    kinds: {'epub', 'audiobook'},
+    kindQueryTokens: {'epub': 'epub', 'audiobook': 'audio'},
+    kindsAreRecorded: true,
+  );
+
   CatalogEntry wayIn(String title, String href) => catalogEntry(
     id: title,
     title: title,
@@ -30,9 +40,11 @@ void main() {
     CatalogFeed? root,
     CatalogFeed? items,
     Object? rootFailure,
+    CatalogCapabilities capabilities = const CatalogCapabilities(
+      sourceDialect: 'test',
+    ),
   }) {
-    final source = FakeCatalogSource()
-      ..capabilities = const CatalogCapabilities(sourceDialect: 'test');
+    final source = FakeCatalogSource()..capabilities = capabilities;
     if (rootFailure != null) {
       source.failures[front] = rootFailure;
     } else {
@@ -303,6 +315,40 @@ void main() {
     await tester.testTextInput.receiveAction(TextInputAction.search);
     await tester.pumpAndSettle();
     expect(source.requested, contains(searched));
+  });
+
+  testWidgets("the filter pills keep main's 8 points under them", (
+    tester,
+  ) async {
+    // main padded this row once, in the slot that owned it:
+    // 3eb75a2e:lib/features/opds/widgets/catalog/opds_catalog_filter_slot.dart:122-127
+    // EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.md, AppSpacing.sm).
+    const inset = EdgeInsets.fromLTRB(12, 0, 12, 8);
+    // `find.ancestor` is nearest-first, so this is the row's own wrapper.
+    EdgeInsetsGeometry pillPadding() => tester
+        .widget<Padding>(
+          find
+              .ancestor(
+                of: find.byType(CatalogFilterPillRow),
+                matching: find.byType(Padding),
+              )
+              .first,
+        )
+        .padding;
+
+    await pumpSession(tester, source: openSource(capabilities: narrowing));
+    expect(pillPadding(), inset);
+
+    // The rail draws the same row from the same `_pills`, so the one inset
+    // answers for the wide window too.
+    await tester.pumpWidget(const SizedBox());
+    await pumpSession(
+      tester,
+      source: openSource(capabilities: narrowing),
+      size: railWindow,
+    );
+    expect(find.byType(CatalogRail), findsOneWidget);
+    expect(pillPadding(), inset);
   });
 
   testWidgets('a session disposes the controllers it was handed', (
