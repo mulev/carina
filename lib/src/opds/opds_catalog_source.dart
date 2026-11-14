@@ -128,13 +128,23 @@ class OpdsCatalogSource implements CatalogSource {
     }
   }
 
+  /// What [root] can be asked, starting from [caps].
+  ///
+  /// A caller that already holds a record passes it, and the request goes out
+  /// on that record's timeout and dialect: the answer is then that record
+  /// widened — its way in, its language token, its kinds and its recorded
+  /// timeout all survive. The default is a caller holding no record, whose
+  /// answer describes a stranger.
   @override
-  Future<CatalogCapabilities> probe(Uri root) async {
-    final (:feed, :dialect) = await _read(root, CatalogCapabilities.stranger);
+  Future<CatalogCapabilities> probe(
+    Uri root, {
+    CatalogCapabilities caps = CatalogCapabilities.stranger,
+  }) async {
+    final (:feed, :dialect) = await _read(root, caps);
     // Kinds are read with the app's own reader, which a source that keeps no
     // records leaves unset; `kindsAreRecorded` stays false either way, so an
     // absent kind still means "not yet seen".
-    final refreshed = CatalogCapabilities.stranger.refreshedFrom(
+    final refreshed = caps.refreshedFrom(
       feed,
       kindsOf: kindsOf,
       parsedWith: dialect,

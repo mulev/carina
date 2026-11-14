@@ -321,5 +321,43 @@ void main() {
       );
       expect(recorded.single.$2.searchExamples, ['jules verne']);
     });
+
+    test('a probe given a record widens it rather than replacing it', () async {
+      // `A2-CAT-6`. An app re-asking the search question hands its record
+      // over, so what comes back is that record plus the template. A probe
+      // that started from `CatalogCapabilities.stranger` would answer with
+      // the way in, the language token and the recorded timeout all gone,
+      // and the app stores whatever it is handed.
+      const stored = CatalogCapabilities(
+        sourceDialect: 'standard',
+        languageQueryToken: 'l.',
+        languageCodes: ['nl'],
+        primaryWayIn: '${_root}novels',
+        requestTimeout: Duration(seconds: 20),
+      );
+
+      final record = await recording({
+        _root: (_rootFeed(searchHref: _description), 200),
+        _description: (
+          '''
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
+  <Url type="application/atom+xml"
+       template="http://source.test/search?q={searchTerms}"/>
+</OpenSearchDescription>''',
+          200,
+        ),
+      }).probe(Uri.parse(_root), caps: stored);
+
+      expect(
+        record.searchTemplate,
+        'https://source.test/search?q={searchTerms}',
+      );
+      expect(record.languageQueryToken, 'l.');
+      expect(record.primaryWayIn, '${_root}novels');
+      expect(record.requestTimeout, const Duration(seconds: 20));
+      // One write, carrying the stored way in: the root this probe read adds
+      // nothing to the record, so the only thing published is the answer.
+      expect(recorded.single.$2.primaryWayIn, '${_root}novels');
+    });
   });
 }

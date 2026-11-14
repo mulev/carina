@@ -147,7 +147,10 @@ One root fetch produces the record: the dialect that read it, the language
 codes the rows declared, the first way in whose own link offers items, and the
 catalog's search service. The source stores nothing — the caller keeps what
 comes back, and `onCapabilitiesRefreshed` says which answers are worth
-keeping.
+keeping. A caller that already holds a record passes it as `caps`, and the
+request goes out on that record's own timeout and dialect: the answer is then
+that record widened rather than a stranger's. The default is the caller who
+holds none.
 
 It resolves no kind itself. Which of your app's kinds a row is belongs to your
 `ItemKindRegistry`, so the source takes a `kindsOf` reader from you: without
@@ -169,13 +172,21 @@ host it likes, and one well-known catalog names a mobile host that appears in
 none of its own feeds.
 
 A record without a template means two different things, and `probe` tells them
-apart rather than leaving both as null. A catalog that advertises no search has
-none, and that record reaches `onCapabilitiesRefreshed`: store it and never ask
-again. A catalog that advertised a search this probe could not resolve — a
-description that would not come, would not parse, or named a stranger's site —
-reaches it not at all. The record still comes back for this session, but
-nothing says to keep it, so the next open asks again. One unreachable moment is
-not a catalog without a search box.
+apart rather than leaving both as null. A catalog that advertises no search
+has none, and that record reaches `onCapabilitiesRefreshed`: it is worth
+storing, and it says what the catalog published the day it was read. A catalog
+that advertised a search this probe could not resolve — a description that
+would not come, would not parse, or named a stranger's site — reaches it not
+at all. The record still comes back for this session, but nothing says to keep
+it, so the next open asks again. One unreachable moment is not a catalog
+without a search box.
+
+Neither record closes the question for good. A caller holding one with no
+template may ask again — `probe(root, caps: stored)` — and a library that
+published its OpenSearch description after the reader first opened it then
+grows a search box. Handing the record over is what makes that ask safe: the
+answer is the stored record widened, so its way in, its language token, its
+kinds and its recorded timeout all survive.
 
 ## No format table lives here
 
