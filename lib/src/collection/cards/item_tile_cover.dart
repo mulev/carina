@@ -31,7 +31,7 @@ class ItemTileCover extends StatelessWidget {
   /// The art to draw.
   ///
   /// Only [FileCover] draws here — a collection tile draws a cover the app
-  /// already has on disk. Any other variant, and null, draw the neutral fill
+  /// already has on disk. Any other variant, and null, draw the card's own
   /// surface; a row's thumbnail is the widget that resolves remote art.
   final CoverSource? cover;
 
@@ -47,9 +47,9 @@ class ItemTileCover extends StatelessWidget {
   /// art without the metadata strip beneath it.
   final GlobalKey? coverKey;
 
-  /// Drawn over the fill surface when there is no art: no cover file, or one
-  /// that failed to decode. Null draws the fill alone — the glyph that says
-  /// "nothing here" belongs to the app's domain, not to a framework.
+  /// Drawn over the card's own surface when there is no art: no cover file, or
+  /// one that failed to decode. Null draws that surface alone — the glyph that
+  /// says "nothing here" belongs to the app's domain, not to a framework.
   final Widget? placeholder;
 
   /// The desaturation applied to a completed item's art. Exposed so an app
@@ -66,15 +66,18 @@ class ItemTileCover extends StatelessWidget {
     final colors = context.carinaColors;
     final shadows = context.carinaShadows;
     final path = cover is FileCover ? (cover! as FileCover).path : null;
-    final fallback = placeholder == null
-        ? ColoredBox(color: colors.fill)
-        : ColoredBox(color: colors.fill, child: placeholder);
+    // The backdrop under a missing cover is the card's own surface — the
+    // colour main's cover container carried (`ds_book_cover.dart:47-54` at
+    // `3eb75a2e`). `fill` is a mid-grey in every palette and was never the
+    // surface a tile sat on.
+    final surface = colors.secondaryBackground;
+    final fallback = ColoredBox(color: surface, child: placeholder);
 
     Widget art = LayoutBuilder(
       builder: (context, constraints) => Container(
         key: coverKey,
         decoration: BoxDecoration(
-          color: colors.secondaryBackground,
+          color: surface,
           borderRadius: CarinaRadii.mdAll,
           boxShadow: shadows.card,
         ),

@@ -19,11 +19,12 @@ void main() {
     );
 
     // The donor drew a 📖 glyph where a cover was missing. Carina draws the
-    // neutral fill surface instead: an emoji that names a domain is content,
-    // and content is the app's.
-    final fillSurface = find.byWidgetPredicate(
+    // card's own surface and leaves the glyph to the app: an emoji that names
+    // a domain is content, and content is the app's.
+    final cardSurface = find.byWidgetPredicate(
       (widget) =>
-          widget is ColoredBox && widget.color == CarinaColorScheme.light.fill,
+          widget is ColoredBox &&
+          widget.color == CarinaColorScheme.light.secondaryBackground,
     );
 
     // Image.file does a real async read that never completes inside the
@@ -31,7 +32,7 @@ void main() {
     // driven for real until it renders (bounded, so a regression still fails).
     Future<void> settleCoverLoad(WidgetTester tester) async {
       await tester.runAsync(() async {
-        for (var i = 0; i < 20 && fillSurface.evaluate().isEmpty; i++) {
+        for (var i = 0; i < 20 && cardSurface.evaluate().isEmpty; i++) {
           await Future<void>.delayed(const Duration(milliseconds: 25));
           await tester.pump();
         }
@@ -87,15 +88,15 @@ void main() {
       });
 
       // Changed from the donor: it asserted find.text('📖').
-      testWidgets('renders the neutral fill surface when there is no cover', (
+      testWidgets('renders the card surface when there is no cover', (
         tester,
       ) async {
         await tester.pumpWidget(wrap(const CarinaItemTile(title: 'Test Item')));
 
-        expect(fillSurface, findsOneWidget);
+        expect(cardSurface, findsOneWidget);
       });
 
-      testWidgets('renders the fill surface when the cover file is missing', (
+      testWidgets('renders the card surface when the cover file is missing', (
         tester,
       ) async {
         await tester.pumpWidget(
@@ -118,11 +119,11 @@ void main() {
         await settleCoverLoad(tester);
         expect(tester.takeException(), isNull);
 
-        expect(fillSurface, findsOneWidget);
+        expect(cardSurface, findsOneWidget);
       });
 
       testWidgets(
-        'renders the fill surface when the cover exists but is not decodable',
+        'renders the card surface when the cover exists but is not decodable',
         (tester) async {
           final tempDir = Directory.systemTemp.createTempSync('cover_test_');
           final corruptPath = '${tempDir.path}/corrupt_cover.png';
@@ -141,7 +142,7 @@ void main() {
           await settleCoverLoad(tester);
 
           expect(tester.takeException(), isNull);
-          expect(fillSurface, findsOneWidget);
+          expect(cardSurface, findsOneWidget);
 
           final image = tester.widget<Image>(find.byType(Image));
           final fallback = image.errorBuilder!(
@@ -152,7 +153,7 @@ void main() {
 
           await tester.pumpWidget(wrap(fallback));
 
-          expect(fillSurface, findsOneWidget);
+          expect(cardSurface, findsOneWidget);
         },
       );
 
@@ -175,7 +176,7 @@ void main() {
           (resize.imageProvider as FileImage).file.path,
           '/nonexistent/probe.jpg',
         );
-        expect(fillSurface, findsNothing);
+        expect(cardSurface, findsNothing);
 
         await settleCoverLoad(tester);
         expect(tester.takeException(), isNull);
@@ -210,7 +211,7 @@ void main() {
         );
 
         expect(find.byType(Image), findsOneWidget);
-        expect(fillSurface, findsNothing);
+        expect(cardSurface, findsNothing);
       });
     });
 
@@ -683,7 +684,7 @@ void main() {
         expect(
           find.descendant(
             of: find.byType(ColorFiltered),
-            matching: fillSurface,
+            matching: cardSurface,
           ),
           findsOneWidget,
         );

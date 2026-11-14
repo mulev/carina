@@ -8,25 +8,30 @@ void main() {
   group('ItemTileCover', () {
     // The cover is given a fixed box and an explicit device pixel ratio, so
     // the expected decode ceiling is arithmetic rather than a guess.
-    Widget wrap(Widget child, {double dpr = 2.0, double height = 233}) =>
-        MaterialApp(
-          theme: CarinaTheme.light(),
-          home: MediaQuery(
-            data: MediaQueryData(devicePixelRatio: dpr),
-            child: Scaffold(
-              body: Center(
-                child: SizedBox(width: 156, height: height, child: child),
-              ),
-            ),
+    Widget wrap(
+      Widget child, {
+      double dpr = 2.0,
+      double height = 233,
+      ThemeData? theme,
+    }) => MaterialApp(
+      theme: theme ?? CarinaTheme.light(),
+      home: MediaQuery(
+        data: MediaQueryData(devicePixelRatio: dpr),
+        child: Scaffold(
+          body: Center(
+            child: SizedBox(width: 156, height: height, child: child),
           ),
-        );
+        ),
+      ),
+    );
 
-    // The donor's 📖 glyph is book vocabulary rendered as art; carina draws a
-    // neutral fill surface instead, and that surface is what the fallback
-    // cases assert on.
-    final fillSurface = find.byWidgetPredicate(
+    // The donor's 📖 glyph is book vocabulary rendered as art; carina draws
+    // the card's own surface beneath it, and that surface is what the
+    // fallback cases assert on.
+    final cardSurface = find.byWidgetPredicate(
       (widget) =>
-          widget is ColoredBox && widget.color == CarinaColorScheme.light.fill,
+          widget is ColoredBox &&
+          widget.color == CarinaColorScheme.light.secondaryBackground,
     );
 
     // Image.file does a real async read that never completes inside the
@@ -34,7 +39,7 @@ void main() {
     // driven for real until it renders (bounded, so a regression still fails).
     Future<void> settleCoverLoad(WidgetTester tester) async {
       await tester.runAsync(() async {
-        for (var i = 0; i < 20 && fillSurface.evaluate().isEmpty; i++) {
+        for (var i = 0; i < 20 && cardSurface.evaluate().isEmpty; i++) {
           await Future<void>.delayed(const Duration(milliseconds: 25));
           await tester.pump();
         }
@@ -97,16 +102,14 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('renders the neutral fill surface when cover is null', (
-      tester,
-    ) async {
+    testWidgets('renders the card surface when cover is null', (tester) async {
       await tester.pumpWidget(wrap(const ItemTileCover()));
 
       expect(find.byType(Image), findsNothing);
-      expect(fillSurface, findsOneWidget);
+      expect(cardSurface, findsOneWidget);
     });
 
-    testWidgets('renders the neutral fill surface for a non-file cover', (
+    testWidgets('renders the card surface for a non-file cover', (
       tester,
     ) async {
       // Only a file cover draws here: a collection tile draws art the app
@@ -118,20 +121,56 @@ void main() {
       );
 
       expect(find.byType(Image), findsNothing);
-      expect(fillSurface, findsOneWidget);
+      expect(cardSurface, findsOneWidget);
     });
 
     testWidgets(
-      'draws the app\'s placeholder over the fill when there is no art',
+      'draws the app\'s placeholder over the card surface when there is no art',
       (tester) async {
         await tester.pumpWidget(
           wrap(const ItemTileCover(placeholder: Text('📖'))),
         );
 
-        expect(fillSurface, findsOneWidget);
+        expect(cardSurface, findsOneWidget);
         expect(find.text('📖'), findsOneWidget);
       },
     );
+
+    // The backdrop under a missing cover is the card's own surface in every
+    // palette — the colour main's cover container carried
+    // (`ds_book_cover.dart:47-54` at `3eb75a2e`). `fill` is a mid-grey the
+    // tile never sat on, and the two roles differ in all three palettes.
+    final palettes = <(String, ThemeData, CarinaColorScheme)>[
+      ('light', CarinaTheme.light(), CarinaColorScheme.light),
+      ('dark', CarinaTheme.dark(), CarinaColorScheme.dark),
+      (
+        'reading',
+        CarinaTheme.light(
+          overrides: const CarinaThemeOverrides(
+            lightColors: CarinaColorScheme.sepia,
+          ),
+        ),
+        CarinaColorScheme.sepia,
+      ),
+    ];
+
+    for (final (name, theme, palette) in palettes) {
+      testWidgets('draws the placeholder on the card surface — $name', (
+        tester,
+      ) async {
+        await tester.pumpWidget(
+          wrap(const ItemTileCover(placeholder: Text('📖')), theme: theme),
+        );
+
+        final backdrop = tester.widget<ColoredBox>(
+          find
+              .ancestor(of: find.text('📖'), matching: find.byType(ColoredBox))
+              .first,
+        );
+        expect(backdrop.color, palette.secondaryBackground);
+        expect(backdrop.color, isNot(palette.fill));
+      });
+    }
 
     testWidgets('draws nothing of its own when no placeholder is given', (
       tester,

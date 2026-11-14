@@ -124,7 +124,7 @@ class CarinaItemTile extends StatefulWidget {
   final GlobalKey? coverKey;
 
   /// Drawn where the art would be when the item has no cover file, or one
-  /// that will not decode. Null draws the neutral fill surface alone: what a
+  /// that will not decode. Null draws the card's own surface alone: what a
   /// missing cover should look like is the app's domain, and a framework that
   /// picked a glyph would be picking one for every app.
   final Widget? coverPlaceholder;
