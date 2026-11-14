@@ -314,7 +314,10 @@ class CatalogItemPage extends StatelessWidget {
   /// all gets a sentence naming no format, because there is none to name. A
   /// source whose files are all in a format this app cannot open gets its own
   /// name and that format, which is the only thing that tells the reader why a
-  /// page with files on it offers nothing to take.
+  /// page with files on it offers nothing to take. The format named is the
+  /// source's own label where it published a label-shaped one and the app's
+  /// word where it did not, the same [catalogLinkLabel] rule the acquisition
+  /// rows follow.
   Widget _nothingToAcquire(BuildContext context) {
     final l10n = context.carinaL10n;
     final published = entry.acquisitionLinks;
@@ -323,7 +326,7 @@ class CatalogItemPage extends StatelessWidget {
           ? l10n.catalogNothingToAcquire
           : l10n.catalogOnlyUnsupportedFormat(
               sourceName,
-              labelOf(published.first),
+              catalogLinkLabel(published.first, labelOf),
             ),
       style: CarinaTypography.body.copyWith(
         color: context.carinaColors.secondaryLabel,

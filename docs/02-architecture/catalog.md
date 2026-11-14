@@ -300,7 +300,10 @@ crumb wears and a builder taking the host's scroll controller.
    `preferredLink` answers both ways — the link your button takes, or null for
    "this app can take none of these", which the item page says in a sentence
    naming the source and the format it does hold rather than offering a button
-   that would fail. An item page for a source that published no file at all
+   that would fail. The format that sentence names is the source's own label
+   for the file where it published a label-shaped one and `labelOf`'s word
+   where it did not, the same `catalogLinkLabel` rule the acquisition rows
+   follow. An item page for a source that published no file at all
    says the other sentence, which names no format because there is none.
    `capMarkOf` answers the words a row your own cap refuses carries, and
    `capListenable` is that cap as something to listen to, so a cap that moves

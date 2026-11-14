@@ -201,6 +201,55 @@ void main() {
     expect(find.text('No download formats available'), findsNothing);
   });
 
+  testWidgets('the unopenable sentence keeps the source\'s own name for '
+      'the file', (tester) async {
+    // Main's own rule, and main's own ARB says so: "{format} is the catalog's
+    // own name for the file" (3eb75a2e:lib/l10n/app_en.arb,
+    // @opdsUnsupportedFormatOnly). The app's word for a format it cannot open
+    // is "Unknown", which is the one word this sentence cannot say.
+    await pumpPage(
+      tester,
+      entry: itemWith(
+        links: [catalogLink(href: '/1.txt', title: 'Plain Text UTF-8')],
+      ),
+      preferredLink: (_) => null,
+    );
+
+    expect(
+      find.text(
+        'A source published this only as Plain Text UTF-8, which this app '
+        'cannot open.',
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('a source that wrote a sentence instead of a label gets the '
+      'app\'s word', (tester) async {
+    // Green before and after the fix, and here for that reason: it is the
+    // case that catches the wrong one-liner. A fix that always took
+    // link.title would pass the case above and break this one.
+    await pumpPage(
+      tester,
+      entry: itemWith(
+        links: [
+          catalogLink(
+            href: '/1.txt',
+            title: 'Download the plain text file for any reader.',
+          ),
+        ],
+      ),
+      preferredLink: (_) => null,
+    );
+
+    expect(
+      find.text(
+        'A source published this only as File, which this app cannot open.',
+      ),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('the other files are one section away', (tester) async {
     await pumpPage(
       tester,
