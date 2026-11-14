@@ -331,6 +331,32 @@ void main() {
       expect(next.languageCodes, ['pt', 'fr']);
     });
 
+    test('a row the record declines widens nothing', () {
+      // Main re-derived the record from the feed it had already filtered
+      // (`opds_service.dart:188-196` at fablum's 3eb75a2e), so a declined row
+      // put neither its kind nor its language into the record. Reading the
+      // languages off every row offers the reader a language no listed book
+      // has.
+      const record = CatalogCapabilities(
+        kinds: {'epub'},
+        kindsAreRecorded: true,
+        languageCodes: ['en'],
+      );
+      final next = record.refreshedFrom(
+        rootWith([
+          catalogEntry(
+            id: 'audio',
+            language: 'de',
+            links: [catalogLink(href: '/a', type: 'application/audiobook+zip')],
+          ),
+          catalogEntry(id: 'silent', language: 'en'),
+        ]),
+        kindsOf: donorKindsOf,
+      );
+      expect(next.languageCodes, ['en']);
+      expect(next.kinds, {'epub'});
+    });
+
     test('leaves kindsAreRecorded exactly as it found it', () {
       const record = CatalogCapabilities(kindsAreRecorded: true);
       final next = record.refreshedFrom(

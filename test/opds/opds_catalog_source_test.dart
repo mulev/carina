@@ -50,6 +50,27 @@ const _epubFeed = '''<?xml version="1.0" encoding="UTF-8"?>
   </entry>
 </feed>''';
 
+/// A feed whose EPUB row declares German and whose link-less row declares
+/// English, for a record that offers neither EPUB nor German.
+const _declinedLanguageFeed = '''<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"
+      xmlns:dcterms="http://purl.org/dc/terms/">
+  <id>urn:uuid:test</id>
+  <title>Test Catalog</title>
+  <entry>
+    <id>urn:x:1</id>
+    <title>A book</title>
+    <dcterms:language>de</dcterms:language>
+    <link rel="http://opds-spec.org/acquisition"
+          type="application/epub+zip" href="https://source.test/1.epub"/>
+  </entry>
+  <entry>
+    <id>urn:x:2</id>
+    <title>A shelf</title>
+    <dcterms:language>en</dcterms:language>
+  </entry>
+</feed>''';
+
 /// An app that reads one kind off a link's media type, which is all carina
 /// ever sees of an app's registry.
 Set<String> _epubKinds(CatalogEntry entry) => {
@@ -342,6 +363,39 @@ void main() {
 
       expect(refreshed, isEmpty);
     });
+
+    test(
+      'a language only a declined row declares is not learned back into it',
+      () async {
+        // The record widens from the rows it offers, so the German of a row
+        // no reader is shown must not reach the language picker: picking it
+        // would answer with an empty list.
+        final refreshed = <CatalogCapabilities>[];
+        final source = OpdsCatalogSource(
+          http: HttpService(
+            userAgent: _userAgent,
+            httpClient: MockClient((request) async {
+              sent.add(request);
+              return http.Response(_declinedLanguageFeed, 200);
+            }),
+          ),
+          kindsOf: _epubKinds,
+          onCapabilitiesRefreshed: (_, caps) => refreshed.add(caps),
+        );
+
+        await source.fetch(
+          Uri.parse(_catalog),
+          caps: const CatalogCapabilities(
+            sourceDialect: 'standard',
+            kinds: {'audiobook'},
+            kindsAreRecorded: true,
+            languageCodes: ['en'],
+          ),
+        );
+
+        expect(refreshed, isEmpty);
+      },
+    );
   });
 
   group('the dialect comes from the record, never from the address', () {

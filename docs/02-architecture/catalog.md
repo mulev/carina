@@ -125,9 +125,11 @@ stranger and is re-derived. The `dialect` key is the tell — no document carina
 writes carries it.
 
 `refreshedFrom` re-derives only what one response can
-prove — the dialect that read it, the language codes and kinds its rows
-declare, and a primary way in the response itself marks — and only ever widens
-the two collections. One response that happens to hold none of a kind is not
+prove — the dialect that read it, the language codes and kinds the rows the
+record offers declare, and a primary way in those rows mark — and only ever
+widens the two collections. Every one of the three reads the same filtered
+list (`offersEntry`), so a row the record declines contributes neither a kind
+nor a language. One response that happens to hold none of a kind is not
 evidence that the source has none.
 
 ## Browsing

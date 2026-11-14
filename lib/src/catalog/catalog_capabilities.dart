@@ -259,20 +259,30 @@ class CatalogCapabilities {
   /// service or a timeout. Kinds and language codes only widen: one response
   /// that happens to hold none of a kind is not evidence that the source has
   /// none, and [kindsAreRecorded] is never re-derived for the same reason.
+  ///
+  /// Every derivation reads the rows this record offers ([offersEntry]), never
+  /// the rows the response carried: a row the record declines to list would
+  /// otherwise learn its own kind, and its own language, straight back into
+  /// the record on the next fetch.
   CatalogCapabilities refreshedFrom(
     CatalogFeed feed, {
     required CatalogEntryKinds kindsOf,
     String? parsedWith,
-  }) => copyWith(
-    sourceDialect: parsedWith ?? sourceDialect,
-    languageCodes: {
-      ...languageCodes,
-      for (final entry in feed.entries)
-        if (entry.language != null) entry.language!,
-    }.toList(),
-    kinds: {...kinds, for (final entry in feed.entries) ...kindsOf(entry)},
-    primaryWayIn: primaryWayIn ?? _acquisitionWayIn(feed),
-  );
+  }) {
+    final offered = feed.entries
+        .where((entry) => offersEntry(entry, kindsOf: kindsOf))
+        .toList(growable: false);
+    return copyWith(
+      sourceDialect: parsedWith ?? sourceDialect,
+      languageCodes: {
+        ...languageCodes,
+        for (final entry in offered)
+          if (entry.language != null) entry.language!,
+      }.toList(),
+      kinds: {...kinds, for (final entry in offered) ...kindsOf(entry)},
+      primaryWayIn: primaryWayIn ?? _acquisitionWayIn(offered),
+    );
+  }
 
   /// The first way in whose own link says it answers with items —
   /// `kind=acquisition` in the source's own media type. This is the only
@@ -281,8 +291,8 @@ class CatalogCapabilities {
   ///
   /// Never a title match: a title is the source's words, not a protocol, and a
   /// source in another language has none of ours.
-  static String? _acquisitionWayIn(CatalogFeed feed) {
-    for (final entry in feed.entries) {
+  static String? _acquisitionWayIn(Iterable<CatalogEntry> entries) {
+    for (final entry in entries) {
       for (final link in entry.links) {
         if (link.rel == CatalogLinkRel.subsection &&
             (link.type?.contains('kind=acquisition') ?? false)) {

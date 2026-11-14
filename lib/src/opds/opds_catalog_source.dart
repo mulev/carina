@@ -191,10 +191,6 @@ class OpdsCatalogSource implements CatalogSource {
   /// proves about a stranger is not a widening of the app's record — writing
   /// it would replace a record carrying a search template and a way in with
   /// one carrying neither.
-  ///
-  /// Kinds widen from the rows this record offers, never from the rows the
-  /// response carried: a kind the record declines to list would otherwise be
-  /// learned straight back into it by the next fetch.
   void _refresh(
     Uri address,
     CatalogCapabilities caps,
@@ -206,9 +202,7 @@ class OpdsCatalogSource implements CatalogSource {
     if (identical(caps, CatalogCapabilities.stranger)) return;
     final next = caps.refreshedFrom(
       feed,
-      kindsOf: (entry) => caps.offersEntry(entry, kindsOf: kindsOf)
-          ? kindsOf(entry)
-          : const <String>{},
+      kindsOf: kindsOf,
       parsedWith: dialect,
     );
     if (next.encode() == caps.encode()) return;
