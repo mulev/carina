@@ -120,7 +120,7 @@ void main() {
 
     final result = await bootCarina(config);
 
-    expect(steps, ['orientation', 'apply:a', 'apply:b', 'trace:app_startup']);
+    expect(steps, ['orientation', 'apply:a', 'trace:app_startup', 'apply:b']);
     expect(errorSurfaceReadyAtFirstApply, isTrue);
     expect(handlersUntouchedAtTraceStart, isTrue);
     expect(ErrorWidget.builder, same(config.slots.errorSurface));
@@ -130,6 +130,47 @@ void main() {
     expect(result.failedRegistration, isNull);
     expect(carinaRootIsolateToken, RootIsolateToken.instance);
   });
+
+  test(
+    'the startup trace opens as soon as a registration can record it',
+    () async {
+      // main opened the span the instant something could record it —
+      // `3eb75a2e:lib/main.dart:37-39`, right after
+      // `registerFirebaseObservability` (`:30-35`) and before connectivity
+      // (`:50`) and categorization (`:53`) — so those two awaits were inside
+      // the span. No monitor is registered before boot here: the one the
+      // trace lands on is the one the first registration brings up.
+      final config = CarinaConfig(
+        appId: 'dev.madbunnies.test',
+        appName: 'Test',
+        slots: const CarinaSlots(home: _home),
+        services: [
+          CarinaRegistration(
+            id: 'observability',
+            apply: () async {
+              steps.add('apply:observability');
+              await Observability.initialize(
+                performanceMonitor: _RecordingMonitor(
+                  (name) => steps.add('trace:$name'),
+                ),
+              );
+            },
+          ),
+          recording('connectivity'),
+        ],
+      );
+
+      final result = await bootCarina(config);
+
+      expect(steps, [
+        'orientation',
+        'apply:observability',
+        'trace:app_startup',
+        'apply:connectivity',
+      ]);
+      expect(result.startupTrace, isNotNull);
+    },
+  );
 
   test('the error handler boot installs chains to the one it found', () async {
     // Measured 2026-11-07 on the reference app's device suite: boot replaced

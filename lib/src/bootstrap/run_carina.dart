@@ -66,7 +66,8 @@ void runCarina(CarinaConfig config) {
 
 /// Everything [runCarina] does except `runApp`, in the documented order:
 /// binding → root isolate token → orientation lock → error surface →
-/// registrations → startup trace → error handlers.
+/// registrations, with the startup trace opening on the first one that can
+/// record it → error handlers.
 ///
 /// Separate from [runCarina] so the order is assertable in a test rather than
 /// only observable in a running app.
@@ -84,9 +85,23 @@ Future<CarinaBootResult> bootCarina(CarinaConfig config) async {
   // The earliest a build error can be rendered is the first `runApp` frame.
   ErrorWidget.builder = config.slots.errorSurface;
 
-  // Subsystems come up before the trace and the handlers that report into them.
+  // The startup trace opens inside the loop below, on the first registration
+  // that makes it recordable — an app declares observability first — so the
+  // span still covers the subsystems that come after it, as main's did before
+  // connectivity and categorization (`3eb75a2e:lib/main.dart:37-39`, before
+  // `:50` and `:53`). Any earlier and it lands on the no-op monitor and
+  // records nothing.
+  PerformanceTrace? trace;
+
+  // Subsystems come up before the handlers that report into them.
   final failed = await CarinaRegistry.register(
     config.services,
+    onApplied: (_) {
+      if (trace == null && Observability.performanceMonitor.isEnabled) {
+        trace = Observability.performanceMonitor.startTrace('app_startup')
+          ..start();
+      }
+    },
     // Through the logger, so an app whose sink forwards errors to its crash
     // reporter hears about a subsystem that never came up, and through the
     // reporter directly, so the record carries the error and its stack. The
@@ -103,8 +118,9 @@ Future<CarinaBootResult> bootCarina(CarinaConfig config) async {
     },
   );
 
-  final trace = Observability.performanceMonitor.startTrace('app_startup')
-    ..start();
+  // No registration brought a monitor up: the span lands on the no-op monitor,
+  // as it does today, and boot still returns a trace.
+  trace ??= Observability.performanceMonitor.startTrace('app_startup')..start();
 
   // After registration, so they forward to a live crash reporter.
   //

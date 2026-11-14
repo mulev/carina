@@ -37,6 +37,38 @@ void main() {
       expect(log, ['apply:a', 'apply:b', 'apply:c']);
     });
 
+    test('reports each registration as it goes live, in order', () async {
+      final log = <String>[];
+
+      final failed = await CarinaRegistry.register([
+        _recording('a', log),
+        _recording('b', log),
+      ], onApplied: (id) => log.add('applied:$id'));
+
+      expect(failed, isNull);
+      expect(log, ['apply:a', 'applied:a', 'apply:b', 'applied:b']);
+    });
+
+    test('the one that threw is never reported as applied', () async {
+      final log = <String>[];
+
+      final failed = await CarinaRegistry.register([
+        _recording('a', log),
+        _recording('b', log),
+        _recording('c', log, failWith: StateError('boom')),
+      ], onApplied: (id) => log.add('applied:$id'));
+
+      expect(failed, isNull);
+      expect(log, [
+        'apply:a',
+        'applied:a',
+        'apply:b',
+        'applied:b',
+        'apply:c',
+        'rollback:c',
+      ]);
+    });
+
     test('an empty list returns null and touches nothing', () async {
       expect(await CarinaRegistry.register([]), isNull);
     });

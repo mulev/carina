@@ -45,13 +45,21 @@ abstract final class CarinaRegistry {
   ///
   /// [onError] receives every failure, required or not. Without it the error
   /// is dropped.
+  ///
+  /// [onApplied] fires after each registration goes live, in declaration
+  /// order, so a caller can act the moment a particular subsystem is up. It
+  /// runs inside the same guard as `apply`, so a callback that throws is
+  /// handled as that registration failing rather than buying a second `try`
+  /// for a case no caller has.
   static Future<String?> register(
     List<CarinaRegistration> registrations, {
     void Function(String id, Object error, StackTrace stack)? onError,
+    void Function(String id)? onApplied,
   }) async {
     for (final registration in registrations) {
       try {
         await registration.apply();
+        onApplied?.call(registration.id);
       } on Object catch (error, stack) {
         // A rollback that throws must not strand the registrations behind it.
         try {

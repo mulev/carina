@@ -33,8 +33,8 @@ arbitrary — each row says what breaks if the step moves up.
 | 4 | `carinaRootIsolateToken = RootIsolateToken.instance` | Captured on the root isolate, so a background isolate can attach the binary messenger before it touches a channel. |
 | 5 | `WindowOrientationLock.install()`, when `lockOrientation` is on | It installs a metrics observer, so it has to precede the first frame. Reading the window once instead left a foldable that launched folded portrait-locked for the session. |
 | 6 | `ErrorWidget.builder = config.slots.errorSurface` | The earliest a build error can be rendered is the first `runApp` frame. |
-| 7 | `CarinaRegistry.register(config.services)` | Subsystems come up before the trace and the handlers that report into them. |
-| 8 | `Observability.performanceMonitor.startTrace('app_startup')` | After registration, or the trace lands on the no-op monitor. |
+| 7 | `CarinaRegistry.register(config.services)` | Subsystems come up before the handlers that report into them, and the trace of row 8 opens inside this step. |
+| 8 | `Observability.performanceMonitor.startTrace('app_startup')` | On the first registration that makes it recordable: any earlier and it lands on the no-op monitor, any later and it stops covering the subsystems it exists to measure. An app that registers no monitor gets the no-op trace after the loop. |
 | 9 | `FlutterError.onError`, `platformDispatcher.onError` | After registration, for the same reason: they forward to the crash reporter. |
 | 10 | `runApp(CarinaApp(config:, startupTrace:))` | Last. Everything above is what the first frame assumes. |
 
