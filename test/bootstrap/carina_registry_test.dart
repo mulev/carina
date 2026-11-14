@@ -8,6 +8,7 @@ CarinaRegistration _recording(
   List<String> log, {
   Object? failWith,
   Object? rollbackFailsWith,
+  bool isRequired = false,
 }) => CarinaRegistration(
   id: id,
   apply: () async {
@@ -18,6 +19,7 @@ CarinaRegistration _recording(
     log.add('rollback:$id');
     if (rollbackFailsWith != null) throw rollbackFailsWith;
   },
+  isRequired: isRequired,
 );
 
 void main() {
@@ -39,28 +41,35 @@ void main() {
       expect(await CarinaRegistry.register([]), isNull);
     });
 
-    test(
-      'rolls the applied ones back in reverse and names the failure',
-      () async {
-        final log = <String>[];
+    test('a required failure stops the run and names itself', () async {
+      final log = <String>[];
 
-        final failed = await CarinaRegistry.register([
-          _recording('a', log),
-          _recording('b', log),
-          _recording('c', log, failWith: StateError('boom')),
-          _recording('d', log),
-        ]);
+      final failed = await CarinaRegistry.register([
+        _recording('a', log),
+        _recording('b', log, failWith: StateError('boom'), isRequired: true),
+        _recording('c', log),
+      ]);
 
-        expect(failed, 'c');
-        expect(log, [
-          'apply:a',
-          'apply:b',
-          'apply:c',
-          'rollback:b',
-          'rollback:a',
-        ]);
-      },
-    );
+      expect(failed, 'b');
+      expect(log, [
+        'apply:a',
+        'apply:b',
+        'rollback:b',
+      ], reason: 'a is left up, c is never reached');
+    });
+
+    test('an optional failure leaves the ones before it installed', () async {
+      final log = <String>[];
+
+      final failed = await CarinaRegistry.register([
+        _recording('a', log),
+        _recording('b', log, failWith: StateError('boom')),
+        _recording('c', log),
+      ]);
+
+      expect(failed, isNull);
+      expect(log, ['apply:a', 'apply:b', 'rollback:b', 'apply:c']);
+    });
 
     test('reports the failing id, its error and its stack', () async {
       final log = <String>[];
@@ -77,63 +86,46 @@ void main() {
         },
       );
 
-      expect(failed, 'b');
+      expect(failed, isNull, reason: 'b is optional');
       expect(reported, ['b']);
       expect(seenStack, isNotNull);
-      expect(log, ['apply:a', 'apply:b', 'rollback:a']);
+      expect(log, ['apply:a', 'apply:b', 'rollback:b']);
     });
-
-    test(
-      'a failure with no onError is still rolled back and reported',
-      () async {
-        final log = <String>[];
-
-        final failed = await CarinaRegistry.register([
-          _recording('a', log),
-          _recording('b', log, failWith: StateError('boom')),
-        ]);
-
-        expect(failed, 'b');
-        expect(log, ['apply:a', 'apply:b', 'rollback:a']);
-      },
-    );
 
     test('a throwing rollback does not strand the ones behind it', () async {
       final log = <String>[];
 
       final failed = await CarinaRegistry.register([
         _recording('a', log),
-        _recording('b', log, rollbackFailsWith: StateError('rollback boom')),
-        _recording('c', log, failWith: StateError('boom')),
+        _recording(
+          'b',
+          log,
+          failWith: StateError('boom'),
+          rollbackFailsWith: StateError('rollback boom'),
+        ),
+        _recording('c', log),
       ]);
 
-      expect(failed, 'c');
-      expect(log, [
-        'apply:a',
-        'apply:b',
-        'apply:c',
-        'rollback:b',
-        'rollback:a',
-      ]);
+      expect(failed, isNull);
+      expect(log, ['apply:a', 'apply:b', 'rollback:b', 'apply:c']);
     });
 
-    test(
-      'one with no rollback registers, and the undo pass skips it',
-      () async {
-        final log = <String>[];
+    test('one with no rollback fails without one being called', () async {
+      final log = <String>[];
 
-        final failed = await CarinaRegistry.register([
-          CarinaRegistration(
-            id: 'no_teardown',
-            apply: () async => log.add('apply:no_teardown'),
-          ),
-          _recording('b', log),
-          _recording('c', log, failWith: StateError('boom')),
-        ]);
+      final failed = await CarinaRegistry.register([
+        CarinaRegistration(
+          id: 'no_teardown',
+          apply: () async {
+            log.add('apply:no_teardown');
+            throw StateError('boom');
+          },
+        ),
+        _recording('b', log),
+      ]);
 
-        expect(failed, 'c');
-        expect(log, ['apply:no_teardown', 'apply:b', 'apply:c', 'rollback:b']);
-      },
-    );
+      expect(failed, isNull);
+      expect(log, ['apply:no_teardown', 'apply:b']);
+    });
   });
 }

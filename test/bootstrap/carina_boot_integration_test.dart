@@ -68,33 +68,38 @@ void main() {
     LocaleNotifier.resetForTesting();
   });
 
-  CarinaConfig config(List<String> log, {Object? registrationFails}) =>
-      CarinaConfig(
-        appId: 'dev.madbunnies.test',
-        appName: 'Test',
-        slots: const CarinaSlots(home: _home, splash: _splash),
-        services: [
-          CarinaRegistration(
-            id: 'observability',
-            apply: () async {
-              log.add('register');
-              if (registrationFails != null) throw registrationFails;
-            },
-            rollback: () {},
-          ),
-          CarinaRegistration(
-            id: 'connectivity',
-            apply: () async => log.add('connectivity'),
-            rollback: () {},
-          ),
-        ],
-        migrations: [
-          CarinaMigration(
-            id: 'cover_format_v1',
-            run: () async => log.add('migrate'),
-          ),
-        ],
-      );
+  CarinaConfig config(
+    List<String> log, {
+    Object? registrationFails,
+    Set<String> requiredIds = const <String>{},
+  }) => CarinaConfig(
+    appId: 'dev.madbunnies.test',
+    appName: 'Test',
+    slots: const CarinaSlots(home: _home, splash: _splash),
+    services: [
+      CarinaRegistration(
+        id: 'observability',
+        apply: () async {
+          log.add('register');
+          if (registrationFails != null) throw registrationFails;
+        },
+        rollback: () {},
+        isRequired: requiredIds.contains('observability'),
+      ),
+      CarinaRegistration(
+        id: 'connectivity',
+        apply: () async => log.add('connectivity'),
+        rollback: () {},
+        isRequired: requiredIds.contains('connectivity'),
+      ),
+    ],
+    migrations: [
+      CarinaMigration(
+        id: 'cover_format_v1',
+        run: () async => log.add('migrate'),
+      ),
+    ],
+  );
 
   /// Boots, mounts a fresh shell — a second launch is a new process, so it
   /// gets a new [State] — and advances past the splash floor.
@@ -145,7 +150,7 @@ void main() {
     ], reason: 'the second boot finds the flag set');
   });
 
-  testWidgets('a failed registration still reaches the home slot', (
+  testWidgets('an optional failed registration keeps its neighbours', (
     tester,
   ) async {
     final log = <String>[];
@@ -153,9 +158,40 @@ void main() {
 
     final boot = await bootAndSettle(tester, cfg);
 
-    expect(boot.failedRegistration, 'observability');
-    expect(log, ['register', 'migrate'], reason: 'connectivity never applied');
+    expect(boot.failedRegistration, isNull);
+    expect(log, [
+      'register',
+      'connectivity',
+      'migrate',
+    ], reason: 'connectivity applied behind the one that failed');
     expect(find.text('home'), findsOneWidget);
+  });
+
+  testWidgets('a required registration that fails never mounts the app', (
+    tester,
+  ) async {
+    final log = <String>[];
+    final cfg = config(
+      log,
+      registrationFails: StateError('no backend'),
+      requiredIds: const {'observability'},
+    );
+
+    // `runCarina`, not `bootAndSettle`: the branch under test is the one that
+    // decides whether `runApp` happens at all, and `bootAndSettle` mounts
+    // `CarinaApp` itself. Plain pumps drain the zone body — the mocked
+    // orientation channel and the registrations all settle on the fake clock.
+    runCarina(cfg);
+    await tester.pump();
+    FlutterError.onError = originalOnError;
+    PlatformDispatcher.instance.onError = originalPlatformOnError;
+    // Past the splash floor, so a mounted shell would have reached its home
+    // slot by now.
+    await tester.pump(const Duration(seconds: 2));
+
+    expect(log, ['register'], reason: 'connectivity is never reached');
+    expect(find.text('splash'), findsNothing);
+    expect(find.text('home'), findsNothing);
   });
 
   testWidgets('a failed registration is reported through the logger', (

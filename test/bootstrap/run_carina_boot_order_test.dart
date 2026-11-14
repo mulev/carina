@@ -70,15 +70,19 @@ void main() {
     Observability.reset();
   });
 
-  CarinaRegistration recording(String id, {Object? failWith}) =>
-      CarinaRegistration(
-        id: id,
-        apply: () async {
-          steps.add('apply:$id');
-          if (failWith != null) throw failWith;
-        },
-        rollback: () => steps.add('rollback:$id'),
-      );
+  CarinaRegistration recording(
+    String id, {
+    Object? failWith,
+    bool isRequired = false,
+  }) => CarinaRegistration(
+    id: id,
+    apply: () async {
+      steps.add('apply:$id');
+      if (failWith != null) throw failWith;
+    },
+    rollback: () => steps.add('rollback:$id'),
+    isRequired: isRequired,
+  );
 
   test('runs the documented boot order', () async {
     var errorSurfaceReadyAtFirstApply = false;
@@ -168,7 +172,30 @@ void main() {
     expect(steps, ['apply:a']);
   });
 
-  test('a failed registration is reported, and boot still completes', () async {
+  test(
+    'an optional failed registration is reported, and boot completes',
+    () async {
+      final result = await bootCarina(
+        CarinaConfig(
+          appId: 'dev.madbunnies.test',
+          appName: 'Test',
+          slots: const CarinaSlots(home: _home),
+          lockOrientation: false,
+          services: [
+            recording('a'),
+            recording('b', failWith: StateError('x')),
+            recording('c'),
+          ],
+        ),
+      );
+
+      expect(result.failedRegistration, isNull);
+      expect(result.startupTrace, isNotNull);
+      expect(steps, ['apply:a', 'apply:b', 'rollback:b', 'apply:c']);
+    },
+  );
+
+  test('a required failure stops the boot and names itself', () async {
     final result = await bootCarina(
       CarinaConfig(
         appId: 'dev.madbunnies.test',
@@ -177,14 +204,14 @@ void main() {
         lockOrientation: false,
         services: [
           recording('a'),
-          recording('b', failWith: StateError('x')),
+          recording('b', failWith: StateError('x'), isRequired: true),
+          recording('c'),
         ],
       ),
     );
 
     expect(result.failedRegistration, 'b');
-    expect(result.startupTrace, isNotNull);
-    expect(steps, ['apply:a', 'apply:b', 'rollback:a']);
+    expect(steps, ['apply:a', 'apply:b', 'rollback:b']);
   });
 
   test(

@@ -172,10 +172,11 @@ copy of a carina file.
 9. **`CarinaRegistration.rollback` was required**, which kept rollback-less
    subsystems out of the registry. Komiro's categorization queue and CBZ
    thumbnail pipeline bring isolates up and have no teardown, so they went into
-   `onReady` instead — which is where the all-or-nothing rule wanted them
+   `onReady` instead — which is where the rollback rule of the day wanted them
    anyway. The parameter is optional as of `carina-1ho` (`5e09000`), so the
    choice is now a judgement rather than a constraint. The doctrine stands:
-   `services` is for subsystems that can be undone, `onReady` for the rest.
+   `services` is for subsystems that have to be live before the first frame,
+   `onReady` for the rest.
    **Fixed.**
 10. **Nothing in carina reads an item-kind registry an app did not hand to a
     facet.** Kinds, entitlement and processors are all declared app-side and

@@ -67,7 +67,9 @@ final class CarinaConfig {
   /// behind the `lb`/`mt` fallbacks its locale set needs.
   final List<LocalizationsDelegate<dynamic>>? localizationsDelegates;
 
-  /// Subsystems to bring up before the first frame, all or nothing. Tier 3.
+  /// Subsystems to bring up before the first frame, in order. Tier 3. A
+  /// failure takes down only its own registration, unless that one is marked
+  /// `isRequired`, which stops the launch.
   final List<CarinaRegistration> services;
 
   /// One-time data migrations, in order, run after the splash clears.

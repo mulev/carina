@@ -22,6 +22,10 @@ import 'debug_log_sink.dart';
 RootIsolateToken? carinaRootIsolateToken;
 
 /// What [bootCarina] completed, for the shell and for tests.
+///
+/// [failedRegistration] is the required registration that stopped the boot,
+/// null when the boot ran. An optional registration that failed is reported
+/// through the registry's `onError`, not here.
 typedef CarinaBootResult = ({
   PerformanceTrace? startupTrace,
   String? failedRegistration,
@@ -36,6 +40,17 @@ void runCarina(CarinaConfig config) {
   runZoned(
     () async {
       final boot = await bootCarina(config);
+      if (boot.failedRegistration != null) {
+        // As main did: a required subsystem that did not come up means the
+        // launch does not happen (`3eb75a2e:lib/main.dart:30,65` — a throw,
+        // and `runApp` never reached).
+        CarinaLogger.error(
+          'boot stopped: required registration ${boot.failedRegistration} '
+          'failed',
+          channel: 'BOOTSTRAP',
+        );
+        return;
+      }
       runApp(CarinaApp(config: config, startupTrace: boot.startupTrace));
     },
     zoneSpecification: logSink == null
@@ -73,15 +88,19 @@ Future<CarinaBootResult> bootCarina(CarinaConfig config) async {
   final failed = await CarinaRegistry.register(
     config.services,
     // Through the logger, so an app whose sink forwards errors to its crash
-    // reporter hears about a subsystem that never came up. The sink reads the
-    // registry per call, so a failed observability registration — the one
-    // case where there is nothing to report into — drops the line instead of
-    // reporting it into no-ops.
-    onError: (id, error, stack) => CarinaLogger.error(
-      '$id failed to register',
-      error: error,
-      stackTrace: stack,
-    ),
+    // reporter hears about a subsystem that never came up, and through the
+    // reporter directly, so the record carries the error and its stack. The
+    // reporter is the no-op until observability registers, so a failure of
+    // observability itself degrades to the log line rather than being
+    // recorded into nothing.
+    onError: (id, error, stack) {
+      CarinaLogger.error(
+        '$id failed to register',
+        error: error,
+        stackTrace: stack,
+      );
+      Observability.crashReporter.recordError(error, stack).ignore();
+    },
   );
 
   final trace = Observability.performanceMonitor.startTrace('app_startup')

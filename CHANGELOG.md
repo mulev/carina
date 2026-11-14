@@ -97,8 +97,16 @@ again here rather than continuing from it.
   The shell still subscribes to the native shake channel; the builder's
   streams are added to it and share the 500 ms debounce.
 - `CarinaRegistration.rollback` is now optional. A subsystem with no teardown
-  registers without one, and the undo pass skips it instead of forcing an
+  registers without one, and the failure path skips it instead of forcing an
   empty closure. Existing registrations are unaffected.
+- `CarinaRegistration` takes `isRequired`, default `false`. A registration
+  that fails is now recorded through `onError`, rolled back on its own, and
+  skipped — the registrations that already came up stay up and the ones
+  behind it are still applied, where before a late failure unwound every
+  earlier one. `isRequired: true` keeps the old launch-stopping behaviour for
+  the one subsystem an app will not run without: `runCarina` logs the id and
+  never calls `runApp`. Existing registrations are unaffected; opting one in
+  is the single line `isRequired: true`.
 - Added two seams an app needs when it adopts carina with users already on it:
   `CollectionSortPreferences` takes `fieldKey` and `directionKey`, so the sort
   keys the app already ships keep being read and written instead of resetting

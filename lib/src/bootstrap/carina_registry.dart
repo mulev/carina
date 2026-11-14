@@ -1,11 +1,12 @@
-/// One subsystem's registration: how to bring it up, and how to take it back
-/// down when a later one fails.
+/// One subsystem's registration: how to bring it up, how to take its own
+/// partial state back down, and whether a failure here stops the launch.
 final class CarinaRegistration {
   /// Declares a registration named [id].
   const CarinaRegistration({
     required this.id,
     required this.apply,
     this.rollback,
+    this.isRequired = false,
   });
 
   /// Stable name — returned when this registration is the one that failed.
@@ -14,43 +15,50 @@ final class CarinaRegistration {
   /// Brings the subsystem up.
   final Future<void> Function() apply;
 
-  /// Takes it back down, so a later failure leaves nothing half-registered.
-  /// Null for a subsystem with no teardown — the undo pass skips it.
+  /// Takes this registration's own partial state back down, so a failed
+  /// `apply` leaves nothing half-registered. Null for a subsystem with no
+  /// teardown — the failure path skips it.
   final void Function()? rollback;
+
+  /// Whether a failure here stops the launch.
+  ///
+  /// False by default: a subsystem is not worth a launch failure. Mark the one
+  /// the app cannot honestly run without — the crash reporter, usually, since
+  /// everything after it fails silently otherwise.
+  final bool isRequired;
 }
 
 /// Tier 3 of the override model: the subsystems an app brings up before its
 /// first frame.
 abstract final class CarinaRegistry {
-  /// Applies [registrations] in order, all or nothing.
+  /// Applies [registrations] in order, keeping every one that came up.
   ///
-  /// Returns null when every one went live, or the id of the one that threw —
-  /// after rolling back, in reverse order, everything already applied. Never
-  /// throws: a subsystem is not worth a launch failure, and a half-registered
-  /// one ("crash reporting is live but performance is silently a no-op") is
-  /// worse to debug than one that is off. The caller decides what to do with
-  /// the id instead of being thrown at.
+  /// Returns the id of the first **required** registration that threw, or null
+  /// when the launch may continue. Never throws: the caller decides what to do
+  /// with the id instead of being thrown at.
   ///
-  /// [onError] receives the failure. Without it the error is dropped — by then
-  /// the reporter it would have gone to may itself have been rolled back.
+  /// A failure rolls back only the registration that failed — its neighbours
+  /// keep running, because a session that loses the subsystems it has to one
+  /// that never came up is blind in more places than it needs to be. An
+  /// optional failure is skipped and the ones behind it are still applied; a
+  /// required one returns here and the rest are never reached.
+  ///
+  /// [onError] receives every failure, required or not. Without it the error
+  /// is dropped.
   static Future<String?> register(
     List<CarinaRegistration> registrations, {
     void Function(String id, Object error, StackTrace stack)? onError,
   }) async {
-    final applied = <CarinaRegistration>[];
     for (final registration in registrations) {
       try {
         await registration.apply();
-        applied.add(registration);
       } on Object catch (error, stack) {
-        for (final done in applied.reversed) {
-          // A rollback that throws must not strand the rollbacks behind it.
-          try {
-            done.rollback?.call();
-          } on Object catch (_) {}
-        }
+        // A rollback that throws must not strand the registrations behind it.
+        try {
+          registration.rollback?.call();
+        } on Object catch (_) {}
         onError?.call(registration.id, error, stack);
-        return registration.id;
+        if (registration.isRequired) return registration.id;
       }
     }
     return null;

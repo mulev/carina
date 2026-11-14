@@ -415,8 +415,11 @@ Why it is arranged this way:
 
 - **Error handlers before anything else**, so a failure during registration is
   reported rather than printed to a console nobody is reading.
-- **Registration is all-or-nothing**, so an app cannot run half-configured.
-  Each `CarinaRegistration` carries a `rollback`.
+- **A registration failure takes down only itself.** What came up stays up and
+  the ones behind it are still applied; `rollback` undoes the failing
+  registration's own partial state. A registration marked
+  `isRequired: true` — the crash reporter, usually — stops the launch instead,
+  because an app that cannot report what went wrong should not run.
 - **The splash waits for both a floor and readiness.** The floor stops a fast
   device flashing the brand for 80ms; readiness stops a slow device showing an
   empty shelf. Whichever is longer wins.

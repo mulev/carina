@@ -15,7 +15,7 @@ CarinaItemStore<{{{item_label}}}>? get {{{item_noun}}}Store => _store;
 /// Opens the database behind the collection.
 ///
 /// Registered with carina as a service, so it is live before the first frame
-/// and rolled back if a later registration fails.
+/// and rolled back if this registration itself fails.
 Future<void> open{{{item_label}}}Store() async {
   _store = SqfliteItemStore<{{{item_label}}}>(
     factory: databaseFactory,

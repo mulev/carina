@@ -100,7 +100,8 @@ CarinaConfig(
 ### Tier 3 — the service registry
 
 A subsystem that has to be live before the first frame is a
-`CarinaRegistration`: an id, how to bring it up, how to take it back down.
+`CarinaRegistration`: an id, how to bring it up, how to take it back down, and
+whether the launch can honestly continue without it.
 
 ```dart
 CarinaConfig(
@@ -117,6 +118,8 @@ CarinaConfig(
         ),
       ),
       rollback: Observability.reset,
+      // The one subsystem this app will not run blind without.
+      isRequired: true,
     ),
     CarinaRegistration(
       id: 'connectivity',
@@ -127,16 +130,27 @@ CarinaConfig(
 );
 ```
 
-`CarinaRegistry.register` applies them in order and never throws. If one
-fails, every registration already applied is rolled back in reverse and the
-failing id comes back in `CarinaBootResult.failedRegistration`. A subsystem is
-not worth a launch failure, and half of one — "crash reporting is live, the
-performance monitor is silently a no-op" — is worse to debug than none.
+`CarinaRegistry.register` applies them in order and never throws. Each
+registration is optional unless it is marked `isRequired: true`.
 
-`rollback` is optional. A subsystem with nothing to take back down — a
-registration that only reads a file, or one whose teardown is the process
-exiting — omits it, and the undo pass skips it. Inventing an empty closure to
-satisfy the type says "this was torn down" when nothing was.
+An **optional** failure is recorded through `onError` and skipped: the
+registrations that already came up stay up, the ones behind it are still
+applied, and the launch continues. A session that loses its connectivity probe
+because the categorization queue failed is blind in more places than it needs
+to be.
+
+A **required** failure comes back as `CarinaBootResult.failedRegistration`,
+and `runCarina` logs it and never calls `runApp` — the launch does not happen.
+Mark the subsystem the app cannot honestly run without; the crash reporter is
+the usual one, since every failure after it is recorded into a no-op.
+
+`rollback` undoes the failing registration's **own** partial state, so a
+half-registered subsystem — "crash reporting is live, the performance monitor
+is silently a no-op" — never survives its own failure. It is optional: a
+subsystem with nothing to take back down — a registration that only reads a
+file, or one whose teardown is the process exiting — omits it, and the failure
+path skips it. Inventing an empty closure to satisfy the type says "this was
+torn down" when nothing was.
 
 This is a list of closures, not a container: there is no injector, no service
 locator, and nothing to resolve at runtime.
