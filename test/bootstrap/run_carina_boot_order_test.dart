@@ -213,6 +213,22 @@ void main() {
     expect(steps, ['apply:a']);
   });
 
+  test('lockOrientation defaults to true and the step runs first', () async {
+    await bootCarina(
+      CarinaConfig(
+        appId: 'dev.madbunnies.test',
+        appName: 'Test',
+        slots: const CarinaSlots(home: _home),
+        services: [recording('a')],
+      ),
+    );
+
+    // The lock is applied before any registration (`run_carina.dart:83`
+    // against `:97`), which is what lets an app that fails to register still
+    // come up the right way round.
+    expect(steps, ['orientation', 'apply:a']);
+  });
+
   test(
     'an optional failed registration is reported, and boot completes',
     () async {
