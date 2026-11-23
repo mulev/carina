@@ -6,12 +6,13 @@ FAQ. Carina ships the structure; the app ships every word in it.
 ```dart
 HelpSheet.show(
   context,
-  // A builder, called on every build of the sheet.
-  content: (context) => HelpContent(
+  // A builder, called on every build of the sheet. `feedback` is the sheet's
+  // own controller: it lives exactly as long as the sheet does.
+  contentBuilder: (context, feedback) => HelpContent(
     sections: [
       HelpSection(
         title: l.helpFeedbackTitle,                    // your ARB
-        rows: [HelpCustomRow(child: const FeedbackComposer())],
+        rows: [HelpCustomRow(child: FeedbackComposer(controller: feedback))],
       ),
       const HelpSection(rows: [HelpFaqRow()]),
       HelpSection(
@@ -43,15 +44,15 @@ HelpSheet.show(
     ],
   ),
   // Optional: what says an answer's facts moved while the sheet is open.
-  // The sheet rebuilds on it and asks `content` again.
+  // The sheet rebuilds on it and asks `contentBuilder` again.
   refreshOn: unlockService,
 );
 ```
 
-`content` is a builder rather than a value because an answer can quote
+`contentBuilder` is a builder rather than a value because an answer can quote
 something that moves — a free-tier quota, a count of anything — and the sheet
-is open while it moves. A sheet whose answers are fixed passes no `refreshOn`
-and rebuilds only on a view change.
+is open while it moves. A sheet whose answers are fixed passes `content:` a
+ready-built value instead, and rebuilds only on a view change.
 
 ## What carina will not hold
 
@@ -109,7 +110,12 @@ keeps this facet off `url_launcher` and off the `services` facet.
 **A composer, or any widget carina does not have.** Pass it as a
 `HelpCustomRow`. The donor's feedback box — a text field, a Send button and a
 `mailto:` with the app's own address and subject line — is an app widget in
-the hub's list, not a carina component.
+the hub's list, not a carina component. Its `TextEditingController` is
+carina's: the sheet creates one, hands it to `contentBuilder` and disposes it
+with its own state. Do not create one beside the call to `show` and dispose it
+when the returned future completes — that future completes when the dismissal
+transition starts, and every widget in the sheet is still mounted and still
+building for the rest of it.
 
 **An answer that reacts to app state.** Wrap `HelpFaqView` in your own
 `ListenableBuilder` and hand it a fresh entry list. Carina's answers are plain

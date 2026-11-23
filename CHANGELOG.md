@@ -301,6 +301,14 @@ again here rather than continuing from it.
 - A startup registration that fails is now reported through `CarinaLogger`
   rather than `debugPrint`, so an app whose sink forwards errors to its crash
   reporter hears about a subsystem that never came up.
+- **Breaking:** `HelpSheet.show`'s `contentBuilder` now takes the sheet's own
+  `TextEditingController` beside the `BuildContext`, and the sheet creates and
+  disposes it. A builder that needs no field takes the parameter and ignores
+  it; the `content:` value shape is unchanged. An app that held a controller
+  across `show`'s future was disposing it at the *start* of the dismissal
+  transition, which left a composer field reading a disposed controller for
+  the length of that transition — visible as `A TextEditingController was used
+  after being disposed.` when the sheet was dragged to its lowest detent.
 
 ## 0.0.1
 
