@@ -48,7 +48,7 @@ void main() {
                 onPressed: () => HelpSheet.show(
                   context,
                   refreshOn: quota,
-                  contentBuilder: (_) => HelpContent(
+                  contentBuilder: (_, _) => HelpContent(
                     sections: [
                       HelpSection(
                         rows: [

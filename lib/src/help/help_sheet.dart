@@ -36,10 +36,17 @@ class HelpSheet {
   /// it closes. [contentBuilder] is asked again on every build, for an app
   /// whose answer quotes something that moves — a quota, a count, a setting —
   /// while the sheet is open; [refreshOn] is what says it moved.
+  ///
+  /// [contentBuilder] is handed a [TextEditingController] this sheet owns and
+  /// disposes with its own state. A composer row takes it rather than holding
+  /// one of its own: the sheet's future completes when the dismissal
+  /// transition *starts*, so a controller tied to that future is disposed
+  /// while the field reading it is still mounted and still building.
   static Future<void> show(
     BuildContext context, {
     HelpContent? content,
-    HelpContent Function(BuildContext context)? contentBuilder,
+    HelpContent Function(BuildContext context, TextEditingController feedback)?
+    contentBuilder,
     Listenable? refreshOn,
   }) {
     assert(
@@ -47,7 +54,7 @@ class HelpSheet {
       'HelpSheet.show takes content or contentBuilder, never both and never '
       'neither.',
     );
-    final build = contentBuilder ?? (_) => content!;
+    final build = contentBuilder ?? (_, _) => content!;
     return CarinaBottomSheet.show(
       context: context,
       initialChildSize: 0.85,
@@ -68,7 +75,11 @@ class _HelpSheetContent extends StatefulWidget {
     this.refreshOn,
   });
 
-  final HelpContent Function(BuildContext context) content;
+  final HelpContent Function(
+    BuildContext context,
+    TextEditingController feedback,
+  )
+  content;
   final Listenable? refreshOn;
   final ScrollController scrollController;
 
@@ -79,8 +90,21 @@ class _HelpSheetContent extends StatefulWidget {
 class _HelpSheetContentState extends State<_HelpSheetContent> {
   _HelpView _view = _HelpView.hub;
 
-  // Both views share the sheet's one controller, so a view change without a
-  // jump would land the new view at the old view's offset.
+  // Owned here because this state unmounts with the route, and a parent's
+  // dispose() runs after every descendant is gone. A controller owned by the
+  // caller dies when `show`'s future completes, which is the *start* of the
+  // dismissal transition — every field still on screen for the rest of it
+  // would then be reading a disposed notifier.
+  final _feedback = TextEditingController();
+
+  @override
+  void dispose() {
+    _feedback.dispose();
+    super.dispose();
+  }
+
+  // Both views share the sheet's one scroll controller, so a view change
+  // without a jump would land the new view at the old view's offset.
   void _show(_HelpView view) {
     setState(() => _view = view);
     if (widget.scrollController.hasClients) {
@@ -94,7 +118,7 @@ class _HelpSheetContentState extends State<_HelpSheetContent> {
     // fixed rebuilds on a view change and no more.
     listenable: widget.refreshOn ?? Listenable.merge(const []),
     builder: (context, _) {
-      final content = widget.content(context);
+      final content = widget.content(context, _feedback);
       // The donor read `Platform.isAndroid` from `dart:io`, which throws on
       // web and cannot be driven from a widget test.
       final isAndroid = defaultTargetPlatform == TargetPlatform.android;
