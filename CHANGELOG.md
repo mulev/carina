@@ -309,6 +309,15 @@ again here rather than continuing from it.
   transition, which left a composer field reading a disposed controller for
   the length of that transition — visible as `A TextEditingController was used
   after being disposed.` when the sheet was dragged to its lowest detent.
+- **Breaking:** `CatalogAcquisitionController.capabilities` is now a required
+  `CatalogCapabilities Function()` instead of a value defaulting to
+  `CatalogCapabilities.stranger`, and the controller calls it when it makes a
+  detail request. The record is learned from the root response, after the
+  controller is built, so a value could only ever be the stranger — which is
+  what every tapped row's detail request was spending: the wrong timeout, and
+  a page read by whichever dialect parses it rather than the source's own.
+  `CatalogView` answers the callback from the front page it already owns; an
+  app that constructs the controller itself passes the record the same way.
 
 ## 0.0.1
 

@@ -379,6 +379,15 @@ first pays for the parse and the other reads it
 cannot be read at all is `CatalogCapabilities.stranger` and never a failure:
 nothing about a record may stop a source being browsed.
 
+A tapped row's detail request spends that same record.
+`CatalogAcquisitionController.capabilities` is a callback the host answers at
+request time, not a value — the record is learned from the root response,
+after the controller is built, which is why `CatalogLevels.capabilities` has
+the same shape. It is required: a detail request made with
+`CatalogCapabilities.stranger` still renders a page, read by whichever dialect
+answers first rather than the source's own, so the omission is invisible on
+screen.
+
 ### The saved-source list is live
 
 `CatalogSwitcher.show` takes the rows as a `ValueListenable`, not a snapshot.
