@@ -335,6 +335,9 @@ again here rather than continuing from it.
   presentation that reaches no frame is logged on the `Guidance` channel and
   taken down with the ledger untouched, so the lesson is offered again
   instead of being spent by an attempt the user never saw.
+- Fixed the debug locale-override panel, whose own list captured every drag
+  inside the sheet and left the supported-locale list stuck near its top. The
+  list no longer takes drags; the sheet scrolls it.
 
 ## 0.0.1
 

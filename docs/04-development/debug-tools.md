@@ -180,6 +180,14 @@ names only its label and its handler.
 A panel that wants to close its own sheet calls `Navigator.pop(context)`, as
 the fire-toasts panel does before firing.
 
+A panel is built inside the sheet's own `ListView`, so it is laid out with
+**unbounded height**. A panel that contains its own list gives that list
+`shrinkWrap: true` and `physics: const NeverScrollableScrollPhysics()`, and
+never wraps it in `Flexible` or `Expanded`: under an unbounded constraint
+`Flexible` is skipped by `RenderFlex`, and a shrink-wrapped list with default
+physics keeps a drag recognizer it has no extent to use — it wins the gesture
+arena and the sheet never scrolls.
+
 ## Launching with `carina run`
 
 The badge is only half of a debug session; the other half is the transcript.
