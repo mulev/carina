@@ -29,13 +29,15 @@ void main() {
     VoidCallback? onLoadMore,
     bool hasNextPage = false,
     bool isLoadingNextPage = false,
+    Future<void> Function()? onRefresh,
+    TargetPlatform? platform,
   }) => pumpChrome(
     tester,
     CatalogEntryList(
       rows: [for (var i = 0; i < rows; i++) row('$i')],
       linksOut: [for (var i = 0; i < linksOut; i++) linkOut('out$i')],
       padding: EdgeInsets.zero,
-      onRefresh: () async {},
+      onRefresh: onRefresh ?? () async {},
       onEntryTap: (_) {},
       onLoadMore: onLoadMore,
       hasNextPage: hasNextPage,
@@ -44,6 +46,7 @@ void main() {
           Text('${isLinkOut ? 'out: ' : ''}${entry.title}'),
     ),
     size: size,
+    platform: platform,
   );
 
   testWidgets('the single-column band draws the rows as a list', (
@@ -110,5 +113,102 @@ void main() {
 
     await pumpList(tester, size: railWindow);
     expect(find.byType(RefreshIndicator), findsOneWidget);
+  });
+
+  // CAT-20 asks one runtime question no file answers: does a drag that begins
+  // with the tablet grid at rest at the top arm the indicator? The SDK arms it
+  // only on a ScrollStartNotification whose metrics read extentBefore == 0.0
+  // (refresh_indicator.dart:405-419), so the two cases below differ in exactly
+  // one thing — where the grid stood when the finger went down.
+  ScrollPosition gridPosition(WidgetTester tester) => tester
+      .state<ScrollableState>(
+        find.descendant(
+          of: find.byType(CatalogEntryGrid),
+          matching: find.byType(Scrollable),
+        ),
+      )
+      .position;
+
+  /// The walk's middle profile: 780 pt of travel over 26 steps, a frame apart,
+  /// released by the caller.
+  ///
+  /// It starts 40 pt below the grid's top edge, so the travel stays inside the
+  /// window. Under the iOS physics the walked device runs, every step past the
+  /// boundary is damped by `0.52 * (1 - overscroll / viewport)^2`
+  /// (scroll_physics.dart:700-707), so 780 pt of travel accumulates roughly
+  /// 270 pt of overscroll — against the 133 pt that arms the indicator on an
+  /// 800 pt viewport (refresh_indicator.dart:516-529, container extent
+  /// 0.25 * 800 = 200, armed at 2/3 of it).
+  Future<TestGesture> dragGridDown(WidgetTester tester) async {
+    final grid = tester.getRect(find.byType(CatalogEntryGrid));
+    final gesture = await tester.startGesture(
+      Offset(grid.center.dx, grid.top + 40),
+    );
+    for (var step = 0; step < 26; step++) {
+      await gesture.moveBy(const Offset(0, 30));
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+    return gesture;
+  }
+
+  testWidgets('a drag from the top of the tablet grid refreshes', (
+    tester,
+  ) async {
+    var refreshes = 0;
+    await pumpList(
+      tester,
+      size: railWindow,
+      rows: 60,
+      platform: TargetPlatform.iOS,
+      onRefresh: () async {
+        refreshes++;
+      },
+    );
+
+    // The case is only about a drag from the top, so it states the position
+    // rather than assuming it — and a grid too short to scroll would make the
+    // sibling case below meaningless.
+    expect(gridPosition(tester).extentBefore, 0.0);
+    expect(gridPosition(tester).maxScrollExtent, greaterThan(400));
+
+    final gesture = await dragGridDown(tester);
+    expect(gridPosition(tester).pixels, lessThan(0));
+    expect(find.byType(RefreshProgressIndicator), findsOneWidget);
+
+    await gesture.up();
+    await tester.pumpAndSettle();
+
+    expect(refreshes, 1);
+  });
+
+  testWidgets('the same drag begun below the top refreshes nothing', (
+    tester,
+  ) async {
+    var refreshes = 0;
+    await pumpList(
+      tester,
+      size: railWindow,
+      rows: 60,
+      platform: TargetPlatform.iOS,
+      onRefresh: () async {
+        refreshes++;
+      },
+    );
+
+    await tester.drag(find.byType(CatalogEntryGrid), const Offset(0, -200));
+    await tester.pumpAndSettle();
+    expect(gridPosition(tester).extentBefore, greaterThan(0));
+
+    final gesture = await dragGridDown(tester);
+    // The travel is long enough to carry the grid back to the top and past it
+    // — the gesture is live and the boundary is reached — and still nothing
+    // arms, because arming was decided at the drag's first notification.
+    expect(gridPosition(tester).pixels, lessThan(0));
+    expect(find.byType(RefreshProgressIndicator), findsNothing);
+
+    await gesture.up();
+    await tester.pumpAndSettle();
+
+    expect(refreshes, 0);
   });
 }
