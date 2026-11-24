@@ -326,6 +326,15 @@ again here rather than continuing from it.
   parameter, the spread `docs/02-architecture/opds-dialect.md` already shows.
   The interface, the three readings, `StandardEntryDialect`, the `dialects`
   parameter and `OpdsLanguageNames` are unchanged.
+- **Breaking:** `GuidanceHost` records a lesson's offer one frame after the
+  presentation mounts, and only when the box its presenter painted measures
+  non-empty inside the window. `GuidancePresentation` carries a required
+  `paintedKey` for that measurement: a presenter that does not attach it to
+  the box it paints will never have a lesson recorded, and never have one
+  banked by either exit. Both renderers carina ships attach it. A
+  presentation that reaches no frame is logged on the `Guidance` channel and
+  taken down with the ledger untouched, so the lesson is offered again
+  instead of being spent by an attempt the user never saw.
 
 ## 0.0.1
 

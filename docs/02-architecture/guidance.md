@@ -186,6 +186,12 @@ needs that cap: the engine answers with the first fresh lesson in catalog
 order, so without it an always-dismissed lesson would be that answer forever
 and would starve the ones behind it.
 
+An offer row proves a measured frame, not a resolved anchor. The host writes
+it one frame after the presentation mounts, and only when the box the
+presenter painted measures non-empty inside the window — so a presentation
+that mounted and painted nothing leaves the ledger untouched and the lesson
+is still offerable.
+
 ```dart
 await engine.showGuidanceAgain();
 ```
@@ -229,10 +235,13 @@ Stack(
 )
 ```
 
-It asks once, on mount, counts the offer only after the presentation has had a
-frame — so a refusal costs nothing — and banks the lesson itself on either
-banking exit: the user closing it on purpose, or using the control it points
-at while it stands. Everything it draws comes from the presenter; the rest of
+It asks once, on mount, records the offer one frame later — and only when the
+box its presenter painted measures non-empty inside the window — and banks
+the lesson itself on either banking exit: the user closing it on purpose, or
+using the control it points at while it stands. A presentation that reached
+no visible box is logged on the `Guidance` channel and taken down with
+nothing written, so the lesson survives for the next ask and neither banking
+exit can spend it. Everything it draws comes from the presenter; the rest of
 its box stays transparent to hit testing, so a lesson explains a screen
 without taking it over.
 
