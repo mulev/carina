@@ -207,7 +207,13 @@ Two details are load-bearing, both pinned by tests. `MergeSemantics` makes the
 row announce as a single node — without it a screen reader landing on the
 switch says "switch, off" with nothing naming it. The label column is
 `Expanded` — without the flex, a long translation (measured: a 36-rune
-Belarusian label at 360dp) pushes the switch off the edge of the screen.
+Belarusian label at 360dp) pushes the switch off the edge of the screen. The
+two meet in the row's tap contract: a pointer tap hit-tests geometrically and
+reaches the switch alone, so tapping the wording changes nothing, while an
+assistive-technology press resolves the merged node and activates the switch
+from anywhere on the row — do not wrap the row in an `InkWell` or a
+`GestureDetector` to make the pointer behave like the merged node, because the
+test suite pins the pointer half at tablet width.
 
 ```dart
 CarinaSettingSwitchRow(
