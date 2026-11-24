@@ -261,6 +261,14 @@ Allowed → the action runs. Denied → the paywall opens, and the action runs o
 if the rule allows it afterwards. With `purchases` null there is nothing to
 open, so the rule's answer is final and one call site serves every strategy.
 
+## When the nudge's future completes
+
+`UnlockNudge.show` completes when the paywall its call to action opened has
+closed — not when the dialog pops. The CTA pops the dialog first, so the sheet
+is pushed while the dialog's own future is resolving; the nudge holds that
+sheet's future and awaits it afterwards. A caller may therefore pop its own
+route the moment `show` returns, which is what the donor apps' readers do.
+
 ## Remote configuration
 
 Not here. fablum's CHANGELOG 3.0.1 records the free limit moving off a server
