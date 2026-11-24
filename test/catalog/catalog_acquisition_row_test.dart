@@ -88,6 +88,10 @@ void main() {
 
     expect(find.text('EPUB'), findsOneWidget);
     expect(find.text('548 KB'), findsOneWidget);
+    // The other side of the opt-in: a row the app gives no kind draws no
+    // glyph. `pumpChrome` puts nothing but the theme around the widget, so an
+    // unscoped finder is the honest one here — any `Icon` at all is this row's.
+    expect(find.byType(Icon), findsNothing);
   });
 
   testWidgets('the app\'s kind rides as a glyph', (tester) async {
