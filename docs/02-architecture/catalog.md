@@ -169,6 +169,15 @@ extent. That is what keeps this half of the facet free of widgets — and it is
 also the honest split, because only the host knows how long the list turned
 out to be.
 
+Pull-to-refresh arms off the top of that position and nowhere else. The
+`RefreshIndicator` over both shapes (`lib/src/catalog/catalog_entry_list.dart`)
+is given the gesture by the SDK only when the drag starts with
+`extentBefore == 0.0`, so a drag begun part-way down a level scrolls the level
+to the top and refreshes nothing, however long the drag is. Both halves are
+pinned by `test/catalog/catalog_entry_list_test.dart`, at the tablet width and
+under the iOS physics, because that is the window and the platform where a
+reader can reach the gesture at all.
+
 ### Where the reader was
 
 `CatalogSession` holds one `CatalogPlace` per source address, in memory, for
