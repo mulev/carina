@@ -8,12 +8,18 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   tearDown(LocaleNotifier.resetForTesting);
 
-  Future<void> pumpPanel(WidgetTester tester) => tester.pumpWidget(
-    MaterialApp(
-      theme: CarinaTheme.light(),
-      home: const Scaffold(body: CarinaLocaleOverridePanel()),
-    ),
-  );
+  Future<void> pumpPanel(WidgetTester tester, [ScrollController? host]) =>
+      tester.pumpWidget(
+        MaterialApp(
+          theme: CarinaTheme.light(),
+          home: Scaffold(
+            body: ListView(
+              controller: host,
+              children: const [CarinaLocaleOverridePanel()],
+            ),
+          ),
+        ),
+      );
 
   testWidgets('the built-in "Locale override" action builds this panel', (
     tester,
@@ -25,7 +31,9 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         theme: CarinaTheme.light(),
-        home: Scaffold(body: Builder(builder: action.panelBuilder)),
+        home: Scaffold(
+          body: ListView(children: [Builder(builder: action.panelBuilder)]),
+        ),
       ),
     );
 
@@ -42,7 +50,7 @@ void main() {
   testWidgets('lists every supported locale', (tester) async {
     await pumpPanel(tester);
 
-    final listView = tester.widget<ListView>(find.byType(ListView));
+    final listView = tester.widget<ListView>(find.byType(ListView).last);
     expect(
       (listView.childrenDelegate as SliverChildBuilderDelegate).childCount,
       CarinaLocalizations.supportedLocales.length,
@@ -102,5 +110,40 @@ void main() {
     // No LocaleNames delegate in this tree, so the helper returns the code.
     final tag = CarinaLocalizations.supportedLocales.first.toLanguageTag();
     expect(find.text(tag), findsNWidgets(2));
+  });
+
+  testWidgets('a drag over the rows scrolls the host, and the last locale '
+      'is selectable', (tester) async {
+    final host = ScrollController();
+    addTearDown(host.dispose);
+    await pumpPanel(tester, host);
+
+    final last = CarinaLocalizations.supportedLocales.last;
+    final lastRow = find.ancestor(
+      // Without a LocaleNames delegate the tag is both title and subtitle.
+      of: find.text(last.toLanguageTag()).last,
+      matching: find.byType(ListTile),
+    );
+
+    // The row the walk could not reach: it starts below the host's viewport,
+    // so only a scroll can bring it into view.
+    final viewportBottom = tester.getRect(find.byType(ListView).first).bottom;
+    expect(tester.getTopLeft(lastRow).dy, greaterThan(viewportBottom));
+
+    // A drag that starts over a locale row must reach the host list. An inner
+    // list that keeps its drag recognizer wins the arena with zero extent and
+    // eats the gesture instead.
+    await tester.drag(find.byType(ListTile).first, const Offset(0, -400));
+    await tester.pumpAndSettle();
+    expect(host.offset, greaterThan(0));
+
+    host.jumpTo(host.position.maxScrollExtent);
+    await tester.pumpAndSettle();
+    expect(tester.getBottomLeft(lastRow).dy, lessThanOrEqualTo(viewportBottom));
+
+    await tester.tap(lastRow);
+    await tester.pump();
+
+    expect(LocaleNotifier.instance.locale, last);
   });
 }

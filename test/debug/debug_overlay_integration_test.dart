@@ -71,4 +71,58 @@ void main() {
     expect(find.text('Retry'), findsNothing);
     expect(find.text('إعادة المحاولة'), findsOneWidget);
   });
+
+  testWidgets('the locale sheet grows to its ceiling, then scrolls to the '
+      'last supported locale', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: CarinaTheme.light(),
+        localizationsDelegates: CarinaLocalizations.localizationsDelegates,
+        supportedLocales: CarinaLocalizations.supportedLocales,
+        home: Scaffold(
+          body: CarinaDebugOverlay(
+            actions: CarinaDebugActions.builtIn,
+            child: const SizedBox.expand(),
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('DEV'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Locale override'));
+    await tester.pumpAndSettle();
+
+    // The sheet's own list is the outermost scrollable in the tree; the
+    // panel's list is nested inside it.
+    ScrollableState sheet() =>
+        tester.state<ScrollableState>(find.byType(Scrollable).first);
+    double sheetTop() => tester.getTopLeft(find.byType(CarinaBottomSheet)).dy;
+
+    final openedAt = sheetTop();
+    expect(sheet().position.pixels, 0);
+
+    // Drag one: the sheet itself takes the delta and grows 0.6 -> 0.85.
+    await tester.drag(find.byType(ListTile).first, const Offset(0, -400));
+    await tester.pumpAndSettle();
+    expect(sheetTop(), lessThan(openedAt));
+    expect(sheet().position.pixels, 0);
+
+    // Drag two: at the ceiling, the same gesture scrolls the sheet's list.
+    await tester.drag(find.byType(ListTile).first, const Offset(0, -400));
+    await tester.pumpAndSettle();
+    expect(sheet().position.pixels, greaterThan(0));
+
+    sheet().position.jumpTo(sheet().position.maxScrollExtent);
+    await tester.pumpAndSettle();
+
+    final lastRow = find.ancestor(
+      of: find.text('zh-TW').last,
+      matching: find.byType(ListTile),
+    );
+    await tester.tap(lastRow);
+    await tester.pump();
+
+    expect(LocaleNotifier.instance.locale, const Locale('zh', 'TW'));
+  });
 }

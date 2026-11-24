@@ -46,27 +46,26 @@ class CarinaLocaleOverridePanel extends StatelessWidget {
           ),
         const SizedBox(height: CarinaSpacing.sm),
         const Divider(),
-        Flexible(
-          child: ListView.builder(
-            shrinkWrap: true,
-            itemCount: CarinaLocalizations.supportedLocales.length,
-            itemBuilder: (context, index) {
-              final locale = CarinaLocalizations.supportedLocales[index];
-              final tag = locale.toLanguageTag();
-              final selected = current == locale;
+        ListView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: CarinaLocalizations.supportedLocales.length,
+          itemBuilder: (context, index) {
+            final locale = CarinaLocalizations.supportedLocales[index];
+            final tag = locale.toLanguageTag();
+            final selected = current == locale;
 
-              return ListTile(
-                title: Text(localizedLanguageName(context, tag)),
-                subtitle: Text(tag),
-                trailing: selected ? const Icon(Icons.check) : null,
-                selected: selected,
-                onTap: () {
-                  LocaleNotifier.instance.setLocale(locale);
-                  Navigator.pop(context);
-                },
-              );
-            },
-          ),
+            return ListTile(
+              title: Text(localizedLanguageName(context, tag)),
+              subtitle: Text(tag),
+              trailing: selected ? const Icon(Icons.check) : null,
+              selected: selected,
+              onTap: () {
+                LocaleNotifier.instance.setLocale(locale);
+                Navigator.pop(context);
+              },
+            );
+          },
         ),
       ],
     );

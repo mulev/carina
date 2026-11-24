@@ -18,7 +18,11 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           theme: CarinaTheme.light(),
-          home: Scaffold(body: Builder(builder: action.panelBuilder)),
+          // The production host: the sheet builds every panel inside its own
+          // ListView, which lays it out with unbounded height.
+          home: Scaffold(
+            body: ListView(children: [Builder(builder: action.panelBuilder)]),
+          ),
         ),
       );
       await tester.pump();
