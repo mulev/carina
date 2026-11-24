@@ -124,8 +124,8 @@ class _GuidanceHostState extends State<GuidanceHost>
 
   /// The box the presenter paints. Null while nothing is on screen.
   ///
-  /// Nothing reads it in this phase; it is the handle the offer gate
-  /// measures once that lands.
+  /// It is what [_paintedBoxIsVisible] measures: the card the user would
+  /// have seen, never the full-window wrapper [build] puts around it.
   GlobalKey? _paintedKey;
 
   /// What the presentation may not enter — [GuidanceHost.obstructions]
@@ -326,6 +326,22 @@ class _GuidanceHostState extends State<GuidanceHost>
       if (epoch != _epoch) return;
       if (lesson == null || !mounted) return;
       if (!_show(lesson)) return;
+      final painted = await _reachedAFrame();
+      // Anything that moved during that frame owns the screen now: a
+      // re-arm, a dismissal, an unmount. None of them wants this write.
+      if (!mounted || epoch != _epoch || _lesson != lesson) return;
+      if (!painted) {
+        CarinaLogger.warning(
+          '${lesson.id} produced no visible box on ${widget.surface.id}; '
+          'nothing was recorded, so the lesson is still available',
+          channel: 'Guidance',
+        );
+        // `_recorded` stays false, so `_bank` refuses both exits. The clear
+        // fires `onCleared` exactly once, releasing anything the caller is
+        // holding off `onShown`.
+        _clear();
+        return;
+      }
       // After it is on screen, which is what the offer row claims.
       _recorded = await widget.engine.markShown(lesson);
     } on Object catch (error, stackTrace) {
@@ -342,6 +358,34 @@ class _GuidanceHostState extends State<GuidanceHost>
       // one was in flight. Run it now that the flight is over.
       if (epoch != _epoch && mounted) unawaited(_offer());
     }
+  }
+
+  /// Resolves on the frame after the presentation mounted, with whether the
+  /// box its presenter painted reached that frame.
+  Future<bool> _reachedAFrame() {
+    final completer = Completer<bool>();
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => completer.complete(mounted && _paintedBoxIsVisible()),
+    );
+    // A presentation that changed no pixels schedules no frame, and the
+    // callback above would then wait for an unrelated one. Same reason
+    // `_reoffer` does this.
+    WidgetsBinding.instance.ensureVisualUpdate();
+    return completer.future;
+  }
+
+  /// Whether the presenter's own box has a non-empty size inside the window.
+  ///
+  /// Geometry only, deliberately: the inline note fades in from zero
+  /// opacity, so an opacity test would refuse every correctly-drawn note on
+  /// its first frame. What this closes is the hole the ledger cannot see — a
+  /// presentation that was mounted, measured nothing, then spent a lesson.
+  bool _paintedBoxIsVisible() {
+    final box = _paintedKey?.currentContext?.findRenderObject();
+    if (box is! RenderBox || !box.attached || !box.hasSize) return false;
+    if (box.size.isEmpty) return false;
+    final rect = box.localToGlobal(Offset.zero) & box.size;
+    return rect.overlaps(Offset.zero & MediaQuery.sizeOf(context));
   }
 
   /// Puts [lesson] on screen, or reports that it could not.

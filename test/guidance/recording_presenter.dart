@@ -8,13 +8,30 @@ import 'package:flutter/material.dart';
 /// which lesson the host resolved and what it measured, never how a renderer
 /// draws it. The two shipped renderers have their own suites.
 class RecordingPresenter implements GuidancePresenter {
+  /// Draws the stub as a real on-screen box, unless told to paint nothing
+  /// ([paints]) or to paint where the window is not ([offScreen]).
+  RecordingPresenter({this.paints = true, this.offScreen = false});
+
+  /// Whether what it draws has a size at all.
+  final bool paints;
+
+  /// Whether what it draws lands outside the window.
+  final bool offScreen;
+
   /// The presentation on screen right now, or null before the first build.
   GuidancePresentation? last;
 
   @override
   Widget build(BuildContext context, GuidancePresentation presentation) {
     last = presentation;
-    return StubPresentation(presentation: presentation);
+    // Mounted, keyed and zero-size — the shape a presenter produces when its
+    // card never reaches a frame.
+    if (!paints) return SizedBox.shrink(key: presentation.paintedKey);
+    final painted = StubPresentation(presentation: presentation);
+    if (!offScreen) return painted;
+    // `localToGlobal` follows the transform, so the painted rect lands well
+    // past the bottom of any test window.
+    return Transform.translate(offset: const Offset(0, 10000), child: painted);
   }
 }
 

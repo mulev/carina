@@ -1215,6 +1215,96 @@ void main() {
     expect(find.byType(StubPresentation), findsNothing);
     expect(ledger.offers[lesson.id], isNull);
   });
+
+  group('the offer waits for a measured frame', () {
+    testWidgets('a presentation that paints nothing records no offer', (
+      tester,
+    ) async {
+      presenter = RecordingPresenter(paints: false);
+      final visible = ValueNotifier(true);
+      addTearDown(visible.dispose);
+      var cleared = 0;
+
+      await tester.pumpWidget(
+        host(
+          engineWith([lesson]),
+          anchorVisible: visible,
+          onCleared: () => cleared++,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Nothing the user could have read reached the screen, so the lesson
+      // is still available.
+      expect(ledger.offers[lesson.id], isNull);
+
+      // The deliberate-dismissal exit, arriving as the surface going away.
+      visible.value = false;
+      await tester.pumpAndSettle();
+
+      // The bug this gate exists for: that exit used to bank a lesson
+      // nobody ever saw.
+      expect(ledger.statuses[lesson.id], isNull);
+      // Still exactly one clear, so a caller holding its chrome off
+      // `onShown` is released.
+      expect(cleared, 1);
+    });
+
+    testWidgets('a presentation that paints records the offer exactly once', (
+      tester,
+    ) async {
+      await tester.pumpWidget(host(engineWith([lesson])));
+
+      // Mounted but not yet measured: the engine has answered and the host
+      // has called `setState`, and no frame has carried the presentation.
+      expect(ledger.offers[lesson.id], isNull);
+
+      await tester.pumpAndSettle();
+
+      expect(find.byType(StubPresentation), findsOneWidget);
+      expect(ledger.offers[lesson.id], 1);
+
+      // Later frames measure the same box and must not count it twice.
+      await tester.pump();
+      expect(ledger.offers[lesson.id], 1);
+    });
+
+    testWidgets('a presentation pushed outside the window records no offer', (
+      tester,
+    ) async {
+      presenter = RecordingPresenter(offScreen: true);
+
+      await tester.pumpWidget(host(engineWith([lesson])));
+      await tester.pumpAndSettle();
+
+      expect(ledger.offers[lesson.id], isNull);
+      expect(ledger.statuses[lesson.id], isNull);
+    });
+
+    testWidgets('a re-arm landing before the measured frame records nothing', (
+      tester,
+    ) async {
+      final counting = _CountingLedger();
+      ledger = counting;
+      final engine = engineWith([lesson]);
+      var cleared = 0;
+
+      await tester.pumpWidget(host(engine, onCleared: () => cleared++));
+      // No pump in between: the presentation is up and the frame that would
+      // measure it has not run.
+      await engine.showGuidanceAgain();
+      await tester.pumpAndSettle();
+
+      // One write, and it belongs to the presentation the re-arm put up:
+      // the withdrawn one never reached a frame.
+      expect(counting.offerWrites, 1);
+      expect(counting.offers[lesson.id], 1);
+      // The withdrawn presentation cleared once, and the refusal cleared
+      // nothing it does not own.
+      expect(cleared, 1);
+      expect(find.byType(StubPresentation), findsOneWidget);
+    });
+  });
 }
 
 /// A ledger whose reads can be held open, so a test can land a reset while
@@ -1249,5 +1339,18 @@ class _GatedResetLedger extends FakeGuidanceLedger {
   Future<void> reset() async {
     await gate.future;
     await super.reset();
+  }
+}
+
+/// A ledger that remembers how many offer writes reached it, across the
+/// resets that clear the rows themselves.
+class _CountingLedger extends FakeGuidanceLedger {
+  /// How many times [markOffered] was called in this test, ever.
+  int offerWrites = 0;
+
+  @override
+  Future<int> markOffered(GuidanceLesson lesson, {required int offerCap}) {
+    offerWrites++;
+    return super.markOffered(lesson, offerCap: offerCap);
   }
 }

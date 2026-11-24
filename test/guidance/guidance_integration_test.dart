@@ -23,6 +23,14 @@ class _SyncInhibitor implements GuidanceInhibitor {
   bool get isActive => active;
 }
 
+/// A presenter that mounts and paints nothing — the shape a surface whose
+/// layer tree swallows the presentation produces.
+class _BlankPresenter implements GuidancePresenter {
+  @override
+  Widget build(BuildContext context, GuidancePresentation presentation) =>
+      SizedBox.shrink(key: presentation.paintedKey);
+}
+
 void main() {
   setUpAll(CarinaLogger.enableTestMode);
 
@@ -262,5 +270,27 @@ void main() {
       const GuidanceContext(),
     );
     expect(refusal?.reason, 'sync_running');
+  });
+
+  testWidgets('a presenter that paints nothing spends no lesson', (
+    tester,
+  ) async {
+    await tracker.set('shelf_size', 3);
+    final engine = engineWith();
+
+    await tester.pumpWidget(app(engine: engine, presenter: _BlankPresenter()));
+    await tester.pumpAndSettle();
+
+    // The whole cycle ran — candidate resolved, presentation mounted, frame
+    // produced, presentation withdrawn — and the store holds nothing.
+    expect(await ledger.offerCount(lesson.id), 0);
+    expect(await ledger.statusFor(lesson.id), GuidanceLedgerStatus.fresh);
+
+    // So the lesson is still the surface's candidate on the next ask.
+    final again = await engine.candidateFor(
+      collection,
+      context: const GuidanceContext(),
+    );
+    expect(again, lesson);
   });
 }
