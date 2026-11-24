@@ -67,6 +67,7 @@ void main() {
     ScrollController? scrollController,
     CatalogCapMarkOf? capMarkOf,
     Listenable? capListenable,
+    CatalogEntryPredicate holdsItem = entryOffersAcquisition,
   }) async {
     final spec = browseSpec(
       source: source,
@@ -74,6 +75,7 @@ void main() {
       session: session,
       capMarkOf: capMarkOf,
       capListenable: capListenable,
+      holdsItem: holdsItem,
     );
     await pumpChrome(
       tester,
@@ -185,6 +187,40 @@ void main() {
 
     expect(find.text('Add to collection'), findsOneWidget);
     expect(find.byType(CatalogItemPage), findsOneWidget);
+  });
+
+  testWidgets('a tapped row is fetched with the record the source answered', (
+    tester,
+  ) async {
+    const record = CatalogCapabilities(sourceDialect: 'gutenberg');
+    const detail = 'https://source.test/1.detail';
+    final source = openSource(
+      items: catalogFeed(
+        title: 'Popular',
+        entries: [
+          catalogEntry(
+            id: '1',
+            title: 'Item 1',
+            links: [catalogNavigationLink(href: detail)],
+          ),
+        ],
+      ),
+      capabilities: record,
+    );
+    source.feeds[detail] = catalogFeed(title: 'Item 1');
+
+    await pumpSession(
+      tester,
+      source: source,
+      // The source files this row's apparatus on a page of its own, which is
+      // what makes the tap cost a request — and the app, not carina, is what
+      // says such a row is an item rather than a way in.
+      holdsItem: (entry) => entry.id == '1',
+    );
+    await tester.tap(find.text('Item 1'));
+    await tester.pumpAndSettle();
+
+    expect(source.caps[detail], record);
   });
 
   testWidgets('a wide window stands the rail beside the grid', (tester) async {

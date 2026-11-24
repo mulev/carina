@@ -28,8 +28,8 @@ class CatalogAcquisitionController {
   /// Resolves pages through [source], and acquires through the injected hooks.
   CatalogAcquisitionController({
     required this.source,
+    required this.capabilities,
     this.ownedItems,
-    this.capabilities = CatalogCapabilities.stranger,
     this.canAcquire,
     this.onAcquire,
     this.onOpenOwned,
@@ -42,8 +42,14 @@ class CatalogAcquisitionController {
   /// item page: it opens the copy the reader has.
   final OwnedItems? ownedItems;
 
-  /// What the open source can be asked, for the detail requests.
-  final CatalogCapabilities capabilities;
+  /// What the open source can be asked, right now.
+  ///
+  /// The same shape [CatalogLevels.capabilities] takes, for the same reason:
+  /// the record is learned from the root response, after this controller is
+  /// built. Required, because a detail request made with
+  /// [CatalogCapabilities.stranger] still renders a page — with the wrong
+  /// dialect's reading of it.
+  final CatalogCapabilities Function() capabilities;
 
   /// Whether the reader may acquire at all — an entitlement gate the app
   /// supplies. Null allows every acquire, which is what an app with no gate
@@ -76,7 +82,7 @@ class CatalogAcquisitionController {
       final detail = await CatalogEntryDetail.fetch(
         entry,
         source: source,
-        caps: capabilities,
+        caps: capabilities(),
       );
       return detail == null
           ? (entry: entry, feed: feedOf(entry), error: null)

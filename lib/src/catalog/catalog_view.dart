@@ -156,6 +156,8 @@ class _CatalogViewState extends State<CatalogView> {
     );
     _acquisitions = CatalogAcquisitionController(
       source: _spec.source,
+      capabilities: () =>
+          _frontPage.capabilities ?? CatalogCapabilities.stranger,
       ownedItems: _spec.controllers.ownedItems,
       canAcquire: _spec.canAcquire,
       onAcquire: _spec.onAcquire,

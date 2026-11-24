@@ -21,7 +21,10 @@ void main() {
 
   test('a row with files opens from the links it already carries', () async {
     final source = FakeCatalogSource();
-    final controller = CatalogAcquisitionController(source: source);
+    final controller = CatalogAcquisitionController(
+      source: source,
+      capabilities: () => CatalogCapabilities.stranger,
+    );
 
     final view = await controller.open(
       row('1', links: [catalogLink(href: '/1.epub')]),
@@ -44,7 +47,10 @@ void main() {
           ),
         ],
       );
-    final controller = CatalogAcquisitionController(source: source);
+    final controller = CatalogAcquisitionController(
+      source: source,
+      capabilities: () => CatalogCapabilities.stranger,
+    );
 
     final view = await controller.open(detailRow('1'));
 
@@ -54,10 +60,27 @@ void main() {
     expect(view.entry.id, '1');
   });
 
+  test('a detail request is made with the record the host answers', () async {
+    const record = CatalogCapabilities(sourceDialect: 'gutenberg');
+    final source = FakeCatalogSource()
+      ..feeds['https://source.test/1.detail'] = catalogFeed();
+    final controller = CatalogAcquisitionController(
+      source: source,
+      capabilities: () => record,
+    );
+
+    await controller.open(detailRow('1'));
+
+    expect(source.caps['https://source.test/1.detail'], record);
+  });
+
   test('a detail response that held nothing still opens the page', () async {
     final source = FakeCatalogSource()
       ..feeds['https://source.test/1.detail'] = catalogFeed();
-    final controller = CatalogAcquisitionController(source: source);
+    final controller = CatalogAcquisitionController(
+      source: source,
+      capabilities: () => CatalogCapabilities.stranger,
+    );
 
     final view = await controller.open(detailRow('1'));
 
@@ -70,7 +93,10 @@ void main() {
       ..failures['https://source.test/1.detail'] = const CatalogGoneError(
         'https://source.test/1.detail',
       );
-    final controller = CatalogAcquisitionController(source: source);
+    final controller = CatalogAcquisitionController(
+      source: source,
+      capabilities: () => CatalogCapabilities.stranger,
+    );
 
     final view = await controller.open(detailRow('1'));
 
@@ -80,7 +106,10 @@ void main() {
   test('anything else that goes wrong is a network ending', () async {
     final source = FakeCatalogSource()
       ..failures['https://source.test/1.detail'] = StateError('socket');
-    final controller = CatalogAcquisitionController(source: source);
+    final controller = CatalogAcquisitionController(
+      source: source,
+      capabilities: () => CatalogCapabilities.stranger,
+    );
 
     final view = await controller.open(detailRow('1'));
 
@@ -96,6 +125,7 @@ void main() {
     final opened = <String>[];
     final controller = CatalogAcquisitionController(
       source: FakeCatalogSource(),
+      capabilities: () => CatalogCapabilities.stranger,
       ownedItems: owned,
       onOpenOwned: (item) async => opened.add(item.id),
     );
@@ -110,6 +140,7 @@ void main() {
     final acquired = <String>[];
     final controller = CatalogAcquisitionController(
       source: FakeCatalogSource(),
+      capabilities: () => CatalogCapabilities.stranger,
       canAcquire: (_) async => false,
       onAcquire: (entry, link) async => acquired.add(link.href),
     );
@@ -133,6 +164,7 @@ void main() {
     final acquired = <String>[];
     final controller = CatalogAcquisitionController(
       source: FakeCatalogSource(),
+      capabilities: () => CatalogCapabilities.stranger,
       canAcquire: (_) async => true,
       onAcquire: (entry, link) async => acquired.add(link.href),
     );
@@ -156,6 +188,7 @@ void main() {
     final acquired = <String>[];
     final controller = CatalogAcquisitionController(
       source: FakeCatalogSource(),
+      capabilities: () => CatalogCapabilities.stranger,
       onAcquire: (entry, link) async => acquired.add(link.href),
     );
     late BuildContext context;
