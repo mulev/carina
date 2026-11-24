@@ -1,9 +1,9 @@
 /// The language names a catalog writes in a title parenthetical, and the ISO
 /// 639-1 codes they stand for.
 ///
-/// Three readers: [GutenbergEntryDialect.readTitle] turns a name into a code,
-/// [OpdsFeedParser] uses [codes] to decide whether a `<dc:language>` value
-/// is one it recognises, and `catalogLanguageName` names an offered code on a
+/// Three readers: an app's own dialect turns such a name into a code,
+/// [OpdsFeedParser] uses [codes] to decide whether a `<dc:language>` value is
+/// one it recognises, and `catalogLanguageName` names an offered code on a
 /// filter surface where the device's own list of names is not loaded.
 ///
 /// Dialect data, not a domain rule: the table says how one protocol's

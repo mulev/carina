@@ -7,7 +7,8 @@ import 'package:carina/opds.dart';
 import 'opds_fixture_catalog.dart';
 
 /// The rules that hold whatever dialect the catalog's record names. Every
-/// group here runs under both shipped dialects — a rule that reads
+/// group here runs under every dialect carina ships — the standard reading,
+/// alone since the Gutenberg one moved to the app — and a rule that reads
 /// differently under one of them belongs to the app that owns that reading,
 /// not here.
 void main() {

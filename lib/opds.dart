@@ -16,7 +16,6 @@
 /// ```
 library;
 
-export 'src/opds/gutenberg_entry_dialect.dart';
 export 'src/opds/opds_catalog_source.dart';
 export 'src/opds/opds_entry_dialect.dart';
 export 'src/opds/opds_feed_parser.dart';

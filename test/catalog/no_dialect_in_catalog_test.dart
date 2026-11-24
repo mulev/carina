@@ -6,7 +6,8 @@
 // this guard is widened to the whole vocabulary. A line of code under
 // `lib/src/catalog/` that names a host, a dialect or a media type is the
 // boundary leaking, and it is cheaper to fail here than to discover it when a
-// second dialect arrives.
+// second dialect arrives. `lib/src/opds/` is allowed to say OPDS — it is the
+// dialect — so there the guard forbids only a catalog's own name.
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -35,6 +36,7 @@ void main() {
       offenders.map((o) => '${o.path}:${o.line}: ${o.text.trim()}').join('\n');
 
   const facet = 'lib/src/catalog';
+  const opdsFacet = 'lib/src/opds';
 
   test('no code line names a host', () {
     // Any dotted name followed by a path or quote end: an address is the one
@@ -70,6 +72,22 @@ void main() {
           'OPDS is one dialect of this contract and Phase 22 supplies it. '
           'Route through CatalogCapabilities.sourceDialect, which carina '
           'stores and never reads:\n${report(offenders)}',
+    );
+  });
+
+  test('no code line under the OPDS facet names a catalog', () {
+    final catalog = RegExp(r'\bgutenberg\b', caseSensitive: false);
+    final offenders = codeLines(
+      opdsFacet,
+    ).where((line) => catalog.hasMatch(line.text));
+
+    expect(
+      offenders,
+      isEmpty,
+      reason:
+          'A catalog\'s own habits are the app\'s, registered through the '
+          'dialects parameter. Carina ships the standard reading and the '
+          'seam:\n${report(offenders)}',
     );
   });
 

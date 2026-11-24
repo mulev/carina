@@ -207,7 +207,7 @@ the implementation.
 | `ItemStore` | `items` | storage | `SqfliteItemStore` |
 | `ItemProcessorRegistry` | `acquisition` | one parser per kind, with an optional root-isolate continuation for plugin-bound work | none |
 | `CatalogSource` | `catalog` | `fetch`, `probe`, `search` against a remote catalogue | `OpdsCatalogSource` |
-| `OpdsEntryDialect` | `opds` | how one catalogue's quirks are read | standard, Gutenberg |
+| `OpdsEntryDialect` | `opds` | how one catalogue's quirks are read | standard |
 | `ViewerNavigator` | `viewer` | where "page 4 of 9" comes from | none |
 | `CarinaEntitlement` | `monetization` | what "unlocked" means | `StoredEntitlement` |
 | `PurchaseStore` | `monetization` | the store transaction | `CarinaPurchaseService`'s default |

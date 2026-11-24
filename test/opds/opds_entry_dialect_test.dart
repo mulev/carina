@@ -74,22 +74,15 @@ void main() {
   });
 
   group('OpdsCatalogSource.defaultDialects', () {
-    test('the gutenberg key gets Gutenberg\'s readings', () {
-      expect(
-        OpdsCatalogSource.defaultDialects['gutenberg'],
-        isA<GutenbergEntryDialect>(),
-      );
-    });
-
-    test('the standard key gets none of them', () {
+    test('the standard key gets the protocol\'s own reading', () {
       expect(
         OpdsCatalogSource.defaultDialects['standard'],
         isA<StandardEntryDialect>(),
       );
     });
 
-    test('those two keys are the whole of what carina ships', () {
-      expect(OpdsCatalogSource.defaultDialects.keys, ['standard', 'gutenberg']);
+    test('that one key is the whole of what carina ships', () {
+      expect(OpdsCatalogSource.defaultDialects.keys, ['standard']);
     });
   });
 }

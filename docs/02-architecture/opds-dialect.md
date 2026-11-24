@@ -12,7 +12,7 @@ import 'package:carina/opds.dart';
 | Entry point | What it is |
 |---|---|
 | `OpdsCatalogSource` | The `CatalogSource` an app registers to browse OPDS |
-| `OpdsEntryDialect` / `StandardEntryDialect` / `GutenbergEntryDialect` | The three per-catalog readings — `OpdsTitleReading`, `OpdsAuthorReading`, `OpdsDescriptionReading` — and the two dialects carina ships |
+| `OpdsEntryDialect` / `StandardEntryDialect` | The three per-catalog readings — `OpdsTitleReading`, `OpdsAuthorReading`, `OpdsDescriptionReading` — and the one dialect carina ships |
 | `OpdsFeedParser` | One Atom document into one `CatalogFeed` |
 | `parseOpdsFeed` / `OpdsFeedParseRequest` | The same parse, on a background isolate |
 | `OpdsSearchTemplate` | An OpenSearch description, reconciled with the catalog's own origin |
@@ -74,10 +74,11 @@ files and not the other, because nothing made them one piece of code.
 So the rule is: a catalog with a quirk writes an `OpdsEntryDialect`, never a
 parser.
 
-## Writing a third dialect
+## Writing a dialect
 
-Implement the interface and pass it in. Carina's own two are the examples of
-both ends — one that changes nothing, one that changes everything it can.
+Implement the interface and pass it in. Carina ships one, the standard
+reading, which changes nothing; every catalog with habits of its own is read
+by a dialect the app writes.
 
 ```dart
 class MyLibraryDialect implements OpdsEntryDialect {
@@ -120,7 +121,7 @@ it.
 **An implementation crosses an isolate boundary with every parse.** `compute`
 copies the `OpdsFeedParseRequest`, dialect included, so the object must be
 sendable: no platform channels, no open sockets, no captured `BuildContext`.
-A `const` instance whose only state is `static` — both of carina's — is the
+A `const` instance whose only state is `static` — carina's own is one — is the
 intended shape. The three readings never cross: the parser produces them
 inside the isolate and only the finished `CatalogFeed` comes back, so the
 constraint is on the dialect's own state, not on what it answers with.

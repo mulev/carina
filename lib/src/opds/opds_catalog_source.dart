@@ -8,7 +8,6 @@ import '../catalog/catalog_fetch_error.dart';
 import '../catalog/catalog_source.dart';
 import '../services/http_service.dart';
 import '../utils/carina_logger.dart';
-import 'gutenberg_entry_dialect.dart';
 import 'opds_entry_dialect.dart';
 import 'opds_parse_isolate.dart';
 import 'opds_search_template.dart';
@@ -63,11 +62,10 @@ class OpdsCatalogSource implements CatalogSource {
   /// The dialects carina ships, by the key a record stores in
   /// [CatalogCapabilities.sourceDialect].
   ///
-  /// An app that browses a catalog with quirks of its own passes this map plus
-  /// its own entry — override tier 3.
+  /// One: the protocol's own reading. A catalog with habits of its own is read
+  /// by a dialect the app writes and passes in — override tier 3.
   static const Map<String, OpdsEntryDialect> defaultDialects = {
     'standard': StandardEntryDialect(),
-    'gutenberg': GutenbergEntryDialect(),
   };
 
   static const _defaultCacheTtl = Duration(minutes: 5);

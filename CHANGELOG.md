@@ -318,6 +318,14 @@ again here rather than continuing from it.
   a page read by whichever dialect parses it rather than the source's own.
   `CatalogView` answers the callback from the front page it already owns; an
   app that constructs the controller itself passes the record the same way.
+- **Breaking:** `package:carina/opds.dart` no longer exports
+  `GutenbergEntryDialect`, and `OpdsCatalogSource.defaultDialects` ships the
+  `standard` key alone. One catalogue's habits are the app's, not the
+  framework's: an app that browses Project Gutenberg writes that reading as an
+  `OpdsEntryDialect` of its own and registers it through the `dialects`
+  parameter, the spread `docs/02-architecture/opds-dialect.md` already shows.
+  The interface, the three readings, `StandardEntryDialect`, the `dialects`
+  parameter and `OpdsLanguageNames` are unchanged.
 
 ## 0.0.1
 
