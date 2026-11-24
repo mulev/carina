@@ -45,6 +45,35 @@ void main() {
       expect(captured, isTrue);
     });
 
+    testWidgets('a tap on the label leaves the switch alone at tablet width', (
+      tester,
+    ) async {
+      bool? captured;
+      await tester.pumpWidget(
+        wrap(
+          CarinaSettingSwitchRow(
+            title: 'Tap edges to turn',
+            subtitle: 'Tap the left or right edge to change page',
+            value: false,
+            onChanged: (v) => captured = v,
+          ),
+          widthDp: 640,
+        ),
+      );
+
+      await tester.tap(find.text('Tap edges to turn'));
+      await tester.pump();
+      expect(captured, isNull);
+
+      await tester.tap(find.text('Tap the left or right edge to change page'));
+      await tester.pump();
+      expect(captured, isNull);
+
+      await tester.tap(find.byType(Switch));
+      await tester.pump();
+      expect(captured, isTrue);
+    });
+
     testWidgets('a null onChanged disables the switch and greys the title', (
       tester,
     ) async {
