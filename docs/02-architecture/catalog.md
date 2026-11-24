@@ -148,7 +148,7 @@ They are split because the trail has its own rules and none of them need a
 network: `CatalogCrumbStack` is synchronous, holds no `CatalogSource`, and can
 be driven end to end in a unit test.
 
-Three behaviours are easy to break and are pinned by tests:
+Four behaviours are easy to break and are pinned by tests:
 
 - **A late response belongs to the level the reader has left.** Every load
   takes a generation; a response from an older one is dropped.
@@ -156,6 +156,9 @@ Three behaviours are easy to break and are pinned by tests:
   would swap the list for a spinner and remount it at the top; the second
   would make a pull-to-refresh reload the newest page instead of the level.
 - **A page that failed is not asked for again** until the level reloads.
+- **A search whose own response never arrives keeps the query on its crumb.**
+  A failed load leaves the previous level's feed in place, so the retitle in
+  `search` takes a title only from a load that reported no error.
 
 ### Scrolling is the host's
 
