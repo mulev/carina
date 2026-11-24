@@ -19,7 +19,9 @@ HelpContent _helpWithComposer(
   sections: [
     HelpSection(
       rows: [
-        HelpCustomRow(child: TextField(key: _fieldKey, controller: feedback)),
+        HelpCustomRow(
+          child: TextField(key: _fieldKey, controller: feedback),
+        ),
       ],
     ),
     const HelpSection(rows: [HelpFaqRow()]),
