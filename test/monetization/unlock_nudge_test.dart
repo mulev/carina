@@ -13,11 +13,14 @@ import 'paywall_sheet_test_harness.dart';
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
+  /// Pumps a host that offers the nudge and runs [afterShow] once the nudge
+  /// reports itself finished — which is where a real caller pops its own route.
   Future<void> pumpNudge(
     WidgetTester tester, {
     required CarinaEntitlement entitlement,
     required Future<bool> Function(BuildContext) showPaywall,
     MonetizationConfig config = const MonetizationConfig(),
+    void Function(BuildContext context)? afterShow,
   }) async {
     await tester.pumpWidget(
       MaterialApp(
@@ -25,12 +28,15 @@ void main() {
         home: Scaffold(
           body: Builder(
             builder: (context) => ElevatedButton(
-              onPressed: () => UnlockNudge.show(
-                context,
-                entitlement: entitlement,
-                config: config,
-                showPaywall: showPaywall,
-              ),
+              onPressed: () async {
+                await UnlockNudge.show(
+                  context,
+                  entitlement: entitlement,
+                  config: config,
+                  showPaywall: showPaywall,
+                );
+                if (context.mounted) afterShow?.call(context);
+              },
               child: const Text('trigger'),
             ),
           ),
@@ -87,6 +93,29 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(opened, isTrue);
+    });
+
+    testWidgets('the caller resumes only once the paywall has closed', (
+      tester,
+    ) async {
+      await pumpNudge(
+        tester,
+        entitlement: StoredEntitlement(),
+        showPaywall: (context) async {
+          await showModalBottomSheet<void>(
+            context: context,
+            builder: (_) => const Text('paywall'),
+          );
+          return false;
+        },
+        // What every real caller does next: pop my own route the moment the
+        // nudge reports itself finished.
+        afterShow: (context) => Navigator.of(context).pop(),
+      );
+      await tester.tap(find.text(paywallL10n.monetizationUnlockNudgeCta));
+      await tester.pumpAndSettle();
+
+      expect(find.text('paywall'), findsOneWidget);
     });
 
     testWidgets('dismissing opens nothing', (tester) async {

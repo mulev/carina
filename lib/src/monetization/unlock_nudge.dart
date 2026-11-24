@@ -28,6 +28,12 @@ abstract final class UnlockNudge {
     if (entitled) return;
 
     final l10n = context.carinaL10n;
+    // The CTA pushes the paywall from inside the dialog's own callback, so the
+    // dialog's future resolves while the sheet is the top-most route. Holding
+    // that sheet's future here, and awaiting it below, is what makes `show`
+    // mean "the offer is finished": a caller that pops its own route next then
+    // finds its own route on top rather than the paywall.
+    Future<bool>? paywall;
     await CarinaDialog.show<void>(
       context: context,
       title: l10n.monetizationUnlockNudgeTitle,
@@ -39,9 +45,9 @@ abstract final class UnlockNudge {
       actions: [
         CarinaButton.primary(
           label: l10n.monetizationUnlockNudgeCta,
-          onPressed: () async {
+          onPressed: () {
             Navigator.of(context).pop();
-            await showPaywall(context);
+            paywall = showPaywall(context);
           },
         ),
         CarinaButton.text(
@@ -50,5 +56,6 @@ abstract final class UnlockNudge {
         ),
       ],
     );
+    await paywall;
   }
 }
