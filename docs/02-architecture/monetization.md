@@ -206,7 +206,10 @@ seam the count rule and the format rule go through.
 ## The five override tiers
 
 1. **Config** — `MonetizationConfig`: strategy, product ids, feature lines,
-   restore timeout, and the five forced-outcome fields.
+   restore timeout, and the five forced-outcome fields. `CarinaPaywall.show`
+   takes it as a `MonetizationConfig Function(BuildContext)` and calls it from
+   the sheet's own builder, so an app whose feature lines are localized reads
+   them on the route that shows them.
 2. **Theme tokens** — every surface is built from `CarinaButton`,
    `CarinaBottomSheet`, `CarinaDialog` and `CarinaToast`, so
    `CarinaThemeOverrides` restyles the paywall without touching it.
