@@ -7,12 +7,18 @@ import 'package:carina/opds.dart';
 import 'package:xml/xml.dart';
 
 /// What the parser must still be true of after any later phase adds to its
-/// output, measured against Project Gutenberg's recorded responses.
+/// output, measured against the recorded responses and read under the
+/// package's own standard dialect.
 ///
 /// The assertions are invariants rather than fixed expectations, so a phase
 /// that adds a field to `CatalogEntry` does not have to rewrite this file — and a
 /// phase that drops an entry, mangles a synthetic address or leaves a title
 /// suffix behind still fails it.
+///
+/// A rule that holds only under one catalog's reading belongs to the app that
+/// owns that reading: the title parenthetical its dialect strips is asserted
+/// over this same archive in fablum's
+/// `test/features/opds/services/parsers/gutenberg_feed_parser_test.dart`.
 
 /// The recorded XML responses, by the URL they were recorded from.
 Map<String, String> recordedFeeds() {
@@ -47,13 +53,8 @@ const acquisitionRels = {
 };
 
 void main() {
-  final parser = OpdsFeedParser(dialect: const GutenbergEntryDialect());
+  final parser = OpdsFeedParser(dialect: const StandardEntryDialect());
   final knownCodes = OpdsLanguageNames.codes;
-  final knownNames = {
-    for (final code in OpdsLanguageNames.codes)
-      OpdsLanguageNames.nameFor(code)!,
-  };
-  final trailingParenthetical = RegExp(r'\(([^)]+)\)$');
   final feeds = recordedFeeds();
 
   test('every recorded response parses', () {
@@ -119,16 +120,9 @@ void main() {
     }
   });
 
-  test('no title keeps a language parenthetical, no href stays relative', () {
+  test('no href stays relative', () {
     for (final recorded in feeds.entries) {
       for (final entry in parser.parse(recorded.value, recorded.key).entries) {
-        final suffix = trailingParenthetical.firstMatch(entry.title);
-        expect(
-          suffix == null || !knownNames.contains(suffix.group(1)),
-          isTrue,
-          reason: '${recorded.key}: ${entry.title}',
-        );
-
         for (final link in entry.links) {
           expect(
             Uri.parse(link.href).hasScheme,

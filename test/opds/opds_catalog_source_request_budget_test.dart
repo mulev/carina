@@ -10,10 +10,10 @@
 // which is what proves the dialect is substitutable.
 import 'package:carina/catalog.dart';
 import 'package:carina/utils.dart';
-import 'package:carina/opds.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'opds_fixture_catalog.dart';
+import 'second_entry_dialect.dart';
 
 /// Every address the scripted walk may ask for, in order. Each one is a key in
 /// test/fixtures/opds/manifest.json, so this list cannot drift onto the
@@ -111,12 +111,12 @@ void main() {
 
   test('a record naming the wrong dialect is re-derived, not obeyed', () async {
     // The archive is served to a source whose `standard` entry cannot read
-    // anything, so only the Gutenberg reading can answer. The record says
+    // anything, so only the second reading can answer. The record says
     // `standard`; the feed still comes back, read the way it had to be.
     final catalog = OpdsFixtureCatalog.install(
       dialects: const {
         'standard': UnreadableDialect(),
-        'gutenberg': GutenbergEntryDialect(),
+        'second': SecondEntryDialect(),
       },
     );
     final CatalogSource source = catalog.source;
@@ -128,6 +128,6 @@ void main() {
     final record = await source.probe(Uri.parse(kGutenbergWalk[0]));
 
     expect(feed.title, 'Project Gutenberg');
-    expect(record.sourceDialect, 'gutenberg');
+    expect(record.sourceDialect, 'second');
   });
 }

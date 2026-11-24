@@ -144,6 +144,29 @@ vocabulary, helper names, file name) are what preserve the oracle, and
 rewriting how the suite mounts is a fifth edit that forfeits it. If a port only
 passes after you change its mount, the port is wrong — fix the code under test.
 
+## The recorded OPDS archive
+
+[`test/opds/opds_fixture_catalog.dart`](../../test/opds/opds_fixture_catalog.dart)
+serves `test/fixtures/opds/` — real responses, recorded from live catalogs —
+either straight off disk (`readFixtureString`, `recordedText`) or through a
+`MockClient` wired into an `OpdsCatalogSource` (`OpdsFixtureCatalog.install`),
+which fails the test by name when something asks for a response nobody
+recorded.
+
+**The archive is read under whatever dialect the case registers, and the
+package registers only its own standard reading.** The bodies came from one
+catalog, but what carina asserts about them is what any OPDS parser must get
+right: no entry dropped, no href left relative, a declared language on the
+entry that declared it. A rule that holds only under one catalog's reading
+belongs to the app that owns that reading — fablum asserts the Gutenberg ones
+over its own copy of this archive, in
+`test/features/opds/services/parsers/`.
+
+A case that needs two readings to prove a dialect was *selected* uses
+[`second_entry_dialect.dart`](../../test/opds/second_entry_dialect.dart), a
+test-only reading that names no catalog, or `UnreadableDialect` beside it when
+the case needs one reading to fail.
+
 ## Still owed
 
 These do not exist yet. Each is left to the phase that brings the dependency or
@@ -154,4 +177,3 @@ the type it needs; do not write an early version somewhere else.
 | `http.Response` / `http.StreamedResponse` builders | Phase 7, with the `http` dependency | `test/helpers/http_responses.dart` |
 | `sqflite_common_ffi` init and in-memory database open | Phase 15 | `test/helpers/in_memory_database.dart` |
 | Grid tile geometry (`visibleTiles`, `columns`, grid chrome) | Phase 17 | `test/helpers/collection_grid_tiles.dart` |
-| Recorded-feed replay, if the dialect suite needs it | Phase 22 | decided in Phase 22 |

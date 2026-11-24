@@ -15,6 +15,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
 import 'opds_fixture_catalog.dart';
+import 'second_entry_dialect.dart';
 
 const _userAgent = 'CarinaTest/1.0 (+https://example.test/)';
 const _root = 'https://source.test/opds/';
@@ -82,8 +83,9 @@ void main() {
     });
 
     test('a body only one dialect can read names that one', () async {
-      // A body the standard reading leaves a parenthetical on. The record is
-      // re-derived from what actually parsed, never sniffed from the address.
+      // The standard reading cannot read this body at all, so the second one
+      // is the only reading left. The record is re-derived from what actually
+      // parsed, never sniffed from the address.
       const body =
           '''<?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
@@ -101,11 +103,11 @@ void main() {
         ),
         dialects: const {
           'standard': UnreadableDialect(),
-          'gutenberg': GutenbergEntryDialect(),
+          'second': SecondEntryDialect(),
         },
       );
 
-      expect((await source.probe(Uri.parse(_root))).sourceDialect, 'gutenberg');
+      expect((await source.probe(Uri.parse(_root))).sourceDialect, 'second');
     });
 
     test('widens the language codes the root showed', () async {

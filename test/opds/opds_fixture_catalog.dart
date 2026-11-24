@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:carina/catalog.dart';
 import 'package:carina/opds.dart';
 import 'package:carina/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -46,13 +45,6 @@ Map<String, dynamic> _manifest() =>
 
 String _bodyPathFor(String url) =>
     'bodies/${(_manifest()[url] as Map<String, dynamic>)['file']}';
-
-/// The recorded response for [url], parsed. Straight off disk: the parser
-/// takes a string, so a test about what a feed *says* needs no HTTP seam and
-/// touches no network.
-CatalogFeed recordedFeed(String url) => const OpdsFeedParser(
-  dialect: GutenbergEntryDialect(),
-).parse(readFixtureString(_bodyPathFor(url)), url);
 
 /// The recorded body for [url], as text, straight off disk.
 String recordedText(String url) => readFixtureString(_bodyPathFor(url));

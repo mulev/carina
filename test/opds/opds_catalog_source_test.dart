@@ -19,21 +19,25 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
 import 'opds_fixture_catalog.dart';
+import 'second_entry_dialect.dart';
 
 const _userAgent = 'CarinaTest/1.0 (+https://example.test/)';
 const _catalog = 'https://source.test/opds';
 
-/// A feed the two shipped dialects read differently: the Gutenberg one takes
-/// the author out of `<content>` and strips the title's language suffix, the
-/// standard one does neither.
+/// A feed two readings disagree about: a second dialect takes the author out
+/// of `<content>` and spells the title its own way, the standard one does
+/// neither. The row declares its language, so a case about a record widening
+/// needs no catalog's quirk to prove one.
 const _dialectSensitiveFeed = '''<?xml version="1.0" encoding="UTF-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom">
+<feed xmlns="http://www.w3.org/2005/Atom"
+      xmlns:dcterms="http://purl.org/dc/terms/">
   <id>urn:uuid:test</id>
   <title>Test Catalog</title>
   <entry>
     <id>urn:x:22946:0</id>
     <title>Majoor Frans (Dutch)</title>
     <content type="text">Jane Austen</content>
+    <dcterms:language>nl</dcterms:language>
   </entry>
 </feed>''';
 
@@ -257,7 +261,7 @@ void main() {
 
       await source.fetch(
         Uri.parse(_catalog),
-        caps: const CatalogCapabilities(sourceDialect: 'gutenberg'),
+        caps: const CatalogCapabilities(sourceDialect: 'standard'),
       );
 
       expect(refreshed, hasLength(1));
@@ -281,7 +285,7 @@ void main() {
       await source.fetch(
         Uri.parse(_catalog),
         caps: const CatalogCapabilities(
-          sourceDialect: 'gutenberg',
+          sourceDialect: 'standard',
           languageCodes: ['nl'],
         ),
       );
@@ -400,21 +404,31 @@ void main() {
 
   group('the dialect comes from the record, never from the address', () {
     test('the record names it', () async {
-      final gutenberg = await sourceAnswering(_dialectSensitiveFeed).fetch(
-        Uri.parse(_catalog),
-        caps: const CatalogCapabilities(sourceDialect: 'gutenberg'),
-      );
-      final standard = await sourceAnswering(_dialectSensitiveFeed).fetch(
-        Uri.parse(_catalog),
-        caps: const CatalogCapabilities(sourceDialect: 'standard'),
-      );
+      const registered = {
+        'standard': StandardEntryDialect(),
+        'second': SecondEntryDialect(),
+      };
+      final second =
+          await sourceAnswering(
+            _dialectSensitiveFeed,
+            dialects: registered,
+          ).fetch(
+            Uri.parse(_catalog),
+            caps: const CatalogCapabilities(sourceDialect: 'second'),
+          );
+      final standard =
+          await sourceAnswering(
+            _dialectSensitiveFeed,
+            dialects: registered,
+          ).fetch(
+            Uri.parse(_catalog),
+            caps: const CatalogCapabilities(sourceDialect: 'standard'),
+          );
 
-      expect(gutenberg.entries.first.title, 'Majoor Frans');
-      expect(gutenberg.entries.first.author, 'Jane Austen');
-      expect(gutenberg.entries.first.language, 'nl');
+      expect(second.entries.first.title, 'MAJOOR FRANS (DUTCH)');
+      expect(second.entries.first.author, 'Jane Austen');
       expect(standard.entries.first.title, 'Majoor Frans (Dutch)');
       expect(standard.entries.first.author, isNull);
-      expect(standard.entries.first.language, isNull);
     });
 
     test('a record naming nobody still reads the feed', () async {
@@ -443,14 +457,14 @@ void main() {
             _dialectSensitiveFeed,
             dialects: const {
               'standard': UnreadableDialect(),
-              'gutenberg': GutenbergEntryDialect(),
+              'second': SecondEntryDialect(),
             },
           ).fetch(
             Uri.parse(_catalog),
             caps: const CatalogCapabilities(sourceDialect: 'standard'),
           );
 
-      expect(feed.entries.first.title, 'Majoor Frans');
+      expect(feed.entries.first.title, 'MAJOOR FRANS (DUTCH)');
     });
   });
 

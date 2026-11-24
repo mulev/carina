@@ -8,7 +8,8 @@ import 'opds_fixture_catalog.dart';
 
 /// The rules that hold whatever dialect the catalog's record names. Every
 /// group here runs under both shipped dialects — a rule that reads
-/// differently under one of them belongs in the Gutenberg suite instead.
+/// differently under one of them belongs to the app that owns that reading,
+/// not here.
 void main() {
   for (final MapEntry(key: name, value: dialect)
       in OpdsCatalogSource.defaultDialects.entries) {
@@ -1497,10 +1498,12 @@ $entries
     });
   }
 
-  group('the dialect decides which quirks apply', () {
-    // One entry that trips every gated rule at once: the author is filed in
-    // `<content>`, the title carries a language suffix, and the entry declares
-    // itself a DCMIType `Sound`, which neither dialect turns into a link.
+  group('the standard dialect applies no catalogue\'s quirks', () {
+    // One entry that would trip every gated rule at once: the author is filed
+    // in `<content>`, the title carries a language suffix, and the entry
+    // declares itself a DCMIType `Sound`, which no dialect turns into a link.
+    // The reading that does act on the first two is asserted over this same
+    // body in fablum's Gutenberg suite.
     const xml = '''<?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>urn:uuid:test</id>
@@ -1512,18 +1515,6 @@ $entries
     <category scheme="http://purl.org/dc/terms/DCMIType" term="Sound"/>
   </entry>
 </feed>''';
-
-    test('the Gutenberg dialect applies them', () {
-      final entry = OpdsFeedParser(
-        dialect: const GutenbergEntryDialect(),
-      ).parse(xml, 'https://www.gutenberg.org/ebooks/22946.opds').entries.first;
-
-      expect(entry.author, 'Jane Austen');
-      expect(entry.summary, isNull);
-      expect(entry.title, 'Majoor Frans');
-      expect(entry.language, 'nl');
-      expect(entry.acquisitionLinks, isEmpty);
-    });
 
     test('the standard dialect applies none of them', () {
       final entry = OpdsFeedParser(
@@ -1549,7 +1540,7 @@ $entries
         '$opdsFixtureRoot/bodies/09aa40f788db45a1',
       ).readAsStringSync();
       feed = OpdsFeedParser(
-        dialect: const GutenbergEntryDialect(),
+        dialect: const StandardEntryDialect(),
       ).parse(body, url);
     });
 
@@ -1571,30 +1562,6 @@ $entries
       );
 
       expect(related.length, isNull);
-    });
-
-    test('keeps the summary as the description', () {
-      final markup = feed.entries.first.descriptionMarkup;
-
-      expect(markup, isNotNull);
-      expect(markup, contains('<p>'));
-      expect(markup, contains('(This is an automatically generated summary.)'));
-      // The negative is the test: both assertions above hold for the whole
-      // unsplit block, which is the behaviour this change replaced.
-      expect(markup, isNot(contains('Subject:')));
-    });
-
-    test('keeps the apparatus behind it, with hrefs resolved', () {
-      // The Wikipedia anchor is in a Note paragraph, which is apparatus. The
-      // href is resolved before the split, so it is resolved here too.
-      final details = feed.entries.first.descriptionDetailsMarkup;
-
-      expect(details, isNotNull);
-      expect(
-        details,
-        contains('href="https://en.wikipedia.org/wiki/Pride_and_Prejudice"'),
-      );
-      expect(details, contains('EBook No.: 1342'));
     });
 
     test('leaves both description fields null for plain text', () {

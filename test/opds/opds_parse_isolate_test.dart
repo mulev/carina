@@ -5,6 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:carina/catalog.dart';
 import 'package:carina/opds.dart';
 
+import 'second_entry_dialect.dart';
+
 String fixture(String name) =>
     File('test/fixtures/opds/handwritten/$name').readAsStringSync();
 
@@ -63,10 +65,10 @@ void main() {
       );
     });
 
-    test('reads the same body differently under the Gutenberg dialect', () {
-      // The Gutenberg dialect reads the author out of `<content>` and strips
-      // the title's language suffix, the standard dialect does neither, so the
-      // two answers differ and neither expectation below is vacuous.
+    test('reads the same body differently under a second dialect', () {
+      // The second dialect reads the author out of `<content>` and spells the
+      // title its own way, the standard dialect does neither, so the two
+      // answers differ and neither expectation below is vacuous.
       const url = 'https://www.gutenberg.org/ebooks/22946.opds';
       const body = '''<?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
@@ -79,12 +81,12 @@ void main() {
   </entry>
 </feed>''';
 
-      final asGutenberg = feedShape(
+      final asSecond = feedShape(
         parseOpdsFeed(
           OpdsFeedParseRequest(
             body: body,
             url: url,
-            dialect: const GutenbergEntryDialect(),
+            dialect: const SecondEntryDialect(),
           ),
         ),
       );
@@ -99,11 +101,9 @@ void main() {
       );
 
       expect(
-        asGutenberg,
+        asSecond,
         feedShape(
-          OpdsFeedParser(
-            dialect: const GutenbergEntryDialect(),
-          ).parse(body, url),
+          OpdsFeedParser(dialect: const SecondEntryDialect()).parse(body, url),
         ),
       );
       expect(
@@ -115,7 +115,7 @@ void main() {
         ),
       );
       // The dialect, not the address, is what decides.
-      expect(asGutenberg, isNot(asStandard));
+      expect(asSecond, isNot(asStandard));
     });
 
     test('throws on a malformed body', () {
@@ -142,16 +142,14 @@ void main() {
         OpdsFeedParseRequest(
           body: body,
           url: url,
-          dialect: const GutenbergEntryDialect(),
+          dialect: const SecondEntryDialect(),
         ),
       );
 
       expect(
         feedShape(crossed),
         feedShape(
-          OpdsFeedParser(
-            dialect: const GutenbergEntryDialect(),
-          ).parse(body, url),
+          OpdsFeedParser(dialect: const SecondEntryDialect()).parse(body, url),
         ),
       );
       // Enum identity is the risk worth naming: isNavigationEntry, coverUrl,
@@ -172,7 +170,7 @@ void main() {
         OpdsFeedParseRequest(
           body: body,
           url: url,
-          dialect: const GutenbergEntryDialect(),
+          dialect: const SecondEntryDialect(),
         ),
       );
       final entry = crossed.entries.first;
@@ -181,7 +179,7 @@ void main() {
       expect(
         entry.updated,
         OpdsFeedParser(
-          dialect: const GutenbergEntryDialect(),
+          dialect: const SecondEntryDialect(),
         ).parse(body, url).entries.first.updated,
       );
     });
