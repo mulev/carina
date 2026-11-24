@@ -281,6 +281,20 @@ void main() {
       },
     );
 
+    test('a search whose response never arrives keeps the query', () async {
+      const failing = 'https://source.test/s?query=doyle';
+      final it = searchable();
+      it.source
+        ..feeds['/shelf'] = catalogFeed(title: 'A shelf')
+        ..failures[failing] = const CatalogGoneError(failing);
+      await it.levels.openEntry(folder('shelf'));
+      await it.levels.search('doyle');
+
+      expect(it.levels.crumbs.last.title, 'doyle');
+      expect(it.levels.error, isA<CatalogGoneError>());
+      expect(it.levels.depth, 3);
+    });
+
     test(
       'clearing a performed search walks back and costs no request',
       () async {

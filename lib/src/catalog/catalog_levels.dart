@@ -274,7 +274,8 @@ class CatalogLevels extends ChangeNotifier {
   /// makes the answer a level of its own.
   ///
   /// The crumb takes the search response's own title once it arrives — the
-  /// trail prints the source's words. Searching again from inside a search
+  /// trail prints the source's words — and keeps the query it was given when
+  /// that response never arrives. Searching again from inside a search
   /// replaces that crumb rather than stacking a second one.
   Future<void> search(String query) async {
     final wasSearching = controllers.search.hasActiveSearch;
@@ -289,7 +290,10 @@ class CatalogLevels extends ChangeNotifier {
     }
 
     await load(searchUrl);
-    final answered = _feed;
+    // Only this search's own response may name its crumb: a failed load leaves
+    // `_feed` holding the level the reader came from, and its title belongs to
+    // another address (DEV-21 / CAT-44).
+    final answered = _error == null ? _feed : null;
     if (_disposed || answered == null || stack.last.url != searchUrl) return;
     stack.replaceLast(CatalogCrumb(url: searchUrl, title: answered.title));
     _notify();
