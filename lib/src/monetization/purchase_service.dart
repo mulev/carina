@@ -47,11 +47,14 @@ class CarinaPurchaseService {
   bool get isAvailable =>
       _config.storeAvailableOverride ?? _products.isNotEmpty;
 
-  /// The product to charge for, with the configured overrides applied.
+  /// The product to charge for, resolved in three tiers: the configured
+  /// override, then what the store answered, then what the app declared as a
+  /// fallback.
   ///
-  /// Carina invents no title, description or price of its own: a forced store
-  /// shows what the app declared through [MonetizationConfig], and empty
-  /// strings where it declared nothing.
+  /// Carina invents no title, description or price of its own. A forced store
+  /// over a store that answered shows that product; over a store that
+  /// answered nothing it shows what the app declared through
+  /// [MonetizationConfig], and empty strings where it declared nothing.
   CarinaProduct? get productDetails {
     if (_config.storeAvailableOverride == false) return null;
     final base = _products.isEmpty ? null : _products.first;
@@ -62,10 +65,21 @@ class CarinaPurchaseService {
     if (!overridden) return base;
     return CarinaProduct(
       id: _config.productIdOverride ?? base?.id ?? '',
-      title: _config.productTitleOverride ?? base?.title ?? '',
+      title:
+          _config.productTitleOverride ??
+          base?.title ??
+          _config.productTitleFallback ??
+          '',
       description:
-          _config.productDescriptionOverride ?? base?.description ?? '',
-      price: _config.productPriceOverride ?? base?.price ?? '',
+          _config.productDescriptionOverride ??
+          base?.description ??
+          _config.productDescriptionFallback ??
+          '',
+      price:
+          _config.productPriceOverride ??
+          base?.price ??
+          _config.productPriceFallback ??
+          '',
       rawPrice: base?.rawPrice ?? 0,
       currencyCode: base?.currencyCode ?? '',
       currencySymbol: base?.currencySymbol ?? '',

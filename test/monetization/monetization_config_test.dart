@@ -15,6 +15,9 @@ void main() {
       expect(config.productIdOverride, isNull);
       expect(config.productPriceOverride, isNull);
       expect(config.storeAvailableOverride, isNull);
+      expect(config.productPriceFallback, isNull);
+      expect(config.productTitleFallback, isNull);
+      expect(config.productDescriptionFallback, isNull);
       expect(config.entitlementOverride, isNull);
       expect(config.purchaseOutcome, ForcedPurchaseOutcome.real);
       expect(config.restoreOutcome, ForcedRestoreOutcome.real);
@@ -65,6 +68,9 @@ void main() {
         entitlementOverride: true,
         purchaseOutcome: ForcedPurchaseOutcome.success,
         restoreOutcome: ForcedRestoreOutcome.restored,
+        productPriceFallback: r'$9.99',
+        productTitleFallback: 'Declared unlock',
+        productDescriptionFallback: 'Declared description',
       );
 
       final copy = config.copyWith(restoreTimeout: Duration.zero);
@@ -76,6 +82,9 @@ void main() {
       expect(copy.entitlementOverride, isTrue);
       expect(copy.purchaseOutcome, ForcedPurchaseOutcome.success);
       expect(copy.restoreOutcome, ForcedRestoreOutcome.restored);
+      expect(copy.productPriceFallback, r'$9.99');
+      expect(copy.productTitleFallback, 'Declared unlock');
+      expect(copy.productDescriptionFallback, 'Declared description');
       expect(copy.resolvedProductIds, {'app.sandbox'});
     });
   });

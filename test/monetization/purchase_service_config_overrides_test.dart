@@ -263,6 +263,48 @@ void main() {
       await emptyStore.dispose();
     });
 
+    test('a forced product shows the price the store answered', () async {
+      final service = await build(
+        const MonetizationConfig(
+          productIds: {testProductId},
+          storeAvailableOverride: true,
+          productPriceFallback: r'$1.00',
+          productTitleFallback: 'Declared unlock',
+          productDescriptionFallback: 'Declared description',
+        ),
+      );
+
+      expect(service.productDetails?.price, r'$9.99');
+      expect(service.productDetails?.title, 'Test unlock');
+      expect(service.productDetails?.description, 'Everything, forever');
+      service.dispose();
+    });
+
+    test(
+      'a forced product over an empty store shows the declared one',
+      () async {
+        final emptyStore = FakePurchaseStore();
+        final service = CarinaPurchaseService(
+          store: emptyStore,
+          entitlement: entitlement,
+          config: const MonetizationConfig(
+            productIds: {testProductId},
+            storeAvailableOverride: true,
+            productPriceFallback: r'$1.00',
+            productTitleFallback: 'Declared unlock',
+            productDescriptionFallback: 'Declared description',
+          ),
+        );
+        await service.initialize();
+
+        expect(service.productDetails?.price, r'$1.00');
+        expect(service.productDetails?.title, 'Declared unlock');
+        expect(service.productDetails?.description, 'Declared description');
+        service.dispose();
+        await emptyStore.dispose();
+      },
+    );
+
     test(
       'a per-call restore timeout is used instead of the config one',
       () async {

@@ -61,6 +61,23 @@ void main() {
       expect(find.textContaining(r'$19.99'), findsOneWidget);
     });
 
+    testWidgets('a declared price never replaces the one the store answered', (
+      tester,
+    ) async {
+      await open(
+        tester,
+        const MonetizationConfig(
+          strategy: MonetizationStrategy.lifetimeUnlock,
+          productIds: {testProductId},
+          storeAvailableOverride: true,
+          productPriceFallback: r'$1.00',
+        ),
+      );
+
+      expect(find.textContaining(r'$9.99'), findsOneWidget);
+      expect(find.textContaining(r'$1.00'), findsNothing);
+    });
+
     testWidgets('a forced purchase success unlocks and dismisses', (
       tester,
     ) async {

@@ -228,9 +228,16 @@ deliberate: a debug-only entitlement bypass compiled into a published framework
 is a security hole in every app that depends on it. The overrides —
 `storeAvailableOverride`, `productIdOverride`, `productPriceOverride`,
 `productTitleOverride`, `productDescriptionOverride`, `entitlementOverride`,
-`purchaseOutcome`, `restoreOutcome` — are plain
-configuration the service reads unconditionally. A release build never sets
-them; the debug overlay and the test suites set them the same way.
+`purchaseOutcome`, `restoreOutcome` — and the three declared fallbacks —
+`productPriceFallback`, `productTitleFallback`, `productDescriptionFallback`
+— are plain configuration the service reads unconditionally. A release build
+never sets them; the debug overlay and the test suites set them the same way.
+
+`productDetails` resolves the price, the title and the description in one
+order: the configured override wins, then what the store answered, then the
+app's declared fallback. A fallback is what an app shows for a forced store
+with no real product behind it, so it can never price a button over the
+product the store returned.
 
 One rule decides entitlement on every surface: `config.entitlementOverride ??
 entitlement.isEntitled`. That is what the status row, the nudge and `guard` all

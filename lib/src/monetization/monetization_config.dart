@@ -76,6 +76,9 @@ class MonetizationConfig {
     this.productPriceOverride,
     this.productTitleOverride,
     this.productDescriptionOverride,
+    this.productPriceFallback,
+    this.productTitleFallback,
+    this.productDescriptionFallback,
     this.entitlementOverride,
     this.purchaseOutcome = ForcedPurchaseOutcome.real,
     this.restoreOutcome = ForcedRestoreOutcome.real,
@@ -113,6 +116,18 @@ class MonetizationConfig {
   /// Replaces the loaded product's description.
   final String? productDescriptionOverride;
 
+  /// The price an app declares for a store that answered nothing. Resolved
+  /// *after* a loaded product, never before it.
+  final String? productPriceFallback;
+
+  /// The name an app declares for a store that answered nothing. Resolved
+  /// *after* a loaded product, never before it.
+  final String? productTitleFallback;
+
+  /// The description an app declares for a store that answered nothing.
+  /// Resolved *after* a loaded product, never before it.
+  final String? productDescriptionFallback;
+
   /// Forces the entitlement answer every surface reads. Null leaves it to the
   /// app's rule.
   final bool? entitlementOverride;
@@ -139,6 +154,9 @@ class MonetizationConfig {
     String? productPriceOverride,
     String? productTitleOverride,
     String? productDescriptionOverride,
+    String? productPriceFallback,
+    String? productTitleFallback,
+    String? productDescriptionFallback,
     bool? entitlementOverride,
     ForcedPurchaseOutcome? purchaseOutcome,
     ForcedRestoreOutcome? restoreOutcome,
@@ -154,6 +172,10 @@ class MonetizationConfig {
     productTitleOverride: productTitleOverride ?? this.productTitleOverride,
     productDescriptionOverride:
         productDescriptionOverride ?? this.productDescriptionOverride,
+    productPriceFallback: productPriceFallback ?? this.productPriceFallback,
+    productTitleFallback: productTitleFallback ?? this.productTitleFallback,
+    productDescriptionFallback:
+        productDescriptionFallback ?? this.productDescriptionFallback,
     entitlementOverride: entitlementOverride ?? this.entitlementOverride,
     purchaseOutcome: purchaseOutcome ?? this.purchaseOutcome,
     restoreOutcome: restoreOutcome ?? this.restoreOutcome,
