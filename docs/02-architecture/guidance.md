@@ -268,9 +268,14 @@ abstract interface class GuidancePresenter {
 ```
 
 A `GuidancePresentation` carries the lesson, the target's screen rect, the
-measured obstructions and the two exits — and nothing else. A renderer cannot
-reach the engine, the ledger, or another lesson, which is what keeps "one
-engine, two renderers" true rather than aspirational.
+measured obstructions, the painted-box key and the two exits — and nothing
+else. A renderer cannot reach the engine, the ledger, or another lesson, which
+is what keeps "one engine, two renderers" true rather than aspirational.
+
+`paintedKey` is the host's handle on the box the renderer actually paints. The
+host allocates one per lesson it shows and hands it over; a renderer attaches
+it to the card, the backdrop — whatever the user would have seen — and never
+to a full-window wrapper.
 
 ## The two renderers carina ships
 
@@ -393,6 +398,7 @@ class CoachMarkPresenter implements GuidancePresenter {
   @override
   Widget build(BuildContext context, GuidancePresentation presentation) =>
       MyCoachMark(
+        key: presentation.paintedKey,
         rect: presentation.target,
         text: presentation.lesson.copy(context),
         safeArea: presentation.obstructions,
@@ -401,10 +407,12 @@ class CoachMarkPresenter implements GuidancePresenter {
 }
 ```
 
-Two obligations, and no others. Resolve the copy inside `build`, against the
-context you were handed, so a language change mid-session takes effect. And
-call exactly one exit, exactly once: `onDismiss` when the user closes it,
-`onCompleted` when they do the thing it was explaining. Everything else — what
+Three obligations, and no others. Resolve the copy inside `build`, against the
+context you were handed, so a language change mid-session takes effect. Call
+exactly one exit, exactly once: `onDismiss` when the user closes it,
+`onCompleted` when they do the thing it was explaining. And attach
+`presentation.paintedKey` to the box you paint — a presenter that attaches it
+to a full-window wrapper reports every lesson as seen. Everything else — what
 it looks like, how it animates, whether it has a backdrop — is yours.
 
 A presenter holds no state. It is rebuilt on every frame of the host's build,

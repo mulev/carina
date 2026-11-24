@@ -39,6 +39,9 @@ class SpotlightPresenter implements GuidancePresenter {
   Widget build(BuildContext context, GuidancePresentation presentation) {
     final steps = stepsFor(presentation.lesson);
     return GuidanceSpotlight(
+      // The spotlight dims the whole window on purpose, so its own root box
+      // is what the user sees.
+      key: presentation.paintedKey,
       steps: steps,
       annotationStyle: annotationStyle,
       onComplete: presentation.onCompleted,

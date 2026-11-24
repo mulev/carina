@@ -36,7 +36,10 @@ class StubPresentation extends StatelessWidget {
     child: GestureDetector(
       key: dismissKey,
       onTap: presentation.onDismiss,
-      child: Text(presentation.lesson.copy(context)),
+      child: KeyedSubtree(
+        key: presentation.paintedKey,
+        child: Text(presentation.lesson.copy(context)),
+      ),
     ),
   );
 }

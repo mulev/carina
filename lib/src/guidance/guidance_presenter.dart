@@ -14,6 +14,7 @@ class GuidancePresentation {
     required this.lesson,
     required this.target,
     required this.obstructions,
+    required this.paintedKey,
     required this.onDismiss,
     required this.onCompleted,
   });
@@ -34,6 +35,15 @@ class GuidancePresentation {
 
   /// The user did the thing it was explaining. Spends the lesson.
   final VoidCallback onCompleted;
+
+  /// Attach this to the box you actually paint — the card, the backdrop, the
+  /// thing the user would have seen.
+  ///
+  /// The host measures it on the frame after the presentation mounts, and
+  /// records the offer only if it has a non-empty size inside the window. A
+  /// presenter that attaches it to a full-window wrapper reports every
+  /// lesson as seen; one that attaches it nowhere reports none.
+  final GlobalKey paintedKey;
 }
 
 /// How a lesson is drawn. Carina ships two; an app may ship a third.

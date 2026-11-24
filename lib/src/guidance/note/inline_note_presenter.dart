@@ -18,6 +18,7 @@ class InlineNotePresenter implements GuidancePresenter {
         target: presentation.target,
         message: presentation.lesson.copy(context),
         obstructions: presentation.obstructions,
+        paintedKey: presentation.paintedKey,
         onDismiss: presentation.onDismiss,
       );
 }

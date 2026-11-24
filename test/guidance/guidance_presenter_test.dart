@@ -17,22 +17,26 @@ void main() {
   );
 
   GuidancePresentation presentationWith({
+    GlobalKey? paintedKey,
     VoidCallback? onDismiss,
     VoidCallback? onCompleted,
   }) => GuidancePresentation(
     lesson: lesson,
     target: const Rect.fromLTWH(10, 20, 40, 40),
     obstructions: const EdgeInsets.only(bottom: 120),
+    paintedKey: paintedKey ?? GlobalKey(),
     onDismiss: onDismiss ?? () {},
     onCompleted: onCompleted ?? () {},
   );
 
   test('a presentation carries what a renderer needs and nothing else', () {
-    final presentation = presentationWith();
+    final paintedKey = GlobalKey(debugLabel: 'painted');
+    final presentation = presentationWith(paintedKey: paintedKey);
 
     expect(presentation.lesson, same(lesson));
     expect(presentation.target, const Rect.fromLTWH(10, 20, 40, 40));
     expect(presentation.obstructions, const EdgeInsets.only(bottom: 120));
+    expect(presentation.paintedKey, same(paintedKey));
   });
 
   test('each exit fires the callback it was given', () {

@@ -122,6 +122,12 @@ class _GuidanceHostState extends State<GuidanceHost>
   GuidanceLesson? _lesson;
   Rect? _target;
 
+  /// The box the presenter paints. Null while nothing is on screen.
+  ///
+  /// Nothing reads it in this phase; it is the handle the offer gate
+  /// measures once that lands.
+  GlobalKey? _paintedKey;
+
   /// What the presentation may not enter — [GuidanceHost.obstructions]
   /// widened by whatever this host's own box does not cover, and by the
   /// dock. Measured, never assumed.
@@ -203,11 +209,14 @@ class _GuidanceHostState extends State<GuidanceHost>
   Widget build(BuildContext context) {
     final lesson = _lesson;
     final target = _target;
+    final paintedKey = _paintedKey;
     // Expanded rather than shrunk: [_obstructionsNow] measures this widget's
     // own box, and it runs while there is nothing to render. A host that
     // collapsed to nothing first would report the whole window as a gap.
     // Empty and childless, so it still absorbs no hit test.
-    if (lesson == null || target == null) return const SizedBox.expand();
+    if (lesson == null || target == null || paintedKey == null) {
+      return const SizedBox.expand();
+    }
 
     // A host may sit beside a Scaffold rather than in it. Outside a Material,
     // text inherits WidgetsApp's yellow double-underline fallback style.
@@ -219,6 +228,7 @@ class _GuidanceHostState extends State<GuidanceHost>
           lesson: lesson,
           target: target,
           obstructions: _obstructions,
+          paintedKey: paintedKey,
           onDismiss: () => _dismissDeliberately(lesson),
           onCompleted: () => _complete(lesson),
         ),
@@ -368,6 +378,10 @@ class _GuidanceHostState extends State<GuidanceHost>
       // which it is not while a build is still running.
       _target = target;
       _obstructions = _obstructionsNow();
+      // One key per shown lesson, never one per build: a fresh key in
+      // `build` would re-create the presenter's subtree on every rebuild,
+      // resetting a spotlight's step and restarting a note's fade.
+      _paintedKey = GlobalKey(debugLabel: 'guidance_painted_${lesson.id}');
     });
     widget.onShown?.call(lesson);
     return true;

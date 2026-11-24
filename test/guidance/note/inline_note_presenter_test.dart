@@ -16,12 +16,14 @@ void main() {
   );
 
   GuidancePresentation presentationWith({
+    GlobalKey? paintedKey,
     VoidCallback? onDismiss,
     VoidCallback? onCompleted,
   }) => GuidancePresentation(
     lesson: lesson,
     target: const Rect.fromLTWH(100, 300, 100, 40),
     obstructions: const EdgeInsets.only(bottom: 120),
+    paintedKey: paintedKey ?? GlobalKey(),
     onDismiss: onDismiss ?? () {},
     onCompleted: onCompleted ?? () {},
   );
@@ -73,5 +75,22 @@ void main() {
     // A note has one exit. The control the lesson points at is what completes
     // it, and the host hears that from the tracker, never from here.
     expect(completed, 0);
+  });
+
+  testWidgets('the painted key resolves to the card, not the screen', (
+    tester,
+  ) async {
+    final paintedKey = GlobalKey(debugLabel: 'painted');
+    await pumpPresenter(tester, presentationWith(paintedKey: paintedKey));
+
+    final painted = paintedKey.currentContext!.findRenderObject()! as RenderBox;
+
+    expect(painted.hasSize, isTrue);
+    expect(painted.size.isEmpty, isFalse);
+    // The card the user would have seen, not the full-window wrapper the
+    // note paints it inside.
+    expect(painted.size, tester.getSize(find.byKey(GuidanceNote.cardKey)));
+    expect(painted.size.width, lessThanOrEqualTo(280));
+    expect(painted.size, isNot(tester.getSize(find.byType(GuidanceNote))));
   });
 }

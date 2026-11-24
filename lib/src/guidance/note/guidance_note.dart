@@ -42,6 +42,7 @@ class GuidanceNote extends StatelessWidget {
     required this.message,
     required this.onDismiss,
     super.key,
+    this.paintedKey,
     this.obstructions = EdgeInsets.zero,
   });
 
@@ -65,6 +66,10 @@ class GuidanceNote extends StatelessWidget {
 
   /// Space the note may not render into.
   final EdgeInsets obstructions;
+
+  /// The host's handle on the card, used to prove the note reached a frame.
+  /// Null outside a host — the note is a widget anyone may pump.
+  final GlobalKey? paintedKey;
 
   /// Called when the card's dismiss action is tapped.
   final VoidCallback onDismiss;
@@ -130,29 +135,34 @@ class GuidanceNote extends StatelessWidget {
       ),
     );
 
-    final box = Container(
-      key: cardKey,
-      padding: const EdgeInsets.fromLTRB(
-        CarinaSpacing.lg,
-        CarinaSpacing.md,
-        CarinaSpacing.lg,
-        CarinaSpacing.sm,
-      ),
-      decoration: BoxDecoration(
-        color: colors.tertiaryBackground,
-        borderRadius: CarinaRadii.mdAll,
-        boxShadow: context.carinaShadows.elevated,
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _liveMessage(CarinaTypography.footnote.copyWith(color: colors.label)),
-          Align(
-            alignment: AlignmentDirectional.centerEnd,
-            child: _dismissAction(context, colors),
-          ),
-        ],
+    final box = KeyedSubtree(
+      key: paintedKey,
+      child: Container(
+        key: cardKey,
+        padding: const EdgeInsets.fromLTRB(
+          CarinaSpacing.lg,
+          CarinaSpacing.md,
+          CarinaSpacing.lg,
+          CarinaSpacing.sm,
+        ),
+        decoration: BoxDecoration(
+          color: colors.tertiaryBackground,
+          borderRadius: CarinaRadii.mdAll,
+          boxShadow: context.carinaShadows.elevated,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _liveMessage(
+              CarinaTypography.footnote.copyWith(color: colors.label),
+            ),
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: _dismissAction(context, colors),
+            ),
+          ],
+        ),
       ),
     );
 

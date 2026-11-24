@@ -20,6 +20,21 @@ void main() {
       expect(find.text('Got it'), findsOneWidget);
     });
 
+    testWidgets('a note pumped with no painted key still draws', (
+      tester,
+    ) async {
+      useScreen(tester, phone);
+      await tester.pumpWidget(wrapNote(buildNote()));
+      await tester.pumpAndSettle();
+
+      expect(
+        tester.widget<GuidanceNote>(find.byType(GuidanceNote)).paintedKey,
+        isNull,
+      );
+      expect(find.byKey(GuidanceNote.cardKey), findsOneWidget);
+      expect(find.text(noteMessage), findsOneWidget);
+    });
+
     testWidgets('the dismiss action reports back and is a real button', (
       tester,
     ) async {

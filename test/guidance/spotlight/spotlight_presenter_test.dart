@@ -34,6 +34,7 @@ void main() {
   Future<void> pumpPresenter(
     WidgetTester tester, {
     required SpotlightPresenter presenter,
+    GlobalKey? paintedKey,
     VoidCallback? onDismiss,
     VoidCallback? onCompleted,
   }) async {
@@ -41,6 +42,7 @@ void main() {
       lesson: lesson,
       target: const Rect.fromLTWH(100, 200, 48, 48),
       obstructions: EdgeInsets.zero,
+      paintedKey: paintedKey ?? GlobalKey(),
       onDismiss: onDismiss ?? () {},
       onCompleted: onCompleted ?? () {},
     );
@@ -183,6 +185,23 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Step two'), findsOneWidget);
+  });
+
+  testWidgets('the painted key resolves to the spotlight own box', (
+    tester,
+  ) async {
+    final paintedKey = GlobalKey(debugLabel: 'painted');
+    await pumpPresenter(
+      tester,
+      presenter: SpotlightPresenter(stepsFor: twoSteps),
+      paintedKey: paintedKey,
+    );
+
+    final painted = paintedKey.currentContext!.findRenderObject()! as RenderBox;
+
+    expect(paintedKey.currentWidget, isA<GuidanceSpotlight>());
+    expect(painted.hasSize, isTrue);
+    expect(painted.size.isEmpty, isFalse);
   });
 }
 
