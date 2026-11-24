@@ -152,7 +152,7 @@ class _SettingsContentState extends State<_SettingsContent> {
       CarinaPaywall.show(
         widget.callerContext,
         purchases: widget.purchases,
-        config: widget.config,
+        config: (_) => widget.config,
         slots: widget.slots,
       ),
     );

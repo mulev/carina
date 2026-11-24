@@ -92,7 +92,7 @@ Future<void> openPaywallSheet(
             onPressed: () => CarinaPaywall.show(
               context,
               purchases: harness.service,
-              config: config,
+              config: (_) => config,
               slots: slots,
             ),
             child: const Text('open'),

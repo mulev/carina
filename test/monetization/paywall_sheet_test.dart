@@ -257,7 +257,7 @@ void main() {
                 onPressed: () => CarinaPaywall.show(
                   context,
                   purchases: harness.service,
-                  config: paywallConfig,
+                  config: (_) => paywallConfig,
                 ),
                 child: const Text('open'),
               ),

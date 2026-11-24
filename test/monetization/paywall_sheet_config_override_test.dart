@@ -2,6 +2,7 @@
 // The donor drove them through a mutable debug singleton; here each case
 // builds the `MonetizationConfig` it is about, which is the same surface a
 // release build never sets and the debug overlay writes.
+import 'package:carina/design_system.dart';
 import 'package:carina/monetization.dart';
 import 'package:carina/utils.dart';
 import 'package:flutter/material.dart';
@@ -225,6 +226,88 @@ void main() {
       );
       expect(
         find.text(paywallL10n.monetizationPaywallRestoredOnPurchaseToast),
+        findsNothing,
+      );
+    });
+
+    testWidgets('the config resolver runs on the sheet route, not the caller', (
+      tester,
+    ) async {
+      harness = PaywallHarness();
+      await harness.initialize();
+      late ModalRoute<Object?> callerRoute;
+      ModalRoute<Object?>? resolvedOn;
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: CarinaTheme.light(),
+          home: Scaffold(
+            body: Builder(
+              builder: (context) {
+                callerRoute = ModalRoute.of(context)!;
+                return ElevatedButton(
+                  onPressed: () => CarinaPaywall.show(
+                    context,
+                    purchases: harness.service,
+                    config: (sheetContext) {
+                      resolvedOn = ModalRoute.of(sheetContext);
+                      return paywallConfig;
+                    },
+                  ),
+                  child: const Text('open'),
+                );
+              },
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+
+      expect(resolvedOn, isNotNull);
+      expect(resolvedOn, isNot(callerRoute));
+      expect(find.text('Everything included'), findsOneWidget);
+    });
+
+    testWidgets('an app that declares no config gets the default sheet', (
+      tester,
+    ) async {
+      harness = PaywallHarness(
+        config: const MonetizationConfig(
+          strategy: MonetizationStrategy.subscription,
+          productIds: {testProductId},
+          paywallFeatures: [
+            PaywallFeature(icon: Icons.star, label: 'A line the app declared'),
+          ],
+        ),
+      );
+      await harness.initialize();
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: CarinaTheme.light(),
+          home: Scaffold(
+            body: Builder(
+              builder: (context) => ElevatedButton(
+                onPressed: () =>
+                    CarinaPaywall.show(context, purchases: harness.service),
+                child: const Text('open'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+
+      expect(find.text(paywallL10n.monetizationPaywallTitle), findsOneWidget);
+      expect(find.text('A line the app declared'), findsNothing);
+      expect(
+        find.text('${paywallL10n.monetizationPaywallPurchaseButton} — \$9.99'),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining(paywallL10n.monetizationPaywallSubscribeButton),
         findsNothing,
       );
     });

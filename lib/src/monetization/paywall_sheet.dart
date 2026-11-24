@@ -16,9 +16,17 @@ import 'monetization_strategy.dart';
 import 'purchase_service.dart';
 import 'purchase_state.dart';
 
+/// The config a surface falls back to when an app declares none.
+MonetizationConfig _defaultConfig(BuildContext context) =>
+    const MonetizationConfig();
+
 /// The purchase surface, and the gate an app wraps around a paid action.
 abstract final class CarinaPaywall {
   /// Opens the paywall and reports whether it ended in an unlock.
+  ///
+  /// [config] is resolved inside the sheet's own builder, not here: an app
+  /// whose feature lines are localized reads them off the route that shows
+  /// them, rather than off a caller's context the surface is about to leave.
   ///
   /// [slots] is tier 4 of the override model: when the app registered a
   /// paywall builder, that widget is shown instead of carina's sheet, and
@@ -26,7 +34,7 @@ abstract final class CarinaPaywall {
   static Future<bool> show(
     BuildContext context, {
     required CarinaPurchaseService purchases,
-    MonetizationConfig config = const MonetizationConfig(),
+    MonetizationConfig Function(BuildContext context) config = _defaultConfig,
     CarinaSlots? slots,
   }) async {
     final appPaywall = slots?.paywall;
@@ -83,7 +91,7 @@ abstract final class CarinaPaywall {
     final unlocked = await show(
       context,
       purchases: purchases,
-      config: config,
+      config: (_) => config,
       slots: slots,
     );
     if (!unlocked || !allowed()) return false;
@@ -101,7 +109,7 @@ class _PaywallSheetContent extends StatefulWidget {
   });
 
   final CarinaPurchaseService purchases;
-  final MonetizationConfig config;
+  final MonetizationConfig Function(BuildContext context) config;
   final ScrollController scrollController;
 
   @override
@@ -126,6 +134,7 @@ class _PaywallSheetContentState extends State<_PaywallSheetContent> {
 
   @override
   Widget build(BuildContext context) {
+    final config = widget.config(context);
     final l10n = context.carinaL10n;
     final colors = context.carinaColors;
     final product = widget.purchases.productDetails;
@@ -152,12 +161,12 @@ class _PaywallSheetContentState extends State<_PaywallSheetContent> {
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: CarinaSpacing.lg),
-            for (final feature in widget.config.paywallFeatures)
+            for (final feature in config.paywallFeatures)
               _FeatureRow(feature: feature),
             const SizedBox(height: CarinaSpacing.xl),
             if (product != null) ...[
               CarinaButton.primary(
-                label: _buyLabel(product.price),
+                label: _buyLabel(product.price, config.strategy),
                 onPressed: isPurchasing ? null : widget.purchases.purchase,
                 isLoading: isPurchasing,
               ),
@@ -201,9 +210,9 @@ class _PaywallSheetContentState extends State<_PaywallSheetContent> {
 
   /// The price is part of the label when the store supplied one. A forced
   /// store with nothing loaded has no price, and carina invents none.
-  String _buyLabel(String price) {
+  String _buyLabel(String price, MonetizationStrategy strategy) {
     final l10n = context.carinaL10n;
-    final verb = widget.config.strategy == MonetizationStrategy.subscription
+    final verb = strategy == MonetizationStrategy.subscription
         ? l10n.monetizationPaywallSubscribeButton
         : l10n.monetizationPaywallPurchaseButton;
     return price.isEmpty ? verb : '$verb — $price';
