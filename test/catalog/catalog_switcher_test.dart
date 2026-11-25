@@ -5,6 +5,7 @@
 import 'dart:async';
 
 import 'package:carina/catalog.dart';
+import 'package:carina/design_system.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -183,6 +184,24 @@ void main() {
         tester.widget<Tooltip>(find.byType(Tooltip).first).message,
         'Delete',
       );
+    });
+
+    testWidgets('the removal glyph wears the same neutral as the check', (
+      tester,
+    ) async {
+      await pumpList(tester);
+
+      final trash = tester.widget<Icon>(
+        find.byIcon(Icons.delete_outline).first,
+      );
+      expect(trash.color, CarinaColorScheme.light.label);
+
+      // The check names no colour of its own, so the colour it paints is the
+      // ambient one — reading `Icon.color` here would read null.
+      final check = IconTheme.of(
+        tester.element(find.byIcon(Icons.check)),
+      ).color;
+      expect(check, trash.color);
     });
   });
 

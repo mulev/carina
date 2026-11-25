@@ -166,6 +166,10 @@ class CatalogSwitcherList extends StatelessWidget {
                     // the one thing a labelled-target guideline is for.
                     tooltip: removeTooltip ?? l10n.catalogRemoveSource,
                     icon: Icons.delete_outline,
+                    // The destructive glyph is neutral: primary is this app's
+                    // affirmative colour, and the confirmation this opens is
+                    // what wears `colors.destructive`.
+                    color: colors.label,
                     onPressed: () => remove(record),
                   ),
               ],
