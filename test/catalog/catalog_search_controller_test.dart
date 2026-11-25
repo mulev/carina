@@ -1,10 +1,11 @@
 // Ported from fablum's
 // test/features/opds/controllers/opds_search_controller_test.dart.
 //
-// The donor's `textController` group does not port: a text field belongs to
-// the chrome that drew it, and this controller outlives several of them. The
-// donor's "clears text controller" case becomes "the field's own state is the
-// chrome's", asserted as the three flags this object does own.
+// The donor's `textController` ownership ports with it: this controller owns
+// the text its session's search field draws from, because that field moves
+// between the front page and the rail and this object is the one place the
+// query survives the move. The rendered text after a clear is pinned where it
+// is visible, in `catalog_view_search_test.dart`.
 import 'package:carina/catalog.dart';
 import 'package:flutter_test/flutter_test.dart';
 

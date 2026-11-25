@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 
 import 'catalog_capabilities.dart';
 
@@ -33,10 +33,17 @@ class CatalogSearchService {
 
 /// One browsing session's search field state.
 ///
-/// Holds no text controller: a text field belongs to the chrome that drew it,
-/// and this object outlives several of them as the pills and the field move
-/// between the front page and the row above a narrowed list.
+/// Owns the [textController] the session's search field draws from: that
+/// field moves between the front page and the rail above a narrowed list, and
+/// this object is the one place the query survives the move — which is what
+/// lets [clearSearch] empty what the reader is looking at.
 class CatalogSearchController extends ChangeNotifier {
+  /// The text the session's search field draws from.
+  ///
+  /// Handed to the field `CatalogFrontPage.searchFieldFor` builds. Released by
+  /// [dispose], so whoever disposes this controller disposes the text with it.
+  final TextEditingController textController = TextEditingController();
+
   bool _isSearchActive = false;
   String? _currentSearchQuery;
   CatalogSearchService? _service;
@@ -99,10 +106,17 @@ class CatalogSearchController extends ChangeNotifier {
     return searchUrl;
   }
 
-  /// Closes the field and drops the query it was showing.
+  /// Closes the field, empties it, and drops the query it was showing.
   void clearSearch() {
+    textController.clear();
     _isSearchActive = false;
     _currentSearchQuery = null;
     notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    textController.dispose();
+    super.dispose();
   }
 }

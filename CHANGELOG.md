@@ -338,6 +338,10 @@ again here rather than continuing from it.
 - Fixed the debug locale-override panel, whose own list captured every drag
   inside the sheet and left the supported-locale list stuck near its top. The
   list no longer takes drags; the sheet scrolls it.
+- `CatalogSearchController` now owns the `textController` its session's search
+  field draws from, so clearing a search empties the field on every path that
+  clears one — the trail, the return to the front page, and the action under a
+  fruitless search.
 
 ## 0.0.1
 

@@ -23,7 +23,7 @@ import 'package:carina/catalog.dart';
 | `CatalogSession` / `CatalogPlace` / `CatalogCrumb` / `CatalogCrumbStack` | Where the reader is, and where they were left |
 | `CatalogLevels` / `CatalogFrontPageController` | The loads one browsing session makes |
 | `CatalogFilterOffer` / `CatalogFilterAnswers` / `CatalogFilterQuery` / `CatalogFilterSlot` | The two filter questions and what follows from them |
-| `CatalogSearchController` / `CatalogSearchService` | One session's search field state |
+| `CatalogSearchController` / `CatalogSearchService` | One session's search field state, including the query text its field draws from |
 | `OwnedItems` / `OwnedItemLookup` | Which rows on screen your collection already holds |
 | `CatalogEntryDetail` | The detail responses a row opens into, unioned |
 | `CatalogEntryGrouping` | Headings for a flat list, read off the rows |

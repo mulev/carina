@@ -72,6 +72,9 @@ class CatalogFrontPage extends StatelessWidget {
         if (hasFocus) search.activateSearch();
       },
       child: CarinaSearchField(
+        // The session owns the query text: the field moves between this page
+        // and the rail, and a clear has to empty what survives the move.
+        controller: search.textController,
         hint: context.carinaL10n.catalogSearchHint,
         // Carina's own word, not the platform's: an app that replaces carina's
         // strings expects its own vocabulary on a carina surface, and
