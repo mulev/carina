@@ -142,6 +142,9 @@ class AudioInhibitor implements GuidanceInhibitor {
 
   @override
   bool get isActive => player.isPlaying;       // read at decision time
+
+  @override
+  Listenable? get changes => player;           // says when that answer moves
 }
 ```
 
@@ -149,6 +152,26 @@ App-wide reasons go to `GuidanceEngine.inhibitors`. A reason bound to one
 screen — a text-to-speech controller disposed with its route — goes to that
 screen's `GuidanceContext.inhibitors` instead, so nothing captures a
 controller that will outlive it. Both lists are read, engine first.
+
+`changes` is what makes a refusal temporary. A refusal is the only thing
+between a lesson and the screen, and nothing else can see it lapse: the
+engine reads `isActive` while answering an ask it did not start, so a lesson
+refused because audio was playing stays unoffered for the rest of the launch
+unless some counter happens to move afterwards. A reason that can stop
+returns itself here; a reason that never moves returns `null`, and
+`GuidanceHost` then binds nothing — `Listenable.merge` ignores nulls, so an
+app with no changing inhibitor pays one allocation that never fires.
+
+The host binds the merge of `GuidanceEngine.inhibitors`' signals for the life
+of one engine and asks again **only on the edge to "none active"**. A playing
+session ticks on every position update and says nothing new; an ask per tick
+would be a store round-trip and a forced frame per tick on every mounted
+host, for as long as audio runs. The re-ask goes through the same path a
+moved counter takes, so a presentation already standing keeps its place.
+
+`GuidanceContext.inhibitors` is not bound: a context inhibitor is owned by
+the screen that built it and arrives rebuilt on every ask, so binding it
+would re-register per build. The engine still consults it on every ask.
 
 ## The suppression matrix
 
