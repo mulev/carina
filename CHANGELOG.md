@@ -335,6 +335,19 @@ again here rather than continuing from it.
   presentation that reaches no frame is logged on the `Guidance` channel and
   taken down with the ledger untouched, so the lesson is offered again
   instead of being spent by an attempt the user never saw.
+- **Breaking:** `GuidanceInhibitor` gained `Listenable? get changes`. An
+  inhibitor that can stop inhibiting says so, and the host asks again when it
+  does; return `null` for one whose answer never moves. Without it a lesson
+  refused while something was in the way stayed refused until the next launch,
+  because nothing told guidance the way was clear. An external implementer of
+  this interface must add the getter.
+- **Breaking:** `CarinaPaywall.show`'s `config` is now a
+  `MonetizationConfig Function(BuildContext)` instead of a value. The resolver
+  runs on the sheet's own route rather than the caller's, so a caller that
+  pops itself as the sheet opens no longer takes the sheet's configuration
+  down with it. Pass `(_) => myConfig` where a value was passed before; an app
+  that reads the config off its own context should pass that lookup as the
+  callback so it resolves against the sheet.
 - Fixed the debug locale-override panel, whose own list captured every drag
   inside the sheet and left the supported-locale list stuck near its top. The
   list no longer takes drags; the sheet scrolls it.
