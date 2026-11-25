@@ -155,12 +155,29 @@ class ItemProcessingRunner {
       if (!storeDir.existsSync()) await storeDir.create(recursive: true);
 
       final fileName = p.basename(sourcePath);
-      // Microseconds, not the donor's milliseconds: two imports of the same
-      // file in one millisecond would otherwise write the same name twice and
-      // the second copy would overwrite the first.
-      final storedName = '${DateTime.now().microsecondsSinceEpoch}_$fileName';
+      // Milliseconds, matching the donor's stored name
+      // (3eb75a2e: book_processing_isolate.dart:116): the name is the
+      // user-visible fallback title for a file whose metadata carries none,
+      // so its width is parity surface. A coarser stamp repeats inside one
+      // import burst and File.copy overwrites, so the stamp advances until an
+      // exclusive create wins the name. A plain existence check would leave
+      // the gap between the check and the copy open — two imports of one file
+      // in the same millisecond took the same name through it.
+      var stamp = DateTime.now().millisecondsSinceEpoch;
+      String storedName;
+      while (true) {
+        storedName = '${stamp}_$fileName';
+        final claim = File(p.join(storeDir.path, storedName));
+        try {
+          claim.createSync(exclusive: true);
+          absoluteCopy = claim.path;
+          break;
+        } on FileSystemException {
+          if (!claim.existsSync()) rethrow;
+          stamp++;
+        }
+      }
       final storedPath = p.join(storeDirName, storedName);
-      absoluteCopy = p.join(storeDir.path, storedName);
       await File(sourcePath).copy(absoluteCopy);
 
       final contentHash = await hashFileStreamed(absoluteCopy);

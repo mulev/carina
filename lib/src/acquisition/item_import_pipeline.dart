@@ -137,7 +137,12 @@ class ItemImportPipeline<T extends CarinaItem> {
     }
 
     final processed = await runner.process(
-      id ?? DateTime.now().microsecondsSinceEpoch.toString(),
+      // Milliseconds, as the donor's coordinator had it (3eb75a2e:
+      // book_import_coordinator.dart:117). The path is in the id because
+      // `process` joins two calls that share one, and the donor's service
+      // never joined at all: a defaulted id must not make two concurrent
+      // imports of different files one run.
+      id ?? '${DateTime.now().millisecondsSinceEpoch}_$sourcePath',
       sourcePath,
       kind,
     );

@@ -24,10 +24,12 @@ class _StubRunner implements ItemProcessingRunner {
   String? storedPath = 'items/1_book.epub';
   String? contentHash = 'hash-1';
   final calls = <String>[];
+  final ids = <String>[];
 
   @override
   Future<ProcessedFile> process(String id, String sourcePath, ItemKind kind) {
     calls.add(sourcePath);
+    ids.add(id);
     return Future.value((
       outcome: outcome,
       storedPath: storedPath,
@@ -167,6 +169,17 @@ void main() {
     expect(draft.extra?['pageCount'], 280);
     expect(draft.fingerprint.contentHash, 'hash-1');
     expect(draft.fingerprint.externalId, 'urn:isbn:1');
+  });
+
+  test('a defaulted id is a millisecond stamp keyed to its source', () async {
+    final pipeline = pipelineWith();
+
+    await pipeline.importFile('/tmp/first.epub', _epub);
+    await pipeline.importFile('/tmp/second.epub', _epub);
+
+    expect(runner.ids.first, matches(RegExp(r'^\d{13}_/tmp/first\.epub$')));
+    expect(runner.ids.last, matches(RegExp(r'^\d{13}_/tmp/second\.epub$')));
+    expect(runner.ids.first, isNot(runner.ids.last));
   });
 
   test('a null title falls back to the file name without extension', () async {

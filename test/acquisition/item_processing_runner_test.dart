@@ -305,6 +305,70 @@ void main() {
     expect(runner.inFlightIds, isEmpty);
   });
 
+  test('the stored name carries a 13-digit millisecond stamp', () async {
+    final source = writeSource('book.epub', 'Frankenstein');
+    final runner = runnerWith({
+      _epub: KindProcessors(background: titleFromFileProcessor),
+    });
+
+    final processed = await runner.process('1', source, _epub);
+
+    expect(processed.storedPath, matches(RegExp(r'^items/\d{13}_')));
+  });
+
+  test('the stored name never takes one the store already holds', () async {
+    final source = writeSource('book.epub', 'Frankenstein');
+    final runner = runnerWith({
+      _epub: KindProcessors(background: titleFromFileProcessor),
+    });
+    // The millisecond this import lands in is taken, and so is every one for
+    // the next fifth of a second, so the name has to be walked forward
+    // instead of written over.
+    final start = DateTime.now().millisecondsSinceEpoch;
+    final taken = {
+      for (var i = 0; i < 200; i++) 'items/${start + i}_book.epub',
+    };
+    Directory('$documentsPath/items').createSync();
+    for (final path in taken) {
+      File('$documentsPath/$path').writeAsStringSync('older import');
+    }
+
+    final processed = await runner.process('1', source, _epub);
+
+    expect(processed.storedPath, matches(RegExp(r'^items/\d{13}_book\.epub$')));
+    expect(taken, isNot(contains(processed.storedPath)));
+  });
+
+  test('concurrent imports of one file get distinct stored names', () async {
+    final source = writeSource('book.epub', 'Frankenstein');
+    final runner = runnerWith({
+      _epub: KindProcessors(background: titleFromFileProcessor),
+    });
+
+    final processed = await Future.wait([
+      for (var i = 0; i < 5; i++) runner.process('$i', source, _epub),
+    ]);
+
+    final names = processed.map((file) => file.storedPath).toSet();
+    expect(names, hasLength(5));
+    expect(names, everyElement(matches(RegExp(r'^items/\d{13}_book\.epub$'))));
+  });
+
+  test('a store it cannot write to fails rather than spins', () async {
+    final source = writeSource('book.epub', 'Frankenstein');
+    final runner = runnerWith({
+      _epub: KindProcessors(background: titleFromFileProcessor),
+    });
+    final store = Directory('$documentsPath/items')..createSync();
+    Process.runSync('chmod', ['500', store.path]);
+    addTearDown(() => Process.runSync('chmod', ['700', store.path]));
+
+    final processed = await runner.process('1', source, _epub);
+
+    expect(processed.outcome, isA<ProcessingFailed>());
+    expect(processed.storedPath, isNull);
+  });
+
   test('a failed id leaves the in-flight set', () async {
     final source = writeSource('book.epub', 'Frankenstein');
     final runner = runnerWith({
