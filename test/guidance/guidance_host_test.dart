@@ -1216,6 +1216,82 @@ void main() {
     expect(ledger.offers[lesson.id], isNull);
   });
 
+  testWidgets('a lesson refused for an inhibitor is offered when it lapses', (
+    tester,
+  ) async {
+    final audio = FakeGuidanceInhibitor('audio_playing')..isActive = true;
+    addTearDown(audio.dispose);
+
+    await tester.pumpWidget(host(engineWith([lesson], inhibitors: [audio])));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(StubPresentation), findsNothing);
+    expect(ledger.offers[lesson.id], isNull);
+
+    audio
+      ..isActive = false
+      ..notify();
+    await tester.pumpAndSettle();
+
+    // No remount, no re-arm and no counter moved: the reason not to teach
+    // going quiet is the whole trigger.
+    expect(find.byType(StubPresentation), findsOneWidget);
+    expect(ledger.offers[lesson.id], 1);
+  });
+
+  testWidgets('a lapse that leaves another inhibitor active asks nothing', (
+    tester,
+  ) async {
+    final counting = _CountingTracker();
+    tracker = counting;
+    final audio = FakeGuidanceInhibitor('audio_playing')..isActive = true;
+    final speech = FakeGuidanceInhibitor('tts_playing')..isActive = true;
+    addTearDown(audio.dispose);
+    addTearDown(speech.dispose);
+
+    await tester.pumpWidget(
+      host(engineWith([lesson], inhibitors: [audio, speech])),
+    );
+    await tester.pumpAndSettle();
+    final asked = counting.asks;
+
+    audio
+      ..isActive = false
+      ..notify();
+    await tester.pumpAndSettle();
+
+    // Speech is still talking, so nothing has changed about whether this
+    // host may teach, and the engine is not asked a question whose answer
+    // it already gave.
+    expect(counting.asks, asked);
+    expect(find.byType(StubPresentation), findsNothing);
+  });
+
+  testWidgets('a tick that leaves the inhibitor active asks nothing', (
+    tester,
+  ) async {
+    final counting = _CountingTracker();
+    tracker = counting;
+    final audio = FakeGuidanceInhibitor('audio_playing')..isActive = true;
+    addTearDown(audio.dispose);
+
+    await tester.pumpWidget(host(engineWith([lesson], inhibitors: [audio])));
+    await tester.pumpAndSettle();
+    final asked = counting.asks;
+
+    // The position-update case: a playing session ticks several times a
+    // second and says nothing new. An ask per tick would be a store
+    // round-trip and a forced frame per tick, on every mounted host, for as
+    // long as audio runs.
+    audio
+      ..notify()
+      ..notify();
+    await tester.pumpAndSettle();
+
+    expect(counting.asks, asked);
+    expect(find.byType(StubPresentation), findsNothing);
+  });
+
   group('the offer waits for a measured frame', () {
     testWidgets('a presentation that paints nothing records no offer', (
       tester,
@@ -1352,5 +1428,18 @@ class _CountingLedger extends FakeGuidanceLedger {
   Future<int> markOffered(GuidanceLesson lesson, {required int offerCap}) {
     offerWrites++;
     return super.markOffered(lesson, offerCap: offerCap);
+  }
+}
+
+/// A tracker that counts the asks reaching it: [GuidanceEngine.candidateFor]
+/// reads a snapshot before it decides anything, so one snapshot is one ask.
+class _CountingTracker extends FakeGuidanceProgressTracker {
+  /// How many times the engine has been asked for a candidate.
+  int asks = 0;
+
+  @override
+  Future<GuidanceProgress> snapshot() {
+    asks++;
+    return super.snapshot();
   }
 }

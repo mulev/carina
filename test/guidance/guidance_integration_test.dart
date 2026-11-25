@@ -12,6 +12,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'fake_guidance_inhibitor.dart';
+
 /// An app-level reason not to teach, switchable from a test.
 class _SyncInhibitor implements GuidanceInhibitor {
   bool active = false;
@@ -21,6 +23,11 @@ class _SyncInhibitor implements GuidanceInhibitor {
 
   @override
   bool get isActive => active;
+
+  /// A sync either runs for the whole launch or does not start: this answer
+  /// never moves on its own, which is the null arm of the contract.
+  @override
+  Listenable? get changes => null;
 }
 
 /// A presenter that mounts and paints nothing — the shape a surface whose
@@ -270,6 +277,35 @@ void main() {
       const GuidanceContext(),
     );
     expect(refusal?.reason, 'sync_running');
+  });
+
+  testWidgets('a refused lesson is offered when the inhibitor lapses', (
+    tester,
+  ) async {
+    await tracker.set('shelf_size', 3);
+    final audio = FakeGuidanceInhibitor('audio_playing')..isActive = true;
+    addTearDown(audio.dispose);
+    final engine = engineWith(inhibitors: [audio]);
+
+    await tester.pumpWidget(
+      app(engine: engine, presenter: const InlineNotePresenter()),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byType(GuidanceNote), findsNothing);
+    expect(await ledger.offerCount(lesson.id), 0);
+
+    // The reason not to teach goes away and says so. Nothing else moves: the
+    // screen is not rebuilt, the engine is not re-armed, no counter is
+    // written — which is the shape of the defect this proves fixed.
+    audio
+      ..isActive = false
+      ..notify();
+    await tester.pumpAndSettle();
+
+    expect(find.byType(GuidanceNote), findsOneWidget);
+    expect(find.text(copy), findsOneWidget);
+    expect(await ledger.offerCount(lesson.id), 1);
   });
 
   testWidgets('a presenter that paints nothing spends no lesson', (

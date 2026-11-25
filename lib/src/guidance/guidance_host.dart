@@ -149,6 +149,14 @@ class _GuidanceHostState extends State<GuidanceHost>
   /// answered against a ledger that no longer exists.
   int _epoch = 0;
 
+  /// The engine inhibitors' change signals, merged. Bound for the life of
+  /// one engine, so a reason not to teach going quiet reaches this host
+  /// without any counter moving.
+  late Listenable _inhibitorChanges;
+
+  /// Whether any engine inhibitor was active when one of them last spoke.
+  bool _inhibited = false;
+
   @override
   void initState() {
     super.initState();
@@ -158,6 +166,7 @@ class _GuidanceHostState extends State<GuidanceHost>
     widget.engine.rearmed.addListener(_rearm);
     widget.engine.tracker.featureUsed.addListener(_featureUsed);
     CarinaBottomDock.instance.addListener(_remeasure);
+    _bindInhibitors();
     unawaited(_offer());
   }
 
@@ -169,6 +178,8 @@ class _GuidanceHostState extends State<GuidanceHost>
       widget.engine.rearmed.addListener(_rearm);
       oldWidget.engine.tracker.featureUsed.removeListener(_featureUsed);
       widget.engine.tracker.featureUsed.addListener(_featureUsed);
+      _unbindInhibitors();
+      _bindInhibitors();
     }
     if (oldWidget.reofferOn != widget.reofferOn) {
       oldWidget.reofferOn?.removeListener(_reoffer);
@@ -187,6 +198,7 @@ class _GuidanceHostState extends State<GuidanceHost>
     widget.engine.rearmed.removeListener(_rearm);
     widget.engine.tracker.featureUsed.removeListener(_featureUsed);
     CarinaBottomDock.instance.removeListener(_remeasure);
+    _unbindInhibitors();
     // Interrupted: the lesson goes with the screen. Nothing is banked and
     // nothing is reported — the offer counted at paint is the whole record —
     // and the second offer the cap allows is reachable on the next open of
@@ -256,6 +268,43 @@ class _GuidanceHostState extends State<GuidanceHost>
     // A tick that changes no pixels schedules no frame, and the callback
     // above would then wait for an unrelated one.
     WidgetsBinding.instance.ensureVisualUpdate();
+  }
+
+  /// Binds the engine's inhibitors, recording what they say right now so the
+  /// first tick can be read as a transition rather than as a fact.
+  ///
+  /// [GuidanceContext.inhibitors] is deliberately left out: a context
+  /// inhibitor is owned by the screen that built it and arrives rebuilt on
+  /// every ask, so binding it would re-register per build. The engine still
+  /// consults it on every ask.
+  void _bindInhibitors() {
+    _inhibited = _anyInhibitorActive;
+    _inhibitorChanges = Listenable.merge([
+      for (final inhibitor in widget.engine.inhibitors) inhibitor.changes,
+    ])..addListener(_inhibitorsChanged);
+  }
+
+  void _unbindInhibitors() =>
+      _inhibitorChanges.removeListener(_inhibitorsChanged);
+
+  bool get _anyInhibitorActive =>
+      widget.engine.inhibitors.any((inhibitor) => inhibitor.isActive);
+
+  /// An engine inhibitor announced that its answer may have moved.
+  ///
+  /// Only the edge to "none active" is an ask. A playback session notifies
+  /// on every position update, so asking per tick would be a store
+  /// round-trip and a forced frame per tick, on every mounted host, for as
+  /// long as audio runs. Gating on "was inhibited, is not now" makes it one
+  /// ask per stop.
+  ///
+  /// It asks through [_reoffer], which carries the frame-ordering rule and
+  /// the rule that a presentation already standing keeps its place.
+  void _inhibitorsChanged() {
+    final inhibited = _anyInhibitorActive;
+    if (inhibited == _inhibited) return;
+    _inhibited = inhibited;
+    if (!inhibited) _reoffer();
   }
 
   /// Starts over after a re-arm. Whatever is on screen was chosen against a

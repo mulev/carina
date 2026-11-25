@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 /// What the call site knows that the app root cannot.
 ///
 /// A screen's own controllers are bound to that screen and disposed with it,
@@ -51,4 +53,14 @@ abstract interface class GuidanceInhibitor {
   /// Whether this reason applies right now. Read at the moment the engine
   /// decides, never cached.
   bool get isActive;
+
+  /// Ticks when [isActive] may have changed; null when it never does.
+  ///
+  /// A refusal is the only thing standing between a lesson and the screen,
+  /// and nothing else in carina can observe it lapsing: the engine reads
+  /// [isActive] while answering an ask it did not start. A reason that can
+  /// stop — a playback session — returns itself here, and `GuidanceHost`
+  /// asks again once the last active one goes quiet. A constant reason
+  /// returns null, and the host then binds nothing.
+  Listenable? get changes;
 }
