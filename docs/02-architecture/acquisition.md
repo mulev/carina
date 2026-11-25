@@ -107,6 +107,24 @@ for its next whole-collection load. It answers null once the id is free, and
 it never completes with an error: a processor that throws comes back as a
 `ProcessingFailed` outcome.
 
+### The stored name, and the id that goes with it
+
+The copy is stored as `{millisecondsSinceEpoch}_{source basename}` — thirteen
+digits, an underscore, then the file name as the user picked it. The width is
+part of the contract rather than an implementation detail: a file whose
+metadata carries no title is titled from the name of the copy, so the stamp is
+read by whoever imported it. Milliseconds repeat, and `File.copy` overwrites,
+so each name is claimed with an exclusive create and the stamp advances until
+one wins. Two imports of the same file in the same millisecond therefore get
+two names, concurrently as well as in sequence.
+
+`importFile` called without an `id` defaults it to
+`{millisecondsSinceEpoch}_{sourcePath}`. The path is in there because the id
+is what joins two calls into one run: on the millisecond alone, two
+concurrent imports of *different* files would join, and the second would be
+handed the first's `storedPath` and `contentHash`. Pass your own id to group
+a retry with the attempt it retries — that join is the one the id exists for.
+
 ## Admission: carina ships no policy
 
 ```dart
