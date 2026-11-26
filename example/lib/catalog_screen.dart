@@ -15,11 +15,17 @@ const catalogFrontPage = 'https://example.org/opds';
 /// Browses [catalogFrontPage] with carina's catalog chrome.
 ///
 /// The session state — where the reader is, what they searched, which rows
-/// the collection already holds — lives in the controllers below, so it
-/// survives a rebuild and is disposed with the route.
+/// the collection already holds — lives in the controllers below. The
+/// catalog surface owns them from the moment the spec hands them over and
+/// disposes them with itself, as `CatalogBrowseSpec.controllers` documents;
+/// this screen only builds them.
 class CatalogScreen extends StatefulWidget {
-  /// Opens the catalog.
-  const CatalogScreen({super.key});
+  /// Opens the catalog over [source].
+  const CatalogScreen({super.key, this.source});
+
+  /// Where the rows come from, or null for carina's OPDS reader on
+  /// [catalogFrontPage]. An app that speaks another dialect passes its own.
+  final CatalogSource? source;
 
   @override
   State<CatalogScreen> createState() => _CatalogScreenState();
@@ -27,17 +33,11 @@ class CatalogScreen extends StatefulWidget {
 
 class _CatalogScreenState extends State<CatalogScreen> {
   final _session = CatalogSession();
-  final _source = OpdsCatalogSource();
+  late final _source = widget.source ?? OpdsCatalogSource();
   late final _controllers = CatalogBrowseControllers(
     // Nothing is owned until this app looks its collection up here.
     ownedItemLookup: (entries) async => List.filled(entries.length, null),
   );
-
-  @override
-  void dispose() {
-    _controllers.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
