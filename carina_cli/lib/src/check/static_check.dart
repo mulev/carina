@@ -8,15 +8,16 @@ import '../new/flutter_toolchain.dart';
 import '../proc/process_host.dart';
 import '../proc/suite_runner.dart';
 import '../proc/tool_paths.dart';
-import 'tracked_dart_files.dart';
+import 'gate_dart_files.dart';
 
 /// Runs the repo's static gate over [packages], in the order given.
 ///
-/// Each package is formatted over the files git tracks under it, then analyzed
-/// with the tool its pubspec calls for. Returns `0` when every package is
-/// clean, `1` when a tool reported a difference or an issue, and `2` when the
-/// invocation itself is wrong — a package that is not there, is not a package,
-/// or has nothing for the gate to read.
+/// Each package is formatted over the Dart files under it that git either
+/// tracks or does not ignore, then analyzed with the tool its pubspec calls
+/// for. Returns `0` when every package is clean, `1` when a tool reported a
+/// difference or an issue, and `2` when the invocation itself is wrong — a
+/// package that is not there, is not a package, or has nothing for the gate
+/// to read.
 ///
 /// `format && analyze` and the short-circuit are what the shell rows this
 /// replaces already do, so nothing changes on migration day. Strictness is not
@@ -42,21 +43,22 @@ Future<int> runStaticCheck({
 
     final List<String> files;
     try {
-      files = await trackedDartFiles(dir, starter: starter);
+      files = await gateDartFiles(dir, starter: starter);
     } on ToolchainFailure catch (failure) {
       print('  ✗ --package $package: $failure');
       return 2;
     }
     if (files.isEmpty) {
       print(
-        '  ✗ --package $package: git tracks no .dart file under it, so the '
-        'gate would pass without checking anything. Commit the sources, or '
-        'point --package at a package that has some.',
+        '  ✗ --package $package: no .dart file under it is tracked or '
+        'untracked-and-unignored, so the gate would pass without checking '
+        'anything. Point --package at a package whose sources the gate can '
+        'read.',
       );
       return 2;
     }
 
-    print('→ $package: ${files.length} tracked Dart files');
+    print('→ $package: ${files.length} Dart files');
     // Formatting always goes through `dart`: it is an SDK-level operation and
     // only the analyzer branches.
     final formatted = await runner.run(

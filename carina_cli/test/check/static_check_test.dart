@@ -70,7 +70,7 @@ void main() {
     expect(host.argv.last, 'dart analyze --fatal-infos --fatal-warnings');
   });
 
-  test('formatting names the tracked files and skips dotted paths', () async {
+  test('formatting names the gate\'s files and skips dotted paths', () async {
     final root = checkRoot();
     checkPackage(
       root,
@@ -132,10 +132,10 @@ void main() {
 
       expect(run.code, 0, reason: run.out);
       expect(host.argv, [
-        'git ls-files -z -- *.dart',
+        'git ls-files -z --cached --others --exclude-standard -- *.dart',
         startsWith('dart format'),
         'flutter analyze --fatal-infos --fatal-warnings',
-        'git ls-files -z -- *.dart',
+        'git ls-files -z --cached --others --exclude-standard -- *.dart',
         startsWith('dart format'),
         'dart analyze --fatal-infos --fatal-warnings',
       ]);
@@ -168,7 +168,7 @@ void main() {
     expect(host.calls, isEmpty);
   });
 
-  test('a package git tracks no Dart file in exits 2', () async {
+  test('a package with no Dart file the gate can read exits 2', () async {
     final root = checkRoot();
     checkPackage(root, 'empty', pubspec: dartPubspec, files: const []);
     final host = checkHost();
@@ -176,8 +176,10 @@ void main() {
     final run = await _check(root, ['empty'], host);
 
     expect(run.code, 2);
-    expect(run.out, contains('tracks no'));
-    expect(host.argv, ['git ls-files -z -- *.dart']);
+    expect(run.out, contains('untracked-and-unignored'));
+    expect(host.argv, [
+      'git ls-files -z --cached --others --exclude-standard -- *.dart',
+    ]);
   });
 
   test('git failing exits 2 with git\'s own stderr', () async {

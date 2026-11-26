@@ -72,9 +72,9 @@ void checkPackage(
 /// `git ls-files -z` answers.
 ///
 /// The fixture is never a git repository: enumerating the files it holds is
-/// the same answer git would give for a tree whose sources are all tracked,
-/// and which paths git really reports is
-/// `test/check/tracked_dart_files_test.dart`'s question.
+/// the same answer git would give for a tree where nothing is ignored, and
+/// which paths git really reports is
+/// `test/check/gate_dart_files_test.dart`'s question.
 String trackedOnDisk(String directory) => [
   for (final entity in Directory(directory).listSync(recursive: true))
     if (entity is File && entity.path.endsWith('.dart'))
