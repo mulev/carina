@@ -968,11 +968,11 @@ should carry are in
 
 ```
 $ carina check static
-→ .: 977 tracked Dart files
+→ .: 1018 Dart files
 
 ▶  format .
 $ dart format --output=none --set-exit-if-changed carina_cli/bin/carina.dart …
-Formatted 977 files (0 changed) in 6.8 seconds.
+Formatted 1018 files (0 changed) in 6.8 seconds.
 ✔ format . passed in 7s
 
 ▶  flutter analyze .
@@ -981,20 +981,22 @@ No issues found! (ran in 32.4s)
 ✔ flutter analyze . passed in 38s
 ```
 
-Formats the `.dart` files **git tracks** under the package, then analyzes the
-package with the tool its pubspec calls for. The two steps short-circuit:
-a formatting difference ends the run before the analyzer is spawned, which is
-what the `format && analyze` shell row this replaces already did.
+Formats the `.dart` files under the package that git either **tracks** or
+does not **ignore**, then analyzes the package with the tool its pubspec
+calls for. The two steps short-circuit: a formatting difference ends the run
+before the analyzer is spawned, which is what the `format && analyze` shell
+row this replaces already did.
 
 The formatter is handed a file list rather than `.` because `dart format`
 honours no exclude mechanism — not `analyzer:`, not `formatter:`. On fablum,
 `dart format .` descended into the 834 vendored SwiftPM files Flutter clones
-into `build/ios/SourcePackages` and reformatted 570 of them. Paths with a
-dotted segment are dropped on top of git's answer, so the mustache templates
-under `carina_cli/.bricks/` never reach a formatter that exits 65 on them, and
-so is a tracked path with no file on disk, which is a deleted file rather than
-a formatting defect. **A file git does not track is not checked** — `git add`
-a new source file before trusting the gate.
+into `build/ios/SourcePackages` and reformatted 570 of them. What keeps those
+out is `git ls-files --exclude-standard`: `build/` is gitignored, so a new
+source file that is merely uncommitted is still checked while vendored Dart
+stays out. Paths with a dotted segment are dropped on top of git's answer, so
+the mustache templates under `carina_cli/.bricks/` never reach a formatter
+that exits 65 on them, and so is a tracked path with no file on disk, which
+is a deleted file rather than a formatting defect.
 
 The analyzer is chosen per package: `flutter analyze` when any entry in
 `dependencies:` or `dev_dependencies:` resolves to `sdk: flutter`, and
@@ -1017,10 +1019,10 @@ local rows do not, which is drift a phase can pass and a merge check cannot.
 
 Exit 0 when every package is clean, 1 when a tool reported a difference or an
 issue, and 2 when the invocation itself is wrong — a `--package` that is not
-there, a directory with no `pubspec.yaml`, a package git tracks no `.dart`
-file under, or a `git ls-files` that failed. The third of those is a positive
-control: a gate that checks nothing must not report success. Every byte a tool
-printed lands in `test_logs/static/run_<stamp>_<pid>/`.
+there, a directory with no `pubspec.yaml`, a package with no `.dart` file the
+gate can read, or a `git ls-files` that failed. The third of those is a
+positive control: a gate that checks nothing must not report success. Every
+byte a tool printed lands in `test_logs/static/run_<stamp>_<pid>/`.
 
 What `validators.conf`, `validate` and `ledger` are, and which of them is
 human-owned, are in
@@ -1208,11 +1210,11 @@ other rule the root enables is enabled here, strict casts, inference and
 raw-types included.
 
 The repo's `validators.conf` runs `carina check static` from the repo root —
-its own CLI, gating itself. That formats the `.dart` files git tracks and then
-runs `flutter analyze --fatal-infos --fatal-warnings`, which covers
-`carina_cli/` once it has been through `dart pub get`; the repo's test row runs
-`flutter test`, which does not. Run `dart test` here when you change this
-package.
+its own CLI, gating itself. That formats the `.dart` files git tracks or does
+not ignore, and then runs `flutter analyze --fatal-infos --fatal-warnings`,
+which covers `carina_cli/` once it has been through `dart pub get`; the
+repo's test row runs `flutter test`, which does not. Run `dart test` here
+when you change this package.
 
 ### Starting child processes
 

@@ -39,8 +39,8 @@ single boolean cannot express.
 
 The same rule applies to a check that cannot tell you it did not run. A gate
 over an empty file list passes exactly as a gate over a clean tree does, which
-is why `carina check static` exits 2 — not 0 — when git tracks no `.dart` file
-under a package it was pointed at.
+is why `carina check static` exits 2 — not 0 — when no `.dart` file under a
+package it was pointed at is either tracked or untracked-and-unignored.
 
 ## Carina's own rows
 
@@ -65,23 +65,29 @@ would analyze the same files six times for the same verdict.
 
 The command behind the gate, and the subject of
 [`04-development/cli.md`](../04-development/cli.md#carina-check-static):
-format the `.dart` files git tracks under a package, then analyze the package.
+format the `.dart` files git either tracks or does not ignore under a package,
+then analyze the package.
 
-**Why the tracked set and not `.`.** `dart format` on Dart 3.12.2 honours no
+**Why a named file set and not `.`.** `dart format` on Dart 3.12.2 honours no
 exclude mechanism — not `analyzer:`, not `formatter:`. Since the SwiftPM move,
 Flutter clones flutterfire into `build/ios/SourcePackages`; on fablum,
 `dart format .` descended into 834 vendored files and reformatted 570 of them.
-Naming the files git tracks is the only lever that leaves the gate honest.
-Carina has the same latent bug — `example/build/` is not hidden — plus one
+Naming the files git reports is the only lever that leaves the gate honest,
+and `--exclude-standard` is the part that does the excluding: `build/` is
+gitignored in every tree this runs on, so a source file that is merely
+uncommitted is still checked while vendored Dart stays out. Carina has the
+same latent bug — `example/build/` is not hidden — plus one
 fablum does not: `carina_cli/.bricks/` holds tracked mustache templates, and a
 `.dart` file with mustache in a class name makes `dart format` exit 65. So the
-tracked set is filtered twice more: a path with a dotted segment is dropped
+set is filtered twice more: a path with a dotted segment is dropped
 (`dart format` skips dotted directories by itself; `git ls-files` does not),
 and so is a tracked path with no file on disk, which is a deleted file rather
 than a formatting defect.
 
-The consequence a reader has to know: **a file git does not track is not
-checked.** `git add` a new source file before trusting the gate.
+The consequence a reader has to know: **an ignored file is not checked.** A
+new source file needs no `git add` to reach the gate — it reaches it the
+moment it exists, which is how the gate stopped passing trees that fail the
+moment a file is committed (`fablum-dl28`).
 
 **Why the analyzer is chosen per package and formatting is not.** A package
 whose `dependencies:` or `dev_dependencies:` resolve anything to `sdk: flutter`

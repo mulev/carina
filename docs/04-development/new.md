@@ -177,10 +177,10 @@ finalize   | all    | carina test all --skip-integration --parallel
 
 Both rows call carina, which is where the runners live — the generated app
 ships no runner script of its own. `carina check static` formats the `.dart`
-files git tracks and then analyzes, which keeps the gate out of `build/` once
-an iOS build has left vendored Dart there. Install the command once with
-`dart pub global activate carina_cli`, the same command that produced the
-repo.
+files git tracks or does not ignore, and then analyzes, which keeps the gate
+out of `build/` once an iOS build has left vendored Dart there. Install the
+command once with `dart pub global activate carina_cli`, the same command
+that produced the repo.
 
 `--skip-integration` is on both rows because a default app has no
 `integration_test/`. A suite that does not exist cannot run, and a row that
