@@ -229,6 +229,12 @@ painted: the bars while they are up, nothing while they are faded out. No
 geometry is restated anywhere, so a bar that changes height cannot drift out of
 sync with the rule.
 
+The bars own only the controls that can act. The bottom bar's background and
+its progress readout are painted but never on the hit path, and a control with
+a null callback leaves it too, so a tap on a dimmed `chevron_left` or on the
+gap between two glyphs toggles the chrome exactly as a tap on the page does.
+Without that, a bar is a rectangle that silently eats every tap inside it.
+
 A tap the content owns toggles the chrome. The bars stay up for five seconds
 after the last interaction, and any control resets that countdown. Holds keep
 them up for as long as something needs them:
