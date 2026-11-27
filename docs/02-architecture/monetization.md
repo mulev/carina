@@ -244,6 +244,15 @@ resolves after a loaded product, so it can never price a button over the one
 the store returned. The one thing that outranks it is
 `storeAvailableOverride: false`, which sells nothing at all.
 
+Resolving a product is not the same as being able to sell it.
+`productDetails` answers *what to show*; `isAvailable`
+(`storeAvailableOverride ?? products.isNotEmpty`) answers *whether it can be
+sold*, and the sheet draws a buy button only where both agree. A build that
+declares a fallback over a store that answered nothing therefore gets the
+unavailable notice and the retry button, not a priced button whose every tap
+would end in `PurchaseState.error`; a forced store, sellable by declaration,
+still prices its button from the fallback.
+
 One rule decides entitlement on every surface: `config.entitlementOverride ??
 entitlement.isEntitled`. That is what the status row, the nudge and `guard` all
 read, so a forced value cannot mean one thing in one place and another
