@@ -196,4 +196,48 @@ void main() {
       expect(icon.color, CarinaColorScheme.light.label);
     });
   });
+
+  group('ViewerTopBar hit path', () {
+    testWidgets('the background claims a pointer beside the title', (
+      tester,
+    ) async {
+      var hits = 0;
+      await pumpCarinaApp(
+        tester,
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => hits++,
+              ),
+            ),
+            Align(
+              alignment: Alignment.topCenter,
+              child: ViewerTopBar(
+                title: 'Test Item',
+                onClose: () {},
+                onInteraction: () {},
+              ),
+            ),
+          ],
+        ),
+      );
+
+      // Clear of every glyph: with no settings button and no action the whole
+      // right half of the row is the title column's empty space.
+      await tester.tapAt(
+        tester.getRect(find.text('Test Item')).centerRight +
+            const Offset(24, 0),
+      );
+
+      expect(
+        hits,
+        0,
+        reason:
+            'the top bar owns every point inside it — fablum '
+            'constraints.md:76, the decision of 2026-11-22',
+      );
+    });
+  });
 }

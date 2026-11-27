@@ -261,4 +261,56 @@ void main() {
       );
     });
   });
+
+  group('ViewerBottomBar hit path', () {
+    Future<void> pumpOverRecorder(
+      WidgetTester tester, {
+      required VoidCallback onPan,
+    }) => pumpCarinaApp(
+      tester,
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onPanUpdate: (_) => onPan(),
+            ),
+          ),
+          Align(
+            alignment: Alignment.bottomCenter,
+            child: ViewerBottomBar(navigator: navigator, onInteraction: () {}),
+          ),
+        ],
+      ),
+    );
+
+    testWidgets('a drag begun on the background reaches what is beneath', (
+      tester,
+    ) async {
+      var pans = 0;
+      await pumpOverRecorder(tester, onPan: () => pans++);
+
+      await tester.dragFrom(
+        tester.getRect(find.byType(ViewerBottomBar)).topCenter +
+            const Offset(0, 8),
+        const Offset(0, -120),
+      );
+
+      expect(pans, greaterThan(0));
+    });
+
+    testWidgets('a drag begun on a live control reaches nothing', (
+      tester,
+    ) async {
+      var pans = 0;
+      await pumpOverRecorder(tester, onPan: () => pans++);
+
+      await tester.dragFrom(
+        tester.getCenter(find.byIcon(Icons.chevron_right)),
+        const Offset(0, -120),
+      );
+
+      expect(pans, 0);
+    });
+  });
 }
