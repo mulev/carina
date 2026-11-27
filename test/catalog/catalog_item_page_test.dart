@@ -340,6 +340,52 @@ void main() {
     expect(find.textContaining('Filed around it.'), findsNothing);
   });
 
+  testWidgets('the page draws its blocks in one fixed order', (tester) async {
+    await pumpPage(
+      tester,
+      entry: itemWith(
+        links: [
+          catalogLink(href: '/1.epub', title: 'EPUB'),
+          catalogLink(href: '/1.pdf', title: 'PDF'),
+        ],
+        details: '<p>Filed around it.</p>',
+      ),
+      feed: catalogFeed(
+        entries: [
+          catalogEntry(
+            id: '1',
+            links: [
+              catalogLink(
+                href: '/austen',
+                rel: CatalogLinkRel.related,
+                title: 'By Austen, Jane…',
+              ),
+            ],
+          ),
+        ],
+        links: [
+          catalogLink(
+            href: 'https://source.test/item/1',
+            rel: CatalogLinkRel.alternate,
+            type: 'text/html',
+          ),
+        ],
+      ),
+    );
+
+    double topOf(String label) => tester.getTopLeft(find.text(label)).dy;
+
+    expect(topOf('More information'), lessThan(topOf('Other formats (1)')));
+    expect(
+      topOf('Other formats (1)'),
+      lessThan(topOf('More from this catalog (1)')),
+    );
+    expect(
+      topOf('More from this catalog (1)'),
+      lessThan(topOf('Visit A source')),
+    );
+  });
+
   testWidgets('a way out walks the catalog rather than opening a page', (
     tester,
   ) async {

@@ -79,6 +79,65 @@ void main() {
     expect(find.text('Nothing in A source matches “nothing”.'), findsOneWidget);
   });
 
+  testWidgets('a failed search keeps its trail and names the query', (
+    tester,
+  ) async {
+    const failing = 'https://source.test/search?q=doyle';
+    final source = searchable()
+      ..failures[failing] = const CatalogGoneError(failing);
+    await openCatalog(tester, source: source);
+
+    await search(tester, 'doyle');
+
+    // The trail is a sibling of the level body, never inside it, so a failure
+    // drawn in the body cannot take it off the screen.
+    expect(find.byType(CatalogTrailBar), findsOneWidget);
+    // The crumb carries the query: only the search's own response may rename
+    // it, and this one never arrived.
+    expect(
+      find.descendant(
+        of: find.byType(CatalogTrailBar),
+        matching: find.text('doyle'),
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('A source no longer has doyle.'), findsOneWidget);
+    expect(find.text('Back to the front page'), findsOneWidget);
+  });
+
+  testWidgets('a failed search inside a level keeps the whole trail', (
+    tester,
+  ) async {
+    const failing = 'https://source.test/search?q=doyle';
+    final source = searchable()
+      ..failures[failing] = const CatalogGoneError(failing);
+    await openCatalog(tester, source: source);
+    await tester.tap(find.text('Popular 42'));
+    await tester.pumpAndSettle();
+    // Inside a level the field is behind the header's glyph; only the front
+    // page draws one of its own.
+    await tester.tap(find.byIcon(Icons.search));
+    await tester.pumpAndSettle();
+
+    await search(tester, 'doyle');
+
+    final trail = find.byType(CatalogTrailBar);
+    expect(trail, findsOneWidget);
+    // Depth 3: the front page's glyph, the level walked into, the query.
+    expect(find.byIcon(Icons.home_outlined), findsOneWidget);
+    expect(
+      find.descendant(of: trail, matching: find.text('Popular')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: trail, matching: find.text('doyle')),
+      findsOneWidget,
+    );
+    // The sentence names the crumb on screen, so trail and sentence agree.
+    expect(find.text('A source no longer has doyle.'), findsOneWidget);
+    expect(find.text('Back to the front page'), findsOneWidget);
+  });
+
   testWidgets('clearing a search walks back out of it', (tester) async {
     final source = searchable();
     await openCatalog(tester, source: source);
