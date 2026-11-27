@@ -291,6 +291,15 @@ carries one `GlobalKey` for the surface's lifetime, so moving between the front
 page's slot and the rail moves its element rather than remaking it. Both are
 pinned by `test/catalog/catalog_rail_test.dart` and `catalog_view_test.dart`.
 
+A level that failed does not take the trail with it. `CatalogTrailBar.above`
+puts the trail and the level body in one column, body second
+(`lib/src/catalog/catalog_trail_bar.dart`), and the host mounts that column
+once (`lib/src/catalog/catalog_item_host.dart`) — so the failure region, which
+is built inside the body, replaces the list and nothing else. A search whose
+response never arrived still shows its crumb, and the sentence beside it names
+that same crumb. Pinned by
+`test/catalog/acceptance/catalog_search_acceptance_test.dart`.
+
 ### Where the open item goes
 
 Above the layout facet's pane threshold the open item is a right-hand pane;
@@ -302,6 +311,12 @@ the trail's crumb, and the first one's `await` returns when it closes.
 
 The host hands `CatalogOpenItem.show` a `CatalogItemPageSpec`: the title the
 crumb wears and a builder taking the host's scroll controller.
+
+The page's blocks are in one order, whatever the source answered: header,
+action, description, **More information**, **Other formats (N)**, **More from
+this catalog (N)**, then the credit row. A source supplies facts, never
+structure, so a response holding less drops blocks rather than reordering what
+is left. Pinned by `test/catalog/catalog_item_page_test.dart`.
 
 ### Five places to change what you see
 
