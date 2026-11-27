@@ -60,6 +60,40 @@ void main() {
       expect(beneath, 1, reason: 'the surface under the glyph took the tap');
     });
 
+    testWidgets('a drag begun over a disabled glyph reaches what is beneath', (
+      tester,
+    ) async {
+      var pans = 0;
+
+      await pumpCarinaApp(
+        tester,
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onPanUpdate: (_) => pans++,
+              ),
+            ),
+            const Center(
+              child: CarinaIconButton(icon: Icons.search, onPressed: null),
+            ),
+          ],
+        ),
+      );
+
+      await tester.dragFrom(
+        tester.getCenter(find.byType(CarinaIconButton)),
+        const Offset(0, -120),
+      );
+
+      expect(
+        pans,
+        greaterThan(0),
+        reason: 'the fall-through takes drags, not only taps',
+      );
+    });
+
     testWidgets('an enabled glyph claims the tap off the surface beneath', (
       tester,
     ) async {
