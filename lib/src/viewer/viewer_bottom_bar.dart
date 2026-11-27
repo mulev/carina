@@ -49,7 +49,9 @@ class ViewerBottomBar extends StatelessWidget {
       children: [
         // Painted, never on the hit path: a `ColoredBox` hit-tests opaque, so
         // the background otherwise claimed every point inside the bar, the
-        // gaps between the controls included.
+        // gaps between the controls included. Every pointer, not only a tap —
+        // a drag begun here continues on the content beneath, which is where
+        // a scroll or a page turn belongs. The bar has nothing a drag means.
         Positioned.fill(
           child: IgnorePointer(
             child: ColoredBox(
@@ -69,8 +71,8 @@ class ViewerBottomBar extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              // Display only: a tap on the progress readout belongs to the
-              // page, not to the bar.
+              // Display only: a pointer on the progress readout belongs to
+              // the page, not to the bar.
               IgnorePointer(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,

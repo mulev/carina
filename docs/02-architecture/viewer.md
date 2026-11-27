@@ -229,11 +229,24 @@ painted: the bars while they are up, nothing while they are faded out. No
 geometry is restated anywhere, so a bar that changes height cannot drift out of
 sync with the rule.
 
-The bars own only the controls that can act. The bottom bar's background and
-its progress readout are painted but never on the hit path, and a control with
-a null callback leaves it too, so a tap on a dimmed `chevron_left` or on the
-gap between two glyphs toggles the chrome exactly as a tap on the page does.
-Without that, a bar is a rectangle that silently eats every tap inside it.
+The bottom bar owns only the controls that can act. Its background and its
+progress readout are painted but never on the hit path, and a control with a
+null callback leaves it too, so a tap on a dimmed `chevron_left` or on the gap
+between two glyphs toggles the chrome exactly as a tap on the page does.
+Without that, the bar is a rectangle that silently eats every tap inside it.
+None of that is tap-only: the background is out of the hit test for every
+pointer, so a drag begun on it continues on the content beneath — a scroll or
+a page turn that starts over the bar belongs to the page. The bar has nothing
+a drag could mean, and a gesture it claimed only to drop would be worse than
+one it never took.
+
+The top bar is the other way round, deliberately. Its background hit-tests
+opaque, so a tap beside the title is the top bar's and toggles nothing. The
+fall-through above is not free — a tap that misses a glyph hides the chrome
+and resets no auto-hide — and the three donor cases that bought it (RD-14,
+RD-22, RD-37) were all filed against the bottom bar's readout and its disabled
+chevrons. The title block under the status bar bought none of them, and fablum
+records the same split in `docs/04-development/constraints.md`.
 
 A tap the content owns toggles the chrome. The bars stay up for five seconds
 after the last interaction, and any control resets that countdown. Holds keep

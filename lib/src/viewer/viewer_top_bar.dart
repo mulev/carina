@@ -48,6 +48,11 @@ class ViewerTopBar extends StatelessWidget {
     final colors = context.carinaColors;
     final settingsTap = onSettingsTap;
 
+    // Opaque on purpose, unlike the bottom bar: this background claims every
+    // point inside the bar. The fall-through below was bought by RD-14, RD-22
+    // and RD-37, all filed against the bottom bar's readout and its disabled
+    // chevrons, and it costs a hidden chrome on every miss. The title block
+    // bought none of it. See docs/02-architecture/viewer.md.
     return ColoredBox(
       color: colors.secondaryBackground.withValues(alpha: 0.95),
       child: Padding(
