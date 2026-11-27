@@ -6,6 +6,10 @@ import '../theme/spacing.dart';
 /// Design system icon button component.
 ///
 /// Ensures 44pt minimum touch target per Apple HIG guidelines.
+///
+/// A disabled button is inert, not merely unresponsive: it leaves the hit
+/// path, so a tap where it sits reaches whatever is painted beneath — which
+/// is what chrome drawn over content needs.
 class CarinaIconButton extends StatelessWidget {
   /// Creates a tappable glyph inside a [CarinaSpacing.minTouchTarget] square.
   const CarinaIconButton({
@@ -20,7 +24,8 @@ class CarinaIconButton extends StatelessWidget {
   /// Glyph drawn in the centre of the touch target.
   final IconData icon;
 
-  /// Called on a tap. Null dims the glyph and disables the button.
+  /// Called on a tap. Null dims the glyph, disables the button and takes it
+  /// off the hit path, so the tap falls through to what is beneath.
   final VoidCallback? onPressed;
 
   /// Glyph colour. Defaults to the theme's primary.
@@ -64,15 +69,31 @@ class CarinaIconButton extends StatelessWidget {
       ),
     );
 
+    // Off the hit path while the button cannot act, so a tap reaches whatever
+    // is painted beneath it. [InkWell] builds a `GestureDetector` carrying
+    // `HitTestBehavior.opaque` whatever its callback, and [Tooltip] adds a
+    // `Listener` of its own, so a disabled glyph otherwise claims its 44pt
+    // box and denies the surface under the chrome the tap.
+    final inert = IgnorePointer(
+      ignoring: onPressed == null,
+      child: tooltip == null
+          ? button
+          : Tooltip(message: tooltip, child: button),
+    );
+
+    // The semantics node stays at the widget's root, above the wrapper.
+    // [IgnorePointer] keeps the nodes beneath it — it blocks their actions
+    // rather than dropping them — but a node below the wrapper is no longer
+    // where a caller reading this button's semantics finds it.
     if (tooltip != null) {
       return Semantics(
         button: true,
         enabled: onPressed != null,
         label: tooltip,
-        child: Tooltip(message: tooltip, child: button),
+        child: inert,
       );
     }
 
-    return button;
+    return inert;
   }
 }

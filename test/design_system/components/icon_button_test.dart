@@ -27,13 +27,25 @@ void main() {
       expect(tester.widget<Icon>(find.byType(Icon)).size, 12);
     });
 
-    testWidgets('a null onPressed dims the glyph and swallows the tap', (
+    testWidgets('a null onPressed dims the glyph and lets the tap through', (
       tester,
     ) async {
+      var beneath = 0;
+
       await pumpCarinaApp(
         tester,
-        child: const Center(
-          child: CarinaIconButton(icon: Icons.search, onPressed: null),
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => beneath++,
+              ),
+            ),
+            const Center(
+              child: CarinaIconButton(icon: Icons.search, onPressed: null),
+            ),
+          ],
         ),
       );
 
@@ -42,10 +54,72 @@ void main() {
         CarinaColorScheme.light.primary.withValues(alpha: 0.5),
       );
 
-      await tester.tap(find.byType(CarinaIconButton));
+      await tester.tapAt(tester.getCenter(find.byType(CarinaIconButton)));
       await tester.pump();
 
-      expect(tester.takeException(), isNull);
+      expect(beneath, 1, reason: 'the surface under the glyph took the tap');
+    });
+
+    testWidgets('an enabled glyph claims the tap off the surface beneath', (
+      tester,
+    ) async {
+      var beneath = 0;
+      var pressed = 0;
+
+      await pumpCarinaApp(
+        tester,
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => beneath++,
+              ),
+            ),
+            Center(
+              child: CarinaIconButton(
+                icon: Icons.search,
+                onPressed: () => pressed++,
+              ),
+            ),
+          ],
+        ),
+      );
+
+      await tester.tapAt(tester.getCenter(find.byType(CarinaIconButton)));
+      await tester.pump();
+
+      expect(pressed, 1);
+      expect(beneath, 0);
+    });
+
+    testWidgets('a disabled glyph keeps its button semantics node', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+
+      await pumpCarinaApp(
+        tester,
+        child: const Center(
+          child: CarinaIconButton(
+            icon: Icons.close,
+            tooltip: 'Close search',
+            onPressed: null,
+          ),
+        ),
+      );
+
+      expect(
+        tester.getSemantics(find.byType(CarinaIconButton)),
+        isSemantics(
+          isButton: true,
+          hasEnabledState: true,
+          isEnabled: false,
+          label: 'Close search',
+        ),
+      );
+
+      semantics.dispose();
     });
 
     testWidgets('a tooltip adds a labelled button semantics node', (

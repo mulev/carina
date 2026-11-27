@@ -45,36 +45,58 @@ class ViewerBottomBar extends StatelessWidget {
     final colors = context.carinaColors;
     final progress = position?.progress ?? 0.0;
 
-    return ColoredBox(
-      color: colors.secondaryBackground.withValues(alpha: 0.95),
-      child: Padding(
-        padding: EdgeInsets.only(
-          bottom: MediaQuery.paddingOf(context).bottom + CarinaSpacing.sm,
-          left: CarinaSpacing.lg,
-          right: CarinaSpacing.lg,
-          top: CarinaSpacing.xl,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            _ProgressBar(progress: progress, colors: colors),
-            const SizedBox(height: CarinaSpacing.sm),
-            _PositionText(
-              progress: progress,
-              sectionLabel: position?.sectionLabel,
-              colors: colors,
+    return Stack(
+      children: [
+        // Painted, never on the hit path: a `ColoredBox` hit-tests opaque, so
+        // the background otherwise claimed every point inside the bar, the
+        // gaps between the controls included.
+        Positioned.fill(
+          child: IgnorePointer(
+            child: ColoredBox(
+              color: colors.secondaryBackground.withValues(alpha: 0.95),
             ),
-            const SizedBox(height: CarinaSpacing.md),
-            transportRow ??
-                _NavigationRow(
-                  navigator: navigator,
-                  onContentsTap: onContentsTap,
-                  onInteraction: onInteraction,
-                  colors: colors,
-                ),
-          ],
+          ),
         ),
-      ),
+        // The Stack's only non-positioned child, so the bar still sizes to
+        // its content.
+        Padding(
+          padding: EdgeInsets.only(
+            bottom: MediaQuery.paddingOf(context).bottom + CarinaSpacing.sm,
+            left: CarinaSpacing.lg,
+            right: CarinaSpacing.lg,
+            top: CarinaSpacing.xl,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // Display only: a tap on the progress readout belongs to the
+              // page, not to the bar.
+              IgnorePointer(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    _ProgressBar(progress: progress, colors: colors),
+                    const SizedBox(height: CarinaSpacing.sm),
+                    _PositionText(
+                      progress: progress,
+                      sectionLabel: position?.sectionLabel,
+                      colors: colors,
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: CarinaSpacing.md),
+              transportRow ??
+                  _NavigationRow(
+                    navigator: navigator,
+                    onContentsTap: onContentsTap,
+                    onInteraction: onInteraction,
+                    colors: colors,
+                  ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

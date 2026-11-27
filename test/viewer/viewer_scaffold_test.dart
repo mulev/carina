@@ -52,6 +52,18 @@ void main() {
     () => Future<void>.delayed(const Duration(milliseconds: 350)),
   );
 
+  /// The fade the chrome is currently animating towards: 1.0 up, 0.0 hidden.
+  double chromeOpacity(WidgetTester tester) => tester
+      .widget<AnimatedOpacity>(
+        find
+            .ancestor(
+              of: find.byType(ViewerTopBar),
+              matching: find.byType(AnimatedOpacity),
+            )
+            .first,
+      )
+      .opacity;
+
   group('ViewerScaffold', () {
     testWidgets("builds the app's renderer and hands it a reporter", (
       tester,
@@ -116,6 +128,85 @@ void main() {
       );
       expect(opacity.opacity, 1.0, reason: 'the chrome stayed up');
       expect(closed, 0, reason: 'a reported tap presses nothing by itself');
+
+      await tester.pump(const Duration(seconds: 5));
+    });
+
+    /// Parks the navigator on the first unit, where the backward controls are
+    /// disabled, and shows the chrome ready for a reported tap.
+    Future<void> showChromeAtStart(WidgetTester tester) async {
+      navigator.dispose();
+      navigator = FakeViewerNavigator(unitCount: 10);
+
+      await pumpViewer(tester);
+      await showChrome(tester);
+      await leaveRepeatTapWindow(tester);
+    }
+
+    testWidgets('a tap on a disabled chevron_left falls through to the page', (
+      tester,
+    ) async {
+      await showChromeAtStart(tester);
+
+      renderer.reportTapAt(tester.getCenter(find.byIcon(Icons.chevron_left)));
+      await tester.pump();
+
+      expect(
+        chromeOpacity(tester),
+        0.0,
+        reason: 'a glyph that cannot act does not claim the tap',
+      );
+    });
+
+    testWidgets('a tap on a disabled skip_previous falls through to the page', (
+      tester,
+    ) async {
+      await showChromeAtStart(tester);
+
+      renderer.reportTapAt(tester.getCenter(find.byIcon(Icons.skip_previous)));
+      await tester.pump();
+
+      expect(chromeOpacity(tester), 0.0);
+    });
+
+    testWidgets('a tap on the bar background falls through to the page', (
+      tester,
+    ) async {
+      await pumpViewer(tester);
+      await showChrome(tester);
+      await leaveRepeatTapWindow(tester);
+
+      // Clear of every glyph: the bar's own top edge, where nothing but the
+      // background is painted.
+      renderer.reportTapAt(
+        tester.getRect(find.byType(ViewerBottomBar)).topCenter +
+            const Offset(0, 8),
+      );
+      await tester.pump();
+
+      expect(chromeOpacity(tester), 0.0);
+    });
+
+    testWidgets('an enabled chevron_right still acts and keeps the chrome up', (
+      tester,
+    ) async {
+      await pumpViewer(tester);
+      await showChrome(tester);
+      await leaveRepeatTapWindow(tester);
+
+      renderer.reportTapAt(tester.getCenter(find.byIcon(Icons.chevron_right)));
+      await tester.pump();
+
+      expect(
+        chromeOpacity(tester),
+        1.0,
+        reason: 'the bar owns a tap on a glyph that can act',
+      );
+
+      await tester.tap(find.byIcon(Icons.chevron_right));
+      await tester.pump();
+
+      expect(navigator.nextCalls, 1);
 
       await tester.pump(const Duration(seconds: 5));
     });
