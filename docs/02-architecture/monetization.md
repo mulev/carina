@@ -238,9 +238,11 @@ never sets them; the debug overlay and the test suites set them the same way.
 
 `productDetails` resolves the price, the title and the description in one
 order: the configured override wins, then what the store answered, then the
-app's declared fallback. A fallback is what an app shows for a forced store
-with no real product behind it, so it can never price a button over the
-product the store returned.
+app's declared fallback. A fallback needs no override beside it: it is what an
+app shows whenever the store answered nothing, forced or simply empty. It
+resolves after a loaded product, so it can never price a button over the one
+the store returned. The one thing that outranks it is
+`storeAvailableOverride: false`, which sells nothing at all.
 
 One rule decides entitlement on every surface: `config.entitlementOverride ??
 entitlement.isEntitled`. That is what the status row, the nudge and `guard` all
