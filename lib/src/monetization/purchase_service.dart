@@ -58,11 +58,16 @@ class CarinaPurchaseService {
   CarinaProduct? get productDetails {
     if (_config.storeAvailableOverride == false) return null;
     final base = _products.isEmpty ? null : _products.first;
-    final overridden =
+    final declared =
         _config.storeAvailableOverride == true ||
+        _config.productIdOverride != null ||
         _config.productPriceOverride != null ||
-        _config.productIdOverride != null;
-    if (!overridden) return base;
+        _config.productTitleOverride != null ||
+        _config.productDescriptionOverride != null ||
+        _config.productPriceFallback != null ||
+        _config.productTitleFallback != null ||
+        _config.productDescriptionFallback != null;
+    if (!declared) return base;
     return CarinaProduct(
       id: _config.productIdOverride ?? base?.id ?? '',
       title:

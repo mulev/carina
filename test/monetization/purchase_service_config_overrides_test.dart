@@ -28,6 +28,14 @@ void main() {
       return service;
     }
 
+    /// The same service over a store that answers nothing.
+    Future<CarinaPurchaseService> buildOverEmptyStore(
+      MonetizationConfig config,
+    ) async {
+      store.products = const [];
+      return build(config);
+    }
+
     setUp(() {
       SharedPreferences.setMockInitialValues({});
       store = FakePurchaseStore()..products = [purchaseProduct()];
@@ -304,6 +312,145 @@ void main() {
         await emptyStore.dispose();
       },
     );
+
+    test(
+      'a declared price needs no override to reach an empty store',
+      () async {
+        final service = await buildOverEmptyStore(
+          const MonetizationConfig(
+            productIds: {testProductId},
+            productPriceFallback: r'$1.00',
+          ),
+        );
+
+        expect(service.productDetails?.price, r'$1.00');
+        service.dispose();
+      },
+    );
+
+    test('a declared name needs no override to reach an empty store', () async {
+      final service = await buildOverEmptyStore(
+        const MonetizationConfig(
+          productIds: {testProductId},
+          productTitleFallback: 'Declared unlock',
+        ),
+      );
+
+      expect(service.productDetails?.title, 'Declared unlock');
+      service.dispose();
+    });
+
+    test(
+      'a declared description needs no override to reach an empty store',
+      () async {
+        final service = await buildOverEmptyStore(
+          const MonetizationConfig(
+            productIds: {testProductId},
+            productDescriptionFallback: 'Declared description',
+          ),
+        );
+
+        expect(service.productDetails?.description, 'Declared description');
+        service.dispose();
+      },
+    );
+
+    test(
+      'a name override alone replaces the name the store answered',
+      () async {
+        final service = await build(
+          const MonetizationConfig(
+            productIds: {testProductId},
+            productTitleOverride: 'Lifetime unlock',
+          ),
+        );
+
+        expect(service.productDetails?.title, 'Lifetime unlock');
+        expect(service.productDetails?.price, r'$9.99');
+        service.dispose();
+      },
+    );
+
+    test(
+      'a description override alone replaces the one the store answered',
+      () async {
+        final service = await build(
+          const MonetizationConfig(
+            productIds: {testProductId},
+            productDescriptionOverride: 'Everything, and then some',
+          ),
+        );
+
+        expect(
+          service.productDetails?.description,
+          'Everything, and then some',
+        );
+        expect(service.productDetails?.price, r'$9.99');
+        service.dispose();
+      },
+    );
+
+    test(
+      'a declared product never outranks the one the store answered',
+      () async {
+        final service = await build(
+          const MonetizationConfig(
+            productIds: {testProductId},
+            productPriceFallback: r'$1.00',
+            productTitleFallback: 'Declared unlock',
+            productDescriptionFallback: 'Declared description',
+          ),
+        );
+
+        expect(service.productDetails?.price, r'$9.99');
+        expect(service.productDetails?.title, 'Test unlock');
+        expect(service.productDetails?.description, 'Everything, forever');
+        service.dispose();
+      },
+    );
+
+    test('a forced-unavailable store ignores what the app declared', () async {
+      final service = await build(
+        const MonetizationConfig(
+          productIds: {testProductId},
+          storeAvailableOverride: false,
+          productPriceFallback: r'$1.00',
+          productTitleFallback: 'Declared unlock',
+          productDescriptionFallback: 'Declared description',
+        ),
+      );
+
+      expect(service.productDetails, isNull);
+      service.dispose();
+    });
+
+    test(
+      'a forced price alone replaces the price the store answered',
+      () async {
+        final service = await build(
+          const MonetizationConfig(
+            productIds: {testProductId},
+            productPriceOverride: r'$19.99',
+          ),
+        );
+
+        expect(service.productDetails?.price, r'$19.99');
+        service.dispose();
+      },
+    );
+
+    test('a forced id alone is shown over an empty store', () async {
+      final service = await buildOverEmptyStore(
+        const MonetizationConfig(
+          productIds: {'configured_id'},
+          productIdOverride: testProductId,
+        ),
+      );
+
+      expect(service.productDetails?.id, testProductId);
+      expect(service.productDetails?.price, isEmpty);
+      service.dispose();
+    });
 
     test(
       'a per-call restore timeout is used instead of the config one',

@@ -21,8 +21,12 @@ void main() {
 
   tearDown(() => harness.dispose());
 
-  Future<void> open(WidgetTester tester, MonetizationConfig config) async {
-    harness = PaywallHarness(config: config);
+  Future<void> open(
+    WidgetTester tester,
+    MonetizationConfig config, {
+    bool storeAvailable = true,
+  }) async {
+    harness = PaywallHarness(config: config, storeAvailable: storeAvailable);
     await harness.initialize();
     await openPaywallSheet(tester, harness, config: config);
   }
@@ -77,6 +81,26 @@ void main() {
 
       expect(find.textContaining(r'$9.99'), findsOneWidget);
       expect(find.textContaining(r'$1.00'), findsNothing);
+    });
+
+    testWidgets('a declared price prices the button for an empty store', (
+      tester,
+    ) async {
+      await open(
+        tester,
+        const MonetizationConfig(
+          strategy: MonetizationStrategy.lifetimeUnlock,
+          productIds: {testProductId},
+          productPriceFallback: r'$1.00',
+        ),
+        storeAvailable: false,
+      );
+
+      expect(find.textContaining(r'$1.00'), findsOneWidget);
+      expect(
+        find.text(paywallL10n.monetizationPaywallStoreUnavailable),
+        findsNothing,
+      );
     });
 
     testWidgets('a forced purchase success unlocks and dismisses', (
