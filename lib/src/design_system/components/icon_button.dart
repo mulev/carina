@@ -8,8 +8,9 @@ import '../theme/spacing.dart';
 /// Ensures 44pt minimum touch target per Apple HIG guidelines.
 ///
 /// A disabled button is inert, not merely unresponsive: it leaves the hit
-/// path, so a tap where it sits reaches whatever is painted beneath — which
-/// is what chrome drawn over content needs.
+/// path for every pointer, so a tap where it sits — or a drag begun there —
+/// reaches whatever is painted beneath, which is what chrome drawn over
+/// content needs.
 class CarinaIconButton extends StatelessWidget {
   /// Creates a tappable glyph inside a [CarinaSpacing.minTouchTarget] square.
   const CarinaIconButton({
@@ -25,7 +26,8 @@ class CarinaIconButton extends StatelessWidget {
   final IconData icon;
 
   /// Called on a tap. Null dims the glyph, disables the button and takes it
-  /// off the hit path, so the tap falls through to what is beneath.
+  /// off the hit path for every pointer, so a tap falls through to what is
+  /// beneath, and so does a drag begun over the glyph.
   final VoidCallback? onPressed;
 
   /// Glyph colour. Defaults to the theme's primary.
@@ -69,11 +71,15 @@ class CarinaIconButton extends StatelessWidget {
       ),
     );
 
-    // Off the hit path while the button cannot act, so a tap reaches whatever
-    // is painted beneath it. [InkWell] builds a `GestureDetector` carrying
-    // `HitTestBehavior.opaque` whatever its callback, and [Tooltip] adds a
-    // `Listener` of its own, so a disabled glyph otherwise claims its 44pt
-    // box and denies the surface under the chrome the tap.
+    // Off the hit path while the button cannot act, so a pointer where it
+    // sits reaches whatever is painted beneath it. Every pointer, not only a
+    // tap: [IgnorePointer] takes the subtree out of the hit test, so a drag
+    // begun over a dimmed glyph continues on the content under the chrome,
+    // where a scroll that starts there belongs. [InkWell] builds a
+    // `GestureDetector` carrying `HitTestBehavior.opaque` whatever its
+    // callback, and [Tooltip] adds a `Listener` of its own, so a disabled
+    // glyph otherwise claims its 44pt box and denies the surface beneath
+    // every pointer that lands in it.
     final inert = IgnorePointer(
       ignoring: onPressed == null,
       child: tooltip == null

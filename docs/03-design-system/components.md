@@ -70,11 +70,13 @@ CarinaButton.primary(label: 'Save', onPressed: _save, icon: Icons.check);
 ## `CarinaIconButton`
 
 A glyph inside a 44pt square, whatever `size` the glyph itself is. A null
-`onPressed` dims it to 50% alpha and takes it off the hit path, so a tap where
-it sits reaches whatever is painted beneath. Chrome drawn over content needs
-that: `InkWell` builds a `GestureDetector` that hit-tests opaque whatever its
-callback, so a dimmed glyph would otherwise eat the tap the page was meant to
-get. The semantics node stays — a disabled button still reports itself as one.
+`onPressed` dims it to 50% alpha and takes it off the hit path for every
+pointer, so a tap where it sits reaches whatever is painted beneath, and a
+drag begun there continues on the content under the chrome. Chrome drawn over
+content needs that: `InkWell` builds a `GestureDetector` that hit-tests opaque
+whatever its callback, so a dimmed glyph would otherwise eat every pointer the
+page was meant to get. The semantics node stays — a disabled button still
+reports itself as one.
 
 `tooltip` does double duty: it is the `Tooltip` message and the semantics
 label. Leave it null when a parent `Semantics` node already names the control —
