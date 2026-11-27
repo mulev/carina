@@ -164,7 +164,10 @@ class _PaywallSheetContentState extends State<_PaywallSheetContent> {
             for (final feature in config.paywallFeatures)
               _FeatureRow(feature: feature),
             const SizedBox(height: CarinaSpacing.xl),
-            if (product != null) ...[
+            // `productDetails` answers what to show; `isAvailable` answers
+            // whether it can be sold. A declared fallback resolves over a
+            // store that answered nothing, so a priced button needs both.
+            if (product != null && widget.purchases.isAvailable) ...[
               CarinaButton.primary(
                 label: _buyLabel(product.price, config.strategy),
                 onPressed: isPurchasing ? null : widget.purchases.purchase,

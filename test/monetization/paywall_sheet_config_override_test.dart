@@ -83,7 +83,14 @@ void main() {
       expect(find.textContaining(r'$1.00'), findsNothing);
     });
 
-    testWidgets('a declared price prices the button for an empty store', (
+    // Was `a declared price prices the button for an empty store`, which
+    // asserted the unavailable notice away. That pinned the defect
+    // `fablum-b18p.1`: the declaration reaches `productDetails`, but an empty
+    // store sells nothing, so the priced button it drew ended every tap in
+    // `PurchaseState.error` with the retry control not built. The declaration
+    // is still resolved — `purchase_service_config_overrides_test.dart`
+    // covers that — it just no longer prices an affordance.
+    testWidgets('a declared price prices nothing over an empty store', (
       tester,
     ) async {
       await open(
@@ -91,6 +98,43 @@ void main() {
         const MonetizationConfig(
           strategy: MonetizationStrategy.lifetimeUnlock,
           productIds: {testProductId},
+          productPriceFallback: r'$1.00',
+        ),
+        storeAvailable: false,
+      );
+
+      expect(
+        find.text(paywallL10n.monetizationPaywallStoreUnavailable),
+        findsOneWidget,
+      );
+      expect(
+        find.text(paywallL10n.monetizationPaywallStoreRetry),
+        findsOneWidget,
+      );
+      expect(find.textContaining(r'$1.00'), findsNothing);
+      // Exact text, not `textContaining`: the sheet's own title is "Unlock
+      // everything" and the buy verb is "Unlock". A buy button that lost its
+      // price would carry the bare verb; one that kept it is caught above.
+      expect(
+        find.text(paywallL10n.monetizationPaywallPurchaseButton),
+        findsNothing,
+      );
+    });
+
+    // The other half of the same gate: a forced store is sellable by
+    // declaration, so the declared price must still price its button. Without
+    // this case the gate above could be tightened to `_products.isNotEmpty`
+    // and take fablum's debug panel (`premium_debug_controller.dart:134-146`)
+    // out with it, silently.
+    testWidgets('a forced store prices the button from the declaration', (
+      tester,
+    ) async {
+      await open(
+        tester,
+        const MonetizationConfig(
+          strategy: MonetizationStrategy.lifetimeUnlock,
+          productIds: {testProductId},
+          storeAvailableOverride: true,
           productPriceFallback: r'$1.00',
         ),
         storeAvailable: false,
