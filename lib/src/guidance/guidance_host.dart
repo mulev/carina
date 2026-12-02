@@ -136,17 +136,17 @@ class _GuidanceHostState extends State<GuidanceHost>
   /// have seen, never the full-window wrapper [build] puts around it.
   GlobalKey? _paintedKey;
 
-  /// What the presentation may not enter — [GuidanceHost.obstructions]
-  /// widened by whatever this host's own box does not cover, and by the
-  /// dock. Measured, never assumed.
-  EdgeInsets _obstructions = EdgeInsets.zero;
-
   /// Whether what is on screen has already banked its lesson, so a second
   /// banking exit reaching it does not write the row twice.
   bool _taught = false;
 
   /// True while an ask is in flight, so a second tick cannot start another.
   bool _offering = false;
+
+  /// Whether a geometry check is already in flight, so one chain of them
+  /// runs however many rebuilds land while one is pending — an ancestor that
+  /// rebuilds every frame would otherwise start a chain per frame.
+  bool _checkingTheBox = false;
 
   /// Whether the engine kept the record for what is on screen. A re-arm that
   /// raced the confirm withdrew it, and banking a lesson the ledger never
@@ -230,13 +230,22 @@ class _GuidanceHostState extends State<GuidanceHost>
     final lesson = _lesson;
     final target = _target;
     final paintedKey = _paintedKey;
-    // Expanded rather than shrunk: [_obstructionsNow] measures this widget's
-    // own box, and it runs while there is nothing to render. A host that
-    // collapsed to nothing first would report the whole window as a gap.
-    // Empty and childless, so it still absorbs no hit test.
+    // Expanded rather than shrunk: the measurement below reads this widget's
+    // own box as the last frame laid it out, and the first such frame is one
+    // in which there was nothing to render. A host that collapsed to nothing
+    // first would report the whole window as a gap. Empty and childless, so
+    // it still absorbs no hit test.
     if (lesson == null || target == null || paintedKey == null) {
       return const SizedBox.expand();
     }
+
+    // Measured here rather than held: this host's box can move under a
+    // standing presentation with nothing to announce it, and a value taken
+    // once at `_show` would then be wrong for every frame after the move.
+    // It reads the box as the last frame laid it out, and the check it arms
+    // below keeps the lag at that one frame.
+    final obstructions = _obstructionsNow();
+    _rebuildWhenTheBoxMoves(obstructions);
 
     // A host may sit beside a Scaffold rather than in it. Outside a Material,
     // text inherits WidgetsApp's yellow double-underline fallback style.
@@ -247,7 +256,7 @@ class _GuidanceHostState extends State<GuidanceHost>
         GuidancePresentation(
           lesson: lesson,
           target: target,
-          obstructions: _obstructions,
+          obstructions: obstructions,
           paintedKey: paintedKey,
           onDismiss: () => _dismissDeliberately(lesson),
           onCompleted: () => _complete(lesson),
@@ -327,14 +336,14 @@ class _GuidanceHostState extends State<GuidanceHost>
     unawaited(_offer());
   }
 
-  /// Re-aims the presentation and re-measures this host's box after the
-  /// bounds move.
+  /// Re-aims the presentation after the bounds move.
   ///
   /// Two things move them, and only one of them is a window event. A rotation
   /// or a resize arrives as [didChangeMetrics]; docked app content mounting
   /// or unmounting beneath this host is an app-layout change that fires no
   /// metrics callback at all, and [CarinaBottomDock] is the only signal for
-  /// it.
+  /// it. Either can move the anchor relative to this host's box, which is the
+  /// frame of reference the target is expressed in.
   void _remeasure() {
     final lesson = _lesson;
     if (lesson == null) return;
@@ -344,16 +353,41 @@ class _GuidanceHostState extends State<GuidanceHost>
       // where it is: the user is reading it, and the anchor coming back is
       // one frame away.
       final target = _resolveTarget(lesson) ?? _target;
-      final obstructions = _obstructionsNow();
-      if (target == _target && obstructions == _obstructions) return;
-      setState(() {
-        _target = target;
-        _obstructions = obstructions;
-      });
+      if (target == _target) return;
+      setState(() => _target = target);
     });
     // Same reason `_reoffer` does this: a tick that changes no pixels
     // schedules no frame.
     WidgetsBinding.instance.ensureVisualUpdate();
+  }
+
+  /// Rebuilds the frame after this host's box stops agreeing with
+  /// [measured], so what the presentation holds is never further behind the
+  /// box it is laid out in than that one frame.
+  ///
+  /// Nothing announces such a move. A sheet dragged to full height resizes
+  /// this box and a route sliding in translates it, and neither rebuilds
+  /// this host — [DraggableScrollableSheet] hands its builder's subtree back
+  /// unchanged, and a modal route re-positions that subtree through a layout
+  /// delegate — so neither reaches [didChangeMetrics] or [CarinaBottomDock].
+  /// Exactly one check is in flight: it re-arms itself while the box holds
+  /// still, and hands the re-arm to the build it asks for when the box has
+  /// moved. That costs one measurement per frame the app was already
+  /// drawing, and only while a lesson is on screen.
+  void _rebuildWhenTheBoxMoves(EdgeInsets measured) {
+    if (_checkingTheBox) return;
+    _checkingTheBox = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _checkingTheBox = false;
+      if (!mounted || _lesson == null) return;
+      if (_obstructionsNow() == measured) {
+        _rebuildWhenTheBoxMoves(measured);
+        return;
+      }
+      // Nothing to carry over: the build this asks for measures the box
+      // itself, and arms the next check with what it found.
+      setState(() {});
+    });
   }
 
   /// Asks the engine, at most one ask in flight.
@@ -478,7 +512,6 @@ class _GuidanceHostState extends State<GuidanceHost>
       // frame has been laid out, so the anchor's box is in its final place,
       // which it is not while a build is still running.
       _target = target;
-      _obstructions = _obstructionsNow();
       // One key per shown lesson, never one per build: a fresh key in
       // `build` would re-create the presenter's subtree on every rebuild,
       // resetting a spotlight's step and restarting a note's fade.
@@ -558,8 +591,15 @@ class _GuidanceHostState extends State<GuidanceHost>
     final anchor = key?.currentContext?.findRenderObject();
     if (anchor is! RenderBox || !anchor.hasSize) return null;
     final box = _box;
-    final origin = box == null ? Offset.zero : box.localToGlobal(Offset.zero);
-    return (anchor.localToGlobal(Offset.zero) - origin) & anchor.size;
+    // Through the transform rather than by subtracting origins: a scale or a
+    // rotation between the two — a dialog route's scale transition, a zoomed
+    // pane — leaves an origin delta in the window's space paired with a size
+    // in the anchor's. A host with no box yet converts by nothing.
+    if (box == null) return anchor.localToGlobal(Offset.zero) & anchor.size;
+    return MatrixUtils.transformRect(
+      anchor.getTransformTo(box),
+      Offset.zero & anchor.size,
+    );
   }
 
   /// This host's own box, once it has one. The presentation is laid out

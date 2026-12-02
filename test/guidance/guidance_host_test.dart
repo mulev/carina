@@ -1030,6 +1030,44 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('resolves the target through a scale between it and the box', (
+    tester,
+  ) async {
+    final anchorKey = GlobalKey();
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Stack(
+          children: [
+            const SizedBox.expand(),
+            Positioned(
+              top: 100,
+              left: 100,
+              // What a dialog route's scale transition puts between a host
+              // and the control a lesson points at.
+              child: Transform.scale(
+                scale: 0.5,
+                child: SizedBox(key: anchorKey, width: 40, height: 40),
+              ),
+            ),
+            GuidanceHost(
+              engine: engineWith([lesson]),
+              surface: reader,
+              presenter: presenter,
+              anchorFor: (lesson) => anchorKey,
+            ),
+          ],
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // This host owns the window, so its box coordinates are the window's and
+    // the target is the anchor's painted rect: 20 pt across, not the 40 pt
+    // the anchor's own size reports under a scale.
+    expect(presenter.last?.target, tester.getRect(find.byKey(anchorKey)));
+  });
+
   testWidgets('a ledger that throws costs the screen nothing', (tester) async {
     ledger = _BrokenLedger();
 
@@ -1195,6 +1233,102 @@ void main() {
       // spans the system inset the docked surface paints through. Adding them
       // would double-count that inset and leave a nav-bar-sized gap.
       expect(presenter.last?.obstructions.bottom, dockHeight);
+    });
+
+    testWidgets('a dock reserves only the part of it that reaches the box', (
+      tester,
+    ) async {
+      const dockHeight = 120.0;
+      const barHeight = 40.0;
+      final anchorKey = GlobalKey();
+      addTearDown(() => CarinaBottomDock.instance.value = 0);
+      CarinaBottomDock.instance.value = dockHeight;
+
+      // A dock taller than the gap below the host's box: the only shape in
+      // which the max and the reduction are both load-bearing.
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Column(
+            children: [
+              Expanded(
+                child: Stack(
+                  children: [
+                    const SizedBox.expand(),
+                    Positioned(
+                      bottom: 0,
+                      right: 0,
+                      child: SizedBox(key: anchorKey, width: 40, height: 40),
+                    ),
+                    GuidanceHost(
+                      engine: engineWith([lesson]),
+                      surface: reader,
+                      presenter: presenter,
+                      anchorFor: (lesson) => anchorKey,
+                      obstructions: const EdgeInsets.only(bottom: 34),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: barHeight),
+            ],
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Largest claim first, then reduced by the gap: the dock's 120 is
+      // measured from the window's bottom, and this box already ends 40
+      // above it, so 80 of the dock reaches the box. Summing the two claims
+      // before reducing them would reserve 114 instead.
+      expect(presenter.last?.obstructions.bottom, dockHeight - barHeight);
+    });
+
+    testWidgets('a box grown with no window event re-measures', (tester) async {
+      const statusBar = 44.0;
+      final anchorKey = GlobalKey();
+      final sheet = DraggableScrollableController();
+      addTearDown(sheet.dispose);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: DraggableScrollableSheet(
+            controller: sheet,
+            initialChildSize: 0.85,
+            minChildSize: 0.4,
+            maxChildSize: 1,
+            builder: (context, scrollController) => Stack(
+              children: [
+                ListView(controller: scrollController),
+                Positioned(
+                  bottom: 0,
+                  right: 0,
+                  child: SizedBox(key: anchorKey, width: 40, height: 40),
+                ),
+                GuidanceHost(
+                  engine: engineWith([lesson]),
+                  surface: reader,
+                  presenter: presenter,
+                  anchorFor: (lesson) => anchorKey,
+                  obstructions: const EdgeInsets.only(top: statusBar),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // 15 % of the window stands between the status bar and this box, so no
+      // part of the bar reaches it.
+      expect(presenter.last?.obstructions.top, 0);
+
+      sheet.jumpTo(1);
+      await tester.pumpAndSettle();
+
+      // The box now starts at the window's own top edge, so the whole bar
+      // reaches it — and nothing fired a window metric or a dock change to
+      // announce the move.
+      expect(presenter.last?.obstructions.top, statusBar);
     });
   });
 
@@ -1384,6 +1518,7 @@ void main() {
       WidgetTester tester,
       GuidanceEngine engine, {
       required GlobalKey anchorKey,
+      bool settle = true,
     }) async {
       tester.view.physicalSize = const Size(393, 852);
       tester.view.devicePixelRatio = 1;
@@ -1429,7 +1564,16 @@ void main() {
         ),
       );
       await tester.tap(find.text('open'));
-      await tester.pumpAndSettle();
+      if (settle) {
+        await tester.pumpAndSettle();
+        return;
+      }
+      // Part way through the sheet's 250 ms entrance: the lesson has been
+      // asked for and laid out, and the box carrying it is still on its way
+      // up.
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 80));
+      await tester.pump(const Duration(milliseconds: 80));
     }
 
     testWidgets('paints a card inside the window and records the offer', (
@@ -1471,6 +1615,37 @@ void main() {
       // And the `tip_shown_` key, which the banking exit can only write for
       // a lesson the host counted as offered.
       expect(ledger.shown[lesson.id], GuidanceTier.earned);
+    });
+
+    testWidgets('places the card inside the box while the sheet slides in', (
+      tester,
+    ) async {
+      final anchorKey = GlobalKey();
+      await pumpSheetHost(
+        tester,
+        engineWith([lesson]),
+        anchorKey: anchorKey,
+        settle: false,
+      );
+
+      final hostBox = tester.renderObject<RenderBox>(find.byType(GuidanceHost));
+      final hostRect = hostBox.localToGlobal(Offset.zero) & hostBox.size;
+      final card = tester.renderObject<RenderBox>(
+        find.byKey(GuidanceNote.cardKey),
+      );
+      final rect = card.localToGlobal(Offset.zero) & card.size;
+
+      // Still on its way up: the box hangs past the window's bottom edge,
+      // which is the case box-relative geometry exists for.
+      expect(hostRect.bottom, greaterThan(852));
+      expect(hostRect.contains(rect.topLeft), isTrue);
+      expect(hostRect.contains(rect.bottomRight), isTrue);
+      expect(
+        rect.top,
+        greaterThan(tester.getRect(find.byKey(anchorKey)).bottom),
+      );
+
+      await tester.pumpAndSettle();
     });
   });
 }

@@ -61,7 +61,8 @@ class GuidanceNote extends StatelessWidget {
   /// The fade wrapper, absent entirely when the reader asked for less motion.
   static const fadeKey = ValueKey('guidance_note_fade');
 
-  /// Screen rect of the thing being explained.
+  /// Rect of the thing being explained, in the coordinates of the box this
+  /// note fills.
   final Rect target;
 
   /// The lesson's sentence, already resolved from the app's own strings.
