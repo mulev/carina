@@ -291,6 +291,11 @@ however much of it falls outside its box, and resolves the target relative to
 that box as well. A host that owns the window converts by zero, which is why
 the rule went unstated for as long as every host did.
 
+That reduction is measured on every frame a presentation is built in, never
+taken once when it goes up: a sheet dragged to full height or a route sliding
+in moves the host's box without firing a window metric, and the host rebuilds
+the frame after it finds the box somewhere new.
+
 So the one thing a call site has to get right is that the host's box **is**
 the area the lesson may use: mount it at the root of the `Stack` that spans
 the surface, not inside a `SafeArea` and not inside a child that covers part
