@@ -4,51 +4,13 @@
 // subjects, and because one file holding both would pass 300 lines.
 import 'package:carina/design_system.dart';
 import 'package:carina/help.dart';
-import 'package:carina/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-const _fieldKey = Key('composer');
+import 'help_test_harness.dart';
 
-/// Help content shaped like an app's: a composer row bound to the controller
-/// the sheet hands the builder, and a FAQ row behind it.
-HelpContent _helpWithComposer(
-  BuildContext context,
-  TextEditingController feedback,
-) => HelpContent(
-  sections: [
-    HelpSection(
-      rows: [
-        HelpCustomRow(
-          child: TextField(key: _fieldKey, controller: feedback),
-        ),
-      ],
-    ),
-    const HelpSection(rows: [HelpFaqRow()]),
-  ],
-  faq: const [HelpFaqEntry(question: 'Does it work offline?', answer: 'Yes.')],
-);
-
-Future<void> _openHelp(WidgetTester tester) async {
-  await tester.pumpWidget(
-    MaterialApp(
-      theme: CarinaTheme.light(),
-      localizationsDelegates: CarinaLocalizations.localizationsDelegates,
-      supportedLocales: CarinaLocalizations.supportedLocales,
-      home: Builder(
-        builder: (context) => Scaffold(
-          body: ElevatedButton(
-            onPressed: () =>
-                HelpSheet.show(context, contentBuilder: _helpWithComposer),
-            child: const Text('Open Help'),
-          ),
-        ),
-      ),
-    ),
-  );
-  await tester.tap(find.text('Open Help'));
-  await tester.pumpAndSettle();
-}
+Future<void> _openHelp(WidgetTester tester) =>
+    openHelpSheet(tester, contentBuilder: helpWithComposer);
 
 void main() {
   testWidgets('dismissing at the minimum detent leaves no disposed controller '
@@ -58,7 +20,7 @@ void main() {
     // Focus is what makes the window reachable. Popping the route moves focus
     // off the field, the Material TextField rebuilds on that focus change,
     // and a rebuild is what re-subscribes to the controller.
-    await tester.enterText(find.byKey(_fieldKey), 'half-written');
+    await tester.enterText(find.byKey(composerFieldKey), 'half-written');
     await tester.pumpAndSettle();
 
     // 800x600 test surface: the sheet opens at 0.85 (510 pt) and its minimum
@@ -70,7 +32,7 @@ void main() {
     await tester.drag(find.byKey(HelpSheet.hubKey), const Offset(0, 300));
     await tester.pump();
 
-    expect(find.byKey(_fieldKey), findsOneWidget);
+    expect(find.byKey(composerFieldKey), findsOneWidget);
     expect(
       tester.getSize(find.byType(CarinaBottomSheet)).height,
       closeTo(240, 1),
@@ -89,7 +51,7 @@ void main() {
   testWidgets('a draft survives the trip to the FAQ and back', (tester) async {
     await _openHelp(tester);
 
-    await tester.enterText(find.byKey(_fieldKey), 'half-written');
+    await tester.enterText(find.byKey(composerFieldKey), 'half-written');
     await tester.pumpAndSettle();
 
     await tester.tap(find.byKey(HelpHubView.faqRowKey));

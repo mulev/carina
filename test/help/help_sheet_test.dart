@@ -250,5 +250,44 @@ void main() {
       expect(find.byKey(HelpSheet.hubKey), findsNothing);
       expect(find.text('Open Help'), findsOneWidget);
     });
+
+    testWidgets('open, rest, rest lower, dismiss, re-open on an empty field', (
+      tester,
+    ) async {
+      // The walk's phone surface, so the heights below are the ones HLP-17
+      // reports: 0.85 of 852 opens at 724.2 and the 0.4 default floors it at
+      // 340.8.
+      tester.view.physicalSize = const Size(393, 852);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      await openHelpSheet(tester, contentBuilder: helpWithComposer);
+
+      double height() => tester.getSize(find.byType(CarinaBottomSheet)).height;
+      Future<void> dragDown(double by) async {
+        await tester.drag(find.byKey(HelpSheet.hubKey), Offset(0, by));
+        await tester.pumpAndSettle();
+      }
+
+      expect(height(), closeTo(724.2, 0.5));
+      await tester.enterText(find.byKey(composerFieldKey), 'half-written');
+      await tester.pumpAndSettle();
+
+      await dragDown(150);
+      final firstRest = height();
+      expect(firstRest, lessThan(724.2 - 1));
+
+      await dragDown(150);
+      expect(height(), lessThan(firstRest - 1));
+
+      // Below the 340.8 minimum, so the extent clamps there and the route
+      // pops.
+      await dragDown(420);
+      expect(find.byKey(HelpSheet.hubKey), findsNothing);
+
+      await tester.tap(find.text('Open Help'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(composerFieldKey), findsOneWidget);
+      expect(find.text('half-written'), findsNothing);
+    });
   });
 }

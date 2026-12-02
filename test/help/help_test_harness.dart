@@ -103,10 +103,42 @@ Future<void> pumpHelpView(
   await tester.pumpAndSettle();
 }
 
+/// Identifies the feedback field [helpWithComposer] renders.
+const composerFieldKey = Key('composer');
+
+/// Help content shaped like an app's: a composer bound to the controller the
+/// sheet hands the builder, and a FAQ row behind it.
+///
+/// Takes the sheet's own [feedback] controller, which is what makes it a
+/// fixture for the sheet's lifetime rules — a field with a controller of its
+/// own would prove nothing about who owns the draft.
+HelpContent helpWithComposer(
+  BuildContext context,
+  TextEditingController feedback,
+) => HelpContent(
+  sections: [
+    HelpSection(
+      title: 'Feedback',
+      rows: [
+        HelpCustomRow(
+          child: TextField(key: composerFieldKey, controller: feedback),
+        ),
+      ],
+    ),
+    const HelpSection(rows: [HelpFaqRow()]),
+  ],
+  faq: const [HelpFaqEntry(question: 'Does it work offline?', answer: 'Yes.')],
+);
+
 /// Builds a host app whose single button opens the help sheet over [content],
 /// rebuilding it whenever [refreshOn] notifies.
+///
+/// [contentBuilder] replaces [content] for a test that needs the sheet's own
+/// feedback controller, such as [helpWithComposer].
 Widget buildHelpTestApp({
   HelpContent? content,
+  HelpContent Function(BuildContext context, TextEditingController feedback)?
+  contentBuilder,
   Listenable? refreshOn,
   EdgeInsets viewPadding = EdgeInsets.zero,
 }) => MaterialApp(
@@ -124,7 +156,8 @@ Widget buildHelpTestApp({
       body: ElevatedButton(
         onPressed: () => HelpSheet.show(
           context,
-          contentBuilder: (_, _) => content ?? sampleHelpContent(),
+          contentBuilder:
+              contentBuilder ?? (_, _) => content ?? sampleHelpContent(),
           refreshOn: refreshOn,
         ),
         child: const Text('Open Help'),
@@ -137,10 +170,16 @@ Widget buildHelpTestApp({
 Future<void> openHelpSheet(
   WidgetTester tester, {
   HelpContent? content,
+  HelpContent Function(BuildContext context, TextEditingController feedback)?
+  contentBuilder,
   EdgeInsets viewPadding = EdgeInsets.zero,
 }) async {
   await tester.pumpWidget(
-    buildHelpTestApp(content: content, viewPadding: viewPadding),
+    buildHelpTestApp(
+      content: content,
+      contentBuilder: contentBuilder,
+      viewPadding: viewPadding,
+    ),
   );
   await tester.tap(find.text('Open Help'));
   await tester.pumpAndSettle();
