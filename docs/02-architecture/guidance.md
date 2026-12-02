@@ -278,15 +278,34 @@ Three things are worth getting right at the call site:
   `reofferOn`: with nothing standing the host refuses to ask at all while this
   is false, and schedules no retry of its own.
 - **`obstructions`.** Pass the system insets and nothing else. The host takes
-  the larger of that, its own measured gap to the window per edge, and
-  `CarinaBottomDock` on the bottom edge — never their sum, because the dock's
-  height is measured from the window's bottom and already spans any inset the
-  docked surface paints through. See
+  the larger of that and `CarinaBottomDock` on the bottom edge — never their
+  sum, because the dock's height is measured from the window's bottom and
+  already spans any inset the docked surface paints through. See
   [the bottom-edge contract](../03-design-system/bottom-edge-contract.md).
 
-Mount it at the root of a `Stack` and not inside a `SafeArea`: a target's
-coordinates come from `localToGlobal`, and the measurement closes a size gap,
-not an offset one.
+### What a host is mounted against
+
+**Everything a presenter is handed is in the host's own box.** Both claims
+above are declared against the window's edges, so the host reduces each by
+however much of it falls outside its box, and resolves the target relative to
+that box as well. A host that owns the window converts by zero, which is why
+the rule went unstated for as long as every host did.
+
+So the one thing a call site has to get right is that the host's box **is**
+the area the lesson may use: mount it at the root of the `Stack` that spans
+the surface, not inside a `SafeArea` and not inside a child that covers part
+of it. A host whose box is not the window — one in a bottom sheet, a pane, a
+dialog — is a supported mount, and a sheet still sliding in is the case that
+forces the rule: box-relative geometry is the only kind that does not move
+while the surface carrying it does. Docked content *below* the box needs no
+`obstructions` entry at all, because the box already ends above it; content
+that overlays the box is what `CarinaBottomDock` is for.
+
+What is still measured against the window is whether the card reached it.
+A lesson whose card lands off-window — an empty box, or a box no part of
+which overlaps the window — is logged on the `Guidance` channel, writes
+nothing, and stays available for the next ask. That is the whole penalty: no
+offer row, no shown row, and neither banking exit can spend it.
 
 ## Presenters
 
@@ -299,10 +318,11 @@ abstract interface class GuidancePresenter {
 }
 ```
 
-A `GuidancePresentation` carries the lesson, the target's screen rect, the
-measured obstructions, the painted-box key and the two exits — and nothing
-else. A renderer cannot reach the engine, the ledger, or another lesson, which
-is what keeps "one engine, two renderers" true rather than aspirational.
+A `GuidancePresentation` carries the lesson, the target's rect in the host's
+own box, the obstructions measured against that box, the painted-box key and
+the two exits — and nothing else. A renderer cannot reach the engine, the
+ledger, or another lesson, which is what keeps "one engine, two renderers"
+true rather than aspirational.
 
 `paintedKey` is the host's handle on the box the renderer actually paints. The
 host allocates one per lesson it shows and hands it over; a renderer attaches
