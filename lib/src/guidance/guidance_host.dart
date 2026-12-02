@@ -27,17 +27,25 @@ import 'note/inline_note_presenter.dart';
 ///
 /// **The caller passes what it knows; the host measures what it was given.**
 /// [GuidanceHost.obstructions] carries what the call site can see and this
-/// widget cannot — the system insets. The host takes the larger of that, its
-/// own measured gap to the window per edge, and `CarinaBottomDock` on the
-/// bottom edge. **Never their sum:** the dock's value is measured from the
-/// window's bottom and already spans any system inset the docked surface
-/// paints through, so adding them double-counts the inset and leaves a
-/// nav-bar-sized gap. Taking the max per edge also means the caller's value
-/// is a floor rather than a ceiling, so a dock the host cannot see stays
-/// reserved. Mount it at the root of a [Stack] and not inside a [SafeArea]:
-/// the target's coordinates come from `localToGlobal`, and a host whose
-/// origin is not the window's origin is still a mis-mount — the measurement
-/// closes the size gap, not an offset one.
+/// widget cannot — the system insets. The host takes the larger of that and
+/// `CarinaBottomDock` on the bottom edge, **never their sum:** the dock's
+/// value is measured from the window's bottom and already spans any system
+/// inset the docked surface paints through, so adding them double-counts the
+/// inset and leaves a nav-bar-sized gap. Taking the max per edge also means
+/// the caller's value is a floor rather than a ceiling, so a dock the host
+/// cannot see stays reserved.
+///
+/// **Everything the presenter is handed is in this host's own box.** Both
+/// claims above are declared against the window's edges, so the host reduces
+/// each by however much of it falls outside its box, and resolves the target
+/// relative to the box as well. A host that owns the window converts by
+/// zero, which is why the rule went unstated for as long as every host did.
+/// A host that does not — one in a bottom sheet, a pane, a dialog — is a
+/// supported mount rather than a mis-mount, and a sheet still sliding in is
+/// the case that forces it: box-relative geometry is the only kind that does
+/// not move while the surface carrying it does. What is still measured
+/// against the window is whether the painted card reached it at all; a card
+/// that missed is logged, records nothing, and leaves the lesson available.
 class GuidanceHost extends StatefulWidget {
   /// A host binding [surface] to [engine], drawing through [presenter].
   const GuidanceHost({
@@ -537,44 +545,65 @@ class _GuidanceHostState extends State<GuidanceHost>
     _dismissDeliberately(lesson);
   }
 
-  /// Screen rect of the thing being explained, or null when the lesson
-  /// declares no anchor or its anchor is not laid out.
+  /// Rect of the thing being explained, in this host's own box coordinates,
+  /// or null when the lesson declares no anchor or its anchor is not laid
+  /// out.
+  ///
+  /// Not the window's coordinates: the presentation is laid out inside this
+  /// host's box, so that is the frame it can act on. A surface that animates
+  /// in — a sheet sliding up — moves the anchor and the box together, which
+  /// makes the rect between them the one that does not move while it does.
   Rect? _resolveTarget(GuidanceLesson lesson) {
     final key = widget.anchorFor?.call(lesson);
     final anchor = key?.currentContext?.findRenderObject();
-    if (anchor is RenderBox && anchor.hasSize) {
-      return anchor.localToGlobal(Offset.zero) & anchor.size;
-    }
-    return null;
+    if (anchor is! RenderBox || !anchor.hasSize) return null;
+    final box = _box;
+    final origin = box == null ? Offset.zero : box.localToGlobal(Offset.zero);
+    return (anchor.localToGlobal(Offset.zero) - origin) & anchor.size;
   }
 
-  /// What the caller declared, widened edge by edge by the gap between this
-  /// host's own box and the window, and on the bottom edge by the dock.
+  /// This host's own box, once it has one. The presentation is laid out
+  /// inside it, so it is the frame every geometry this host hands over is
+  /// expressed in — and its absence means a host that has not been laid out,
+  /// which converts by nothing.
+  RenderBox? get _box {
+    final box = context.findRenderObject();
+    return box is RenderBox && box.hasSize ? box : null;
+  }
+
+  /// What the caller declared and the dock claim, each reduced by however
+  /// much of it falls outside this host's own box.
   ///
-  /// A renderer clamps against `MediaQuery.sizeOf`, which is the window
-  /// wherever the host sits. Handing it the gap converts that
-  /// window-relative clamp into a box-relative one exactly: a grid that owns
-  /// the window minus a mini-player gets a `bottom` gap of the player's
-  /// height, which puts the clamp on the grid's own bottom edge.
+  /// The presentation is laid out inside that box, so an inset the box
+  /// already clears costs it nothing: a grid that owns the window minus a
+  /// mini-player is already short of the player's band, and reserving that
+  /// band again would push the note a second player's height up.
   ///
   /// The three bottom claims are maxed, never summed — see the class doc.
   EdgeInsets _obstructionsNow() {
     final declared = widget.obstructions;
-    final dock = CarinaBottomDock.instance.value;
-    final box = context.findRenderObject();
-    if (box is! RenderBox || !box.hasSize) {
-      return declared.copyWith(bottom: math.max(declared.bottom, dock));
-    }
+    final bottom = math.max(declared.bottom, CarinaBottomDock.instance.value);
+    final box = _box;
+    if (box == null) return declared.copyWith(bottom: bottom);
     final window = MediaQuery.sizeOf(context);
     final origin = box.localToGlobal(Offset.zero);
+    final size = box.size;
     return EdgeInsets.fromLTRB(
-      math.max(declared.left, origin.dx),
-      math.max(declared.top, origin.dy),
-      math.max(declared.right, window.width - origin.dx - box.size.width),
-      math.max(
-        math.max(declared.bottom, window.height - origin.dy - box.size.height),
-        dock,
-      ),
+      _insetReaching(declared.left, origin.dx),
+      _insetReaching(declared.top, origin.dy),
+      _insetReaching(declared.right, window.width - origin.dx - size.width),
+      _insetReaching(bottom, window.height - origin.dy - size.height),
     );
   }
+
+  /// How far a window-edge [inset] reaches into this host's box, given the
+  /// [gap] between that window edge and the box's own.
+  ///
+  /// A box hanging past the window edge — a sheet still sliding in — has a
+  /// negative gap and keeps the whole inset: where that box sits relative to
+  /// the window is [_paintedBoxIsVisible]'s question, and placing against a
+  /// box that is briefly off screen is the only way a lesson survives the
+  /// animation that brought its surface in.
+  static double _insetReaching(double inset, double gap) =>
+      math.max(0, inset - math.max(0, gap));
 }

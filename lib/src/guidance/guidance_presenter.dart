@@ -23,11 +23,14 @@ class GuidancePresentation {
   /// [GuidanceLesson.copy], resolved against the renderer's own context.
   final GuidanceLesson lesson;
 
-  /// Screen rect of the thing being explained.
+  /// Rect of the thing being explained, in the coordinates of the box the
+  /// host laid this presentation out in — the window only when the host owns
+  /// the window.
   final Rect target;
 
-  /// Space the presentation may not render into — system insets and docked
-  /// app content, already measured by the host.
+  /// Space the presentation may not render into, in the same coordinates as
+  /// [target]: the system insets and docked app content, each already reduced
+  /// by the host to the part that reaches its own box.
   final EdgeInsets obstructions;
 
   /// The user closed it on purpose. Spends the lesson.

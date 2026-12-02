@@ -329,4 +329,70 @@ void main() {
     );
     expect(again, lesson);
   });
+
+  testWidgets('a lesson on a sheet-hosted surface banks its row too', (
+    tester,
+  ) async {
+    await tracker.set('shelf_size', 3);
+    final engine = engineWith();
+
+    // The shape a phone uses for a surface that is not a route: the host and
+    // the control it points at both live inside a sheet, so the host's box
+    // starts 15 % of the window down and slides in from below it.
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: CarinaTheme.light(),
+        home: Builder(
+          builder: (context) => Scaffold(
+            body: Center(
+              child: TextButton(
+                onPressed: () => CarinaBottomSheet.show<void>(
+                  context: context,
+                  initialChildSize: 0.85,
+                  builder: (scrollController) => Stack(
+                    children: [
+                      CarinaBottomSheet(
+                        title: 'Shelf',
+                        content: ListView(
+                          controller: scrollController,
+                          children: [
+                            TextButton(
+                              key: anchorKey,
+                              onPressed: () =>
+                                  tracker.recordFeatureUsed(filters),
+                              child: const Text('Filters'),
+                            ),
+                          ],
+                        ),
+                      ),
+                      GuidanceHost(
+                        engine: engine,
+                        surface: collection,
+                        anchorFor: (lesson) => anchorKey,
+                      ),
+                    ],
+                  ),
+                ),
+                child: const Text('open the shelf'),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('open the shelf'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(GuidanceNote), findsOneWidget);
+    expect(find.text(copy), findsOneWidget);
+    expect(await ledger.offerCount(lesson.id), 1);
+
+    // The completion exit: the control the note points at, used while it
+    // stands.
+    await tester.tap(find.byKey(anchorKey));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(GuidanceNote), findsNothing);
+    expect(await ledger.statusFor(lesson.id), GuidanceLedgerStatus.shown);
+  });
 }

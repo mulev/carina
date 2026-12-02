@@ -13,7 +13,6 @@ void main() {
     NoteAnchor anchor = NoteAnchor.below,
     double maxChildWidth = 280,
   }) => NotePlacement(
-    screen: phone,
     obstructions: obstructions,
     maxChildWidth: maxChildWidth,
     left: left,
@@ -91,20 +90,26 @@ void main() {
 
   group('NotePlacement — constraints', () {
     test('offers the width it was given and the height that is left', () {
-      final constraints = placement(
-        maxChildWidth: 176,
-        obstructions: const EdgeInsets.only(top: 44, bottom: 62),
-      ).getConstraintsForChild(const BoxConstraints.tightFor(width: 390));
+      final constraints =
+          placement(
+            maxChildWidth: 176,
+            obstructions: const EdgeInsets.only(top: 44, bottom: 62),
+          ).getConstraintsForChild(
+            const BoxConstraints.tightFor(width: 390, height: 844),
+          );
 
       expect(constraints.maxWidth, 176);
       expect(constraints.maxHeight, 738); // 844 − 62 − 44
     });
 
     test('never offers a negative box', () {
-      final constraints = placement(
-        maxChildWidth: -10,
-        obstructions: const EdgeInsets.only(bottom: 900),
-      ).getConstraintsForChild(const BoxConstraints());
+      final constraints =
+          placement(
+            maxChildWidth: -10,
+            obstructions: const EdgeInsets.only(bottom: 900),
+          ).getConstraintsForChild(
+            const BoxConstraints.tightFor(width: 390, height: 844),
+          );
 
       expect(constraints.maxWidth, 0);
       expect(constraints.maxHeight, 0);
@@ -126,19 +131,8 @@ void main() {
         ),
         isTrue,
       );
-      expect(
-        base.shouldRelayout(
-          const NotePlacement(
-            screen: Size(390, 845),
-            obstructions: EdgeInsets.zero,
-            maxChildWidth: 280,
-            left: 100,
-            anchorY: 400,
-            anchor: NoteAnchor.below,
-          ),
-        ),
-        isTrue,
-      );
+      // The box itself is read from the layout, so a box that changed size
+      // relayouts through the constraints rather than through this delegate.
     });
   });
 }

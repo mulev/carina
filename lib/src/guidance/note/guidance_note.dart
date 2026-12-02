@@ -30,11 +30,14 @@ const double _maxCardWidth = 280;
 /// space it is given but paints only the card, so taps anywhere else reach the
 /// screen underneath — a note explains, it never takes over.
 ///
-/// [obstructions] is the space the note may not enter. A caller passes only
-/// what it can see and this widget cannot — the system insets. It never adds
-/// docked content's height: `GuidanceHost` measures the gap between its own
-/// box and the window and takes the larger per edge, so content the host sits
-/// above is already reserved, and adding it here would reserve it twice.
+/// [target] and [obstructions] are read in the coordinates of the box this
+/// note fills, which is the whole window only when its host owns the window.
+/// `GuidanceHost` resolves both against its own box before handing them over.
+/// [obstructions] is the space the note may not enter: a caller passes only
+/// what it can see and this widget cannot — the system insets, reduced to the
+/// part of the box they actually reach. It never adds docked content's
+/// height, because content the host's box already sits above is reserved by
+/// the box itself, and adding it here would reserve it twice.
 class GuidanceNote extends StatelessWidget {
   /// A note over [target] saying [message].
   const GuidanceNote({
@@ -75,10 +78,15 @@ class GuidanceNote extends StatelessWidget {
   final VoidCallback onDismiss;
 
   @override
-  Widget build(BuildContext context) {
-    final screen = MediaQuery.sizeOf(context);
-    return SizedBox.expand(child: _fade(context, _card(context, screen)));
-  }
+  Widget build(BuildContext context) => LayoutBuilder(
+    // The box this note fills, never `MediaQuery.sizeOf`: the card is laid
+    // out in that box, and a host inside a sheet or a pane hands over a
+    // target and obstructions measured against it, so reading the window
+    // here would place a card in one frame of reference using another's.
+    builder: (context, constraints) => SizedBox.expand(
+      child: _fade(context, _card(context, constraints.biggest)),
+    ),
+  );
 
   /// Fades the note in, unless the reader asked the system for less motion —
   /// in which case it is simply there, at full opacity, on the first frame.
@@ -96,11 +104,11 @@ class GuidanceNote extends StatelessWidget {
 
   /// The card: an opaque note anchored to the target's nearest free edge,
   /// which reflows above the obstructions rather than hiding behind them.
-  Widget _card(BuildContext context, Size screen) {
+  Widget _card(BuildContext context, Size bounds) {
     final colors = context.carinaColors;
     final leftLimit = obstructions.left;
-    final rightLimit = screen.width - obstructions.right;
-    final roomBelow = screen.height - obstructions.bottom - target.bottom;
+    final rightLimit = bounds.width - obstructions.right;
+    final roomBelow = bounds.height - obstructions.bottom - target.bottom;
     final roomAbove = target.top - obstructions.top;
     final preferBelow = roomBelow >= roomAbove;
 
@@ -168,7 +176,6 @@ class GuidanceNote extends StatelessWidget {
 
     return CustomSingleChildLayout(
       delegate: NotePlacement(
-        screen: screen,
         obstructions: obstructions,
         maxChildWidth: cardWidth,
         left: cardLeft,

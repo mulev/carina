@@ -1042,7 +1042,7 @@ void main() {
   });
 
   group('obstructions', () {
-    testWidgets('a host in a box shorter than the window reports the gap', (
+    testWidgets('a host in a box shorter than the window reserves nothing', (
       tester,
     ) async {
       const dockHeight = 120.0;
@@ -1078,7 +1078,10 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(presenter.last?.obstructions.bottom, dockHeight);
+      // The band the presentation may use is this host's own box, which
+      // already ends above the bar. Reserving the bar again would push the
+      // note a second bar's height up the screen.
+      expect(presenter.last?.obstructions, EdgeInsets.zero);
     });
 
     testWidgets('the caller\'s value is a floor, never a ceiling', (
@@ -1117,49 +1120,40 @@ void main() {
       );
     });
 
-    testWidgets('re-measures when docked content appears underneath', (
+    testWidgets('re-measures when docked content appears over it', (
       tester,
     ) async {
       const dockHeight = 120.0;
       final anchorKey = GlobalKey();
-      final engine = engineWith([lesson]);
       // A process-wide singleton: a height left behind leaks into the next
       // test.
       addTearDown(() => CarinaBottomDock.instance.value = 0);
 
-      Widget tree(double dock) => MaterialApp(
-        home: Column(
-          children: [
-            Expanded(
-              child: Stack(
-                children: [
-                  const SizedBox.expand(),
-                  Positioned(
-                    bottom: 0,
-                    right: 0,
-                    child: SizedBox(key: anchorKey, width: 40, height: 40),
-                  ),
-                  GuidanceHost(
-                    engine: engine,
-                    surface: reader,
-                    presenter: presenter,
-                    anchorFor: (lesson) => anchorKey,
-                  ),
-                ],
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Stack(
+            children: [
+              const SizedBox.expand(),
+              Positioned(
+                bottom: 0,
+                right: 0,
+                child: SizedBox(key: anchorKey, width: 40, height: 40),
               ),
-            ),
-            SizedBox(height: dock),
-          ],
+              GuidanceHost(
+                engine: engineWith([lesson]),
+                surface: reader,
+                presenter: presenter,
+                anchorFor: (lesson) => anchorKey,
+              ),
+            ],
+          ),
         ),
       );
-
-      await tester.pumpWidget(tree(0));
       await tester.pumpAndSettle();
       expect(presenter.last?.obstructions.bottom, 0);
 
-      // What a mini-player's bar does while it mounts: it takes the band and
-      // publishes its height. Neither is a window-metrics change.
-      await tester.pumpWidget(tree(dockHeight));
+      // What a mini-player's bar does while it mounts over a host that owns
+      // the window: it publishes its height, and no window metric moves.
       CarinaBottomDock.instance.value = dockHeight;
       await tester.pumpAndSettle();
 
@@ -1379,6 +1373,104 @@ void main() {
       // nothing it does not own.
       expect(cleared, 1);
       expect(find.byType(StubPresentation), findsOneWidget);
+    });
+  });
+
+  group('a host whose own box is not the window', () {
+    /// Pumps the host the way the phone mounts the catalog: inside a 0.85
+    /// sheet, whose content box starts 15 % of the window down. The shipped
+    /// note presenter, because where the card landed is the whole point.
+    Future<void> pumpSheetHost(
+      WidgetTester tester,
+      GuidanceEngine engine, {
+      required GlobalKey anchorKey,
+    }) async {
+      tester.view.physicalSize = const Size(393, 852);
+      tester.view.devicePixelRatio = 1;
+      tester.view.padding = FakeViewPadding.zero;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: CarinaTheme.light(),
+          home: Builder(
+            builder: (context) => Scaffold(
+              body: Center(
+                child: TextButton(
+                  onPressed: () => CarinaBottomSheet.show<void>(
+                    context: context,
+                    initialChildSize: 0.85,
+                    builder: (scrollController) => Stack(
+                      children: [
+                        CarinaBottomSheet(
+                          // The anchor where the catalog puts it: the sheet's
+                          // own title row.
+                          titleWidget: SizedBox(
+                            key: anchorKey,
+                            width: 120,
+                            height: 32,
+                          ),
+                          content: ListView(controller: scrollController),
+                        ),
+                        GuidanceHost(
+                          engine: engine,
+                          surface: reader,
+                          anchorFor: (_) => anchorKey,
+                          obstructions: MediaQuery.paddingOf(context),
+                        ),
+                      ],
+                    ),
+                  ),
+                  child: const Text('open'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('paints a card inside the window and records the offer', (
+      tester,
+    ) async {
+      final anchorKey = GlobalKey();
+      await pumpSheetHost(tester, engineWith([lesson]), anchorKey: anchorKey);
+
+      final hostBox = tester.renderObject<RenderBox>(find.byType(GuidanceHost));
+      final hostRect = hostBox.localToGlobal(Offset.zero) & hostBox.size;
+      final card = tester.renderObject<RenderBox>(
+        find.byKey(GuidanceNote.cardKey),
+      );
+      final rect = card.localToGlobal(Offset.zero) & card.size;
+
+      expect(rect.isEmpty, isFalse, reason: 'the card measured nothing');
+      expect(
+        rect.overlaps(Offset.zero & const Size(393, 852)),
+        isTrue,
+        reason: 'the card landed outside the window',
+      );
+      // Where it belongs, not merely somewhere on screen: inside the sheet
+      // and under the title it points at. Placed against the window instead,
+      // it clears the window's top obstruction by starting at the sheet's own
+      // first pixel — on screen, and pointing at nothing.
+      expect(hostRect.contains(rect.topLeft), isTrue);
+      expect(hostRect.contains(rect.bottomRight), isTrue);
+      expect(
+        rect.top,
+        greaterThan(tester.getRect(find.byKey(anchorKey)).bottom),
+      );
+      // The offer row, written only after `_reachedAFrame()` said yes: this
+      // is the `tip_offered_` key the device log never got.
+      expect(ledger.offers[lesson.id], 1);
+
+      await tester.tap(find.byKey(GuidanceNote.dismissKey));
+      await tester.pumpAndSettle();
+
+      // And the `tip_shown_` key, which the banking exit can only write for
+      // a lesson the host counted as offered.
+      expect(ledger.shown[lesson.id], GuidanceTier.earned);
     });
   });
 }
