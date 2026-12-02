@@ -123,6 +123,28 @@ strings and the view holds no state but the query, so a rebuild is the whole
 mechanism. fablum's free-tier answers quote a cap that moves while help is on
 screen; that is the worked example.
 
+## Sheet sizing
+
+`HelpSheet.show` opens the sheet at **0.85** of the surface and caps it there.
+It passes no minimum, so `CarinaBottomSheet.show`'s default of **0.4** is the
+floor. Between the two the sheet rests wherever a drag releases it: there is no
+intermediate detent, and `snap`/`snapSizes` are deliberately absent because the
+donor app had none either. A drag that reaches the floor dismisses the sheet —
+`DraggableScrollableSheet` pops the route from inside the drag on
+`shouldCloseOnMinExtent` — so on an 852 pt screen about 383 pt of travel closes
+it.
+
+Where the drag starts decides which of those applies. A drag on the
+**scrollable body** resizes the sheet: it reaches the `ScrollController`
+`show`'s builder hands out, `DraggableScrollableSheet` turns the movement into
+extent, and the sheet rests where the finger let go. A drag on the **handle bar
+or the header row** does not: those sit outside the scrollable, so the modal
+route claims the gesture instead, and anything short of dismissal animates the
+route back — the sheet returns to the extent it opened at. That is Flutter's
+`enableDrag` default on `showModalBottomSheet`, and carina has not changed it;
+`enableDrag` is the single argument that carries the split, so turning it off
+would make the handle resize the sheet on every carina sheet at once.
+
 ## Hub without a sheet
 
 `HelpSheet` is the small-screen presentation of two public widgets. An app
