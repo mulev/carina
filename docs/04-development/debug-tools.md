@@ -205,7 +205,7 @@ processes:
 
 | File | Written by | Holds | When |
 |---|---|---|---|
-| `<stamp>.log` opened at launch | `script(1)` | every byte of the terminal session — the build, the Flutter tooling, the app's stdout | always |
+| `<stamp>.log` opened at launch | `script(1)` | the terminal session as it appeared on screen (the build, the Flutter tooling, the app's stdout), rewritten as plain text when the session ends | always |
 | `<stamp>.log` opened at boot | the app, through `openDebugLogSink` | the `print` mirror of the boot zone, which survives a terminal that scrolled away | only on a target that shares this filesystem |
 
 The second one exists because `carina run` computes the directory and hands

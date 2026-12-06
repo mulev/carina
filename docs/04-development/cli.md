@@ -648,6 +648,18 @@ Log:     /…/test_logs/debug_output/20261107_143210.log
           so the transcript above is the whole session)
 ```
 
+When the session ends, carina rewrites the transcript as plain text.
+`script(1)` records every byte the terminal received, and `flutter run` sends
+plenty that only make sense on a screen: a spinner that backspaces over itself
+ten times a second, color codes around warnings, and a carriage return plus an
+erase before each line that replaces the spinner. carina replays those bytes
+the way the terminal did and keeps what ended up on screen, so the file opens
+cleanly in an editor and pastes into a bug report as is. It does this whether
+the session exits cleanly, fails or is stopped with Ctrl-C. A session killed
+outright, by SIGKILL or by closing the terminal window, ends before carina gets
+the chance, and that one transcript stays raw; `cat` it in a terminal and it
+still displays correctly.
+
 Add `test_logs/` to the app's `.gitignore`.
 
 The session runs under BSD `script(1)`, which **makes the command macOS-only
