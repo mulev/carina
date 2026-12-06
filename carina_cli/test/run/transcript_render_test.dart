@@ -76,5 +76,18 @@ void main() {
   test('two-byte escapes and stray control characters print nothing', () {
     expect(renderTranscript('a\x1B7b\x1B8\n'), 'ab\n');
     expect(renderTranscript('a\x04b\x07c\x7F\n'), 'abc\n');
+    // C1 controls (U+0080–U+009F), CSI's single-rune form U+009B among them.
+    expect(renderTranscript('a\u009Bb\u0085c\n'), 'abc\n');
+  });
+
+  test('nF escapes and DCS-family strings print nothing', () {
+    expect(renderTranscript('a\x1B(Bb\n'), 'ab\n');
+    expect(renderTranscript('a\x1BPq#0;1\x1B\\b\n'), 'ab\n');
+    expect(renderTranscript('a\x1B_note\x07b\n'), 'ab\n');
+  });
+
+  test('a control rune cuts an unfinished escape short and still acts', () {
+    expect(renderTranscript('x\x1B\ny\n'), 'x\ny\n');
+    expect(renderTranscript('abc\x1B[\ndef\n'), 'abc\ndef\n');
   });
 }

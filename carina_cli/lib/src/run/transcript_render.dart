@@ -11,8 +11,9 @@ enum _Mode { text, escape, csi, osc }
 /// and bold around warnings. Replaying them against one line buffer leaves
 /// what was on screen. A backspace steps back one rune, `\r` returns to
 /// column 0, a printable rune overwrites at the column, `ESC[K` erases from
-/// the column to the end of the line and `ESC[2K` blanks it. Every other CSI
-/// or OSC sequence, and every other control character, prints nothing.
+/// the column to the end of the line and `ESC[2K` blanks it. Every other
+/// escape sequence (CSI, OSC, DCS and the like), and every other control
+/// character, prints nothing.
 String renderTranscript(String raw) {
   final out = StringBuffer();
   final line = <int>[];
@@ -21,6 +22,11 @@ String renderTranscript(String raw) {
   var mode = _Mode.text;
   // `runes` is lazy: a long session runs to megabytes, so never `.toList()`.
   for (final rune in raw.runes) {
+    // A control rune cuts an unfinished escape short and acts as itself, the
+    // way a terminal treats `ESC` then a newline, or a lone `ESC[`.
+    if (rune < 0x20 && (mode == _Mode.escape || mode == _Mode.csi)) {
+      mode = _Mode.text;
+    }
     switch (mode) {
       case _Mode.text:
         if (rune == 0x0A) {
@@ -33,7 +39,8 @@ String renderTranscript(String raw) {
           if (column > 0) column--;
         } else if (rune == 0x1B) {
           mode = _Mode.escape;
-        } else if (rune == 0x09 || (rune >= 0x20 && rune != 0x7F)) {
+        } else if (rune == 0x09 ||
+            (rune >= 0x20 && rune != 0x7F && (rune < 0x80 || rune > 0x9F))) {
           // The column never passes the line's end: only a write advances
           // it, and both erases leave the line at least as long as it.
           if (column < line.length) {
@@ -47,10 +54,17 @@ String renderTranscript(String raw) {
         if (rune == 0x5B) {
           params.clear();
           mode = _Mode.csi;
-        } else if (rune == 0x5D) {
+        } else if (rune == 0x5D ||
+            rune == 0x50 ||
+            rune == 0x58 ||
+            rune == 0x5E ||
+            rune == 0x5F) {
+          // OSC, DCS, SOS, PM, APC: a string up to BEL or `ESC \`.
           mode = _Mode.osc;
-        } else {
-          mode = _Mode.text; // A two-byte escape, such as ESC 7.
+        } else if (rune > 0x2F) {
+          // The final byte of a short escape, such as ESC 7 or ESC ( B;
+          // 0x20-0x2F before it are intermediates and keep the escape open.
+          mode = _Mode.text;
         }
       case _Mode.csi:
         if (rune < 0x40 || rune > 0x7E) {

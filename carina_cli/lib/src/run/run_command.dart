@@ -148,22 +148,31 @@ class RunCommand extends Command<int> {
     // The child owns the terminal, so Ctrl-C reaches it through the
     // foreground process group. Watching SIGINT here replaces this process's
     // default handler so carina outlives the child long enough to report its
-    // code instead of dying first.
+    // code instead of dying first, and a second Ctrl-C cannot cut the
+    // rewrite below short.
     final interrupts = ProcessSignal.sigint.watch().listen((_) {});
     final code = await _spawn('script', argv, workingDirectory: root);
-    await interrupts.cancel();
 
     // `script` records every byte the pty received; the file a developer
     // opens should read the way the terminal looked. Absent when `script`
-    // itself never started.
+    // itself never started. Written beside it and renamed over it, so a
+    // rewrite that fails leaves the raw transcript whole, and the session's
+    // code stands either way.
     final log = File(transcript);
     if (log.existsSync()) {
-      log.writeAsStringSync(
-        renderTranscript(
-          utf8.decode(log.readAsBytesSync(), allowMalformed: true),
-        ),
-      );
+      try {
+        File('$transcript.tmp')
+          ..writeAsStringSync(
+            renderTranscript(
+              utf8.decode(log.readAsBytesSync(), allowMalformed: true),
+            ),
+          )
+          ..renameSync(transcript);
+      } on FileSystemException catch (e) {
+        print('Log left raw: ${e.message} (${e.path})');
+      }
     }
+    await interrupts.cancel();
 
     // -2 (SIGINT) becomes 130, the POSIX convention.
     return code < 0 ? 128 - code : code;

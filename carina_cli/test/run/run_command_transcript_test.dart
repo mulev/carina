@@ -81,5 +81,41 @@ void main() {
       expect(p.dirname(transcript), runLogDir(app));
       expect(run.out, contains('Log:     $transcript'));
     });
+
+    test('a transcript that cannot be rewritten stays raw and the code '
+        'passes through', () async {
+      final spawn = _LockedTranscript(code: 3, writes: utf8.encode(_raw));
+
+      final run = await runCarinaRun(const [], app: appWithRun(), spawn: spawn);
+
+      expect(run.code, 3, reason: run.out);
+      final transcript = _transcript(spawn.argv);
+      expect(File(transcript).readAsStringSync(), _raw);
+      expect(Directory(p.dirname(transcript)).listSync(), hasLength(1));
+    });
   });
+}
+
+/// A `script` that leaves its transcript where nothing may rewrite it: the
+/// file and its directory are read-only once the session ends.
+class _LockedTranscript extends RecordingSpawn {
+  _LockedTranscript({super.code, super.writes});
+
+  @override
+  Future<int> call(
+    String executable,
+    List<String> arguments, {
+    String? workingDirectory,
+  }) async {
+    final code = await super.call(
+      executable,
+      arguments,
+      workingDirectory: workingDirectory,
+    );
+    final dir = p.dirname(arguments[1]);
+    Process.runSync('chmod', ['a-w', arguments[1], dir]);
+    // Runs before the sample app's own teardown deletes the tree.
+    addTearDown(() => Process.runSync('chmod', ['u+w', dir]));
+    return code;
+  }
 }
