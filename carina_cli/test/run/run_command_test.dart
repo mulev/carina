@@ -166,60 +166,54 @@ void main() {
   });
 
   group('dart-defines', () {
-    test('a simulator gets the directory this run created', () async {
-      final spawn = RecordingSpawn();
-      final app = appWithRun();
-
-      // A simulator is a host process and can write a host path; the phone
-      // the default picker takes cannot, which is the case below.
-      await runCarinaRun(['-d', fixtureSimulator], app: app, spawn: spawn);
-
-      final logDir = _define(spawn.argv, 'DEBUG_LOG_DIR');
-      expect(logDir, runLogDir(app));
-      expect(p.isAbsolute(logDir!), isTrue);
-      expect(Directory(logDir).existsSync(), isTrue);
-      expect(p.dirname(_transcript(spawn.argv)), logDir);
-    });
-
-    test('a physical device is told nothing and the session says so', () async {
-      final spawn = RecordingSpawn();
-      final app = appWithRun();
-
-      final run = await runCarinaRun(const [], app: app, spawn: spawn);
-
-      // Measured on `25028RN03Y`: a phone resolves the host path against its
-      // own storage and answers `/Users … Read-only file system`
-      // (`carina-fqv`). The transcript is the host's either way.
-      expect(_define(spawn.argv, 'DEBUG_LOG_DIR'), isNull);
-      expect(run.out, contains('no device-side log mirror'));
-      expect(run.out, contains('Pixel 8'));
-      expect(
-        Directory(p.dirname(_transcript(spawn.argv))).existsSync(),
-        isTrue,
-      );
-    });
-
-    test('threads --dart-define-from-file before the computed ones', () async {
-      final spawn = RecordingSpawn();
-      final app = appWithRun(run: 'run:\n  dart_define_file: defines.json');
-      File(p.join(app.root, 'defines.json')).writeAsStringSync('{}');
-
-      final run = await runCarinaRun(
+    test('no device is told a log directory', () async {
+      // A phone resolves a host path against its own storage
+      // (`carina-fqv`, measured on `25028RN03Y`), so the transcript is the
+      // one log every device can have. A simulator is told no more.
+      for (final args in [
         ['-d', fixtureSimulator],
-        app: app,
-        spawn: spawn,
-      );
+        <String>[], // the picker's default: the physical phone
+      ]) {
+        final spawn = RecordingSpawn();
 
-      expect(run.code, 0, reason: run.out);
-      final fromFile = spawn.argv.indexOf(
-        '--dart-define-from-file=defines.json',
-      );
-      expect(fromFile, greaterThan(-1));
-      expect(
-        spawn.argv.indexWhere((a) => a.startsWith('--dart-define=DEBUG_LOG')),
-        greaterThan(fromFile),
-      );
+        final run = await runCarinaRun(args, app: appWithRun(), spawn: spawn);
+
+        expect(run.code, 0, reason: run.out);
+        expect(
+          spawn.argv.where((a) => a.startsWith('--dart-define')),
+          isEmpty,
+          reason: '$args',
+        );
+        expect(run.out, isNot(contains('mirror')), reason: '$args');
+        expect(
+          Directory(p.dirname(_transcript(spawn.argv))).existsSync(),
+          isTrue,
+          reason: '$args',
+        );
+      }
     });
+
+    test(
+      'threads --dart-define-from-file before the repeated defines',
+      () async {
+        final spawn = RecordingSpawn();
+        final app = appWithRun(run: 'run:\n  dart_define_file: defines.json');
+        File(p.join(app.root, 'defines.json')).writeAsStringSync('{}');
+
+        final run = await runCarinaRun(
+          ['-d', fixtureSimulator, '--dart-define', 'A=1'],
+          app: app,
+          spawn: spawn,
+        );
+
+        expect(run.code, 0, reason: run.out);
+        final fromFile = spawn.argv.indexOf(
+          '--dart-define-from-file=defines.json',
+        );
+        expect(fromFile, greaterThan(-1));
+        expect(spawn.argv.indexOf('--dart-define=A=1'), greaterThan(fromFile));
+      },
+    );
 
     test('passes no --dart-define-from-file when none is declared', () async {
       final spawn = RecordingSpawn();
@@ -249,7 +243,7 @@ void main() {
       },
     );
 
-    test('--dart-define repeats, in order, after DEBUG_LOG_DIR', () async {
+    test('--dart-define repeats, in order', () async {
       final spawn = RecordingSpawn();
 
       await runCarinaRun(
@@ -269,27 +263,9 @@ void main() {
         for (final argument in spawn.argv)
           if (argument.startsWith('--dart-define=')) argument.split('=')[1],
       ];
-      expect(defines, ['DEBUG_LOG_DIR', 'A', 'B']);
+      expect(defines, ['A', 'B']);
       expect(_define(spawn.argv, 'A'), '1');
       expect(_define(spawn.argv, 'B'), '2');
-    });
-
-    test('on a phone the repeated defines are the only ones', () async {
-      final spawn = RecordingSpawn();
-
-      await runCarinaRun(
-        const ['--dart-define', 'A=1', '--dart-define', 'B=2'],
-        app: appWithRun(),
-        spawn: spawn,
-      );
-
-      expect(
-        [
-          for (final argument in spawn.argv)
-            if (argument.startsWith('--dart-define=')) argument.split('=')[1],
-        ],
-        ['A', 'B'],
-      );
     });
   });
 
@@ -311,7 +287,7 @@ void main() {
     });
 
     test('a run: block with a third key exits 2 and spawns nothing', () async {
-      // The regression that keeps the computed DEBUG_LOG_DIR out of config.
+      // An unknown key is a schema error, never a default taken in silence.
       final spawn = RecordingSpawn();
 
       final run = await runCarinaRun(

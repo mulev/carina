@@ -67,15 +67,6 @@ run:
       );
     });
 
-    test('rejects DEBUG_LOG_DIR as a key, since it is computed per run', () {
-      // The regression that keeps the transcript directory out of a static
-      // file, where it would be wrong on every launch but the first.
-      expect(
-        () => _read('run:\n  debug_log_dir: test_logs/debug_output\n'),
-        _schemaError(['debug_log_dir', 'carina.yaml']),
-      );
-    });
-
     test('rejects a string key holding a list', () {
       expect(
         () => _read('run:\n  flavor: [prod]\n'),

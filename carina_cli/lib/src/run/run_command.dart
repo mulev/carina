@@ -114,12 +114,11 @@ class RunCommand extends Command<int> {
     final device = await _device(root);
     if (device == null) return 1;
 
-    // Fablum's flat layout, byte for byte (`scripts/run_debug.sh:31-32`):
-    // this directory is handed to the app as DEBUG_LOG_DIR, and its own sink
-    // opens a second file inside it once the build lands. It is the real
-    // path of `--root`: `--root` is `.` by default, the define is read by a
-    // process with a working directory of its own, and `p.absolute` alone
-    // would print `<root>/./test_logs`. Resolved by the filesystem, never
+    // Fablum's flat layout (`scripts/run_debug.sh:31-32`): this directory
+    // holds one transcript per session, the only log a session leaves. It is
+    // the real path of `--root`: `--root` is `.` by default, `script` runs
+    // with a working directory of its own, and `p.absolute` alone would
+    // print `<root>/./test_logs`. Resolved by the filesystem, never
     // `p.normalize`d — `proc/tool_paths.dart` says why.
     final logDir = p.join(
       Directory(root).resolveSymbolicLinksSync(),
@@ -128,15 +127,6 @@ class RunCommand extends Command<int> {
     );
     Directory(logDir).createSync(recursive: true);
     final transcript = p.join(logDir, '${logStamp(DateTime.now())}.log');
-
-    // Only a process that shares this filesystem can write that directory. An
-    // iOS simulator runs on the host and can; an Android emulator is a VM with
-    // its own storage, and a phone resolves the path against itself — measured
-    // on `25028RN03Y`, which answered `/Users … Read-only file system`
-    // (`carina-fqv`). `script(1)`'s transcript is the host's either way, so
-    // nothing is lost by not asking.
-    final mirrors =
-        device.isVirtual && deviceFamily(device.targetPlatform) == 'ios';
 
     final flavor = argResults!.option('flavor') ?? config.run.flavor;
     final argv = [
@@ -148,19 +138,12 @@ class RunCommand extends Command<int> {
       device.id,
       if (flavor != null) ...['--flavor', flavor],
       if (defineFile != null) '--dart-define-from-file=$defineFile',
-      if (mirrors) '--dart-define=DEBUG_LOG_DIR=$logDir',
       for (final define in argResults!.multiOption('dart-define'))
         '--dart-define=$define',
     ];
 
     print('Device:  ${describeDevice(device)}');
     print('Log:     $transcript');
-    if (!mirrors) {
-      print(
-        '         (no device-side log mirror: ${device.name} does not share '
-        'this filesystem, so the transcript above is the whole session)',
-      );
-    }
 
     // The child owns the terminal, so Ctrl-C reaches it through the
     // foreground process group. Watching SIGINT here replaces this process's

@@ -13,7 +13,7 @@ void main() {
     // The tree is not the current directory and `--root` names it the way a
     // developer would: relatively. Everything the launch carries has to be
     // absolute anyway, because the child runs with a working directory of
-    // its own and the define is read by a process in a third place.
+    // its own.
     final spawn = RecordingSpawn();
     final app = appWithRun(run: 'run:\n  flavor: prod');
     final relative = p.relative(app.root, from: Directory.current.path);
@@ -27,8 +27,7 @@ void main() {
     );
 
     expect(run.code, 0, reason: run.out);
-    // Read off the transcript rather than the define: this launch is on a
-    // phone, which is told no directory at all (`carina-fqv`), and the
+    // Read off the transcript: no device is told a log directory, and the
     // transcript is the one path the relative root has to resolve.
     final logDir = p.dirname(spawn.argv[1]);
     // Absolute, and never textually normalized: collapsing the `..` segments
@@ -112,5 +111,33 @@ void main() {
       'flutter: [carina] debug log: /tmp/x.log',
       'flutter: 🐛 boot → ready',
     ]);
+  });
+
+  test('every device kind gets the same single transcript', () async {
+    // One log per session wherever the app runs: the simulator, a host
+    // process that could write a host path, is told no more than the
+    // phone, which cannot.
+    for (final args in [
+      ['-d', fixtureSimulator],
+      <String>[], // the picker's default: the physical phone
+    ]) {
+      final app = appWithRun();
+      final spawn = RecordingSpawn(writes: utf8.encode('flutter: booted\r\n'));
+
+      final run = await runCarinaRun(args, app: app, spawn: spawn);
+
+      expect(run.code, 0, reason: run.out);
+      expect(
+        spawn.argv.where((a) => a.startsWith('--dart-define')),
+        isEmpty,
+        reason: '$args',
+      );
+      final logs = Directory(
+        p.join(app.root, 'test_logs', 'debug_output'),
+      ).listSync();
+      expect(logs, hasLength(1), reason: '$args');
+      expect(p.basename(logs.single.path), p.basename(spawn.argv[1]));
+      expect(File(logs.single.path).readAsStringSync(), 'flutter: booted\n');
+    }
   });
 }

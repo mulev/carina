@@ -28,9 +28,7 @@ class CarinaRunConfig {
   }
 
   /// The keys `run:` accepts. Anything else is a schema error, which catches
-  /// a typo before a launch silently takes a default — and keeps a per-run
-  /// computed value like `DEBUG_LOG_DIR` out of a static file, where it would
-  /// be wrong on every launch but the first.
+  /// a typo before a launch silently takes a default.
   static const knownKeys = <String>{'flavor', 'dart_define_file'};
 
   /// The Flutter flavor every debug launch names — `prod` in fablum, absent
