@@ -179,7 +179,7 @@ void main() {
 
     // `runCarina`, not `bootAndSettle`: the branch under test is the one that
     // decides whether `runApp` happens at all, and `bootAndSettle` mounts
-    // `CarinaApp` itself. Plain pumps drain the zone body — the mocked
+    // `CarinaApp` itself. Plain pumps drain the boot — the mocked
     // orientation channel and the registrations all settle on the fake clock.
     runCarina(cfg);
     await tester.pump();
@@ -192,6 +192,23 @@ void main() {
     expect(log, ['register'], reason: 'connectivity is never reached');
     expect(find.text('splash'), findsNothing);
     expect(find.text('home'), findsNothing);
+  });
+
+  testWidgets('a boot that succeeds mounts the app', (tester) async {
+    final log = <String>[];
+
+    // `runCarina`, not `bootAndSettle`: this is the branch that reaches
+    // `runApp`. The case above covers the one that does not.
+    runCarina(config(log));
+    await tester.pump();
+    FlutterError.onError = originalOnError;
+    PlatformDispatcher.instance.onError = originalPlatformOnError;
+    await tester.pump(const Duration(seconds: 2));
+    for (var i = 0; i < 4; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+
+    expect(find.text('home'), findsOneWidget);
   });
 
   testWidgets('a failed registration is reported through the logger', (
@@ -243,7 +260,6 @@ void main() {
       expect(CarinaApp.new, isNotNull);
       expect(runCarina, isNotNull);
       expect(bootCarina, isNotNull);
-      expect(openDebugLogSink, isNotNull);
     });
 
     test('pulls in no opt-in facet', () {

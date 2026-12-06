@@ -200,31 +200,17 @@ Device:  Pixel 8 • 4A1B2C3D • physical
 Log:     test_logs/debug_output/20261107_094512.log
 ```
 
-One or two files land in `test_logs/debug_output/`, written by two different
-processes:
+Each session leaves one `<stamp>.log` in `test_logs/debug_output/`, the file
+named under `Log:`. `script(1)` writes it while the session runs, so it holds
+the build, the Flutter tooling and the app's own output. When the session
+ends, whether `flutter run` exits cleanly, fails or is stopped with Ctrl-C,
+`carina run` rewrites the file as plain text: the spinner frames, backspaces
+and color codes are gone, and it reads the way the terminal looked.
 
-| File | Written by | Holds | When |
-|---|---|---|---|
-| `<stamp>.log` opened at launch | `script(1)` | the terminal session as it appeared on screen (the build, the Flutter tooling, the app's stdout), rewritten as plain text when the session ends | always |
-| `<stamp>.log` opened at boot | the app, through `openDebugLogSink` | the `print` mirror of the boot zone, which survives a terminal that scrolled away | only on a target that shares this filesystem |
-
-The second one exists because `carina run` computes the directory and hands
-it to the app as the `DEBUG_LOG_DIR` dart-define, which
-[bootstrap.md](../02-architecture/bootstrap.md) lists as step 1 of the boot
-order: the sink has to exist before the zone that mirrors into it. The two
-stamps are seconds apart and cannot collide, because a debug build stands
-between them.
-
-**Carina passes that define to an iOS simulator and to nothing else.** A
-simulator is a host process and can write a host path; a physical phone
-resolves the same absolute path against its own storage, and an Android
-emulator is a VM with storage of its own. Handing either one a path it cannot
-resolve buys nothing, so `carina run` does not — it prints a line under `Log:`
-saying the mirror is off, and the `script` transcript carries the whole
-session. A hand-rolled `flutter run --dart-define=DEBUG_LOG_DIR=…` on a phone
-still reaches the sink's refusal, which says what happened and where the
-output is rather than reading like a crash; a debug convenience must never be
-the reason a launch fails.
+It is one file on every device: iOS simulator, iPhone, Android
+emulator, Android phone. The app writes no log of its own. A session killed
+outright, by `kill -9` or a closed terminal window, never reaches the rewrite,
+so that one file stays raw; `cat` in a terminal still shows it cleanly.
 
 Add `test_logs/` to the app's `.gitignore` — the generated app already has it.
 

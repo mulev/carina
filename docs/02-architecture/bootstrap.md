@@ -21,24 +21,21 @@ change it without forking carina.
 
 ## The boot order
 
-`runCarina` opens the debug log sink, enters the zone that mirrors `print`
-into it, and then runs the steps `bootCarina` owns. The order is not
-arbitrary — each row says what breaks if the step moves up.
+`runCarina` runs the steps `bootCarina` owns, then calls `runApp`. The order
+is not arbitrary: each row says what breaks if the step moves up.
 
 | # | Step | Why here |
 |---|---|---|
-| 1 | `openDebugLogSink(const String.fromEnvironment('DEBUG_LOG_DIR'))` | The zone's `print` hook needs the sink before the zone exists. |
-| 2 | `runZoned(…, zoneSpecification:)` | Everything after it runs inside the zone, or its `print` output is lost. |
-| 3 | `CarinaWidgetsBinding.ensureInitialized(create: config.createBinding)` | The binding must be the first thing a Flutter process constructs; a plugin call before it throws. |
-| 4 | `carinaRootIsolateToken = RootIsolateToken.instance` | Captured on the root isolate, so a background isolate can attach the binary messenger before it touches a channel. |
-| 5 | `WindowOrientationLock.install()`, when `lockOrientation` is on | It installs a metrics observer, so it has to precede the first frame. Reading the window once instead left a foldable that launched folded portrait-locked for the session. |
-| 6 | `ErrorWidget.builder = config.slots.errorSurface` | The earliest a build error can be rendered is the first `runApp` frame. |
-| 7 | `CarinaRegistry.register(config.services)` | Subsystems come up before the handlers that report into them, and the trace of row 8 opens inside this step. |
-| 8 | `Observability.performanceMonitor.startTrace('app_startup')` | On the first registration that makes it recordable: any earlier and it lands on the no-op monitor, any later and it stops covering the subsystems it exists to measure. An app that registers no monitor gets the no-op trace after the loop. |
-| 9 | `FlutterError.onError`, `platformDispatcher.onError` | After registration, for the same reason: they forward to the crash reporter. |
-| 10 | `runApp(CarinaApp(config:, startupTrace:))` | Last. Everything above is what the first frame assumes. |
+| 1 | `CarinaWidgetsBinding.ensureInitialized(create: config.createBinding)` | The binding must be the first thing a Flutter process constructs; a plugin call before it throws. |
+| 2 | `carinaRootIsolateToken = RootIsolateToken.instance` | Captured on the root isolate, so a background isolate can attach the binary messenger before it touches a channel. |
+| 3 | `WindowOrientationLock.install()`, when `lockOrientation` is on | It installs a metrics observer, so it has to precede the first frame. Reading the window once instead left a foldable that launched folded portrait-locked for the session. |
+| 4 | `ErrorWidget.builder = config.slots.errorSurface` | The earliest a build error can be rendered is the first `runApp` frame. |
+| 5 | `CarinaRegistry.register(config.services)` | Subsystems come up before the handlers that report into them, and the trace of row 6 opens inside this step. |
+| 6 | `Observability.performanceMonitor.startTrace('app_startup')` | On the first registration that makes it recordable: any earlier and it lands on the no-op monitor, any later and it stops covering the subsystems it exists to measure. An app that registers no monitor gets the no-op trace after the loop. |
+| 7 | `FlutterError.onError`, `platformDispatcher.onError` | After registration, for the same reason: they forward to the crash reporter. |
+| 8 | `runApp(CarinaApp(config:, startupTrace:))` | Last. Everything above is what the first frame assumes. |
 
-`bootCarina` is steps 3–9 without `runApp`, and it is public so the order can
+`bootCarina` is steps 1–7 without `runApp`, and it is public so the order can
 be asserted in a test rather than only observed in a running app. It returns
 the startup trace and the id of the registration that failed, if one did.
 

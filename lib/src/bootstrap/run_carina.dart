@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:ui' show PlatformDispatcher;
 
 import 'package:flutter/services.dart';
@@ -11,7 +10,6 @@ import 'carina_app.dart';
 import 'carina_config.dart';
 import 'carina_registry.dart';
 import 'carina_widgets_binding.dart';
-import 'debug_log_sink.dart';
 
 /// Captured by [bootCarina] so a background isolate can attach the binary
 /// messenger with `BackgroundIsolateBinaryMessenger.ensureInitialized` before
@@ -33,35 +31,20 @@ typedef CarinaBootResult = ({
 
 /// Boots carina and runs the app. An app's `main.dart` is this call and the
 /// config it passes.
-void runCarina(CarinaConfig config) {
-  final logSink = openDebugLogSink(
-    const String.fromEnvironment('DEBUG_LOG_DIR'),
-  );
-  runZoned(
-    () async {
-      final boot = await bootCarina(config);
-      if (boot.failedRegistration != null) {
-        // As main did: a required subsystem that did not come up means the
-        // launch does not happen (`3eb75a2e:lib/main.dart:30,65` — a throw,
-        // and `runApp` never reached).
-        CarinaLogger.error(
-          'boot stopped: required registration ${boot.failedRegistration} '
-          'failed',
-          channel: 'BOOTSTRAP',
-        );
-        return;
-      }
-      runApp(CarinaApp(config: config, startupTrace: boot.startupTrace));
-    },
-    zoneSpecification: logSink == null
-        ? null
-        : ZoneSpecification(
-            print: (self, parent, zone, line) {
-              parent.print(zone, line);
-              logSink.writeln(line);
-            },
-          ),
-  );
+void runCarina(CarinaConfig config) async {
+  final boot = await bootCarina(config);
+  if (boot.failedRegistration != null) {
+    // As main did: a required subsystem that did not come up means the
+    // launch does not happen (`3eb75a2e:lib/main.dart:30,65` — a throw,
+    // and `runApp` never reached).
+    CarinaLogger.error(
+      'boot stopped: required registration ${boot.failedRegistration} '
+      'failed',
+      channel: 'BOOTSTRAP',
+    );
+    return;
+  }
+  runApp(CarinaApp(config: config, startupTrace: boot.startupTrace));
 }
 
 /// Everything [runCarina] does except `runApp`, in the documented order:

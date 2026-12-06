@@ -223,8 +223,8 @@ void main() {
       ),
     );
 
-    // The lock is applied before any registration (`run_carina.dart:83`
-    // against `:97`), which is what lets an app that fails to register still
+    // The lock is applied before any registration (`run_carina.dart:66`
+    // against `:80`), which is what lets an app that fails to register still
     // come up the right way round.
     expect(steps, ['orientation', 'apply:a']);
   });

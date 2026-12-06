@@ -28,5 +28,4 @@ export 'src/bootstrap/carina_registry.dart';
 export 'src/bootstrap/carina_slots.dart';
 export 'src/bootstrap/carina_startup_migrations.dart';
 export 'src/bootstrap/carina_widgets_binding.dart';
-export 'src/bootstrap/debug_log_sink.dart';
 export 'src/bootstrap/run_carina.dart';
