@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:carina_cli/src/schema/carina_yaml.dart';
@@ -69,5 +70,47 @@ void main() {
     // The launch takes the run: block's flavor, never the test rig's.
     expect(spawn.argv, containsAllInOrder(['--flavor', 'prod']));
     expect(spawn.argv, isNot(contains('fixtures')));
+  });
+
+  test('a session launched from a relative root leaves one plain-text '
+      'transcript', () async {
+    // An iOS build as flutter_tools writes it into the pty: a spinner that a
+    // colored warning replaces via `\r ESC[K`, the elapsed time written over
+    // the margin, the app's own prints with emoji.
+    const raw =
+        'Launching lib/main.dart on iPhone 16 in debug mode...\r\n'
+        'Running Xcode build...    ⡠\b⠤\b⠔\r\x1B[K'
+        '\x1B[1mSwift Package Manager\x1B[22m: '
+        '\x1B[36mpermission_handler_apple\x1B[39m\r\n'
+        'Xcode build done.    ⠒\b⠊\b \b\b\b\b 12,3s\r\n'
+        'Syncing files to device iPhone 16...    ⡠\r\x1B[K'
+        'flutter: [carina] debug log: /tmp/x.log\r\n'
+        'flutter: 🐛 boot → ready\r\n';
+    final spawn = RecordingSpawn(writes: utf8.encode(raw));
+    final app = appWithRun();
+    final relative = p.relative(app.root, from: Directory.current.path);
+
+    final run = await runCarinaRun(
+      const [],
+      app: app,
+      spawn: spawn,
+      root: relative,
+    );
+
+    expect(run.code, 0, reason: run.out);
+    final logDir = Directory(p.dirname(spawn.argv[1]));
+    final files = logDir.listSync();
+    expect(files, hasLength(1));
+    final transcript = File(files.single.path);
+    final text = transcript.readAsStringSync();
+    expect(text, isNot(contains('\x1B')));
+    expect(text, isNot(contains('\b')));
+    expect(transcript.readAsLinesSync(), [
+      'Launching lib/main.dart on iPhone 16 in debug mode...',
+      'Swift Package Manager: permission_handler_apple',
+      'Xcode build done.  12,3s',
+      'flutter: [carina] debug log: /tmp/x.log',
+      'flutter: 🐛 boot → ready',
+    ]);
   });
 }

@@ -112,10 +112,7 @@ void main() {
       expect(launch.workingDirectory, app.root);
       expect(launch.arguments.first, '-q');
       final transcript = _transcript(launch.arguments);
-      expect(
-        p.dirname(transcript),
-        p.join(p.absolute(app.root), 'test_logs', 'debug_output'),
-      );
+      expect(p.dirname(transcript), runLogDir(app));
       expect(p.basename(transcript), matches(r'^\d{8}_\d{6}\.log$'));
       expect(p.basename(launch.arguments[2]), 'flutter');
       expect(launch.arguments[3], 'run');
@@ -178,7 +175,7 @@ void main() {
       await runCarinaRun(['-d', fixtureSimulator], app: app, spawn: spawn);
 
       final logDir = _define(spawn.argv, 'DEBUG_LOG_DIR');
-      expect(logDir, p.join(p.absolute(app.root), 'test_logs', 'debug_output'));
+      expect(logDir, runLogDir(app));
       expect(p.isAbsolute(logDir!), isTrue);
       expect(Directory(logDir).existsSync(), isTrue);
       expect(p.dirname(_transcript(spawn.argv)), logDir);

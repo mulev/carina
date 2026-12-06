@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:args/command_runner.dart';
 import 'package:carina_cli/src/doctor/target_app.dart';
 import 'package:carina_cli/src/run/run_command.dart';
+import 'package:path/path.dart' as p;
 
 import 'all_suites_project.dart';
 import 'integration_project.dart';
@@ -24,6 +25,14 @@ TargetApp appWithRun({String run = ''}) {
   return app;
 }
 
+/// Where `carina run` keeps [app]'s transcripts: under the real path of its
+/// root, so a `/.` or a symlink in the root never reaches the printed path.
+String runLogDir(TargetApp app) => p.join(
+  Directory(app.root).resolveSymbolicLinksSync(),
+  'test_logs',
+  'debug_output',
+);
+
 /// One launch a case asked for, with everything it was asked with.
 typedef RecordedLaunch = ({
   String executable,
@@ -34,14 +43,21 @@ typedef RecordedLaunch = ({
 /// An `InheritedSpawn` that starts nothing and remembers the launch.
 ///
 /// The whole command is assertable through it: `carina run` hands the
-/// terminal to one child and reads none of its bytes, so the argv and the
-/// exit code are the entire contract.
+/// terminal to one child and reads none of its bytes while it runs, so the
+/// argv, the exit code and the transcript the child leaves behind are the
+/// entire contract.
 class RecordingSpawn {
-  /// Answers every launch with [code], the way a finished `flutter run` does.
-  RecordingSpawn({this.code = 0});
+  /// Answers every launch with [code], the way a finished `flutter run` does,
+  /// after leaving [writes] where `script` keeps its transcript.
+  RecordingSpawn({this.code = 0, this.writes});
 
   /// What the fake child exits with. Negative is a signalled child.
   final int code;
+
+  /// The bytes the fake `script` records before it exits, written to its
+  /// transcript argument (`argv[1]`). Null is a `script` that never opened
+  /// one.
+  final List<int>? writes;
 
   /// Every launch, in order.
   final List<RecordedLaunch> calls = [];
@@ -60,6 +76,7 @@ class RecordingSpawn {
       arguments: arguments,
       workingDirectory: workingDirectory,
     ));
+    if (writes != null) File(arguments[1]).writeAsBytesSync(writes!);
     return code;
   }
 }

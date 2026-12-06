@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:args/command_runner.dart';
@@ -13,6 +14,7 @@ import '../proc/process_host.dart';
 import '../proc/run_log.dart';
 import '../proc/tool_paths.dart';
 import '../schema/carina_yaml.dart';
+import 'transcript_render.dart';
 
 /// Launches the app's debug build on a resolved device, under a `script(1)`
 /// transcript.
@@ -114,10 +116,16 @@ class RunCommand extends Command<int> {
 
     // Fablum's flat layout, byte for byte (`scripts/run_debug.sh:31-32`):
     // this directory is handed to the app as DEBUG_LOG_DIR, and its own sink
-    // opens a second file inside it once the build lands. Absolute, because
-    // `--root` is relative by default and the define is read by a process
-    // with a working directory of its own.
-    final logDir = p.join(p.absolute(root), 'test_logs', 'debug_output');
+    // opens a second file inside it once the build lands. It is the real
+    // path of `--root`: `--root` is `.` by default, the define is read by a
+    // process with a working directory of its own, and `p.absolute` alone
+    // would print `<root>/./test_logs`. Resolved by the filesystem, never
+    // `p.normalize`d — `proc/tool_paths.dart` says why.
+    final logDir = p.join(
+      Directory(root).resolveSymbolicLinksSync(),
+      'test_logs',
+      'debug_output',
+    );
     Directory(logDir).createSync(recursive: true);
     final transcript = p.join(logDir, '${logStamp(DateTime.now())}.log');
 
@@ -161,6 +169,18 @@ class RunCommand extends Command<int> {
     final interrupts = ProcessSignal.sigint.watch().listen((_) {});
     final code = await _spawn('script', argv, workingDirectory: root);
     await interrupts.cancel();
+
+    // `script` records every byte the pty received; the file a developer
+    // opens should read the way the terminal looked. Absent when `script`
+    // itself never started.
+    final log = File(transcript);
+    if (log.existsSync()) {
+      log.writeAsStringSync(
+        renderTranscript(
+          utf8.decode(log.readAsBytesSync(), allowMalformed: true),
+        ),
+      );
+    }
 
     // -2 (SIGINT) becomes 130, the POSIX convention.
     return code < 0 ? 128 - code : code;
