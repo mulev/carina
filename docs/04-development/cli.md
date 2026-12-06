@@ -199,12 +199,6 @@ pair is a schema error.
 lets an app keep its API keys in the gitignored `dart_defines.*.json` it
 already has instead of in a tracked launcher script.
 
-`DEBUG_LOG_DIR` is **not** a key and must never become one. It is the
-transcript directory `carina run` creates on each launch, so its value differs
-every time and no static file can hold it — the app reads it through
-`String.fromEnvironment` in `runCarina`. That is why a third key is rejected
-rather than ignored.
-
 ### `shots:`
 
 Optional, and so is every key in it: an app that photographs nothing declares
@@ -632,21 +626,12 @@ a prompt when several are attached and a terminal to ask on.
 |---|---|
 | `-d`, `--device <id>` | Launch on this device id, skipping the ordering and the prompt. |
 | `--flavor <name>` | Build this flavor, overriding `carina.yaml`'s `run.flavor`. |
-| `--dart-define KEY=value` | Passed to `flutter run` verbatim. Repeatable; the values land after the computed ones. |
+| `--dart-define KEY=value` | Passed to `flutter run` verbatim. Repeatable; the values land in the order given, after `run.dart_define_file`. |
 
-`script(1)` opens the transcript at launch, and that transcript is the whole
-session on every device. The app's own debug sink can mirror it into a second
-`<stamp>.log` beside it, and carina passes the computed `DEBUG_LOG_DIR` define
-for that **only to an iOS simulator** — the one target that is a host process
-and can write a host path. A physical phone resolves `/Users/…` against its
-own storage and an Android emulator is a VM with storage of its own, so
-neither is told the directory at all; the session says so under `Log:`:
-
-```
-Log:     /…/test_logs/debug_output/20261107_143210.log
-         (no device-side log mirror: Pixel 8 does not share this filesystem,
-          so the transcript above is the whole session)
-```
+`script(1)` opens the transcript at launch and records the whole session,
+whichever device it runs on. A session leaves that one `<stamp>.log` in
+`test_logs/debug_output/` and nothing beside it: carina passes the app no log
+directory, so no device is asked to write a file of its own.
 
 When the session ends, carina rewrites the transcript as plain text.
 `script(1)` records every byte the terminal received, and `flutter run` sends
