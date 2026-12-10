@@ -29,7 +29,7 @@ A new dependency is added with its licence in the same change — in
 | `flutter_localizations` | SDK | — | BSD-3-Clause | `utils` — locale resolution and the fallback delegates; `l10n` — the three `Global*` delegates |
 | `intl` | `any` | 0.20.2 | BSD-3-Clause | ICU message formatting under the generated `CarinaLocalizations` |
 | `flutter_localized_locales` | `^2.0.5` | 2.0.5 | MIT | `localizedLanguageName` in the `l10n` facet |
-| `logger` | `^2.6.2` | 2.8.0 | MIT | `CarinaLogger`'s console output |
+| `logger` | `^2.6.2` | 2.8.0 | MIT | `CarinaLogger`'s console output, through `package:logger/web.dart`: the umbrella library's file outputs import `dart:io` and would keep carina off WASM |
 | `image` | `^4.5.4` | 4.12.0 | MIT | JPEG re-encode and downscale in `images` |
 | `crypto` | `^3.0.3` | 3.0.7 | BSD-3-Clause | sha1 file names in `RemoteImageCache` |
 | `http` | `^1.6.0` | 1.6.0 | BSD-3-Clause | `HttpService`'s transport, `RemoteImageCache`'s injected client |

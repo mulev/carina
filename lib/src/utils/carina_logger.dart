@@ -1,5 +1,9 @@
 import 'package:flutter/foundation.dart';
-import 'package:logger/logger.dart';
+// `web.dart` rather than `logger.dart`: the umbrella also exports the file
+// outputs, whose stub imports `dart:io` on every platform, which keeps every
+// library that reaches this one off the web and off WASM. Carina prints to the
+// console and never writes a log file.
+import 'package:logger/web.dart';
 
 import 'log_redactor.dart';
 import 'log_sink.dart';
