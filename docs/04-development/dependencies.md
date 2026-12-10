@@ -250,11 +250,12 @@ is the reason this package exists — see
 ## Releasing the sibling packages
 
 Neither adapter is on pub.dev. Both resolve `carina: ^0.1.0`, and the `carina`
-on pub.dev today is `0.0.1`, an unrelated stub — so **`carina 0.1.0` has to be
-published first**, and until it is, nothing that depends on either adapter
-resolves for anyone outside this repo. Each adapter's own
-`dependency_overrides: carina: path: ..` is what makes it build here, and an
-override in a dependency is ignored by the app that depends on it.
+on pub.dev today is `0.0.1`, the placeholder that reserved the name, so
+**`carina 0.1.0` has to be published first**. Until it is, nothing that
+depends on either adapter resolves for anyone outside this repo. Each
+adapter's own `dependency_overrides: carina: path: ..` is what makes it build
+here, and an override in a dependency is ignored by the app that depends on
+it.
 
 Until carina publishes, an app takes both by path and overrides `carina` to
 the same checkout, because a package resolves from one source only:

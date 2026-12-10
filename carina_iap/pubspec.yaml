@@ -32,9 +32,10 @@ dependencies:
 
 dependency_overrides:
   # Both packages are developed together in this repo, and the `carina 0.0.1`
-  # on pub.dev is an unrelated placeholder. A path entry under `dependencies`
-  # would make this package unpublishable; an override resolves it locally and
-  # is ignored by anyone who depends on this package.
+  # on pub.dev is the placeholder that reserved the name, not this code. A
+  # path entry under `dependencies` would make this package unpublishable; an
+  # override resolves it locally and is ignored by anyone who depends on this
+  # package.
   carina:
     path: ..
 
