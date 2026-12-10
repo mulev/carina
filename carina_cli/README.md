@@ -16,9 +16,14 @@ that never renders a widget.
 |---|---|
 | `carina new` | Scaffolds a runnable carina app, with the subsystems named on the command line. |
 | `carina generate` | Writes the app's `lib/carina.g.dart` from its `carina.yaml`. |
-| `carina sync` | Writes `carina.yaml`'s identity into `pubspec.yaml` and every native project. |
+| `carina sync` | Writes `carina.yaml`'s identity and toolchain into `pubspec.yaml`, every native project and the CI workflows. |
 | `carina doctor` | Reports where the app's native projects, dependencies and wiring disagree with `carina.yaml`. |
+| `carina check static` | Formats the Dart files git tracks, then analyzes the package. |
+| `carina test` | Runs the `unit`, `native` or `integration` suite, or `all` of them, fastest first. |
+| `carina run` | Launches the app in debug mode on a device and saves the session to a transcript. |
+| `carina devices` | Lists the devices carina would run the app on, and which one it would take. |
 | `carina shots` | Photographs the app on a device, in every locale, for a store listing. |
+| `carina l10n` | Updates the ARB files, briefs a per-locale translation review, and wires the locales into the iOS project. |
 
 Every command takes `--root`, the app directory to operate on; it defaults to
 the current directory. `carina new` creates its app inside that directory.

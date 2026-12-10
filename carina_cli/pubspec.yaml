@@ -1,7 +1,8 @@
 name: carina_cli
 description: >-
-  Command-line tooling for the Carina application framework: carina.yaml schema,
-  typed config generation and project diagnostics.
+  Command-line tooling for Carina apps: scaffolding, carina.yaml config
+  generation and sync, project diagnostics, test and device runners, store
+  screenshots and translations.
 version: 0.1.0
 homepage: https://madbunnies.dev
 repository: https://github.com/mulev/carina
