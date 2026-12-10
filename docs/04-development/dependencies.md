@@ -271,8 +271,11 @@ dependency_overrides:
     path: ../carina
 ```
 
-`example/`, komiro and fablum all do exactly this, and `carina new
---monetization --carina-path <checkout>` generates it.
+komiro and fablum do exactly this, and `carina new --monetization
+--carina-path <checkout>` generates it. `example/` depends on the hosted
+versions and puts the same paths in a `pubspec_overrides.yaml`, which
+`.pubignore` keeps out of carina's archive, so the example in a pub cache
+resolves from pub.dev.
 
 The release itself runs from a whole-repo export, never from the checkout and
 never from a per-package export:

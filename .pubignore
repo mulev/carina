@@ -23,7 +23,9 @@ test_logs/
 # `example/lib/main.dart` and an empty tab costs the package 10 points. Its
 # native projects and its runners do not: `carina sync` regenerates the
 # projects, and a consumer reading the Example tab has no use for a test
-# runner or a build-number counter.
+# runner or a build-number counter. Its pubspec_overrides.yaml points the
+# sibling packages at this checkout, a path that does not exist in a pub
+# cache; without it the example resolves them from pub.dev.
 example/android/
 example/ios/
 example/build/
@@ -31,6 +33,7 @@ example/.dart_tool/
 example/test_logs/
 example/ledger
 example/scripts/
+example/pubspec_overrides.yaml
 
 # The sibling packages. Each is published on its own, from its own directory,
 # so none has any business inside this archive. Publishing one of them from

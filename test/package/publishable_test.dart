@@ -141,6 +141,7 @@ void main() {
         'example/build',
         'example/.dart_tool',
         'example/scripts',
+        'example/pubspec_overrides.yaml',
         'carina_cli',
         'carina_firebase',
         'carina_iap',
