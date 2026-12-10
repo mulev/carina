@@ -28,10 +28,11 @@ jobs:
 
   cli:
     name: carina_cli
-    runs-on: ubuntu-latest
-    # Its integration suite scaffolds two apps with `carina new` and runs each
-    # generated app's own gate, which the suite itself budgets 20 minutes for.
-    timeout-minutes: 30
+    # macOS, because its integration suite scaffolds two apps with `carina new`
+    # and runs each generated app's own gate, and that gate runs the app's
+    # XCTest target, which needs Xcode. The suite budgets 20 minutes for it.
+    runs-on: macos-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
@@ -39,6 +40,10 @@ jobs:
           flutter-version-file: .fvmrc
           cache: true
       - run: flutter --version
+      # `carina new` pins the generated app's Flutter with `fvm install`, and
+      # the suite fails an app whose pin was never materialized.
+      - run: dart pub global activate fvm
+      - run: echo "$HOME/.pub-cache/bin" >> "$GITHUB_PATH"
       - run: dart pub get
         working-directory: carina_cli
       - run: dart test
