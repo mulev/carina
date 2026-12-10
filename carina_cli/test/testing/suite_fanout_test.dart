@@ -20,7 +20,8 @@ const _simulator = fixtureSimulator;
 
 /// The context a run hands the fan-out, with [flags] parsed by the real
 /// command: a flag renamed on the command surface fails here rather than in
-/// an app's `validators.conf`.
+/// an app's `validators.conf`. The host is a Mac on any machine, because the
+/// iOS branch is half of what these cases fan out to.
 SuiteContext contextFor(
   List<String> flags,
   TargetApp app,
@@ -35,6 +36,7 @@ SuiteContext contextFor(
     dependencies: DependencyResolution(starter: host.call),
     starter: host.call,
     skipped: skippedSuites(args),
+    hostIsMacOS: true,
   );
 }
 

@@ -70,7 +70,9 @@ RecordingProcessStarter testHost({
   final terminal = RecordingStdout();
   final runner = CommandRunner<int>('carina', 'test runner')
     ..argParser.addOption('root', defaultsTo: '.')
-    ..addCommand(TestCommand(starter: starter, interrupts: interrupts));
+    ..addCommand(
+      TestCommand(starter: starter, interrupts: interrupts, hostIsMacOS: true),
+    );
   final code = IOOverrides.runZoned(
     () => runZoned(
       () => runner.run(args),
@@ -85,6 +87,9 @@ RecordingProcessStarter testHost({
 /// Runs `carina test …` in process, with [starter] standing in for every
 /// child process, and captures what it printed.
 ///
+/// The host is a Mac whatever machine runs the suite: every fixture app ships
+/// an iOS project, and its iOS branch is what these cases drive.
+///
 /// `stdout` and `stderr` are captured alongside `print`: a suite streams its
 /// child's output to the terminal and the resolution refuses on `stderr`, so
 /// a case that only read `print` would miss both.
@@ -96,7 +101,7 @@ Future<({int code, String out})> runCarinaTest(
   final terminal = RecordingStdout();
   final runner = CommandRunner<int>('carina', 'test runner')
     ..argParser.addOption('root', defaultsTo: '.')
-    ..addCommand(TestCommand(starter: starter));
+    ..addCommand(TestCommand(starter: starter, hostIsMacOS: true));
   final code = await IOOverrides.runZoned(
     () => runZoned(
       () => runner.run(args),

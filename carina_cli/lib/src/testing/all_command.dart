@@ -28,14 +28,15 @@ import 'suite_summary.dart';
 /// or a `carina.yaml` this command cannot read; `130` on an interrupt.
 class AllCommand extends Command<int> {
   /// Registers the flag surface. [starter] is injectable so a suite can drive
-  /// the whole command with nothing spawned, and [interrupts] replaces the
-  /// real signal source so a suite can raise one.
+  /// the whole command with nothing spawned, [interrupts] replaces the real
+  /// signal source so a suite can raise one, and [hostIsMacOS] stands in for
+  /// `Platform.isMacOS` so a suite drives the iOS branch on any host.
   ///
-  /// Both are handed to [withProcessHost] untouched: an injected starter
-  /// means a test owns this process, and the rule that follows from it —
-  /// listen to an empty stream rather than take Ctrl-C away from the test
-  /// runner — is written there once for all four commands.
-  AllCommand({this._starter, this._interrupts}) {
+  /// The first two are handed to [withProcessHost] untouched: an injected
+  /// starter means a test owns this process, and the rule that follows from
+  /// it — listen to an empty stream rather than take Ctrl-C away from the
+  /// test runner — is written there once for all four commands.
+  AllCommand({this._starter, this._interrupts, this._hostIsMacOS}) {
     // The flag surface `fablum/scripts/run_all_tests.sh:20-43` accepts,
     // written as the table it is: one line per flag, in the order `--help`
     // prints them. What each one reaches is in `docs/04-development/cli.md`.
@@ -78,6 +79,7 @@ class AllCommand extends Command<int> {
 
   final ProcessStarter? _starter;
   final Stream<ProcessSignal>? _interrupts;
+  final bool? _hostIsMacOS;
 
   @override
   String get name => 'all';
@@ -168,6 +170,7 @@ class AllCommand extends Command<int> {
       dependencies: DependencyResolution(starter: starter),
       starter: starter,
       skipped: skipped,
+      hostIsMacOS: _hostIsMacOS,
     );
 
     final wall = Stopwatch()..start();

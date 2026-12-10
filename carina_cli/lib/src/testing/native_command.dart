@@ -19,9 +19,10 @@ import 'native_suite.dart';
 /// ```
 class NativeTestCommand extends Command<int> {
   /// Registers the option surface. [starter] is injectable so a suite can
-  /// drive the whole command with no Gradle, no Xcode and no simulator, and
-  /// [interrupts] replaces the real signal source so a suite can raise one.
-  NativeTestCommand({this._starter, this._interrupts}) {
+  /// drive the whole command with no Gradle, no Xcode and no simulator,
+  /// [interrupts] replaces the real signal source so a suite can raise one,
+  /// and [hostIsMacOS] stands in for `Platform.isMacOS`.
+  NativeTestCommand({this._starter, this._interrupts, this._hostIsMacOS}) {
     argParser
       ..addFlag(
         'skip-android',
@@ -66,6 +67,7 @@ class NativeTestCommand extends Command<int> {
 
   final ProcessStarter? _starter;
   final Stream<ProcessSignal>? _interrupts;
+  final bool? _hostIsMacOS;
 
   @override
   String get name => 'native';
@@ -120,6 +122,7 @@ class NativeTestCommand extends Command<int> {
           javaHome: argResults!.option('java-home'),
           iosDevice: argResults!.option('ios-device'),
           iosClass: argResults!.option('ios-class'),
+          hostIsMacOS: _hostIsMacOS,
         ),
       );
       return verdict.isFailure ? 1 : 0;

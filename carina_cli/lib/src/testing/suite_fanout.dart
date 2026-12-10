@@ -16,6 +16,7 @@ import 'unit_suite.dart';
 ///
 /// One log directory, one dependency resolution, one process seam: the three
 /// facts that make the command more than three invocations in a row.
+/// [hostIsMacOS] is null outside a test, which reads the real host.
 typedef SuiteContext = ({
   ArgResults args,
   TargetApp app,
@@ -24,6 +25,7 @@ typedef SuiteContext = ({
   DependencyResolution dependencies,
   ProcessStarter starter,
   Set<TestSuiteId> skipped,
+  bool? hostIsMacOS,
 });
 
 /// The three suites, each wired to the flags it implements.
@@ -77,6 +79,7 @@ SuiteDispatch _native(SuiteContext context) => (
       rerun: !context.args.flag('no-rerun'),
       parallel: context.args.flag('parallel'),
       verbose: context.args.flag('verbose'),
+      hostIsMacOS: context.hostIsMacOS,
     ),
   ),
 );
