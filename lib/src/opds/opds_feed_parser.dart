@@ -127,12 +127,17 @@ class OpdsFeedParser {
   /// The entry's language code, however the catalog spells the element —
   /// `<dc:language>`, `<dcterms:language>`, a prefix-less `<language>`, or one
   /// bound to a namespace URI by a default `xmlns`. All four are the same
-  /// local name, so one wildcard lookup reads every spelling.
+  /// local name, so matching the local name reads every spelling. It is
+  /// matched by hand because the wildcard argument to `findElements` is
+  /// `namespace:` in xml 6 and `namespaceUri:` in xml 7, and carina takes
+  /// either.
   ///
   /// The first code [OpdsLanguageNames] recognises wins, not the first
   /// element: a feed may carry two spellings and only one usable value.
   String? _parseLanguage(XmlElement entry) {
-    for (final element in entry.findElements('language', namespace: '*')) {
+    for (final element in entry.childElements.where(
+      (e) => e.localName == 'language',
+    )) {
       final code = element.innerText.trim().toLowerCase();
       if (OpdsLanguageNames.codes.contains(code)) return code;
     }

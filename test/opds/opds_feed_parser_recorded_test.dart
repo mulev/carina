@@ -109,8 +109,8 @@ void main() {
       final entries = parser.parse(recorded.value, recorded.key).entries;
 
       for (var i = 0; i < declared.length; i++) {
-        final codes = declared[i]
-            .findElements('language', namespace: '*')
+        final codes = declared[i].childElements
+            .where((e) => e.localName == 'language')
             .map((e) => e.innerText.trim().toLowerCase())
             .where(knownCodes.contains);
         if (codes.isEmpty) continue;

@@ -35,14 +35,22 @@ A new dependency is added with its licence in the same change — in
 | `http` | `^1.6.0` | 1.6.0 | BSD-3-Clause | `HttpService`'s transport, `RemoteImageCache`'s injected client |
 | `path_provider` | `^2.1.1` | 2.1.6 | BSD-3-Clause | the OS cache directory `RemoteImageCache` defaults to |
 | `path` | `^1.8.3` | 1.9.1 | BSD-3-Clause | path joins in the image store and remote cache |
-| `connectivity_plus` | `^6.0.0` | 6.1.5 | BSD-3-Clause | which interfaces the device has, in `ConnectivityService` |
-| `internet_connection_checker_plus` | `^2.0.0` | 2.7.2 | BSD-3-Clause | the reachability probe `ConnectivityService` corroborates with |
+| `connectivity_plus` | `>=6.0.0 <8.0.0` | 7.3.2 | BSD-3-Clause | which interfaces the device has, in `ConnectivityService` |
+| `internet_connection_checker_plus` | `>=2.0.0 <4.0.0` | 3.1.3 | BSD-3-Clause | the reachability probe `ConnectivityService` corroborates with |
 | `url_launcher` | `^6.3.0` | 6.3.2 | BSD-3-Clause | `launchExternalWebUrl` |
 | `shared_preferences` | `^2.2.2` | 2.5.5 | BSD-3-Clause | `ThemePreferenceService` |
 | `sqflite_common` | `^2.5.6` | 2.5.6 | BSD-2-Clause | `SqfliteItemStore`'s `Database`, `DatabaseFactory` and `DatabaseExecutor` |
-| `permission_handler` | `^11.3.1` | 11.4.0 | MIT | the OS prompt `requestStoragePermission` raises in `acquisition` |
-| `device_info_plus` | `^10.1.2` | 10.1.2 | BSD-3-Clause | the Android SDK level that picks which storage permission to ask for |
-| `xml` | `^6.3.0` | 6.6.1 | MIT | the Atom documents `OpdsFeedParser` reads, in `opds.dart` only |
+| `permission_handler` | `>=11.3.1 <14.0.0` | 13.1.1 | MIT | the OS prompt `requestStoragePermission` raises in `acquisition` |
+| `device_info_plus` | `>=10.1.2 <14.0.0` | 13.3.0 | BSD-3-Clause | the Android SDK level that picks which storage permission to ask for |
+| `xml` | `>=6.3.0 <8.0.0` | 7.0.1 | MIT | the Atom documents `OpdsFeedParser` reads, in `opds.dart` only |
+
+The five ranges span two or more majors on purpose. Apps on carina already
+pin these plugins at older majors (fablum and komiro hold `xml: ^6.3.0` and
+`connectivity_plus: ^6.0.0`), and a caret on the newest major would stop them
+resolving carina at all. Carina uses a narrow slice of each, which every major
+in the range keeps: `OpdsFeedParser` matches `<language>` by local name
+because the wildcard argument to `findElements` was renamed between xml 6
+and 7. `flutter pub downgrade` followed by `flutter analyze` checks the floor.
 
 The Firebase adapters that use those packages live in `carina_firebase/`, and
 the store adapter in `carina_iap/`, each its own published package, listed
