@@ -296,7 +296,7 @@ Both shorter routes fail, and the error does not say why:
   directory alone does not contain.
 
 `test/package/publishable_test.dart` runs the working route as a dry run for
-all four publishable packages, so a change that breaks it fails a suite rather
+all five publishable packages, so a change that breaks it fails a suite rather
 than a release.
 
 Release order: `carina`, then `carina_cli` and `carina_shots` and the two

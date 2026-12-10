@@ -108,9 +108,11 @@ void main() {
     await dryRun(export('HEAD'));
   }, timeout: const Timeout(Duration(minutes: 10)));
 
-  test('carina_cli publishes clean', () async {
-    await dryRun(export('HEAD:carina_cli'));
-  }, timeout: const Timeout(Duration(minutes: 10)));
+  for (final package in ['carina_cli', 'carina_shots']) {
+    test('$package publishes clean', () async {
+      await dryRun(export('HEAD:$package'));
+    }, timeout: const Timeout(Duration(minutes: 10)));
+  }
 
   // The two adapter packages take the long route. `export('HEAD:carina_iap')`
   // is the shorter idiom and does not work: each one carries a
