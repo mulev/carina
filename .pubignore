@@ -14,6 +14,10 @@ ledger
 # are a working artefact of a review in progress, never package content.
 l10n_reviews/
 
+# Run logs `carina check` and `carina test` write. Git ignores them, and this
+# file replaces .gitignore for pub, so they would ship from a working copy.
+test_logs/
+
 # The reference app: `example/lib/`, its pubspec, its carina.yaml and its
 # README stay in the archive, because pub.dev's Example tab reads
 # `example/lib/main.dart` and an empty tab costs the package 10 points. Its
