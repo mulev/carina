@@ -7,6 +7,9 @@ pubspec.lock
 .flutter-plugins
 .flutter-plugins-dependencies
 *.iml
+# The sync suites' renamed-app fixture: two stale IDE files are what the scan
+# under test has to find, so they are source here.
+!carina_cli/test/fixtures/app_tree/**/*.iml
 .idea/
 .vscode/
 
