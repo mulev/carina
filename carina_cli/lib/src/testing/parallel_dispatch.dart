@@ -46,7 +46,11 @@ Future<List<SuiteVerdict>> dispatchBranches(
     for (var i = 0; i < branches.length; i++) _guarded(branches[i], sinks[i]),
   ], eagerError: false);
   for (var i = 0; i < branches.length; i++) {
-    await sinks[i].summary.flush();
+    // Closed, not flushed: nothing writes to a branch sink after its branch
+    // returns, and `flush` on a sink that never wrote can complete before
+    // the file under it has even opened, leaving that open to land after the
+    // caller has moved on — or deleted the run directory.
+    await sinks[i].summary.close();
     if (results[i].any((verdict) => verdict.isFailure)) {
       log.summary.writeln('${branches[i].platform} suite failed.');
     }
