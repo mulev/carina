@@ -106,7 +106,7 @@ dev_dependencies:
   # path_provider_foundation ships one through objective_c. 2.10's JIT path
   # has no such restriction. Lift the ceiling once `dart compile` handles
   # hooks, or once path_provider_foundation drops objective_c.
-  build_runner: ">=2.10.4 <2.11.0"
+  build_runner: ^2.10.4
   # Test-only: virtual clock for the HttpService deadline suite, which spends
   # minutes of request timeouts in milliseconds. Apache-2.0 — permissive.
   fake_async: ^1.3.1
