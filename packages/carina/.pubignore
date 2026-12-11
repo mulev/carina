@@ -1,0 +1,38 @@
+# Tooling and editor config
+.vscode/
+.dart_tool/
+build/
+coverage/
+
+# `carina l10n review --prompt` writes one verdict file per locale here. They
+# are a working artefact of a review in progress, never package content.
+l10n_reviews/
+
+# Run logs `carina check` and `carina test` write. Git ignores them, and this
+# file replaces .gitignore for pub, so they would ship from a working copy.
+test_logs/
+
+# The reference app: `example/lib/`, its pubspec, its carina.yaml and its
+# README stay in the archive, because pub.dev's Example tab reads
+# `example/lib/main.dart` and an empty tab costs the package 10 points. Its
+# native projects and its runners do not: `carina sync` regenerates the
+# projects, and a consumer reading the Example tab has no use for a test
+# runner or a build-number counter. Its pubspec_overrides.yaml points carina
+# and the sibling packages at this checkout's packages/, paths that do not
+# exist in a pub cache; without it the example resolves them from pub.dev.
+example/android/
+example/ios/
+example/build/
+example/.dart_tool/
+example/test_logs/
+example/ledger
+example/scripts/
+example/pubspec_overrides.yaml
+
+# Recorded third-party HTTP bodies, read only by the suites in this repo:
+# 306 files and 15 MB on disk, 6 MB of the published archive, and no consumer
+# can run the tests that read them from a pub cache. The suites read them off
+# disk relative to the package root, so they are deliberately not declared as
+# Flutter assets either — a library package's assets land in every consuming
+# app's bundle, opted in or not.
+test/fixtures/
