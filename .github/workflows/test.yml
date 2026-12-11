@@ -44,6 +44,14 @@ jobs:
       # the suite fails an app whose pin was never materialized.
       - run: dart pub global activate fvm
       - run: echo "$HOME/.pub-cache/bin" >> "$GITHUB_PATH"
+      # The generated app's native suite runs XCTest on a booted simulator and
+      # boots none itself, and every simulator on a fresh runner is shut down.
+      - name: Boot an iPhone simulator
+        run: |
+          udid=$(xcrun simctl list devices available -j \
+            | jq -r '[.devices[][] | select(.name | startswith("iPhone"))][0].udid')
+          xcrun simctl boot "$udid"
+          xcrun simctl bootstatus "$udid" -b
       - run: dart pub get
         working-directory: carina_cli
       - run: dart test
