@@ -91,19 +91,63 @@ void _commit(String appRoot) {
 }
 
 /// Runs the generated app's own phase-exit stage and returns its ledger.
+///
+/// A failing row's own log is quoted into the failure: the run's log
+/// directory is a temp path on the machine that ran it, so on CI the ledger
+/// line is all that would otherwise survive.
 String _validate(String appRoot) {
   final run = _run(
     './validate',
     ['run', 'phase-exit'],
     appRoot,
+    expectSuccess: false,
     environment: {
       ...Platform.environment,
       'PATH': '${_carinaOnPath()}:${Platform.environment['PATH']}',
     },
   );
   final ledger = File(p.join(appRoot, 'ledger')).readAsStringSync();
-  expect(run.exitCode, 0, reason: '$ledger\n${run.stdout}\n${run.stderr}');
+  expect(
+    run.exitCode,
+    0,
+    reason:
+        '$ledger\n${_failedRowLogs(ledger)}\n'
+        '${_failingSuiteLogs(appRoot)}\n${run.stdout}\n${run.stderr}',
+  );
   return ledger;
+}
+
+/// The last [count] lines of [log], headed by its path.
+String _tail(File log, [int count = 120]) {
+  final lines = log.readAsLinesSync();
+  final from = lines.length > count ? lines.length - count : 0;
+  return '--- ${log.path} (last ${lines.length - from} of ${lines.length})\n'
+      '${lines.skip(from).join('\n')}';
+}
+
+/// Every FAIL row's log, from the directory the ledger header's `log=` names.
+String _failedRowLogs(String ledger) {
+  final directory = RegExp(r'\blog=(\S+)').firstMatch(ledger)?.group(1);
+  if (directory == null) return '(the ledger names no log directory)';
+  return [
+    for (final row in ledger.split('\n').where((l) => l.contains('\tFAIL\t')))
+      File(p.join(directory, '${row.split('\t').first}.log')),
+  ].where((log) => log.existsSync()).map(_tail).join('\n');
+}
+
+/// The app's own suite logs that recorded a failure. A row's log carries the
+/// live view only; Gradle's and xcodebuild's full output is under
+/// `test_logs/`, which is where the reason for a failed build is.
+String _failingSuiteLogs(String appRoot) {
+  final root = Directory(p.join(appRoot, 'test_logs'));
+  if (!root.existsSync()) return '(no test_logs directory)';
+  return root
+      .listSync(recursive: true)
+      .whereType<File>()
+      .where((f) => f.path.endsWith('.log'))
+      .where((f) => f.readAsStringSync().contains('FAILED'))
+      .map((f) => _tail(f, 80))
+      .join('\n');
 }
 
 /// Runs `carina doctor` over [appRoot] and requires it to find nothing.
