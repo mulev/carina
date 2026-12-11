@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:relevance="http://a9.com/-/opensearch/extensions/relevance/1.0/">
+<id>http://www.gutenberg.org/ebooks/61985.opds</id>
+<updated>2026-10-13T19:54:03Z</updated>
+<title>Harrods for Everything by Harrods Ltd.</title>
+<subtitle>Free eBooks since 1971.</subtitle>
+<author>
+<name>Project Gutenberg</name>
+<uri>https://www.gutenberg.org</uri>
+<email>webmaster@gutenberg.org</email>
+</author>
+<icon>https://www.gutenberg.org/gutenberg/favicon.ico</icon>
+<link rel="search" type="application/opensearchdescription+xml" title="Project Gutenberg Catalog Search" href="https://www.gutenberg.org/catalog/osd-books.xml"/>
+<link rel="self" title="This Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks/61985.opds"/>
+<link rel="alternate" type="text/html" title="HTML Page" href="/ebooks/61985"/>
+<link rel="start" title="Start Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks.opds/"/>
+<opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+<opensearch:startIndex>1</opensearch:startIndex>
+<entry>
+<updated>2026-10-13T19:54:03Z</updated>
+<title>Harrods for Everything</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition had all images removed.</p>
+<p>
+Title:
+Harrods for Everything
+</p>
+<p>
+Credits:
+Produced by Eric Hutton and the Online Distributed<br />Proofreading Team at https:<a href="//www.pgdp.net">//www.pgdp.net</a>
+</p>
+<p>
+Summary:
+"Harrods for Everything" by Harrods Ltd. is a comprehensive catalog likely written in the early 20th century. This work serves as a detailed price list and index for an extensive range of goods available through Harrods, one of the world's most iconic department stores. The catalog showcases a variety of products across numerous categories, emphasizing the store's reputation for quality and reliability.  The opening of "Harrods for Everything" presents a glimpse into the vast array of items that can be purchased or ordered from the storied London retailer. It outlines various services offered to customers, such as mail order for those unable to visit the store in person, and includes a general index with categories ranging from agricultural equipment to art supplies. This introductory portion sets the stage for a resource that aims to cater to the diverse needs of its clientele, highlighting Harrods' commitment to comprehensive customer service. (This is an automatically generated summary.)
+</p>
+<p>
+Reading Level:
+Reading ease score: 78.8 (7th grade). Fairly easy to read.
+</p>
+<p>Author: Harrods Ltd.</p>
+<p>EBook No.: 61985</p>
+<p>Published: Apr 30, 2020</p>
+<p>Downloads: 30967</p>
+<p>Language: English</p>
+<p>Subject: Harrods Ltd. -- Catalogs</p><p>Subject: Manufactures -- Catalogs</p>
+<p>LoCC: Technology: Manufactures</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:61985:2</id>
+<published>2020-04-30T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<author>
+<name>Harrods Ltd.</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Harrods Ltd. -- Catalogs"/><category scheme="http://purl.org/dc/terms/LCSH" term="Manufactures -- Catalogs"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="TS" label="Technology: Manufactures"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>en</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers, no images)" length="2875172" href="https://www.gutenberg.org/ebooks/61985.epub.noimages"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindle (no images)" length="6318397" href="https://www.gutenberg.org/ebooks/61985.kindle.noimages"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/61985/pg61985.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/61985/pg61985.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/51709.opds" title="By Harrods Ltd.…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/34842.opds" title="On Harrods Ltd. -- Catalogs…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/34843.opds" title="On Manufactures -- Catalogs…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/697.opds" title="In Category: Encyclopedias/Dictionaries/Reference…"/>
+</entry>
+<entry>
+<updated>2026-10-13T19:54:03Z</updated>
+<title>Harrods for Everything</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition has images.</p>
+<p>
+Title:
+Harrods for Everything
+</p>
+<p>
+Credits:
+Produced by Eric Hutton and the Online Distributed<br />Proofreading Team at https:<a href="//www.pgdp.net">//www.pgdp.net</a>
+</p>
+<p>
+Summary:
+"Harrods for Everything" by Harrods Ltd. is a comprehensive catalog likely written in the early 20th century. This work serves as a detailed price list and index for an extensive range of goods available through Harrods, one of the world's most iconic department stores. The catalog showcases a variety of products across numerous categories, emphasizing the store's reputation for quality and reliability.  The opening of "Harrods for Everything" presents a glimpse into the vast array of items that can be purchased or ordered from the storied London retailer. It outlines various services offered to customers, such as mail order for those unable to visit the store in person, and includes a general index with categories ranging from agricultural equipment to art supplies. This introductory portion sets the stage for a resource that aims to cater to the diverse needs of its clientele, highlighting Harrods' commitment to comprehensive customer service. (This is an automatically generated summary.)
+</p>
+<p>
+Reading Level:
+Reading ease score: 78.8 (7th grade). Fairly easy to read.
+</p>
+<p>Author: Harrods Ltd.</p>
+<p>EBook No.: 61985</p>
+<p>Published: Apr 30, 2020</p>
+<p>Downloads: 30967</p>
+<p>Language: English</p>
+<p>Subject: Harrods Ltd. -- Catalogs</p><p>Subject: Manufactures -- Catalogs</p>
+<p>LoCC: Technology: Manufactures</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:61985:3</id>
+<published>2020-04-30T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<author>
+<name>Harrods Ltd.</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Harrods Ltd. -- Catalogs"/><category scheme="http://purl.org/dc/terms/LCSH" term="Manufactures -- Catalogs"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="TS" label="Technology: Manufactures"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>en</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB3 (E-readers incl. Send-to-Kindle)" length="151915633" href="https://www.gutenberg.org/ebooks/61985.epub3.images"/>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers)" length="152207010" href="https://www.gutenberg.org/ebooks/61985.epub.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindles (kf8)" length="168604258" href="https://www.gutenberg.org/ebooks/61985.kf8.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Older Kindles" length="167702881" href="https://www.gutenberg.org/ebooks/61985.kindle.images"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/61985/pg61985.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/61985/pg61985.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/51709.opds" title="By Harrods Ltd.…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/34842.opds" title="On Harrods Ltd. -- Catalogs…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/34843.opds" title="On Manufactures -- Catalogs…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/697.opds" title="In Category: Encyclopedias/Dictionaries/Reference…"/>
+</entry>
+</feed>

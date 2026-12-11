@@ -1,0 +1,32 @@
+# The per-app half of the locale pipeline. `carina l10n review --prompt` reads
+# it to fill the six holes in a prompt that is otherwise identical for every
+# app built on carina. `flutter gen-l10n` never sees this file — that is
+# l10n.yaml — and nothing here reaches lib/carina.g.dart.
+review:
+  product: Carina's framework UI strings
+  register: consumer app
+  keep_untranslated: [Carina, URL, PIN]
+  genericity_rule: >-
+    These are framework strings shared by every app built on Carina. They must
+    stay generic: no product name, no domain wording, nothing that reads as if
+    it belongs to one app.
+  example: |
+    <input_excerpt>
+    EN commonLoading: "Loading..."
+    DE commonLoading: "Loading..."
+    EN commonDownloadFailedRetry: "Download failed. Double tap to retry."
+    DE commonDownloadFailedRetry: "Download fehlgeschlagen. Doppeltippen."
+    </input_excerpt>
+    <output_excerpt>
+    "issues": {
+      "commonLoading": {
+        "issues": ["Left in English. German UI says \"Wird geladen…\" for an in-progress load."],
+        "suggested": "Wird geladen…"
+      },
+      "commonDownloadFailedRetry": {
+        "issues": ["Drops the purpose of the double tap. This is a screen-reader label, so the action it announces has to be explicit."],
+        "suggested": "Download fehlgeschlagen. Zum Wiederholen doppeltippen."
+      }
+    }
+    </output_excerpt>
+  next_step: "run `flutter gen-l10n` and re-run `flutter test test/l10n`"

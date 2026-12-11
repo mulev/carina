@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:relevance="http://a9.com/-/opensearch/extensions/relevance/1.0/">
+<id>http://www.gutenberg.org/ebooks/79746.opds</id>
+<updated>2026-10-11T21:42:08Z</updated>
+<title>Les liens invisibles by Selma Lagerlöf</title>
+<subtitle>Free eBooks since 1971.</subtitle>
+<author>
+<name>Project Gutenberg</name>
+<uri>https://www.gutenberg.org</uri>
+<email>webmaster@gutenberg.org</email>
+</author>
+<icon>https://www.gutenberg.org/gutenberg/favicon.ico</icon>
+<link rel="search" type="application/opensearchdescription+xml" title="Project Gutenberg Catalog Search" href="https://www.gutenberg.org/catalog/osd-books.xml"/>
+<link rel="self" title="This Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks/79746.opds"/>
+<link rel="alternate" type="text/html" title="HTML Page" href="/ebooks/79746"/>
+<link rel="start" title="Start Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks.opds/"/>
+<opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+<opensearch:startIndex>1</opensearch:startIndex>
+<entry>
+<updated>2026-10-11T21:42:08Z</updated>
+<title>Les liens invisibles</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition had all images removed.</p>
+<p>
+Uniform Title:
+Osynliga länkar. French
+</p>
+<p>
+Title:
+Les liens invisibles
+</p>
+<p>
+Original Publication:
+Paris: Perrin et Cie, 1910.
+</p>
+<p>
+Contents:
+Astrid -- Margareta, la Princesse de la Paix -- La Reine à l'îlot Ragnhild -- Sigrid la Superbe -- La Saga de Reor -- Les Proscrits -- La Vieille Agneta -- Le Nid de Bergeronnettes -- La Vision de l'Empereur -- A Nazareth -- Notre Seigneur et saint Pierre -- Le Trésor de l'Impératrice -- Le Roman de la Femme d'un pêcheur -- Le Duvet -- L'Épitaphe -- L'Hôte de Noël -- Dans Vineta -- Le Portrait de la Mère -- Les Deux Frères -- L'Oncle Ruben -- Le Roi Déchu.
+</p>
+<p>
+Credits:
+Laurent Vogel (This file was produced from images generously made available by the Bibliothèque municipale de Lyon | Numelyo, 377616)
+</p>
+<p>Author: Lagerlöf, Selma, 1858-1940</p><p>Translator: Bellessort, André, 1866-1942</p>
+<p>EBook No.: 79746</p>
+<p>Published: Oct 9, 2026</p>
+<p>Downloads: 340</p>
+<p>Language: French</p>
+<p>Subject: Swedish fiction -- Translations into French</p><p>Subject: Short stories, Swedish -- Translations into French</p>
+<p>LoCC: Language and Literatures: Germanic, Scandinavian, and Icelandic literatures</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:79746:2</id>
+<published>2026-10-09T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<contributor>
+<name>Bellessort, André</name>
+</contributor>
+<author>
+<name>Lagerlöf, Selma</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Swedish fiction -- Translations into French"/><category scheme="http://purl.org/dc/terms/LCSH" term="Short stories, Swedish -- Translations into French"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PT" label="Language and Literatures: Germanic, Scandinavian, and Icelandic literatures"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>fr</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers, no images)" length="314006" href="https://www.gutenberg.org/ebooks/79746.epub.noimages"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/79746/pg79746.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/79746/pg79746.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/1717.opds" title="By Lagerlöf, Selma…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/59861.opds" title="By Bellessort, André…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/35826.opds" title="On Swedish fiction -- Translations into French…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/35827.opds" title="On Short stories, Swedish -- Translations into French…"/>
+</entry>
+<entry>
+<updated>2026-10-11T21:42:08Z</updated>
+<title>Les liens invisibles</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition has images.</p>
+<p>
+Uniform Title:
+Osynliga länkar. French
+</p>
+<p>
+Title:
+Les liens invisibles
+</p>
+<p>
+Original Publication:
+Paris: Perrin et Cie, 1910.
+</p>
+<p>
+Contents:
+Astrid -- Margareta, la Princesse de la Paix -- La Reine à l'îlot Ragnhild -- Sigrid la Superbe -- La Saga de Reor -- Les Proscrits -- La Vieille Agneta -- Le Nid de Bergeronnettes -- La Vision de l'Empereur -- A Nazareth -- Notre Seigneur et saint Pierre -- Le Trésor de l'Impératrice -- Le Roman de la Femme d'un pêcheur -- Le Duvet -- L'Épitaphe -- L'Hôte de Noël -- Dans Vineta -- Le Portrait de la Mère -- Les Deux Frères -- L'Oncle Ruben -- Le Roi Déchu.
+</p>
+<p>
+Credits:
+Laurent Vogel (This file was produced from images generously made available by the Bibliothèque municipale de Lyon | Numelyo, 377616)
+</p>
+<p>Author: Lagerlöf, Selma, 1858-1940</p><p>Translator: Bellessort, André, 1866-1942</p>
+<p>EBook No.: 79746</p>
+<p>Published: Oct 9, 2026</p>
+<p>Downloads: 340</p>
+<p>Language: French</p>
+<p>Subject: Swedish fiction -- Translations into French</p><p>Subject: Short stories, Swedish -- Translations into French</p>
+<p>LoCC: Language and Literatures: Germanic, Scandinavian, and Icelandic literatures</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:79746:3</id>
+<published>2026-10-09T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<contributor>
+<name>Bellessort, André</name>
+</contributor>
+<author>
+<name>Lagerlöf, Selma</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Swedish fiction -- Translations into French"/><category scheme="http://purl.org/dc/terms/LCSH" term="Short stories, Swedish -- Translations into French"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PT" label="Language and Literatures: Germanic, Scandinavian, and Icelandic literatures"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>fr</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB3 (E-readers incl. Send-to-Kindle)" length="389454" href="https://www.gutenberg.org/ebooks/79746.epub3.images"/>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers)" length="388336" href="https://www.gutenberg.org/ebooks/79746.epub.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindles (kf8)" length="618860" href="https://www.gutenberg.org/ebooks/79746.kf8.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Older Kindles" length="589476" href="https://www.gutenberg.org/ebooks/79746.kindle.images"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/79746/pg79746.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/79746/pg79746.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/1717.opds" title="By Lagerlöf, Selma…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/59861.opds" title="By Bellessort, André…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/35826.opds" title="On Swedish fiction -- Translations into French…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/35827.opds" title="On Short stories, Swedish -- Translations into French…"/>
+</entry>
+</feed>

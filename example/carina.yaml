@@ -1,0 +1,56 @@
+# carina.yaml — the single source of truth for this app's identity.
+# Edit this file, then run `carina sync` to write it into every native
+# project, and `carina generate` to refresh lib/carina.g.dart.
+app:
+  name: carina_example
+  description: "Reference app for the carina framework: a garden, not a bookshelf."
+  version: 0.1.0+1
+  display_name: Carina Garden
+  display_names: {}
+  bundle_id: dev.madbunnies.carinaexample
+  application_id: dev.madbunnies.carina_example
+  channel_prefix: dev.madbunnies.carina_example
+  user_agent: "Carina Garden/0.1.0"
+  support_email: support@example.com
+  homepage: https://github.com/mulev/carina
+  organization: Madbunnies
+
+platforms:
+  - ios
+  - android
+
+# Both native projects declare `prod` and `fixtures` product flavors, and a
+# flavored app whose launch names none fails with "Gradle build failed to
+# produce an .apk file". `carina run` builds this one.
+run:
+  flavor: prod
+
+# The device suites build `--flavor fixtures`: the fixture assets are gated on
+# that flavor in pubspec.yaml, and a build without it cannot load them. Host
+# `flutter test` takes no flavor and gets none — flutter_tester selects no
+# Gradle variant and no Xcode configuration. The Gradle task names `prod`
+# because a flavor dimension deletes the flavorless `:app:testDebugUnitTest`
+# default.
+tests:
+  flavor: fixtures
+  gradle_unit_task: ":app:testProdDebugUnitTest"
+
+# Artwork is yours: a freshly generated app has none, so there is nothing to
+# point these at yet. Fill them in once you have the files — the keys are
+# listed in carina/docs/04-development/new.md.
+icons: {}
+splash: {}
+
+# The facets this app compiles in. A facet that is not listed here is not
+# imported by lib/, and therefore not linked into the binary.
+subsystems:
+  collection: true
+  l10n: true
+  items: true
+  monetization: true
+  guidance: true
+  catalog: true
+  opds: true
+  viewer: true
+  debug: true
+

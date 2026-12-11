@@ -1,0 +1,146 @@
+name: fablum
+description: "Fablum - Epub, PDF & Audiobook Reader"
+publish_to: 'none'
+version: 3.1.0
+
+environment:
+  sdk: ^3.12.0
+  flutter: ">=3.44.7"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  flutter_localized_locales: ^2.0.5
+  sqflite: ^2.3.0
+  path: ^1.8.3
+  permission_handler: ^12.0.1
+  device_info_plus: ^12.3.0
+  file_picker: ^10.2.4
+  path_provider: ^2.1.1
+  archive: ^4.0.7
+  audio_metadata_reader: ^1.6.0
+  # Main dependency
+  flureadium: ^0.19.6
+  image: ^4.5.4
+  logger: ^2.6.2
+  shared_preferences: ^2.2.2
+  carina_iap: ^0.1.0
+  http: ^1.6.0
+  xml: ^6.3.0
+  connectivity_plus: ^6.0.0
+  internet_connection_checker_plus: ^2.0.0
+  sensors_plus: ^7.0.0
+  crypto: ^3.0.3
+  carina_firebase: ^0.1.0
+  url_launcher: ^6.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  mockito: ^5.4.4
+  build_runner: ^2.4.6
+  sqflite_common_ffi: ^2.3.0
+  # Floor for the sqlite3 build hook's shared asset cache; see
+  # docs/04-development/dependencies.md
+  sqlite3: ^3.5.1
+  fake_async: ^1.3.1
+  path_provider_platform_interface: any
+  url_launcher_platform_interface: any
+  plugin_platform_interface: any
+  integration_test:
+    sdk: flutter
+  flutter_driver:
+    sdk: flutter
+  flutter_launcher_icons: ^0.14.3
+  flutter_native_splash: ^2.4.6
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/logo_icon_app.png"
+  remove_alpha_ios: true
+  min_sdk_android: 21
+  adaptive_icon_foreground: "assets/logo_icon_adaptive.png"
+  adaptive_icon_background: "#E8F0FE"
+  web:
+    generate: true
+    image_path: "assets/logo_icon_app.png"
+  windows:
+    generate: true
+    image_path: "assets/logo_icon_app.png"
+  macos:
+    generate: true
+    image_path: "assets/logo_icon_app.png"
+
+flutter_native_splash:
+  color: "#FFFFFF"
+  image: assets/logo.png
+  color_dark: "#000000"
+  image_dark: assets/logo.png
+  android_12:
+    color: "#FFFFFF"
+    color_dark: "#000000"
+    image: assets/logo_icon.png
+    image_dark: assets/logo_icon.png
+  web: false
+
+flutter:
+  generate: true
+  uses-material-design: true
+  assets:
+    - assets/logo.png
+    # Integration test fixtures — excluded from every build that does not name
+    # the `fixtures` flavor (flutter_tools asset.dart matchesFlavor).
+    - path: integration_test/fixtures/test_book.epub
+      flavors:
+        - fixtures
+    - path: integration_test/fixtures/chaptered_book.epub
+      flavors:
+        - fixtures
+    - path: integration_test/fixtures/backlink_book.epub
+      flavors:
+        - fixtures
+    - path: integration_test/fixtures/test_book.pdf
+      flavors:
+        - fixtures
+    - path: integration_test/fixtures/no_metadata.epub
+      flavors:
+        - fixtures
+    - path: integration_test/fixtures/corrupted_book.epub
+      flavors:
+        - fixtures
+    - path: integration_test/fixtures/corrupted_book.pdf
+      flavors:
+        - fixtures
+    - path: integration_test/fixtures/test_opds_feed.xml
+      flavors:
+        - fixtures
+    - path: integration_test/fixtures/epub1_book.epub
+      flavors:
+        - fixtures
+    - path: integration_test/fixtures/sample_comic.cbz
+      flavors:
+        - fixtures
+    - path: integration_test/fixtures/test_audiobook.audiobook
+      flavors:
+        - fixtures
+    - path: integration_test/fixtures/readium_audiobook_manifest.json
+      flavors:
+        - fixtures
+    # The recorded OPDS archive, read by test/helpers/opds_fixture_catalog.dart.
+    # Directory entries, because the archive is 269 bodies and a per-file list
+    # would go stale the next time anything is recorded. A device has no
+    # working directory to read them from, so the same bytes ship as assets.
+    - path: test/fixtures/opds/
+      flavors:
+        - fixtures
+    - path: test/fixtures/opds/bodies/
+      flavors:
+        - fixtures
+    - path: test/fixtures/opds/handwritten/
+      flavors:
+        - fixtures

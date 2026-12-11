@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:relevance="http://a9.com/-/opensearch/extensions/relevance/1.0/">
+<id>http://www.gutenberg.org/ebooks/1608.opds</id>
+<updated>2026-10-13T21:28:20Z</updated>
+<title>Camille (La Dame aux Camilias) by Alexandre Dumas</title>
+<subtitle>Free eBooks since 1971.</subtitle>
+<author>
+<name>Project Gutenberg</name>
+<uri>https://www.gutenberg.org</uri>
+<email>webmaster@gutenberg.org</email>
+</author>
+<icon>https://www.gutenberg.org/gutenberg/favicon.ico</icon>
+<link rel="search" type="application/opensearchdescription+xml" title="Project Gutenberg Catalog Search" href="https://www.gutenberg.org/catalog/osd-books.xml"/>
+<link rel="self" title="This Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks/1608.opds"/>
+<link rel="alternate" type="text/html" title="HTML Page" href="/ebooks/1608"/>
+<link rel="start" title="Start Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks.opds/"/>
+<opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+<opensearch:startIndex>1</opensearch:startIndex>
+<entry>
+<updated>2026-10-13T21:28:20Z</updated>
+<title>Camille (La Dame aux Camilias)</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition had all images removed.</p>
+<p>
+Uniform Title:
+La dame aux camélias (Novel). English
+</p>
+<p>
+Title:
+Camille (La Dame aux Camilias)
+</p>
+<p>
+Note:
+Wikipedia page about this book: https:<a href="//en.wikipedia.org/wiki/The_Lady_of_the_Camellias">//en.wikipedia.org/wiki/The_Lady_of_the_Camellias</a>
+</p>
+<p>
+Credits:
+Dianne Bean and David Widger
+</p>
+<p>
+Credits:
+Dianne Bean and David Widger
+</p>
+<p>
+Summary:
+"Camille (La Dame aux Camilias)" by Alexandre Dumas is a novel first published in 1848. This semi-autobiographical story follows the tragic romance between Marguerite Gautier, a Parisian courtesan suffering from consumption, and Armand Duval, a young bourgeois who falls deeply in love with her. When Armand convinces her to leave her former life behind, their idyllic countryside existence faces interference from his disapproving father, concerned about family scandal. The tale explores forbidden love, sacrifice, and the harsh morals of 19th-century French society. (This is an automatically generated summary.)
+</p>
+<p>
+Reading Level:
+Reading ease score: 79.1 (7th grade). Fairly easy to read.
+</p>
+<p>Author: Dumas, Alexandre, 1824-1895</p>
+<p>EBook No.: 1608</p>
+<p>Published: Jan 1, 1999</p>
+<p>Downloads: 8441</p>
+<p>Language: English</p>
+<p>Subject: Fathers and sons -- Fiction</p><p>Subject: Love stories</p><p>Subject: Paris (France) -- Fiction</p><p>Subject: Courtesans -- Fiction</p><p>Subject: Tuberculosis -- Patients -- Fiction</p>
+<p>LoCC: Language and Literatures: Romance literatures: French, Italian, Spanish, Portuguese</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:1608:2</id>
+<published>1999-01-01T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<author>
+<name>Dumas, Alexandre</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Fathers and sons -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Love stories"/><category scheme="http://purl.org/dc/terms/LCSH" term="Paris (France) -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Courtesans -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Tuberculosis -- Patients -- Fiction"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PQ" label="Language and Literatures: Romance literatures: French, Italian, Spanish, Portuguese"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>en</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers, no images)" length="240149" href="https://www.gutenberg.org/ebooks/1608.epub.noimages"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindle (no images)" length="378838" href="https://www.gutenberg.org/ebooks/1608.kindle.noimages"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/1608/pg1608.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/1608/pg1608.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/672.opds" title="By Dumas, Alexandre…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/1701.opds" title="On Fathers and sons -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2487.opds" title="On Love stories…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2719.opds" title="On Paris (France) -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/4967.opds" title="On Courtesans -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/9401.opds" title="On Tuberculosis -- Patients -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/639.opds" title="In Category: Romance…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/645.opds" title="In Category: Novels…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/652.opds" title="In Category: French Literature…"/>
+</entry>
+<entry>
+<updated>2026-10-13T21:28:20Z</updated>
+<title>Camille (La Dame aux Camilias)</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition has images.</p>
+<p>
+Uniform Title:
+La dame aux camélias (Novel). English
+</p>
+<p>
+Title:
+Camille (La Dame aux Camilias)
+</p>
+<p>
+Note:
+Wikipedia page about this book: https:<a href="//en.wikipedia.org/wiki/The_Lady_of_the_Camellias">//en.wikipedia.org/wiki/The_Lady_of_the_Camellias</a>
+</p>
+<p>
+Credits:
+Dianne Bean and David Widger
+</p>
+<p>
+Credits:
+Dianne Bean and David Widger
+</p>
+<p>
+Summary:
+"Camille (La Dame aux Camilias)" by Alexandre Dumas is a novel first published in 1848. This semi-autobiographical story follows the tragic romance between Marguerite Gautier, a Parisian courtesan suffering from consumption, and Armand Duval, a young bourgeois who falls deeply in love with her. When Armand convinces her to leave her former life behind, their idyllic countryside existence faces interference from his disapproving father, concerned about family scandal. The tale explores forbidden love, sacrifice, and the harsh morals of 19th-century French society. (This is an automatically generated summary.)
+</p>
+<p>
+Reading Level:
+Reading ease score: 79.1 (7th grade). Fairly easy to read.
+</p>
+<p>Author: Dumas, Alexandre, 1824-1895</p>
+<p>EBook No.: 1608</p>
+<p>Published: Jan 1, 1999</p>
+<p>Downloads: 8441</p>
+<p>Language: English</p>
+<p>Subject: Fathers and sons -- Fiction</p><p>Subject: Love stories</p><p>Subject: Paris (France) -- Fiction</p><p>Subject: Courtesans -- Fiction</p><p>Subject: Tuberculosis -- Patients -- Fiction</p>
+<p>LoCC: Language and Literatures: Romance literatures: French, Italian, Spanish, Portuguese</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:1608:3</id>
+<published>1999-01-01T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<author>
+<name>Dumas, Alexandre</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Fathers and sons -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Love stories"/><category scheme="http://purl.org/dc/terms/LCSH" term="Paris (France) -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Courtesans -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Tuberculosis -- Patients -- Fiction"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PQ" label="Language and Literatures: Romance literatures: French, Italian, Spanish, Portuguese"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>en</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB3 (E-readers incl. Send-to-Kindle)" length="252684" href="https://www.gutenberg.org/ebooks/1608.epub3.images"/>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers)" length="252732" href="https://www.gutenberg.org/ebooks/1608.epub.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindles (kf8)" length="434896" href="https://www.gutenberg.org/ebooks/1608.kf8.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Older Kindles" length="413901" href="https://www.gutenberg.org/ebooks/1608.kindle.images"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/1608/pg1608.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/1608/pg1608.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/672.opds" title="By Dumas, Alexandre…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/1701.opds" title="On Fathers and sons -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2487.opds" title="On Love stories…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2719.opds" title="On Paris (France) -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/4967.opds" title="On Courtesans -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/9401.opds" title="On Tuberculosis -- Patients -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/639.opds" title="In Category: Romance…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/645.opds" title="In Category: Novels…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/652.opds" title="In Category: French Literature…"/>
+</entry>
+</feed>

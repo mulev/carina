@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:relevance="http://a9.com/-/opensearch/extensions/relevance/1.0/">
+<id>http://www.gutenberg.org/ebooks/23.opds</id>
+<updated>2026-10-13T19:53:54Z</updated>
+<title>Narrative of the Life of Frederick Douglass, an American Slave by Douglass</title>
+<subtitle>Free eBooks since 1971.</subtitle>
+<author>
+<name>Project Gutenberg</name>
+<uri>https://www.gutenberg.org</uri>
+<email>webmaster@gutenberg.org</email>
+</author>
+<icon>https://www.gutenberg.org/gutenberg/favicon.ico</icon>
+<link rel="search" type="application/opensearchdescription+xml" title="Project Gutenberg Catalog Search" href="https://www.gutenberg.org/catalog/osd-books.xml"/>
+<link rel="self" title="This Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks/23.opds"/>
+<link rel="alternate" type="text/html" title="HTML Page" href="/ebooks/23"/>
+<link rel="start" title="Start Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks.opds/"/>
+<opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+<opensearch:startIndex>1</opensearch:startIndex>
+<entry>
+<updated>2026-10-13T19:53:54Z</updated>
+<title>Narrative of the Life of Frederick Douglass, an American Slave</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition had all images removed.</p>
+<p>
+Title:
+Narrative of the Life of Frederick Douglass, an American Slave
+</p>
+<p>
+Note:
+Wikipedia page about this book: https:<a href="//en.wikipedia.org/wiki/Narrative_of_the_Life_of_Frederick_Douglass">//en.wikipedia.org/wiki/Narrative_of_the_Life_of_Frederick_Douglass</a>
+</p>
+<p>
+Credits:
+An Anonymous Volunteer and David Widger
+</p>
+<p>
+Summary:
+"Narrative of the Life of Frederick Douglass, an American Slave" by Frederick Douglass is a memoir written in 1845. This powerful firsthand account chronicles Douglass's experiences in bondage and his determination to gain freedom. From his early separation from his mother to brutal physical abuse under various masters, Douglass recounts the dehumanizing realities of slavery. His secret pursuit of literacy becomes a turning point, opening his mind to the possibility of escape and fueling his journey toward liberation and self-determination. (This is an automatically generated summary.)
+</p>
+<p>
+Reading Level:
+Reading ease score: 76.9 (7th grade). Fairly easy to read.
+</p>
+<p>Author: Douglass, Frederick, 1818-1895</p>
+<p>EBook No.: 23</p>
+<p>Published: Jan 12, 2006</p>
+<p>Downloads: 38550</p>
+<p>Language: English</p>
+<p>Subject: Douglass, Frederick, 1818-1895</p><p>Subject: African American abolitionists -- Biography</p><p>Subject: Abolitionists -- United States -- Biography</p><p>Subject: Enslaved persons -- United States -- Biography</p>
+<p>LoCC: History: America: Revolution to the Civil War (1783-1861)</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:23:2</id>
+<published>2006-01-12T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<author>
+<name>Douglass, Frederick</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Douglass, Frederick, 1818-1895"/><category scheme="http://purl.org/dc/terms/LCSH" term="African American abolitionists -- Biography"/><category scheme="http://purl.org/dc/terms/LCSH" term="Abolitionists -- United States -- Biography"/><category scheme="http://purl.org/dc/terms/LCSH" term="Enslaved persons -- United States -- Biography"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="E300" label="History: America: Revolution to the Civil War (1783-1861)"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>en</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers, no images)" length="175859" href="https://www.gutenberg.org/ebooks/23.epub.noimages"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindle (no images)" length="389859" href="https://www.gutenberg.org/ebooks/23.kindle.noimages"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/23/pg23.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/23/pg23.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/34510.opds" title="By Douglass, Frederick…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/20.opds" title="On Douglass, Frederick, 1818-1895…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/680.opds" title="On African American abolitionists -- Biography…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/6317.opds" title="On Abolitionists -- United States -- Biography…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/6322.opds" title="On Enslaved persons -- United States -- Biography…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/70.opds" title="In Slavery…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/6.opds" title="In African American Writers…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/643.opds" title="In Category: Biographies…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/656.opds" title="In Category: History - American…"/>
+</entry>
+<entry>
+<updated>2026-10-13T19:53:54Z</updated>
+<title>Narrative of the Life of Frederick Douglass, an American Slave</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition has images.</p>
+<p>
+Title:
+Narrative of the Life of Frederick Douglass, an American Slave
+</p>
+<p>
+Note:
+Wikipedia page about this book: https:<a href="//en.wikipedia.org/wiki/Narrative_of_the_Life_of_Frederick_Douglass">//en.wikipedia.org/wiki/Narrative_of_the_Life_of_Frederick_Douglass</a>
+</p>
+<p>
+Credits:
+An Anonymous Volunteer and David Widger
+</p>
+<p>
+Summary:
+"Narrative of the Life of Frederick Douglass, an American Slave" by Frederick Douglass is a memoir written in 1845. This powerful firsthand account chronicles Douglass's experiences in bondage and his determination to gain freedom. From his early separation from his mother to brutal physical abuse under various masters, Douglass recounts the dehumanizing realities of slavery. His secret pursuit of literacy becomes a turning point, opening his mind to the possibility of escape and fueling his journey toward liberation and self-determination. (This is an automatically generated summary.)
+</p>
+<p>
+Reading Level:
+Reading ease score: 76.9 (7th grade). Fairly easy to read.
+</p>
+<p>Author: Douglass, Frederick, 1818-1895</p>
+<p>EBook No.: 23</p>
+<p>Published: Jan 12, 2006</p>
+<p>Downloads: 38550</p>
+<p>Language: English</p>
+<p>Subject: Douglass, Frederick, 1818-1895</p><p>Subject: African American abolitionists -- Biography</p><p>Subject: Abolitionists -- United States -- Biography</p><p>Subject: Enslaved persons -- United States -- Biography</p>
+<p>LoCC: History: America: Revolution to the Civil War (1783-1861)</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:23:3</id>
+<published>2006-01-12T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<author>
+<name>Douglass, Frederick</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Douglass, Frederick, 1818-1895"/><category scheme="http://purl.org/dc/terms/LCSH" term="African American abolitionists -- Biography"/><category scheme="http://purl.org/dc/terms/LCSH" term="Abolitionists -- United States -- Biography"/><category scheme="http://purl.org/dc/terms/LCSH" term="Enslaved persons -- United States -- Biography"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="E300" label="History: America: Revolution to the Civil War (1783-1861)"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>en</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB3 (E-readers incl. Send-to-Kindle)" length="371689" href="https://www.gutenberg.org/ebooks/23.epub3.images"/>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers)" length="370225" href="https://www.gutenberg.org/ebooks/23.epub.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindles (kf8)" length="438257" href="https://www.gutenberg.org/ebooks/23.kf8.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Older Kindles" length="419480" href="https://www.gutenberg.org/ebooks/23.kindle.images"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/23/pg23.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/23/pg23.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/34510.opds" title="By Douglass, Frederick…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/20.opds" title="On Douglass, Frederick, 1818-1895…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/680.opds" title="On African American abolitionists -- Biography…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/6317.opds" title="On Abolitionists -- United States -- Biography…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/6322.opds" title="On Enslaved persons -- United States -- Biography…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/70.opds" title="In Slavery…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/6.opds" title="In African American Writers…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/643.opds" title="In Category: Biographies…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/656.opds" title="In Category: History - American…"/>
+</entry>
+</feed>

@@ -1,0 +1,185 @@
+name: carina_app
+description: A runnable carina app, with the subsystems chosen at generation time.
+version: 0.1.0
+
+environment:
+  mason: ">=0.1.0 <0.2.0"
+
+# Every value `carina new` resolves before rendering. Mustache has no string
+# comparison and no list-membership test, so every selection also arrives as a
+# derived boolean — `AppVariables` computes them, and nothing here is prompted
+# for interactively: the command line is the whole input surface.
+vars:
+  app_name:
+    type: string
+    description: The Dart package name, and the directory the app is created in.
+    default: my_app
+  display_name:
+    type: string
+    description: What a user sees. Defaults to the title-cased app name.
+    default: My App
+  description:
+    type: string
+    description: One line, for pubspec.yaml and carina.yaml.
+    default: A carina app.
+  org:
+    type: string
+    description: Reverse-DNS prefix handed to `flutter create --org`.
+    default: com.example
+  organization:
+    type: string
+    description: The human-readable organization name carina.yaml records.
+    default: Example
+  bundle_id:
+    type: string
+    description: The iOS/macOS bundle identifier.
+    default: com.example.myapp
+  application_id:
+    type: string
+    description: The Android application id.
+    default: com.example.my_app
+  application_id_path:
+    type: string
+    description: The Android application id as a source directory path.
+    default: com/example/my_app
+  channel_prefix:
+    type: string
+    description: Prefix carina appends its platform channel names to.
+    default: com.example.my_app
+  user_agent:
+    type: string
+    description: The User-Agent header the app's HTTP calls carry.
+    default: My App/0.1.0
+  support_email:
+    type: string
+    description: Where a user writes when something breaks.
+    default: support@example.com
+  homepage:
+    type: string
+    description: The app's page, or its repository when it has no other.
+    default: https://example.com
+  repository:
+    type: string
+    description: The source repository, written into pubspec.yaml.
+    default: ""
+  has_repository:
+    type: boolean
+    description: Whether a repository was given.
+    default: false
+  item_label:
+    type: string
+    description: The class name of the app's item — carina ships no noun.
+    default: Item
+  item_noun:
+    type: string
+    description: The item's file name and the word the UI copy uses.
+    default: item
+  item_noun_plural:
+    type: string
+    description: The plural, for empty states and list copy.
+    default: items
+  licence:
+    type: string
+    description: SPDX id of the licence the generated repo ships under.
+    default: BSD-3-Clause
+  licence_mit:
+    type: boolean
+    description: Render the MIT body into LICENSE instead of BSD-3-Clause.
+    default: false
+  copyright_holder:
+    type: string
+    description: The name on the copyright line.
+    default: Example
+  copyright_year:
+    type: number
+    description: The year on the copyright line.
+    default: 2026
+  flutter_version:
+    type: string
+    description: The Flutter version .fvmrc pins, from SupportedToolchain.
+  dart_sdk_constraint:
+    type: string
+    description: What follows `sdk:` in pubspec.yaml's environment block.
+  flutter_constraint:
+    type: string
+    description: What follows `flutter:` in pubspec.yaml's environment block.
+  carina_dependency:
+    type: string
+    description: What follows `carina:` in pubspec.yaml — a constraint or a path.
+    default: ^0.1.0
+  carina_shots_dependency:
+    type: string
+    description: What follows `carina_shots:` in pubspec.yaml — a constraint or a path.
+    default: ^0.1.0
+  carina_iap_dependency:
+    type: string
+    description: What follows `carina_iap:` in pubspec.yaml — a constraint or a path.
+    default: ^0.1.0
+  carina_override:
+    type: boolean
+    description: Override carina to the local checkout, so carina_iap resolves against it.
+    default: false
+  platform_ios:
+    type: boolean
+    description: Ship an iOS project.
+    default: true
+  platform_android:
+    type: boolean
+    description: Ship an Android project.
+    default: true
+  platform_macos:
+    type: boolean
+    description: Ship a macOS project.
+    default: false
+  platform_windows:
+    type: boolean
+    description: Ship a Windows project.
+    default: false
+  platform_linux:
+    type: boolean
+    description: Ship a Linux project.
+    default: false
+  platform_web:
+    type: boolean
+    description: Ship a web target.
+    default: false
+  native_tests:
+    type: boolean
+    description: The app ships an Xcode or a Gradle project, so it has native unit tests.
+    default: false
+  monetization:
+    type: boolean
+    description: Wire carina's purchase plumbing and paywall.
+    default: false
+  guidance:
+    type: boolean
+    description: Wire carina's teaching engine and a lesson catalog.
+    default: false
+  guidance_spotlight:
+    type: boolean
+    description: Draw guidance as a spotlight sequence instead of an inline note.
+    default: false
+  catalog:
+    type: boolean
+    description: Ship a remote-catalog screen over the OPDS dialect.
+    default: false
+  viewer:
+    type: boolean
+    description: Ship the viewer chrome around an open item.
+    default: false
+  store:
+    type: boolean
+    description: Persist the collection in carina's sqflite item store.
+    default: false
+  debug_overlay:
+    type: boolean
+    description: Mount carina's debug overlay in debug builds.
+    default: false
+  has_services:
+    type: boolean
+    description: Whether any subsystem registers a service at boot.
+    default: false
+  integration_tests:
+    type: boolean
+    description: Ship the integration-test rig and its fixture flavor.
+    default: false

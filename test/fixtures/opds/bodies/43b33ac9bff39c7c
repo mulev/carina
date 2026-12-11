@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:relevance="http://a9.com/-/opensearch/extensions/relevance/1.0/">
+<id>http://www.gutenberg.org/ebooks/1080.opds</id>
+<updated>2026-10-13T19:53:25Z</updated>
+<title>A Modest Proposal by Jonathan Swift</title>
+<subtitle>Free eBooks since 1971.</subtitle>
+<author>
+<name>Project Gutenberg</name>
+<uri>https://www.gutenberg.org</uri>
+<email>webmaster@gutenberg.org</email>
+</author>
+<icon>https://www.gutenberg.org/gutenberg/favicon.ico</icon>
+<link rel="search" type="application/opensearchdescription+xml" title="Project Gutenberg Catalog Search" href="https://www.gutenberg.org/catalog/osd-books.xml"/>
+<link rel="self" title="This Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks/1080.opds"/>
+<link rel="alternate" type="text/html" title="HTML Page" href="/ebooks/1080"/>
+<link rel="start" title="Start Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks.opds/"/>
+<opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+<opensearch:startIndex>1</opensearch:startIndex>
+<entry>
+<updated>2026-10-13T19:53:25Z</updated>
+<title>A Modest Proposal</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition had all images removed.</p>
+<p>
+Title:
+A Modest Proposal<br />For preventing the children of poor people in Ireland, from being a burden on their parents or country, and for making them beneficial to the publick
+</p>
+<p>
+Note:
+Wikipedia page about this book: https:<a href="//en.wikipedia.org/wiki/A_Modest_Proposal">//en.wikipedia.org/wiki/A_Modest_Proposal</a>
+</p>
+<p>
+Credits:
+An Anonymous Volunteer and David Widger
+</p>
+<p>
+Summary:
+"A Modest Proposal" by Jonathan Swift is a satirical essay written and published in 1729. The work shockingly suggests that Ireland's poor could solve their economic troubles by selling their children as food to the wealthy. Through sustained irony and deadpan humor, Swift uses this outrageous premise to mock hostile attitudes toward the poor and expose the dehumanizing policies of British colonial rule. The essay remains celebrated for its dark wit and biting social commentary. (This is an automatically generated summary.)
+</p>
+<p>
+Reading Level:
+Reading ease score: 37.3 (College-level). Difficult to read.
+</p>
+<p>Author: Swift, Jonathan, 1667-1745</p>
+<p>EBook No.: 1080</p>
+<p>Published: Oct 1, 1997</p>
+<p>Downloads: 40871</p>
+<p>Language: English</p>
+<p>Subject: Political satire, English</p><p>Subject: Religious satire, English</p><p>Subject: Ireland -- Politics and government -- 18th century -- Humor</p>
+<p>LoCC: Language and Literatures: English literature</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:1080:2</id>
+<published>1997-10-01T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<author>
+<name>Swift, Jonathan</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Political satire, English"/><category scheme="http://purl.org/dc/terms/LCSH" term="Religious satire, English"/><category scheme="http://purl.org/dc/terms/LCSH" term="Ireland -- Politics and government -- 18th century -- Humor"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PR" label="Language and Literatures: English literature"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>en</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers, no images)" length="107350" href="https://www.gutenberg.org/ebooks/1080.epub.noimages"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindle (no images)" length="185888" href="https://www.gutenberg.org/ebooks/1080.kindle.noimages"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/1080/pg1080.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/1080/pg1080.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/326.opds" title="By Swift, Jonathan…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/1040.opds" title="On Political satire, English…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/4856.opds" title="On Religious satire, English…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/4857.opds" title="On Ireland -- Politics and government -- 18th century -- Humor…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/647.opds" title="In Category: Essays, Letters &amp; Speeches…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/649.opds" title="In Category: Classics of Literature…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/653.opds" title="In Category: British Literature…"/>
+</entry>
+<entry>
+<updated>2026-10-13T19:53:25Z</updated>
+<title>A Modest Proposal</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition has images.</p>
+<p>
+Title:
+A Modest Proposal<br />For preventing the children of poor people in Ireland, from being a burden on their parents or country, and for making them beneficial to the publick
+</p>
+<p>
+Note:
+Wikipedia page about this book: https:<a href="//en.wikipedia.org/wiki/A_Modest_Proposal">//en.wikipedia.org/wiki/A_Modest_Proposal</a>
+</p>
+<p>
+Credits:
+An Anonymous Volunteer and David Widger
+</p>
+<p>
+Summary:
+"A Modest Proposal" by Jonathan Swift is a satirical essay written and published in 1729. The work shockingly suggests that Ireland's poor could solve their economic troubles by selling their children as food to the wealthy. Through sustained irony and deadpan humor, Swift uses this outrageous premise to mock hostile attitudes toward the poor and expose the dehumanizing policies of British colonial rule. The essay remains celebrated for its dark wit and biting social commentary. (This is an automatically generated summary.)
+</p>
+<p>
+Reading Level:
+Reading ease score: 37.3 (College-level). Difficult to read.
+</p>
+<p>Author: Swift, Jonathan, 1667-1745</p>
+<p>EBook No.: 1080</p>
+<p>Published: Oct 1, 1997</p>
+<p>Downloads: 40871</p>
+<p>Language: English</p>
+<p>Subject: Political satire, English</p><p>Subject: Religious satire, English</p><p>Subject: Ireland -- Politics and government -- 18th century -- Humor</p>
+<p>LoCC: Language and Literatures: English literature</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:1080:3</id>
+<published>1997-10-01T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<author>
+<name>Swift, Jonathan</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Political satire, English"/><category scheme="http://purl.org/dc/terms/LCSH" term="Religious satire, English"/><category scheme="http://purl.org/dc/terms/LCSH" term="Ireland -- Politics and government -- 18th century -- Humor"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PR" label="Language and Literatures: English literature"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>en</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB3 (E-readers incl. Send-to-Kindle)" length="263753" href="https://www.gutenberg.org/ebooks/1080.epub3.images"/>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers)" length="261609" href="https://www.gutenberg.org/ebooks/1080.epub.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindles (kf8)" length="422746" href="https://www.gutenberg.org/ebooks/1080.kf8.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Older Kindles" length="416598" href="https://www.gutenberg.org/ebooks/1080.kindle.images"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/1080/pg1080.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/1080/pg1080.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/326.opds" title="By Swift, Jonathan…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/1040.opds" title="On Political satire, English…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/4856.opds" title="On Religious satire, English…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/4857.opds" title="On Ireland -- Politics and government -- 18th century -- Humor…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/647.opds" title="In Category: Essays, Letters &amp; Speeches…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/649.opds" title="In Category: Classics of Literature…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/653.opds" title="In Category: British Literature…"/>
+</entry>
+</feed>

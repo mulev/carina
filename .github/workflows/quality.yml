@@ -1,0 +1,78 @@
+name: Code Quality
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  format:
+    name: Check Formatting
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: .fvmrc
+          cache: true
+      - run: flutter --version
+      # dart format reads a file's language version from the package config and
+      # falls back to the SDK's newest when there is none, so resolve first.
+      # The root `pub get` reaches only carina and its example; the four
+      # siblings are their own packages, exactly as the analyze job below.
+      - run: flutter pub get
+      - run: dart pub get
+        working-directory: carina_cli
+      - run: flutter pub get
+        working-directory: carina_shots
+      - run: flutter pub get
+        working-directory: carina_firebase
+      - run: flutter pub get
+        working-directory: carina_iap
+      - run: dart format --output=none --set-exit-if-changed .
+
+  analyze:
+    name: Static Analysis
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: .fvmrc
+          cache: true
+      - run: flutter --version
+      - run: flutter pub get
+      # `flutter analyze` walks the whole checkout, and each sibling package is
+      # its own analysis context: without its own resolution every import in it
+      # is an unresolved-URI error. The root `pub get` reaches only carina and
+      # its example.
+      - run: dart pub get
+        working-directory: carina_cli
+      - run: flutter pub get
+        working-directory: carina_shots
+      - run: flutter pub get
+        working-directory: carina_firebase
+      - run: flutter pub get
+        working-directory: carina_iap
+      - run: flutter analyze --fatal-infos --fatal-warnings
+
+  pub-score:
+    name: Pub.dev Score Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: .fvmrc
+          cache: true
+      - run: flutter --version
+      - run: dart pub global activate pana
+      - run: flutter pub get
+      # Threshold 10: the example/ and dartdoc points Phase 1 budgeted away
+      # are both back, so the only slack left is dependency freshness, which
+      # decays with the calendar rather than with carina's code.
+      - run: pana --no-warning --exit-code-threshold 10

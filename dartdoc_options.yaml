@@ -1,0 +1,6 @@
+dartdoc:
+  name: Carina
+  description: An opinionated, domain-agnostic Flutter application framework
+
+  exclude:
+    - 'package:carina/src/**'

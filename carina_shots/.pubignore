@@ -1,0 +1,7 @@
+# Tooling and build output
+.dart_tool/
+build/
+coverage/
+
+# The contract the suites parse, useless from a pub cache.
+test/fixtures/

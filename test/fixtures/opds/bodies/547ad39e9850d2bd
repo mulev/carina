@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:dcterms="http://purl.org/dc/terms/">
+ <title>Languages</title>
+ <id>cops:languages</id>
+ <updated>2026-10-13T21:52:42+02:00</updated>
+ <icon>favicon.ico</icon>
+ <author>
+  <name>Didier Corbière</name>
+  <uri>https://atoll-digital-library.org</uri>
+  <email>contact@atoll-digital-library.org</email>
+ </author>
+ <link href="index.php" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="start" title="Home"/>
+ <link href="index.php?page=17" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="self"/>
+ <link href="feed.php?page=8" type="application/opensearchdescription+xml" rel="search" title="Search here"/>
+ <entry>
+  <title>fr</title>
+  <updated>2026-10-13T21:52:42+02:00</updated>
+  <id>cops:languages:1</id>
+  <content type="text">1468 books</content>
+  <link href="index.php?page=18&amp;id=1" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link href="images/language.png?v=1.1.3" type="image/png" rel="http://opds-spec.org/image/thumbnail"/>
+ </entry>
+</feed>

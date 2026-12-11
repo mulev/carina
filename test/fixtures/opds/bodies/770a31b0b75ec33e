@@ -1,0 +1,488 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:dcterms="http://purl.org/dc/terms/">
+ <title>Mary Elizabeth Braddon</title>
+ <id>cops:authors:48</id>
+ <updated>2026-10-11T13:34:26+02:00</updated>
+ <icon>favicon.ico</icon>
+ <author>
+  <name>Didier Corbière</name>
+  <uri>https://atoll-digital-library.org</uri>
+  <email>contact@atoll-digital-library.org</email>
+ </author>
+ <link href="index.php" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="start" title="Home"/>
+ <link href="index.php?page=3&amp;id=48" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="self"/>
+ <link href="feed.php?page=8" type="application/opensearchdescription+xml" rel="search" title="Search here"/>
+ <entry>
+  <title>Le Secret de Lady Audley (tome 1)</title>
+  <updated>2026-10-11T13:34:26+02:00</updated>
+  <id>urn:uuid:urn:uuid:EEF0378F-6C30-1014-A3DF-AB78E62D3FC5</id>
+  <content type="text/html">Helen Madlon espère sortir de la misère en épousant George Talboys, fils d’un riche aristocrate. Mais celui-ci déshérite et rejette son fils à qui il reproche d’épouser une fille sans fortune. Helen accouche d’un garçon, et George, désespéré de ne pas gagner assez d’argent pour sa famille, s’embarque pour l’Australie avec l’espoir de faire fortune. Helen et son fils, ainsi abandonnés, trouvent refuge chez le capitaine Madlon, le père d’Helen. Sans perspectives, Helen décide de quitter son père et son fils pour essayer de trouver une vie meilleure, sous une nouvelle identité. Elle est d’abord engagée comme gouvernante dans une institution, puis comme institutrice privée chez un chirurgien de l’Essex. C’est là que Lord Audley, veuf très fortuné, la remarque et tombe amoureux d’elle. Il l’épouse, ne sachant pas qu’elle est déjà mariée. La nouvelle Lady Audley profite largement de son nouveau statut, en s’entourant d’un luxe extravagant, au grand déplaisir d’Alicia, la fille de Lord Audley qui, jusque-là, régnait en maîtresse de maison au château des Audley. Les choses se compliquent lorsque George Talboys revient par surprise en Angleterre après un séjour de trois ans en Australie.</content>
+  <link href="fetch.php?id=951" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=951" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="fetch.php?data=148&amp;type=epub&amp;id=951" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="index.php?page=3&amp;id=48" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Mary Elizabeth Braddon"/>
+  <author>
+   <name>Mary Elizabeth Braddon</name>
+   <uri>feed.php?page=3&amp;id=48</uri>
+  </author>
+  <category term="19e" label="19e"/>
+  <category term="Amour" label="Amour"/>
+  <category term="Littérature anglo-saxonne" label="Littérature anglo-saxonne"/>
+  <category term="Roman" label="Roman"/>
+  <category term="Société" label="Société"/>
+  <dcterms:issued></dcterms:issued>
+  <published>T08:08:08Z</published>
+  <dcterms:language>fr</dcterms:language>
+ </entry>
+ <entry>
+  <title>Le Secret de Lady Audley (tome 2)</title>
+  <updated>2026-10-11T13:34:26+02:00</updated>
+  <id>urn:uuid:urn:uuid:5BA88F44-6C12-1014-9794-B0543C108DDD</id>
+  <content type="text/html">1869. Robert Audley retourne chez lui à Londres et hésite à révéler les tromperies de Helen à Lord Audley, son oncle, car il craint de provoquer un scandale. En même temps, il aimerait retrouver la vérité sur la disparition de son ami George Talboys, mystérieusement disparu, d’autant plus que lui-même, à sa grande surprise, est tombé amoureux de Clara, la sœur de George. À la demande de sa cousine Alicia, Robert se rend au château d’Audley car le lord est gravement malade. Comme Robert craint que Helen ne cherche à empoisonner son mari, il décide de la soumettre à un examen médical, destiné à prouver qu’elle a hérité de sa mère une forme de folie (son «secret»). Le lecteur se laisse prendre par le suspense: Lady Audley est-elle démente et dangereuse? faut-il la faire enfermer? George a-t-il vraiment disparu? Robert parvient-il à se sortir de son indolence pour répondre aux interrogations de Clara?</content>
+  <link href="fetch.php?id=953" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=953" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="fetch.php?data=149&amp;type=epub&amp;id=953" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="index.php?page=3&amp;id=48" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Mary Elizabeth Braddon"/>
+  <author>
+   <name>Mary Elizabeth Braddon</name>
+   <uri>feed.php?page=3&amp;id=48</uri>
+  </author>
+  <category term="19e" label="19e"/>
+  <category term="Amour" label="Amour"/>
+  <category term="Littérature anglo-saxonne" label="Littérature anglo-saxonne"/>
+  <category term="Roman" label="Roman"/>
+  <category term="Société" label="Société"/>
+  <dcterms:issued></dcterms:issued>
+  <published>T08:08:08Z</published>
+  <dcterms:language>fr</dcterms:language>
+ </entry>
+ <entry>
+  <title>Les Oiseaux de proie (tome 1)</title>
+  <updated>2026-10-11T13:34:26+02:00</updated>
+  <id>urn:uuid:urn:uuid:D8E33358-6C00-1014-A176-A05359A6A410</id>
+  <content type="text/html">Dans cette histoire d’héritage romantique, découvrez les amoureux, Charlotte et Valentin. Découvrez aussi Les Oiseaux de proie, qui cerclent autours de riches héritages. Diana, l’amie de Charlotte au pensionnat devenue sa demoiselle de compagnie est protégée par Valentin, un ami qui vient la rejoindre à Londres. Il rencontre Charlotte… Car Charlotte est la fille de Tom et Georgy Halliday. Tom qui avait du bien et le léguait à sa femme, est décédé d’un banal refroidissement. Son médecin, Philippe Sheldon, ruiné faute de clientèle, épousa alors Georgy. Valentin, qui trouve une place chez un « attroney » spécialisé en recherches généalogiques pour retrouver des héritiers est chargé des enquêtes sur le terrain. Il s’intéresse à celui de Charlotte…</content>
+  <link href="fetch.php?id=1077" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=1077" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="fetch.php?data=150&amp;type=epub&amp;id=1077" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="index.php?page=3&amp;id=48" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Mary Elizabeth Braddon"/>
+  <author>
+   <name>Mary Elizabeth Braddon</name>
+   <uri>feed.php?page=3&amp;id=48</uri>
+  </author>
+  <category term="19e" label="19e"/>
+  <category term="Amour" label="Amour"/>
+  <category term="Littérature anglo-saxonne" label="Littérature anglo-saxonne"/>
+  <category term="Roman" label="Roman"/>
+  <category term="Société" label="Société"/>
+  <dcterms:issued></dcterms:issued>
+  <published>T08:08:08Z</published>
+  <dcterms:language>fr</dcterms:language>
+ </entry>
+ <entry>
+  <title>Les Oiseaux de proie (tome 2)</title>
+  <updated>2026-10-11T13:34:26+02:00</updated>
+  <id>urn:uuid:urn:uuid:911D171D-6BF4-1014-B178-C03D1AB9ED39</id>
+  <content type="text/html">Charlotte quitte Londres pour rendre visite à son oncle dans le comté d’York. Valentin, lui, ne la voit guère, pris par ses activités. Mais une enquête l’amène précisément dans la région. Charlotte et lui, dans la ferme de l’oncle, tombent sur une vieille bible où sont notés mariages et naissances de la famille. L’oncle raconte ce qu’il sait et Valentin comprend que Charlotte est l’héritière du riche révérend John Haygarth décédé intestat. Les amoureux se confient au beau-père de Charlotte, le machiavélique Philippe Sheldon... (L’histoire trouvera sa fin dans L’Héritage de Charlotte.)</content>
+  <link href="fetch.php?id=1081" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=1081" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="fetch.php?data=151&amp;type=epub&amp;id=1081" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="index.php?page=3&amp;id=48" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Mary Elizabeth Braddon"/>
+  <author>
+   <name>Mary Elizabeth Braddon</name>
+   <uri>feed.php?page=3&amp;id=48</uri>
+  </author>
+  <category term="19e" label="19e"/>
+  <category term="Amour" label="Amour"/>
+  <category term="Littérature anglo-saxonne" label="Littérature anglo-saxonne"/>
+  <category term="Roman" label="Roman"/>
+  <category term="Société" label="Société"/>
+  <dcterms:issued></dcterms:issued>
+  <published>T08:08:08Z</published>
+  <dcterms:language>fr</dcterms:language>
+ </entry>
+ <entry>
+  <title>L'Héritage de Charlotte (tome 1)</title>
+  <updated>2026-10-11T13:34:26+02:00</updated>
+  <id>urn:uuid:urn:uuid:6AD22F23-6C0E-1014-A130-BE93787E5720</id>
+  <content type="text/html">Avec Charlotte, découverte héritière de la succession Hayghart à la fin des volumes des Oiseaux de proie, on peut imaginer que l’histoire est achevée. Alors que viennent faire dans ce récit Gustave Lenoble, le normand, et son épouse anglaise dont on nous décrit la triste histoire ? C’est que les oiseaux de proie n’ont pas renoncé à leurs projets. Car ce serait oublier le document qu’a fait signer Sheldon à Charlotte… ou les recherches intensives effectuées par Horatio Paget, le père de Diana, pour trouver un autre héritier au révérend Hayghart… Les amoureux ne sont pas au bout de leurs peines et la vie de Charlotte pourrait ne tenir qu’à un fil</content>
+  <link href="fetch.php?id=1086" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=1086" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="fetch.php?data=141&amp;type=epub&amp;id=1086" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="index.php?page=3&amp;id=48" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Mary Elizabeth Braddon"/>
+  <author>
+   <name>Mary Elizabeth Braddon</name>
+   <uri>feed.php?page=3&amp;id=48</uri>
+  </author>
+  <category term="19e" label="19e"/>
+  <category term="Amour" label="Amour"/>
+  <category term="Littérature anglo-saxonne" label="Littérature anglo-saxonne"/>
+  <category term="Roman" label="Roman"/>
+  <category term="Société" label="Société"/>
+  <dcterms:issued></dcterms:issued>
+  <published>T08:08:08Z</published>
+  <dcterms:language>fr</dcterms:language>
+ </entry>
+ <entry>
+  <title>L'Héritage de Charlotte (tome 2)</title>
+  <updated>2026-10-11T13:34:26+02:00</updated>
+  <id>urn:uuid:urn:uuid:B2B3ACEB-6C14-1014-8B94-88C8E7EA2D1E</id>
+  <content type="text/html">Charlotte, malade, empoisonnée sans doute par Sheldon, son beau père, va mourir et laisser sa fortune à sa mère. C’est compter sans Valentin qui se démène pour la guérison de sa fiancée. Trouvera-t-il la solution afin que Charlotte ne soit pas dépouillée de cet héritage? Peut-être… Mais tout n’est peut-être pas dit… Finalement Charlotte et Valentin choisiront-ils entre fortune et bonheur? Que deviendra alors Sheldon et quelle vengeance machiavélique pourra-t-il tenter?</content>
+  <link href="fetch.php?id=1094" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=1094" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="fetch.php?data=142&amp;type=epub&amp;id=1094" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="index.php?page=3&amp;id=48" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Mary Elizabeth Braddon"/>
+  <author>
+   <name>Mary Elizabeth Braddon</name>
+   <uri>feed.php?page=3&amp;id=48</uri>
+  </author>
+  <category term="19e" label="19e"/>
+  <category term="Amour" label="Amour"/>
+  <category term="Littérature anglo-saxonne" label="Littérature anglo-saxonne"/>
+  <category term="Roman" label="Roman"/>
+  <category term="Société" label="Société"/>
+  <dcterms:issued></dcterms:issued>
+  <published>T08:08:08Z</published>
+  <dcterms:language>fr</dcterms:language>
+ </entry>
+ <entry>
+  <title>Le Capitaine du Vautour</title>
+  <updated>2026-10-11T13:34:26+02:00</updated>
+  <id>urn:uuid:urn:uuid:8463A366-6C03-1014-A350-FA96476DFEBA</id>
+  <content type="text/html">Milicent épousera-t-elle son cousin Darrell? Ils s’aiment depuis leur plus jeune âge. Mais son père la force à épouser le capitaine Duke, commandant du Vautour. Milicent se résigne auprès de ce mari brutal et absent. Absent ? mais voilà sept ans qu’il a disparu… Et les langues marchent au sujet des campagnes de ce navire… Milicent pourra-t-elle enfin épouser Darrell? Tout l’art de Mary Elizabeth Braddon pour nous tenir en haleine!</content>
+  <link href="fetch.php?id=1101" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=1101" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="fetch.php?data=146&amp;type=epub&amp;id=1101" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="index.php?page=3&amp;id=48" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Mary Elizabeth Braddon"/>
+  <author>
+   <name>Mary Elizabeth Braddon</name>
+   <uri>feed.php?page=3&amp;id=48</uri>
+  </author>
+  <category term="19e" label="19e"/>
+  <category term="Amour" label="Amour"/>
+  <category term="Littérature anglo-saxonne" label="Littérature anglo-saxonne"/>
+  <category term="Policier-Mystère" label="Policier-Mystère"/>
+  <category term="Roman" label="Roman"/>
+  <dcterms:issued></dcterms:issued>
+  <published>T08:08:08Z</published>
+  <dcterms:language>fr</dcterms:language>
+ </entry>
+ <entry>
+  <title>La Trace du Serpent (tome 1)</title>
+  <updated>2026-10-11T13:34:26+02:00</updated>
+  <id>urn:uuid:urn:uuid:029B64D8-6C03-1014-94AA-CFB5B3E41E59</id>
+  <content type="text/html">Peut-on faire confiance à Jabez North, maître d’études à l’académie du docteur Tappenden et enfant trouvé? Or c’est Richard Marwood qui revient chez sa mère après des années d’absence qui se voit accusé de l’assassinat de son oncle et du vol de sa bourse… Cependant, des morts sillonnent le parcours de North… La Trace du Serpent est, sans doute, un des premiers romans du genre policier et son auteure probablement la première femme à avoir institué un détective comme personnage central.</content>
+  <link href="fetch.php?id=1125" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=1125" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="fetch.php?data=143&amp;type=epub&amp;id=1125" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="index.php?page=3&amp;id=48" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Mary Elizabeth Braddon"/>
+  <author>
+   <name>Mary Elizabeth Braddon</name>
+   <uri>feed.php?page=3&amp;id=48</uri>
+  </author>
+  <category term="19e" label="19e"/>
+  <category term="Littérature anglo-saxonne" label="Littérature anglo-saxonne"/>
+  <category term="Policier-Mystère" label="Policier-Mystère"/>
+  <category term="Roman" label="Roman"/>
+  <dcterms:issued></dcterms:issued>
+  <published>T08:08:08Z</published>
+  <dcterms:language>fr</dcterms:language>
+ </entry>
+ <entry>
+  <title>La Trace du Serpent (tome 2)</title>
+  <updated>2026-10-11T13:34:26+02:00</updated>
+  <id>urn:uuid:urn:uuid:D2DA0BB2-6C0A-1014-9288-CA3FAF3DBF9C</id>
+  <content type="text/html">Huit ans ont passé: l’aventurier sans scrupule qui a profité et exploité tant d’occasions et de faiblesses pour parvenir à une position si enviable, va affronter une équipe décidée à lui faire payer ses torts. Sera-t-il alors possible de le confondre dans, au moins, un de ses nombreux méfaits?</content>
+  <link href="fetch.php?id=1127" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=1127" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="fetch.php?data=144&amp;type=epub&amp;id=1127" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="index.php?page=3&amp;id=48" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Mary Elizabeth Braddon"/>
+  <author>
+   <name>Mary Elizabeth Braddon</name>
+   <uri>feed.php?page=3&amp;id=48</uri>
+  </author>
+  <category term="19e" label="19e"/>
+  <category term="Littérature anglo-saxonne" label="Littérature anglo-saxonne"/>
+  <category term="Policier-Mystère" label="Policier-Mystère"/>
+  <category term="Roman" label="Roman"/>
+  <dcterms:issued></dcterms:issued>
+  <published>T08:08:08Z</published>
+  <dcterms:language>fr</dcterms:language>
+ </entry>
+ <entry>
+  <title>Un Fruit de la Mer Morte (tome 1)</title>
+  <updated>2026-10-11T13:34:26+02:00</updated>
+  <id>urn:uuid:urn:uuid:2E1E71EF-6C34-1014-AF44-F0997CFC936D</id>
+  <content type="text/html">Eugène Thorburn, un jeune Anglais de 23 ans, se rêve poète, mais il est pauvre et doit gagner son pain. Élevé seul par sa mère, il ignore tout de son père. À la mort de sa mère, il retrouve des lettres d’amour de celui qui l’aurait séduite, puis, une fois enceinte, abandonnée. Eugène part à sa recherche pour venger sa mère. Engagé comme secrétaire particulier d’un savant qui vit à Greenlands, au fond de la campagne anglaise, il tombe amoureux de sa fille. Dans le milieu de la grande bourgeoisie londonienne, Mme Jerningham vit séparée de son mari. Malgré sa vie luxueuse, elle s’ennuie et exige beaucoup de son amant. Or M. Jerningham est le propriétaire de Greenlands... Les intrigues amoureuses, les jalousies exacerbées et les destins vengeurs vont s’entremêler autour de ce «fruit de la mer morte que le monde appelle mariage».</content>
+  <link href="fetch.php?id=1138" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=1138" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="fetch.php?data=154&amp;type=epub&amp;id=1138" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="index.php?page=3&amp;id=48" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Mary Elizabeth Braddon"/>
+  <author>
+   <name>Mary Elizabeth Braddon</name>
+   <uri>feed.php?page=3&amp;id=48</uri>
+  </author>
+  <category term="19e" label="19e"/>
+  <category term="Littérature anglo-saxonne" label="Littérature anglo-saxonne"/>
+  <category term="Policier-Mystère" label="Policier-Mystère"/>
+  <category term="Roman" label="Roman"/>
+  <dcterms:issued></dcterms:issued>
+  <published>T08:08:08Z</published>
+  <dcterms:language>fr</dcterms:language>
+ </entry>
+ <entry>
+  <title>Un Fruit de la Mer Morte (tome 2)</title>
+  <updated>2026-10-11T13:34:26+02:00</updated>
+  <id>urn:uuid:urn:uuid:4866157B-6C12-1014-97E4-BDE2762ED7FA</id>
+  <content type="text/html">Dans ce deuxième tome, Eustache est engagé comme secrétaire personnel par un érudit, M. De Bergerac. Ce dernier a une fille, Hélène, et une tendre relation naît entre eux. Mais Eustache est absorbé par la recherche de ses racines, son père ayant abandonné sa mère avant sa naissance. Il recherche des infimes traces, dans un roman paru peu après sa naissance, écrit probablement par son père, se penche sur des cartes de l’Écosse, écoute des rumeurs, se fait aider par son oncle, et part sur les lieux où sa mère vécut, dans un décor sauvage de falaises, de dunes et d‘océan. Les sentiments sont exacerbés, désir de vengeance, haine farouche, détestation, sentiment d’offense. C’est en frôlant la mort qu’une issue se dessine…</content>
+  <link href="fetch.php?id=1139" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=1139" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="fetch.php?data=155&amp;type=epub&amp;id=1139" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="index.php?page=3&amp;id=48" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Mary Elizabeth Braddon"/>
+  <author>
+   <name>Mary Elizabeth Braddon</name>
+   <uri>feed.php?page=3&amp;id=48</uri>
+  </author>
+  <category term="19e" label="19e"/>
+  <category term="Littérature anglo-saxonne" label="Littérature anglo-saxonne"/>
+  <category term="Policier-Mystère" label="Policier-Mystère"/>
+  <category term="Roman" label="Roman"/>
+  <dcterms:issued></dcterms:issued>
+  <published>T08:08:08Z</published>
+  <dcterms:language>fr</dcterms:language>
+ </entry>
+ <entry>
+  <title>Le Locataire de sir Gaspard (tome 1)</title>
+  <updated>2026-10-11T13:34:26+02:00</updated>
+  <id>urn:uuid:urn:uuid:E1B2C470-6C0E-1014-AE0C-D5FF40E96B0A</id>
+  <content type="text/html">Après 15 ans passés à voyager à travers le monde, un gentleman d&#039;une quarantaine d&#039;années aux habits râpés, loue un pavillon de chasse retiré dans la province anglaise. Lorsque le propriétaire des lieux revient avec sa fille d&#039;un long séjour sur le Continent, il se prend d&#039;amitié pour son locataire avec qui il a des discussions intéressantes. Les jours s&#039;écoulent paisiblement, … jusqu&#039;à l&#039;arrivée d&#039;une veuve qui s&#039;invite pour les fêtes de fin d&#039;année. Des indices éparses sous-entendent que certaines personnes ne sont pas ce qu’elles paraissent être et cachent des secrets.</content>
+  <link href="fetch.php?id=1184" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=1184" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="fetch.php?data=152&amp;type=epub&amp;id=1184" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="index.php?page=3&amp;id=48" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Mary Elizabeth Braddon"/>
+  <author>
+   <name>Mary Elizabeth Braddon</name>
+   <uri>feed.php?page=3&amp;id=48</uri>
+  </author>
+  <category term="19e" label="19e"/>
+  <category term="Littérature anglo-saxonne" label="Littérature anglo-saxonne"/>
+  <category term="Policier-Mystère" label="Policier-Mystère"/>
+  <category term="Roman" label="Roman"/>
+  <dcterms:issued></dcterms:issued>
+  <published>T08:08:08Z</published>
+  <dcterms:language>fr</dcterms:language>
+ </entry>
+ <entry>
+  <title>Le Locataire de sir Gaspard (tome 2)</title>
+  <updated>2026-10-11T13:34:26+02:00</updated>
+  <id>urn:uuid:urn:uuid:9666DAC7-6BF6-1014-9AD7-C0537A9981A9</id>
+  <content type="text/html">La vie continue très tranquillement pour les différents protagonistes en présence, ... jusqu’au moment où l’argent vient à manquer pour certains des moins aisés d’entre eux. Cet état de fait va provoquer un drame qui permettra de dénouer toutes les ramifications des mystères qui pèsent sur les identités réelles de deux des personnages principaux. Le roman s’attache principalement à décrire les occupations des classes favorisées. Il tente une timide critique sociale en montrant comment l’absence de fortune peut pousser des individus à des tentations auxquelles ceux qui en possède une ne seront jamais soumis.</content>
+  <link href="fetch.php?id=1188" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=1188" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="fetch.php?data=153&amp;type=epub&amp;id=1188" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="index.php?page=3&amp;id=48" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Mary Elizabeth Braddon"/>
+  <author>
+   <name>Mary Elizabeth Braddon</name>
+   <uri>feed.php?page=3&amp;id=48</uri>
+  </author>
+  <category term="19e" label="19e"/>
+  <category term="Littérature anglo-saxonne" label="Littérature anglo-saxonne"/>
+  <category term="Policier-Mystère" label="Policier-Mystère"/>
+  <category term="Roman" label="Roman"/>
+  <dcterms:issued></dcterms:issued>
+  <published>T08:08:08Z</published>
+  <dcterms:language>fr</dcterms:language>
+ </entry>
+ <entry>
+  <title>Lady Lisle</title>
+  <updated>2026-10-11T13:34:26+02:00</updated>
+  <id>urn:uuid:urn:uuid:B91E5138-6C2C-1014-AFF6-E3F8C46951BB</id>
+  <content type="text/html">Claribel abandonne celui qu&#039;elle aime pour devenir Lady Lisle en épousant un homme très riche à qui elle donne un fils, le baronnet sir Rupert Lisle. À la mort de son mari, elle retrouve son premier amour, le capitaine Walsingham et ensemble, ils ont un fils Arthur. L’arrivée du major Granville Varney et de son épouse à Lislewood va bouleverser le calme apparent du domaine. Dans ce véritable, «thriller», le major conçoit des plans machiavéliques et tisse entre les personnages des liens coupables tout à son bénéfice. La deuxième Lady Lisle en souffrira autant que la première. Les trahisons, les crimes, les usurpations d&#039;identité et les vengeances conduisent le lecteur de rebondissement en rebondissement.</content>
+  <link href="fetch.php?id=1193" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=1193" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="fetch.php?data=145&amp;type=epub&amp;id=1193" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="index.php?page=3&amp;id=48" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Mary Elizabeth Braddon"/>
+  <author>
+   <name>Mary Elizabeth Braddon</name>
+   <uri>feed.php?page=3&amp;id=48</uri>
+  </author>
+  <category term="19e" label="19e"/>
+  <category term="Amour" label="Amour"/>
+  <category term="Littérature anglo-saxonne" label="Littérature anglo-saxonne"/>
+  <category term="Policier-Mystère" label="Policier-Mystère"/>
+  <category term="Roman" label="Roman"/>
+  <dcterms:issued></dcterms:issued>
+  <published>T08:08:08Z</published>
+  <dcterms:language>fr</dcterms:language>
+ </entry>
+ <entry>
+  <title>Le Chêne de Blatchmardean</title>
+  <updated>2026-10-11T13:34:26+02:00</updated>
+  <id>urn:uuid:urn:uuid:42043521-7A0D-1014-A583-F02881F81A3D</id>
+  <content type="text/html">Un vagabond, Humphrey Vargas, vient s’accuser auprès du juge Courtenay d’un crime qu’il aurait commis de nombreuses années plus tôt. Il est bientôt condamné pour l’assassinat de Sir Walter Blake. Le fils de la victime doit épouser Dulcie, la fille de sir Evrard Courtenay. Mais Vargas est-il le vrai coupable&amp;#160;? De nombreux autres personnages viendront animer cet excellent polar d’une spécialiste du genre, avec pour cadre la haute société de l’Angleterre victorienne.</content>
+  <link href="fetch.php?id=1198" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=1198" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="fetch.php?data=147&amp;type=epub&amp;id=1198" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="index.php?page=3&amp;id=48" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Mary Elizabeth Braddon"/>
+  <author>
+   <name>Mary Elizabeth Braddon</name>
+   <uri>feed.php?page=3&amp;id=48</uri>
+  </author>
+  <category term="19e" label="19e"/>
+  <category term="Littérature anglo-saxonne" label="Littérature anglo-saxonne"/>
+  <category term="Policier-Mystère" label="Policier-Mystère"/>
+  <category term="Roman" label="Roman"/>
+  <dcterms:issued></dcterms:issued>
+  <published>T08:08:08Z</published>
+  <dcterms:language>fr</dcterms:language>
+ </entry>
+ <entry>
+  <title>L'Intendant Ralph et autres histoires</title>
+  <updated>2026-10-11T13:34:26+02:00</updated>
+  <id>urn:uuid:urn:uuid:A2CA6AD7-6C5C-1014-B1ED-F501AF82EEAF</id>
+  <content type="text/html">Ces 7 nouvelles montrent souvent le côté sombre des caractères des individus. Dans certaines d’entre elles, cela peut être un temps favorisé par des malentendus qui ne sont dévoilés qu’à la fin (L’intendant Ralph, Le baiser de glace, Le mystère de Fernwood, la vengeance de Sameul Lowgood et Le secret de l’avoué). Deux autres présentent un côté humoristique (Le capitaine Thomas et Mes filles), et la dernière est plus descriptive (Mon premier jour de Noël heureux).</content>
+  <link href="fetch.php?id=1358" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=1358" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="fetch.php?data=138&amp;type=epub&amp;id=1358" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="index.php?page=3&amp;id=48" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Mary Elizabeth Braddon"/>
+  <author>
+   <name>Mary Elizabeth Braddon</name>
+   <uri>feed.php?page=3&amp;id=48</uri>
+  </author>
+  <category term="19e." label="19e."/>
+  <category term="Littérature anglo-saxonne" label="Littérature anglo-saxonne"/>
+  <category term="Nouvelles" label="Nouvelles"/>
+  <category term="Policier-Mystère" label="Policier-Mystère"/>
+  <dcterms:issued></dcterms:issued>
+  <published>T08:08:08Z</published>
+  <dcterms:language>fr</dcterms:language>
+ </entry>
+ <entry>
+  <title>La Chanteuse des rues (tome 1)</title>
+  <updated>2026-10-11T13:34:26+02:00</updated>
+  <id>urn:uuid:urn:uuid:80348FBA-6C42-1014-A91D-910832DF2F9D</id>
+  <content type="text/html">Jenny est une jeune chanteuse ambulante. Elle est élevée par un homme violent qui assassine et vole ses victimes. Un jour, elle est recueillie par un passant qui, séduit, vient à l’épouser. Cet homme est très riche et sa fortune est convoitée par son neveu et un de ses amis sans scrupules.</content>
+  <link href="fetch.php?id=1446" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=1446" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="fetch.php?data=136&amp;type=epub&amp;id=1446" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="index.php?page=3&amp;id=48" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Mary Elizabeth Braddon"/>
+  <author>
+   <name>Mary Elizabeth Braddon</name>
+   <uri>feed.php?page=3&amp;id=48</uri>
+  </author>
+  <category term="19e" label="19e"/>
+  <category term="Aventures" label="Aventures"/>
+  <category term="Femmes" label="Femmes"/>
+  <category term="Littérature anglo-saxonne" label="Littérature anglo-saxonne"/>
+  <category term="Roman" label="Roman"/>
+  <dcterms:issued></dcterms:issued>
+  <published>T08:08:08Z</published>
+  <dcterms:language>fr</dcterms:language>
+ </entry>
+ <entry>
+  <title>La Chanteuse des rues (tome 2)</title>
+  <updated>2026-10-11T13:34:26+02:00</updated>
+  <id>urn:uuid:urn:uuid:D5C91B26-6C40-1014-A951-8AE66B7FE3D6</id>
+  <content type="text/html">Dans le deuxième tome de ce livre, se poursuivent les trois histoires entremêlées du premier volume. Honoria Eversleigh essaie de se dégager du piège infernal que continue à tisser Victor Carrington, l’assassin de son mari. Les conséquences du meurtre de Valentin Jernam par Black Milson ne sont pas non plus éteintes. À la fin, heureusement, les innocents seront reconnus et les méchants punis mais «n’est-il pas dans la destinée de l’innocent de souffrir dans cette vie pour les crimes des méchants ? », écrit l’auteur. Victor Carrington a peut-être échoué, sans parler du sort de Sir Reginald, mais les héros du récit n’ont pu surmonter leurs complots sans en être ébranlés.</content>
+  <link href="fetch.php?id=1447" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=1447" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="fetch.php?data=137&amp;type=epub&amp;id=1447" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="index.php?page=3&amp;id=48" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Mary Elizabeth Braddon"/>
+  <author>
+   <name>Mary Elizabeth Braddon</name>
+   <uri>feed.php?page=3&amp;id=48</uri>
+  </author>
+  <category term="19e" label="19e"/>
+  <category term="Aventures" label="Aventures"/>
+  <category term="Femmes" label="Femmes"/>
+  <category term="Littérature anglo-saxonne" label="Littérature anglo-saxonne"/>
+  <category term="Roman" label="Roman"/>
+  <dcterms:issued></dcterms:issued>
+  <published>T08:08:08Z</published>
+  <dcterms:language>fr</dcterms:language>
+ </entry>
+ <entry>
+  <title>Aurora Flod (tome 1)</title>
+  <updated>2026-10-11T13:34:26+02:00</updated>
+  <id>urn:uuid:urn:uuid:67D8BA08-6C4F-1014-82D1-F8CAB9EEFCF9</id>
+  <content type="text/html">Aurore est la fille d’un banquier, fort riche qui épousa une actrice au grand dam de la société locale. Trop gâtée par un père qui ne peut oublier sa femme décédée, Aurore est volontaire, capricieuse… et d’une beauté singulière. Ses longues balades à cheval finissent par être la cause d’une violente dispute avec son père. Celui décide alors de la placer dans une pension parisienne. Elle a dix-sept ans. Quinze mois plus tard, elle revient sombre, marquée. Mais sa beauté de même que sa volonté inflexible suscite autant l’admiration que les commentaires. Elle fait cependant ses débuts lors d’un bal organisé à l’occasion de son dix-neuvième anniversaire. Deux hommes, deux amis deviennent alors rivaux pour sa conquête. Mais Aurore, elle, reste distante, passionnée par ses chevaux. Épousera-t-elle le naïf John Mellish ? Et pourquoi craint-elle Conyers, son ancien jockey ? Où sont donc ses rêves ? L’histoire de cette femme si différente de la classique héroïne victorienne révélera bien des secrets et des suspenses à venir. Elle met en exergue les thèmes du combat pour l’indépendance, des différences de classes sociales et de genre.</content>
+  <link href="fetch.php?id=1456" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=1456" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="fetch.php?data=133&amp;type=epub&amp;id=1456" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="index.php?page=3&amp;id=48" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Mary Elizabeth Braddon"/>
+  <author>
+   <name>Mary Elizabeth Braddon</name>
+   <uri>feed.php?page=3&amp;id=48</uri>
+  </author>
+  <category term="19e" label="19e"/>
+  <category term="Amour" label="Amour"/>
+  <category term="Femmes" label="Femmes"/>
+  <category term="Littérature anglo-saxonne" label="Littérature anglo-saxonne"/>
+  <category term="Policier-Mystère" label="Policier-Mystère"/>
+  <category term="Roman" label="Roman"/>
+  <dcterms:issued></dcterms:issued>
+  <published>T08:08:08Z</published>
+  <dcterms:language>fr</dcterms:language>
+ </entry>
+ <entry>
+  <title>Aurora Floyd (tome 2)</title>
+  <updated>2026-10-11T13:34:26+02:00</updated>
+  <id>urn:uuid:urn:uuid:98C6F09F-6BF3-1014-8D62-D79C0D51A373</id>
+  <content type="text/html">Aurore est-elle heureuse dans le domaine de son nouvel époux, John Mellish ? Elle a, au moins, trouvé confort et tranquillité. Mais James Conyers est réapparu et menace le confort de cette nouvelle vie. La tension monte et, lorsque Conyers est retrouvé mort dans des circonstances pour le moins suspects, Aurore tente de faire bonne figure et tenir son rôle de Lady. Mais les soupçons naissent et les langues courent. Avec l’arrivée de l’Inspecteur Grimstone c’est une véritable enquête qui débute alors que le policier entreprend de démêler les éléments de ce crime. Qui est l’assassin et quels étaient ses motifs ? Était-ce Aurora ? Le suspens monte et bien des surprises peuvent être attendues malgré ce cadre rigide qu’est la société victorienne</content>
+  <link href="fetch.php?id=1457" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=1457" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="fetch.php?data=134&amp;type=epub&amp;id=1457" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="index.php?page=3&amp;id=48" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Mary Elizabeth Braddon"/>
+  <author>
+   <name>Mary Elizabeth Braddon</name>
+   <uri>feed.php?page=3&amp;id=48</uri>
+  </author>
+  <category term="19e" label="19e"/>
+  <category term="Femmes" label="Femmes"/>
+  <category term="Littérature anglo-saxonne" label="Littérature anglo-saxonne"/>
+  <category term="Policier-Mystère" label="Policier-Mystère"/>
+  <category term="Roman" label="Roman"/>
+  <dcterms:issued></dcterms:issued>
+  <published>T08:08:08Z</published>
+  <dcterms:language>fr</dcterms:language>
+ </entry>
+ <entry>
+  <title>Barbara</title>
+  <updated>2026-10-11T13:34:26+02:00</updated>
+  <id>urn:uuid:urn:uuid:9C4353B3-6C1B-1014-8EA9-AB20E1D175F6</id>
+  <content type="text/html">Un pensionnaire ! il faut prendre un pensionnaire pour que la mère de Barbara, qui est séparée, ainsi ses deux filles puissent boucler leur budget. Une annonce est écrite… Mais qui et comment sera le pensionnaire éventuel ? Vieux et laid ? Il s’avère être le capitaine Leland. Jeune, il inspire la sympathie. Et même un peu plus… les deux jeunes gens tombent amoureux. Mais il doit retourner à son poste, en Inde, alors ils se fiancent. Et les jours s’écoulent… puis arrive une lettre. Quelques jours après son retour dans son régiment, il a perdu son honneur, écrit-il, et doit rompre leurs fiançailles. Que va faire la famille ? Et que va faire Barbara ? La pression est forte. Il y a un riche propriétaire terrien près de chez elle. Si elle l’épouse, sa mère et sa sœur, pourront retrouver leur rang… Mais elle aime toujours son capitaine…</content>
+  <link href="fetch.php?id=1458" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=1458" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="fetch.php?data=135&amp;type=epub&amp;id=1458" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="index.php?page=3&amp;id=48" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Mary Elizabeth Braddon"/>
+  <author>
+   <name>Mary Elizabeth Braddon</name>
+   <uri>feed.php?page=3&amp;id=48</uri>
+  </author>
+  <category term="19e" label="19e"/>
+  <category term="Amour" label="Amour"/>
+  <category term="Littérature anglo-saxonne" label="Littérature anglo-saxonne"/>
+  <category term="Roman" label="Roman"/>
+  <category term="Société" label="Société"/>
+  <dcterms:issued></dcterms:issued>
+  <published>T08:08:08Z</published>
+  <dcterms:language>fr</dcterms:language>
+ </entry>
+ <entry>
+  <title>Joshua Haggard (tome 1)</title>
+  <updated>2026-10-11T13:34:26+02:00</updated>
+  <id>urn:uuid:2ab09026-80a0-4ae6-a46d-6b9de04306c6</id>
+  <content type="text/html">1879. Dans l&#039;Angleterre victorienne, la fille d’un pasteur méthodiste rencontre un jeune noble de la région alors que le pasteur voit sa vie bouleversée par une liaison amoureuse avec une jeune femme de l’âge de sa fille, ce qui conduit à des thèmes tels que les secrets, la trahison et la psychologie sociale.</content>
+  <link href="data:image/jpeg;base64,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" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=1459" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="fetch.php?data=139&amp;type=epub&amp;id=1459" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="index.php?page=3&amp;id=48" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Mary Elizabeth Braddon"/>
+  <author>
+   <name>Mary Elizabeth Braddon</name>
+   <uri>feed.php?page=3&amp;id=48</uri>
+  </author>
+  <category term="Roman, Société, Littérature anglo-saxonne, 19e" label="Roman, Société, Littérature anglo-saxonne, 19e"/>
+  <dcterms:issued></dcterms:issued>
+  <published>T08:08:08Z</published>
+  <dcterms:language>fr</dcterms:language>
+ </entry>
+</feed>

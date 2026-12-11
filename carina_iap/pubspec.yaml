@@ -1,0 +1,50 @@
+name: carina_iap
+description: >-
+  A carina PurchaseStore backed by in_app_purchase, for apps that sell
+  something through the App Store or Google Play.
+version: 0.1.0
+homepage: https://madbunnies.dev
+repository: https://github.com/mulev/carina
+issue_tracker: https://github.com/mulev/carina/issues
+topics:
+  - in-app-purchase
+  - monetization
+  - storekit
+  - play-billing
+  - carina
+
+environment:
+  sdk: ^3.12.0
+  flutter: ">=3.44.7"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # The PurchaseStore seam this adapter implements, and the carina types it
+  # maps the plugin's value objects into.
+  carina: ^0.1.0
+  # The backend this package adapts. It lives here rather than in carina
+  # because a plugin in a package's pubspec is registered in every app that
+  # depends on it, whatever that app imports, so an app that sells nothing
+  # would link Play Billing and StoreKit anyway.
+  # BSD-3-Clause, The Flutter Authors.
+  in_app_purchase: ^3.3.0
+
+dependency_overrides:
+  # Both packages are developed together in this repo, and the `carina 0.0.1`
+  # on pub.dev is the placeholder that reserved the name, not this code. A
+  # path entry under `dependencies` would make this package unpublishable; an
+  # override resolves it locally and is ignored by anyone who depends on this
+  # package.
+  carina:
+    path: ..
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  # Test-only: the fake store platform the adapter suite drives, the way the
+  # plugin's own tests do. It arrives transitively with `in_app_purchase`
+  # above, but a package that imports one has to declare it — `dart pub
+  # publish` refuses otherwise. BSD-3-Clause, The Flutter Authors.
+  in_app_purchase_platform_interface: ^1.4.0

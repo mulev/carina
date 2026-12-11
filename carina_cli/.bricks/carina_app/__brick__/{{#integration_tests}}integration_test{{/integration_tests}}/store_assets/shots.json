@@ -1,0 +1,10 @@
+{
+  "shots": {
+    "S01": {
+      "slug": "collection-grid",
+      "state": "The collection, with every {{{item_noun}}} on screen",
+      "devices": ["iphone", "android"],
+      "theme": "light"
+    }
+  }
+}

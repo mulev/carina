@@ -1,0 +1,74 @@
+# carina.yaml — the single source of truth for this app's identity.
+# Edit this file, then run `carina sync` to write it into every native
+# project, and `carina generate` to refresh lib/carina.g.dart.
+app:
+  name: {{{app_name}}}
+  description: "{{{description}}}"
+  version: 0.1.0+1
+  display_name: {{{display_name}}}
+  display_names: {}
+  bundle_id: {{{bundle_id}}}
+  application_id: {{{application_id}}}
+  channel_prefix: {{{channel_prefix}}}
+  user_agent: "{{{user_agent}}}"
+  support_email: {{{support_email}}}
+  homepage: {{{homepage}}}
+  organization: {{{organization}}}
+
+platforms:
+{{#platform_ios}}  - ios
+{{/platform_ios}}{{#platform_android}}  - android
+{{/platform_android}}{{#platform_macos}}  - macos
+{{/platform_macos}}{{#platform_windows}}  - windows
+{{/platform_windows}}{{#platform_linux}}  - linux
+{{/platform_linux}}{{#platform_web}}  - web
+{{/platform_web}}
+
+# The test-rig facets carina owns here. `carina sync` rewrites exactly these
+# files from carina's own templates; drop a facet and carina stops touching it.
+scripts:
+  - runners
+{{#native_tests}}  - native
+{{/native_tests}}
+{{#integration_tests}}
+# What `carina test` needs to know about this app. The device suites build the
+# `fixtures` flavor, because pubspec.yaml gates the fixture assets on it;
+# Gradle emits no flavorless variant once a flavor exists, so the Kotlin unit
+# task carries the flavor too. `integration_entrypoint` is left out: this app
+# ships the default, integration_test/all_tests.dart.
+tests:
+  flavor: fixtures
+  gradle_unit_task: ":app:testProdDebugUnitTest"
+
+# The flavor a debug launch names, for the same reason.
+run:
+  flavor: prod
+
+# The devices `carina shots` photographs this app on. Carina ships no device
+# list, so an app that captures store assets names its own here; the shot
+# contract says which shots exist, never what hardware a key runs on.
+shots:
+  profiles:
+    iphone: {platform: ios, match: iPhone}
+    android: {platform: android, match: android}
+{{/integration_tests}}
+
+# Artwork is yours: a freshly generated app has none, so there is nothing to
+# point these at yet. Fill them in once you have the files — the keys are
+# listed in carina/docs/04-development/new.md.
+icons: {}
+splash: {}
+
+# The facets this app compiles in. A facet that is not listed here is not
+# imported by lib/, and therefore not linked into the binary.
+subsystems:
+  collection: true
+  l10n: true
+{{#store}}  items: true
+{{/store}}{{#monetization}}  monetization: true
+{{/monetization}}{{#guidance}}  guidance: true
+{{/guidance}}{{#catalog}}  catalog: true
+  opds: true
+{{/catalog}}{{#viewer}}  viewer: true
+{{/viewer}}{{#debug_overlay}}  debug: true
+{{/debug_overlay}}

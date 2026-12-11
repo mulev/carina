@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:relevance="http://a9.com/-/opensearch/extensions/relevance/1.0/">
+<id>http://www.gutenberg.org/ebooks/79732.opds</id>
+<updated>2026-10-11T21:42:14Z</updated>
+<title>Le cerf by Jean Giraudoux</title>
+<subtitle>Free eBooks since 1971.</subtitle>
+<author>
+<name>Project Gutenberg</name>
+<uri>https://www.gutenberg.org</uri>
+<email>webmaster@gutenberg.org</email>
+</author>
+<icon>https://www.gutenberg.org/gutenberg/favicon.ico</icon>
+<link rel="search" type="application/opensearchdescription+xml" title="Project Gutenberg Catalog Search" href="https://www.gutenberg.org/catalog/osd-books.xml"/>
+<link rel="self" title="This Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks/79732.opds"/>
+<link rel="alternate" type="text/html" title="HTML Page" href="/ebooks/79732"/>
+<link rel="start" title="Start Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks.opds/"/>
+<opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+<opensearch:startIndex>1</opensearch:startIndex>
+<entry>
+<updated>2026-10-11T21:42:14Z</updated>
+<title>Le cerf</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition had all images removed.</p>
+<p>
+Title:
+Le cerf
+</p>
+<p>
+Original Publication:
+Paris: A la cité des livres, 1926.
+</p>
+<p>
+Series Title:
+L'alphabet des lettres ; G
+</p>
+<p>
+Contents:
+Le cerf -- Premier rêve signé.
+</p>
+<p>
+Credits:
+Laurent Vogel (This book was produced from images made available by the HathiTrust Digital Library)
+</p>
+<p>Author: Giraudoux, Jean, 1882-1944</p>
+<p>EBook No.: 79732</p>
+<p>Published: Oct 5, 2026</p>
+<p>Downloads: 760</p>
+<p>Language: French</p>
+<p>Subject: Short stories, French</p><p>Subject: French fiction -- 20th century</p>
+<p>LoCC: Language and Literatures: Romance literatures: French, Italian, Spanish, Portuguese</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:79732:2</id>
+<published>2026-10-05T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<author>
+<name>Giraudoux, Jean</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Short stories, French"/><category scheme="http://purl.org/dc/terms/LCSH" term="French fiction -- 20th century"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PQ" label="Language and Literatures: Romance literatures: French, Italian, Spanish, Portuguese"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>fr</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers, no images)" length="175393" href="https://www.gutenberg.org/ebooks/79732.epub.noimages"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/79732/pg79732.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/79732/pg79732.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/51078.opds" title="By Giraudoux, Jean…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/10007.opds" title="On Short stories, French…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/16138.opds" title="On French fiction -- 20th century…"/>
+</entry>
+<entry>
+<updated>2026-10-11T21:42:14Z</updated>
+<title>Le cerf</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition has images.</p>
+<p>
+Title:
+Le cerf
+</p>
+<p>
+Original Publication:
+Paris: A la cité des livres, 1926.
+</p>
+<p>
+Series Title:
+L'alphabet des lettres ; G
+</p>
+<p>
+Contents:
+Le cerf -- Premier rêve signé.
+</p>
+<p>
+Credits:
+Laurent Vogel (This book was produced from images made available by the HathiTrust Digital Library)
+</p>
+<p>Author: Giraudoux, Jean, 1882-1944</p>
+<p>EBook No.: 79732</p>
+<p>Published: Oct 5, 2026</p>
+<p>Downloads: 760</p>
+<p>Language: French</p>
+<p>Subject: Short stories, French</p><p>Subject: French fiction -- 20th century</p>
+<p>LoCC: Language and Literatures: Romance literatures: French, Italian, Spanish, Portuguese</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:79732:3</id>
+<published>2026-10-05T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<author>
+<name>Giraudoux, Jean</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Short stories, French"/><category scheme="http://purl.org/dc/terms/LCSH" term="French fiction -- 20th century"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PQ" label="Language and Literatures: Romance literatures: French, Italian, Spanish, Portuguese"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>fr</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB3 (E-readers incl. Send-to-Kindle)" length="302723" href="https://www.gutenberg.org/ebooks/79732.epub3.images"/>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers)" length="301221" href="https://www.gutenberg.org/ebooks/79732.epub.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindles (kf8)" length="724917" href="https://www.gutenberg.org/ebooks/79732.kf8.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Older Kindles" length="711972" href="https://www.gutenberg.org/ebooks/79732.kindle.images"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/79732/pg79732.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/79732/pg79732.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/51078.opds" title="By Giraudoux, Jean…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/10007.opds" title="On Short stories, French…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/16138.opds" title="On French fiction -- 20th century…"/>
+</entry>
+</feed>

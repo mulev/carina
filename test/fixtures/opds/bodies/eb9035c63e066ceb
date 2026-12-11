@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:relevance="http://a9.com/-/opensearch/extensions/relevance/1.0/">
+<id>http://www.gutenberg.org/ebooks/79547.opds</id>
+<updated>2026-10-13T19:54:18Z</updated>
+<title>Manuel historique de politique étrangère, tome II [de 4] :  les révolutions…</title>
+<subtitle>Free eBooks since 1971.</subtitle>
+<author>
+<name>Project Gutenberg</name>
+<uri>https://www.gutenberg.org</uri>
+<email>webmaster@gutenberg.org</email>
+</author>
+<icon>https://www.gutenberg.org/gutenberg/favicon.ico</icon>
+<link rel="search" type="application/opensearchdescription+xml" title="Project Gutenberg Catalog Search" href="https://www.gutenberg.org/catalog/osd-books.xml"/>
+<link rel="self" title="This Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks/79547.opds"/>
+<link rel="alternate" type="text/html" title="HTML Page" href="/ebooks/79547"/>
+<link rel="start" title="Start Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks.opds/"/>
+<opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+<opensearch:startIndex>1</opensearch:startIndex>
+<entry>
+<updated>2026-10-13T19:54:18Z</updated>
+<title>Manuel historique de politique étrangère, tome II [de 4] :  les révolutions (1789-1830)</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition had all images removed.</p>
+<p>
+Title:
+Manuel historique de politique étrangère, tome II [de 4] :  les révolutions (1789-1830)
+</p>
+<p>
+Original Publication:
+Paris: Eugène Belin, 1905.
+</p>
+<p>
+Credits:
+Laurent Vogel and the Online Distributed Proofreading Team at https:<a href="//www.pgdp.net">//www.pgdp.net</a> (This book was produced from scanned images of public domain material from the Google Books project.)
+</p>
+<p>Author: Bourgeois, Émile, 1857-1934</p>
+<p>EBook No.: 79547</p>
+<p>Published: Sep 9, 2026</p>
+<p>Downloads: 538</p>
+<p>Language: French</p>
+<p>Subject: Europe -- Politics and government</p><p>Subject: France -- Foreign relations</p>
+<p>LoCC: History: General and Eastern Hemisphere</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:79547:2</id>
+<published>2026-09-09T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<author>
+<name>Bourgeois, Émile</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Europe -- Politics and government"/><category scheme="http://purl.org/dc/terms/LCSH" term="France -- Foreign relations"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="D" label="History: General and Eastern Hemisphere"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>fr</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers, no images)" length="874668" href="https://www.gutenberg.org/ebooks/79547.epub.noimages"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/79547/pg79547.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/79547/pg79547.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/58837.opds" title="By Bourgeois, Émile…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/8922.opds" title="On Europe -- Politics and government…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/41872.opds" title="On France -- Foreign relations…"/>
+</entry>
+<entry>
+<updated>2026-10-13T19:54:18Z</updated>
+<title>Manuel historique de politique étrangère, tome II [de 4] :  les révolutions (1789-1830)</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition has images.</p>
+<p>
+Title:
+Manuel historique de politique étrangère, tome II [de 4] :  les révolutions (1789-1830)
+</p>
+<p>
+Original Publication:
+Paris: Eugène Belin, 1905.
+</p>
+<p>
+Credits:
+Laurent Vogel and the Online Distributed Proofreading Team at https:<a href="//www.pgdp.net">//www.pgdp.net</a> (This book was produced from scanned images of public domain material from the Google Books project.)
+</p>
+<p>Author: Bourgeois, Émile, 1857-1934</p>
+<p>EBook No.: 79547</p>
+<p>Published: Sep 9, 2026</p>
+<p>Downloads: 538</p>
+<p>Language: French</p>
+<p>Subject: Europe -- Politics and government</p><p>Subject: France -- Foreign relations</p>
+<p>LoCC: History: General and Eastern Hemisphere</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:79547:3</id>
+<published>2026-09-09T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<author>
+<name>Bourgeois, Émile</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Europe -- Politics and government"/><category scheme="http://purl.org/dc/terms/LCSH" term="France -- Foreign relations"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="D" label="History: General and Eastern Hemisphere"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>fr</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB3 (E-readers incl. Send-to-Kindle)" length="963999" href="https://www.gutenberg.org/ebooks/79547.epub3.images"/>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers)" length="977956" href="https://www.gutenberg.org/ebooks/79547.epub.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindles (kf8)" length="1589981" href="https://www.gutenberg.org/ebooks/79547.kf8.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Older Kindles" length="1484096" href="https://www.gutenberg.org/ebooks/79547.kindle.images"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/79547/pg79547.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/79547/pg79547.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/58837.opds" title="By Bourgeois, Émile…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/8922.opds" title="On Europe -- Politics and government…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/41872.opds" title="On France -- Foreign relations…"/>
+</entry>
+</feed>

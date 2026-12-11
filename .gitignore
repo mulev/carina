@@ -1,14 +1,31 @@
 .dart_tool/
 .packages
 build/
+# Run logs written by the carina CLI's runners (`carina check`, `carina test`).
+test_logs/
 pubspec.lock
 .flutter-plugins
 .flutter-plugins-dependencies
 *.iml
+# The sync suites' renamed-app fixture: two stale IDE files are what the scan
+# under test has to find, so they are source here.
+!carina_cli/test/fixtures/app_tree/**/*.iml
 .idea/
 .vscode/
+
+# The locale scripts are Python; their bytecode is not source.
+__pycache__/
 
 # Beads / Dolt files (added by bd init)
 .dolt/
 *.db
 .beads-credential-key
+
+# Locale review verdicts written by `carina l10n review --prompt`.
+l10n_reviews/
+
+# FVM version cache (.fvmrc itself is tracked)
+.fvm/
+
+# direnv local cache (.envrc itself is tracked)
+.direnv/

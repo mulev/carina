@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:relevance="http://a9.com/-/opensearch/extensions/relevance/1.0/">
+<id>http://www.gutenberg.org/ebooks/23759.opds</id>
+<updated>2026-10-11T21:42:51Z</updated>
+<title>Sagen van Koning Arthur en de Ridders van de Tafelronde by Nelly Montijn-de Fouw</title>
+<subtitle>Free eBooks since 1971.</subtitle>
+<author>
+<name>Project Gutenberg</name>
+<uri>https://www.gutenberg.org</uri>
+<email>webmaster@gutenberg.org</email>
+</author>
+<icon>https://www.gutenberg.org/gutenberg/favicon.ico</icon>
+<link rel="search" type="application/opensearchdescription+xml" title="Project Gutenberg Catalog Search" href="https://www.gutenberg.org/catalog/osd-books.xml"/>
+<link rel="self" title="This Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks/23759.opds"/>
+<link rel="alternate" type="text/html" title="HTML Page" href="/ebooks/23759"/>
+<link rel="start" title="Start Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks.opds/"/>
+<opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+<opensearch:startIndex>1</opensearch:startIndex>
+<entry>
+<updated>2026-10-11T21:42:51Z</updated>
+<title>Sagen van Koning Arthur en de Ridders van de Tafelronde</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition had all images removed.</p>
+<p>
+Title:
+Sagen van Koning Arthur en de Ridders van de Tafelronde
+</p>
+<p>
+Credits:
+Produced by Jeroen Hellingman and the Online Distributed<br />Proofreading Team at http:<a href="//www.pgdp.net/">//www.pgdp.net/</a>
+</p>
+<p>
+Summary:
+"Sagen van Koning Arthur en de Ridders van de Tafelronde" by Nelly Montijn-de Fouw is a collection of tales centered on the legendary figure of King Arthur and his knights, likely written in the early 20th century. This work presents a retelling of various Arthurian legends, showcasing mythic heroes such as Arthur himself, alongside his noble knights who were part of the Round Table. It aims to capture the spirit of the original tales while making them accessible to contemporary readers.  The opening of the book serves as an introduction to the legends within, outlining the extensive tradition surrounding King Arthur's narratives and the challenges faced in selecting the stories included. Montijn-de Fouw references historical sources and the contributions of other writers to Arthurian lore, establishing a context for the tales that follow. It highlights the significance of these legends in medieval literature, indicates the cultural importance of Arthur as a hero, and sets the stage for his birth, rise to kingship, and the establishment of his famed Round Table. The opening engages readers by connecting the legendary past to the literary efforts of various cultures over the centuries. (This is an automatically generated summary.)
+</p>
+<p>
+Reading Level:
+Reading ease score: 63.1 (8th &amp; 9th grade). Neither easy nor difficult to read.
+</p>
+<p>Author: Montijn-de Fouw, Nelly</p><p>Illustrator: Rackham, Arthur, 1867-1939</p>
+<p>EBook No.: 23759</p>
+<p>Published: Dec 7, 2007</p>
+<p>Downloads: 4396</p>
+<p>Language: Dutch</p>
+<p>Subject: Arthurian romances</p>
+<p>LoCC: Language and Literatures: Germanic, Scandinavian, and Icelandic literatures</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:23759:2</id>
+<published>2007-12-07T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<contributor>
+<name>Rackham, Arthur</name>
+</contributor>
+<author>
+<name>Montijn-de Fouw, Nelly</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Arthurian romances"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PT" label="Language and Literatures: Germanic, Scandinavian, and Icelandic literatures"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>nl</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers, no images)" length="547658" href="https://www.gutenberg.org/ebooks/23759.epub.noimages"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindle (no images)" length="914372" href="https://www.gutenberg.org/ebooks/23759.kindle.noimages"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/23759/pg23759.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/23759/pg23759.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/26018.opds" title="By Montijn-de Fouw, Nelly…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/6335.opds" title="By Rackham, Arthur…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/385.opds" title="On Arthurian romances…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/216.opds" title="In Children's Myths, Fairy Tales, etc.…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/635.opds" title="In Category: Historical Novels…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/646.opds" title="In Category: Mythology, Legends &amp; Folklore…"/>
+</entry>
+<entry>
+<updated>2026-10-11T21:42:51Z</updated>
+<title>Sagen van Koning Arthur en de Ridders van de Tafelronde</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition has images.</p>
+<p>
+Title:
+Sagen van Koning Arthur en de Ridders van de Tafelronde
+</p>
+<p>
+Credits:
+Produced by Jeroen Hellingman and the Online Distributed<br />Proofreading Team at http:<a href="//www.pgdp.net/">//www.pgdp.net/</a>
+</p>
+<p>
+Summary:
+"Sagen van Koning Arthur en de Ridders van de Tafelronde" by Nelly Montijn-de Fouw is a collection of tales centered on the legendary figure of King Arthur and his knights, likely written in the early 20th century. This work presents a retelling of various Arthurian legends, showcasing mythic heroes such as Arthur himself, alongside his noble knights who were part of the Round Table. It aims to capture the spirit of the original tales while making them accessible to contemporary readers.  The opening of the book serves as an introduction to the legends within, outlining the extensive tradition surrounding King Arthur's narratives and the challenges faced in selecting the stories included. Montijn-de Fouw references historical sources and the contributions of other writers to Arthurian lore, establishing a context for the tales that follow. It highlights the significance of these legends in medieval literature, indicates the cultural importance of Arthur as a hero, and sets the stage for his birth, rise to kingship, and the establishment of his famed Round Table. The opening engages readers by connecting the legendary past to the literary efforts of various cultures over the centuries. (This is an automatically generated summary.)
+</p>
+<p>
+Reading Level:
+Reading ease score: 63.1 (8th &amp; 9th grade). Neither easy nor difficult to read.
+</p>
+<p>Author: Montijn-de Fouw, Nelly</p><p>Illustrator: Rackham, Arthur, 1867-1939</p>
+<p>EBook No.: 23759</p>
+<p>Published: Dec 7, 2007</p>
+<p>Downloads: 4396</p>
+<p>Language: Dutch</p>
+<p>Subject: Arthurian romances</p>
+<p>LoCC: Language and Literatures: Germanic, Scandinavian, and Icelandic literatures</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:23759:3</id>
+<published>2007-12-07T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<contributor>
+<name>Rackham, Arthur</name>
+</contributor>
+<author>
+<name>Montijn-de Fouw, Nelly</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Arthurian romances"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PT" label="Language and Literatures: Germanic, Scandinavian, and Icelandic literatures"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>nl</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB3 (E-readers incl. Send-to-Kindle)" length="3707947" href="https://www.gutenberg.org/ebooks/23759.epub3.images"/>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers)" length="3740020" href="https://www.gutenberg.org/ebooks/23759.epub.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindles (kf8)" length="6337544" href="https://www.gutenberg.org/ebooks/23759.kf8.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Older Kindles" length="6261763" href="https://www.gutenberg.org/ebooks/23759.kindle.images"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/23759/pg23759.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/23759/pg23759.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/26018.opds" title="By Montijn-de Fouw, Nelly…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/6335.opds" title="By Rackham, Arthur…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/385.opds" title="On Arthurian romances…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/216.opds" title="In Children's Myths, Fairy Tales, etc.…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/635.opds" title="In Category: Historical Novels…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/646.opds" title="In Category: Mythology, Legends &amp; Folklore…"/>
+</entry>
+</feed>

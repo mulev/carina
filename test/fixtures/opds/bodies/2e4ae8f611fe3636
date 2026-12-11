@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:relevance="http://a9.com/-/opensearch/extensions/relevance/1.0/">
+<id>http://www.gutenberg.org/ebooks/19786.opds</id>
+<updated>2026-10-11T21:42:56Z</updated>
+<title>De Koran by Albin de Kazimirski Biberstein, Nicolaas Japikse, and Salomo Keyzer</title>
+<subtitle>Free eBooks since 1971.</subtitle>
+<author>
+<name>Project Gutenberg</name>
+<uri>https://www.gutenberg.org</uri>
+<email>webmaster@gutenberg.org</email>
+</author>
+<icon>https://www.gutenberg.org/gutenberg/favicon.ico</icon>
+<link rel="search" type="application/opensearchdescription+xml" title="Project Gutenberg Catalog Search" href="https://www.gutenberg.org/catalog/osd-books.xml"/>
+<link rel="self" title="This Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks/19786.opds"/>
+<link rel="alternate" type="text/html" title="HTML Page" href="/ebooks/19786"/>
+<link rel="start" title="Start Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks.opds/"/>
+<opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+<opensearch:startIndex>1</opensearch:startIndex>
+<entry>
+<updated>2026-10-11T21:42:56Z</updated>
+<title>De Koran</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition had all images removed.</p>
+<p>
+Title:
+De Koran<br />Voorafgegaan door het leven van Mahomed, eene inleiding<br />omtrent de Godsdienstgebruiken der Mahomedanen, enz.
+</p>
+<p>
+Credits:
+Jeroen Hellingman and the Online Distributed Proofreading Team
+</p>
+<p>
+Summary:
+"De Koran" by Albin de Kazimirski Biberstein, Nicolaas Japikse, and Salomo Keyzer is a religious text that serves as a translation and commentary on the Islamic holy book, likely written in the late 19th century. This work aims to introduce readers to the fundamental teachings of Islam, the life of the Prophet Muhammad, and the historical context of the religion. The authors emphasize the importance of understanding Islam, especially concerning the historical relationships between Muslims and Christians.  At the start of the text, the reader is presented with a preface outlining the significance of comprehending Islamic practices in relation to the broader social and political landscape of the time. The authors discuss the historical tensions between Muslims and Christians and highlight the necessity for Christians to seek a deeper understanding of Islamic beliefs. The opening part establishes a framework for exploring the life of Muhammad and the compilation of the Koran, laying the groundwork for the subsequent detailed exploration of Islamic teachings and history. (This is an automatically generated summary.)
+</p>
+<p>
+Reading Level:
+Reading ease score: 69.2 (8th &amp; 9th grade). Neither easy nor difficult to read.
+</p>
+<p>Contributor: Japikse, Nicolaas, 1872-1944</p><p>Editor: Keyzer, Salomo, 1823-1868</p><p>Translator: Kazimirski Biberstein, Albin de, 1808-1887</p>
+<p>EBook No.: 19786</p>
+<p>Published: Sep 25, 2006</p>
+<p>Downloads: 3950</p>
+<p>Language: Dutch</p>
+<p>Subject: Qur'an</p><p>Subject: Islam</p><p>Subject: Muhammad, Prophet, -632</p>
+<p>LoCC: Philosophy, Psychology, Religion: Islam, Bahaism, Theosophy, Other and new beliefs</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:19786:2</id>
+<published>2006-09-25T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<contributor>
+<name>Kazimirski Biberstein, Albin de</name>
+</contributor>
+<contributor>
+<name>Keyzer, Salomo</name>
+</contributor>
+<contributor>
+<name>Japikse, Nicolaas</name>
+</contributor>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Qur'an"/><category scheme="http://purl.org/dc/terms/LCSH" term="Islam"/><category scheme="http://purl.org/dc/terms/LCSH" term="Muhammad, Prophet, -632"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="BP" label="Philosophy, Psychology, Religion: Islam, Bahaism, Theosophy, Other and new beliefs"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>nl</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers, no images)" length="1173048" href="https://www.gutenberg.org/ebooks/19786.epub.noimages"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindle (no images)" length="1877630" href="https://www.gutenberg.org/ebooks/19786.kindle.noimages"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/19786/pg19786.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/19786/pg19786.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/8631.opds" title="By Japikse, Nicolaas…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/8629.opds" title="By Keyzer, Salomo…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/8630.opds" title="By Kazimirski Biberstein, Albin de…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/1080.opds" title="On Qur'an…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/4438.opds" title="On Islam…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/12613.opds" title="On Muhammad, Prophet, -632…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/126.opds" title="In Islam…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/40.opds" title="In Harvard Classics…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/663.opds" title="In Category: History - Religious…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/692.opds" title="In Category: Religion/Spirituality…"/>
+</entry>
+<entry>
+<updated>2026-10-11T21:42:56Z</updated>
+<title>De Koran</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition has images.</p>
+<p>
+Title:
+De Koran<br />Voorafgegaan door het leven van Mahomed, eene inleiding<br />omtrent de Godsdienstgebruiken der Mahomedanen, enz.
+</p>
+<p>
+Credits:
+Jeroen Hellingman and the Online Distributed Proofreading Team
+</p>
+<p>
+Summary:
+"De Koran" by Albin de Kazimirski Biberstein, Nicolaas Japikse, and Salomo Keyzer is a religious text that serves as a translation and commentary on the Islamic holy book, likely written in the late 19th century. This work aims to introduce readers to the fundamental teachings of Islam, the life of the Prophet Muhammad, and the historical context of the religion. The authors emphasize the importance of understanding Islam, especially concerning the historical relationships between Muslims and Christians.  At the start of the text, the reader is presented with a preface outlining the significance of comprehending Islamic practices in relation to the broader social and political landscape of the time. The authors discuss the historical tensions between Muslims and Christians and highlight the necessity for Christians to seek a deeper understanding of Islamic beliefs. The opening part establishes a framework for exploring the life of Muhammad and the compilation of the Koran, laying the groundwork for the subsequent detailed exploration of Islamic teachings and history. (This is an automatically generated summary.)
+</p>
+<p>
+Reading Level:
+Reading ease score: 69.2 (8th &amp; 9th grade). Neither easy nor difficult to read.
+</p>
+<p>Contributor: Japikse, Nicolaas, 1872-1944</p><p>Editor: Keyzer, Salomo, 1823-1868</p><p>Translator: Kazimirski Biberstein, Albin de, 1808-1887</p>
+<p>EBook No.: 19786</p>
+<p>Published: Sep 25, 2006</p>
+<p>Downloads: 3950</p>
+<p>Language: Dutch</p>
+<p>Subject: Qur'an</p><p>Subject: Islam</p><p>Subject: Muhammad, Prophet, -632</p>
+<p>LoCC: Philosophy, Psychology, Religion: Islam, Bahaism, Theosophy, Other and new beliefs</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:19786:3</id>
+<published>2006-09-25T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<contributor>
+<name>Kazimirski Biberstein, Albin de</name>
+</contributor>
+<contributor>
+<name>Keyzer, Salomo</name>
+</contributor>
+<contributor>
+<name>Japikse, Nicolaas</name>
+</contributor>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Qur'an"/><category scheme="http://purl.org/dc/terms/LCSH" term="Islam"/><category scheme="http://purl.org/dc/terms/LCSH" term="Muhammad, Prophet, -632"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="BP" label="Philosophy, Psychology, Religion: Islam, Bahaism, Theosophy, Other and new beliefs"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>nl</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB3 (E-readers incl. Send-to-Kindle)" length="2451705" href="https://www.gutenberg.org/ebooks/19786.epub3.images"/>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers)" length="2522755" href="https://www.gutenberg.org/ebooks/19786.epub.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindles (kf8)" length="3669479" href="https://www.gutenberg.org/ebooks/19786.kf8.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Older Kindles" length="3248795" href="https://www.gutenberg.org/ebooks/19786.kindle.images"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/19786/pg19786.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/19786/pg19786.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/8631.opds" title="By Japikse, Nicolaas…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/8629.opds" title="By Keyzer, Salomo…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/8630.opds" title="By Kazimirski Biberstein, Albin de…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/1080.opds" title="On Qur'an…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/4438.opds" title="On Islam…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/12613.opds" title="On Muhammad, Prophet, -632…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/126.opds" title="In Islam…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/40.opds" title="In Harvard Classics…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/663.opds" title="In Category: History - Religious…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/692.opds" title="In Category: Religion/Spirituality…"/>
+</entry>
+</feed>

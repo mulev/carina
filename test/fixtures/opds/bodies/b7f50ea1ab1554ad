@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:relevance="http://a9.com/-/opensearch/extensions/relevance/1.0/">
+<id>http://www.gutenberg.org/ebooks/25138.opds</id>
+<updated>2026-10-11T21:42:55Z</updated>
+<title>Dokter Helmond en zijn vrouw by Jacobus Jan Cremer</title>
+<subtitle>Free eBooks since 1971.</subtitle>
+<author>
+<name>Project Gutenberg</name>
+<uri>https://www.gutenberg.org</uri>
+<email>webmaster@gutenberg.org</email>
+</author>
+<icon>https://www.gutenberg.org/gutenberg/favicon.ico</icon>
+<link rel="search" type="application/opensearchdescription+xml" title="Project Gutenberg Catalog Search" href="https://www.gutenberg.org/catalog/osd-books.xml"/>
+<link rel="self" title="This Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks/25138.opds"/>
+<link rel="alternate" type="text/html" title="HTML Page" href="/ebooks/25138"/>
+<link rel="start" title="Start Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks.opds/"/>
+<opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+<opensearch:startIndex>1</opensearch:startIndex>
+<entry>
+<updated>2026-10-11T21:42:55Z</updated>
+<title>Dokter Helmond en zijn vrouw</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition had all images removed.</p>
+<p>
+Title:
+Dokter Helmond en zijn vrouw
+</p>
+<p>
+Credits:
+Produced by Jeroen Hellingman and the Online Distributed<br />Proofreading Team at https:<a href="//www.pgdp.net/">//www.pgdp.net/</a>
+</p>
+<p>
+Summary:
+"Dokter Helmond en zijn vrouw" by Jacobus Jan Cremer is a novel written in the late 19th century. The story centers around the titular character, Doctor Helmond, and his fiancée, Eva Armelo, as they prepare for their upcoming marriage. It explores themes of love, societal expectations, and personal ambitions, establishing a narrative that balances moments of joy with underlying tensions.  The opening of the novel introduces a charming scene in a garden where Doctor Helmond and Eva share tender moments before their wedding. As they express their feelings and hopes for their future, they touch upon the societal pressures associated with marriage, emphasizing love over wealth. However, this blissful anticipation is tempered by the presence of Herman Donerie, a music teacher who harbors unspoken feelings for Eva, creating a poignant contrast of emotions. This early interaction hints at the complexities of relationships and sets the stage for potential conflict as the narrative progresses. (This is an automatically generated summary.)
+</p>
+<p>
+Reading Level:
+Reading ease score: 80.2 (6th grade). Easy to read.
+</p>
+<p>Author: Cremer, Jacobus Jan, 1827-1880</p><p>Commentator: Brink, Jan ten, 1834-1901</p>
+<p>EBook No.: 25138</p>
+<p>Published: Apr 22, 2008</p>
+<p>Downloads: 4171</p>
+<p>Language: Dutch</p>
+<p>Subject: Dutch fiction</p>
+<p>LoCC: Language and Literatures: Germanic, Scandinavian, and Icelandic literatures</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:25138:2</id>
+<published>2008-04-22T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<contributor>
+<name>Brink, Jan ten</name>
+</contributor>
+<author>
+<name>Cremer, Jacobus Jan</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Dutch fiction"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PT" label="Language and Literatures: Germanic, Scandinavian, and Icelandic literatures"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>nl</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers, no images)" length="611191" href="https://www.gutenberg.org/ebooks/25138.epub.noimages"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindle (no images)" length="935702" href="https://www.gutenberg.org/ebooks/25138.kindle.noimages"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/25138/pg25138.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/25138/pg25138.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/31093.opds" title="By Cremer, Jacobus Jan…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/31094.opds" title="By Brink, Jan ten…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/4338.opds" title="On Dutch fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/645.opds" title="In Category: Novels…"/>
+</entry>
+<entry>
+<updated>2026-10-11T21:42:55Z</updated>
+<title>Dokter Helmond en zijn vrouw</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition has images.</p>
+<p>
+Title:
+Dokter Helmond en zijn vrouw
+</p>
+<p>
+Credits:
+Produced by Jeroen Hellingman and the Online Distributed<br />Proofreading Team at https:<a href="//www.pgdp.net/">//www.pgdp.net/</a>
+</p>
+<p>
+Summary:
+"Dokter Helmond en zijn vrouw" by Jacobus Jan Cremer is a novel written in the late 19th century. The story centers around the titular character, Doctor Helmond, and his fiancée, Eva Armelo, as they prepare for their upcoming marriage. It explores themes of love, societal expectations, and personal ambitions, establishing a narrative that balances moments of joy with underlying tensions.  The opening of the novel introduces a charming scene in a garden where Doctor Helmond and Eva share tender moments before their wedding. As they express their feelings and hopes for their future, they touch upon the societal pressures associated with marriage, emphasizing love over wealth. However, this blissful anticipation is tempered by the presence of Herman Donerie, a music teacher who harbors unspoken feelings for Eva, creating a poignant contrast of emotions. This early interaction hints at the complexities of relationships and sets the stage for potential conflict as the narrative progresses. (This is an automatically generated summary.)
+</p>
+<p>
+Reading Level:
+Reading ease score: 80.2 (6th grade). Easy to read.
+</p>
+<p>Author: Cremer, Jacobus Jan, 1827-1880</p><p>Commentator: Brink, Jan ten, 1834-1901</p>
+<p>EBook No.: 25138</p>
+<p>Published: Apr 22, 2008</p>
+<p>Downloads: 4171</p>
+<p>Language: Dutch</p>
+<p>Subject: Dutch fiction</p>
+<p>LoCC: Language and Literatures: Germanic, Scandinavian, and Icelandic literatures</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:25138:3</id>
+<published>2008-04-22T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<contributor>
+<name>Brink, Jan ten</name>
+</contributor>
+<author>
+<name>Cremer, Jacobus Jan</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Dutch fiction"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PT" label="Language and Literatures: Germanic, Scandinavian, and Icelandic literatures"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>nl</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB3 (E-readers incl. Send-to-Kindle)" length="610898" href="https://www.gutenberg.org/ebooks/25138.epub3.images"/>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers)" length="627240" href="https://www.gutenberg.org/ebooks/25138.epub.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindles (kf8)" length="1057622" href="https://www.gutenberg.org/ebooks/25138.kf8.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Older Kindles" length="961529" href="https://www.gutenberg.org/ebooks/25138.kindle.images"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/25138/pg25138.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/25138/pg25138.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/31093.opds" title="By Cremer, Jacobus Jan…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/31094.opds" title="By Brink, Jan ten…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/4338.opds" title="On Dutch fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/645.opds" title="In Category: Novels…"/>
+</entry>
+</feed>

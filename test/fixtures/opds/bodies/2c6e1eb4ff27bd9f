@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:relevance="http://a9.com/-/opensearch/extensions/relevance/1.0/">
+<id>http://www.gutenberg.org/ebooks/79676.opds</id>
+<updated>2026-10-11T21:42:25Z</updated>
+<title>Histoire de don Pèdre Ier, roi de Castille by Prosper Mérimée</title>
+<subtitle>Free eBooks since 1971.</subtitle>
+<author>
+<name>Project Gutenberg</name>
+<uri>https://www.gutenberg.org</uri>
+<email>webmaster@gutenberg.org</email>
+</author>
+<icon>https://www.gutenberg.org/gutenberg/favicon.ico</icon>
+<link rel="search" type="application/opensearchdescription+xml" title="Project Gutenberg Catalog Search" href="https://www.gutenberg.org/catalog/osd-books.xml"/>
+<link rel="self" title="This Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks/79676.opds"/>
+<link rel="alternate" type="text/html" title="HTML Page" href="/ebooks/79676"/>
+<link rel="start" title="Start Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks.opds/"/>
+<opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+<opensearch:startIndex>1</opensearch:startIndex>
+<entry>
+<updated>2026-10-11T21:42:25Z</updated>
+<title>Histoire de don Pèdre Ier, roi de Castille</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition had all images removed.</p>
+<p>
+Title:
+Histoire de don Pèdre Ier, roi de Castille
+</p>
+<p>
+Alternate Title:
+Histoire de don Pèdre Premier, roi de Castille
+</p>
+<p>
+Original Publication:
+Paris: Charpentier, Libraire-Éditeur, 1848.
+</p>
+<p>
+Credits:
+Ramón Pajares Box. (This file was produced from images generously made available by Gallica, Bibliothèque Nationale de France.)
+</p>
+<p>Author: Mérimée, Prosper, 1803-1870</p>
+<p>EBook No.: 79676</p>
+<p>Published: Sep 29, 2026</p>
+<p>Downloads: 641</p>
+<p>Language: French</p>
+<p>Subject: Pedro I, King of Castile and Leon, 1334-1369</p><p>Subject: Castile (Spain) -- History -- Peter I, 1350-1369</p>
+<p>LoCC: History: General and Eastern Hemisphere: Spain, Portugal</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:79676:2</id>
+<published>2026-09-29T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<author>
+<name>Mérimée, Prosper</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Pedro I, King of Castile and Leon, 1334-1369"/><category scheme="http://purl.org/dc/terms/LCSH" term="Castile (Spain) -- History -- Peter I, 1350-1369"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="DP" label="History: General and Eastern Hemisphere: Spain, Portugal"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>fr</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers, no images)" length="590769" href="https://www.gutenberg.org/ebooks/79676.epub.noimages"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/79676/pg79676.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/79676/pg79676.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/920.opds" title="By Mérimée, Prosper…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/42984.opds" title="On Pedro I, King of Castile and Leon, 1334-1369…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/42985.opds" title="On Castile (Spain) -- History -- Peter I, 1350-1369…"/>
+</entry>
+<entry>
+<updated>2026-10-11T21:42:25Z</updated>
+<title>Histoire de don Pèdre Ier, roi de Castille</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition has images.</p>
+<p>
+Title:
+Histoire de don Pèdre Ier, roi de Castille
+</p>
+<p>
+Alternate Title:
+Histoire de don Pèdre Premier, roi de Castille
+</p>
+<p>
+Original Publication:
+Paris: Charpentier, Libraire-Éditeur, 1848.
+</p>
+<p>
+Credits:
+Ramón Pajares Box. (This file was produced from images generously made available by Gallica, Bibliothèque Nationale de France.)
+</p>
+<p>Author: Mérimée, Prosper, 1803-1870</p>
+<p>EBook No.: 79676</p>
+<p>Published: Sep 29, 2026</p>
+<p>Downloads: 641</p>
+<p>Language: French</p>
+<p>Subject: Pedro I, King of Castile and Leon, 1334-1369</p><p>Subject: Castile (Spain) -- History -- Peter I, 1350-1369</p>
+<p>LoCC: History: General and Eastern Hemisphere: Spain, Portugal</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:79676:3</id>
+<published>2026-09-29T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<author>
+<name>Mérimée, Prosper</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Pedro I, King of Castile and Leon, 1334-1369"/><category scheme="http://purl.org/dc/terms/LCSH" term="Castile (Spain) -- History -- Peter I, 1350-1369"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="DP" label="History: General and Eastern Hemisphere: Spain, Portugal"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>fr</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB3 (E-readers incl. Send-to-Kindle)" length="623680" href="https://www.gutenberg.org/ebooks/79676.epub3.images"/>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers)" length="624398" href="https://www.gutenberg.org/ebooks/79676.epub.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindles (kf8)" length="967750" href="https://www.gutenberg.org/ebooks/79676.kf8.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Older Kindles" length="881803" href="https://www.gutenberg.org/ebooks/79676.kindle.images"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/79676/pg79676.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/79676/pg79676.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/920.opds" title="By Mérimée, Prosper…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/42984.opds" title="On Pedro I, King of Castile and Leon, 1334-1369…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/42985.opds" title="On Castile (Spain) -- History -- Peter I, 1350-1369…"/>
+</entry>
+</feed>

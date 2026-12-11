@@ -1,0 +1,27 @@
+{
+  "@@locale": "en",
+  "appTitle": "{{{display_name}}}",
+  "@appTitle": {
+    "description": "The app's own name, shown in the collection's app bar."
+  },
+  "emptyCollection": "No {{{item_noun_plural}}} yet",
+  "@emptyCollection": {
+    "description": "Shown in place of the grid while the collection is empty."
+  }{{#guidance}},
+  "guidanceFirstOpen": "Tap a {{{item_noun}}} to open it",
+  "@guidanceFirstOpen": {
+    "description": "The one lesson this app teaches on its collection screen."
+  }{{/guidance}}{{#catalog}},
+  "browseCatalog": "Browse",
+  "@browseCatalog": {
+    "description": "Opens the remote catalog from the collection's app bar."
+  },
+  "catalogAcquire": "Get",
+  "@catalogAcquire": {
+    "description": "The catalog item page's button while the item is not held."
+  },
+  "catalogOpen": "Open",
+  "@catalogOpen": {
+    "description": "The same button once the collection holds the item."
+  }{{/catalog}}
+}

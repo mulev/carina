@@ -1,0 +1,634 @@
+{
+  "@@locale": "en",
+  "acquisitionDuplicateAddAnyway": "Add anyway",
+  "@acquisitionDuplicateAddAnyway": {
+    "description": "Label of the duplicate sheet's secondary action, which adds the incoming item even though a match exists"
+  },
+  "acquisitionDuplicateOpen": "Open \"{title}\"",
+  "@acquisitionDuplicateOpen": {
+    "description": "Label of the duplicate sheet's primary action, which opens the item already in the collection",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "acquisitionDuplicateSheetBody": "This item matches one already in your collection.",
+  "@acquisitionDuplicateSheetBody": {
+    "description": "Body of the duplicate sheet when a hash or identifier match makes the duplicate certain"
+  },
+  "acquisitionDuplicateSheetBodyHighConfidence": "This item is already in your collection.",
+  "@acquisitionDuplicateSheetBodyHighConfidence": {
+    "description": "Body of the duplicate sheet when the title similarity scored above the high-confidence threshold"
+  },
+  "acquisitionDuplicateSheetBodyLowConfidence": "This item may already be in your collection.",
+  "@acquisitionDuplicateSheetBodyLowConfidence": {
+    "description": "Body of the duplicate sheet when the title similarity scored below the high-confidence threshold"
+  },
+  "acquisitionDuplicateSheetTitle": "Already in your collection",
+  "@acquisitionDuplicateSheetTitle": {
+    "description": "Title of the sheet shown when an incoming item matches one the collection already holds"
+  },
+  "acquisitionPermissionPlatformNotSupported": "Platform not supported",
+  "@acquisitionPermissionPlatformNotSupported": {
+    "description": "Shown when a storage permission is requested on a platform carina has no permission flow for"
+  },
+  "acquisitionPermissionStorageEnableInSettings": "Please enable storage permission in settings",
+  "@acquisitionPermissionStorageEnableInSettings": {
+    "description": "Shown when the storage permission was permanently denied and only the system settings can grant it"
+  },
+  "acquisitionPermissionStorageRequired": "Storage permission is required to add items",
+  "@acquisitionPermissionStorageRequired": {
+    "description": "Shown when the storage permission was denied and the file the user picked cannot be read"
+  },
+  "bootstrapErrorSurfaceMessage": "Something went wrong. Please try again.",
+  "@bootstrapErrorSurfaceMessage": {
+    "description": "The release-build error surface carina's shell renders in place of a widget that failed to build"
+  },
+  "catalogAddSourceAction": "Add",
+  "@catalogAddSourceAction": {
+    "description": "Button that saves the address typed into the add-source dialog"
+  },
+  "catalogAddSourceHint": "Address",
+  "@catalogAddSourceHint": {
+    "description": "Placeholder of the field a new source's address is typed into"
+  },
+  "catalogAddSourceTitle": "Add Catalog",
+  "@catalogAddSourceTitle": {
+    "description": "Title of the dialog that saves a new source"
+  },
+  "catalogAddSourceUnreachable": "That address did not answer.",
+  "@catalogAddSourceUnreachable": {
+    "description": "Shown in the add-source dialog when the address typed in answered nothing a source implementation could read"
+  },
+  "catalogAxisAuthor": "Author",
+  "@catalogAxisAuthor": {
+    "description": "Chip naming the author grouping axis"
+  },
+  "catalogAxisLanguage": "Language",
+  "@catalogAxisLanguage": {
+    "description": "Chip naming the language grouping axis"
+  },
+  "catalogAxisSubject": "Subject",
+  "@catalogAxisSubject": {
+    "description": "Chip naming the subject grouping axis"
+  },
+  "catalogBackToFrontPage": "Back to the front page",
+  "@catalogBackToFrontPage": {
+    "description": "Button on an ending only a different address could clear"
+  },
+  "catalogCancelSearch": "Cancel search",
+  "@catalogCancelSearch": {
+    "description": "Tooltip of the control that leaves the header's search field"
+  },
+  "catalogClearSearch": "Clear Search",
+  "@catalogClearSearch": {
+    "description": "Button that leaves a search"
+  },
+  "catalogDropKind": "Drop the kind",
+  "@catalogDropKind": {
+    "description": "Button that clears the kind answer on the screen where both answers emptied the list"
+  },
+  "catalogDropLanguage": "Drop the language",
+  "@catalogDropLanguage": {
+    "description": "Button that clears the language answer on the screen where both answers emptied the list"
+  },
+  "catalogEmptyBothBody": "{source} has {kind}, and it has {language} items. It has none that are both.",
+  "@catalogEmptyBothBody": {
+    "description": "Body of the screen a source gives when both filter answers together empty the list",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "kind": {
+        "type": "String"
+      },
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogEmptyBothTitle": "No {kind} in {language}",
+  "@catalogEmptyBothTitle": {
+    "description": "Title of the screen a source gives when it holds each of the two things asked for and nothing that is both",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogErrorNetwork": "Check your connection and try again.",
+  "@catalogErrorNetwork": {
+    "description": "Ending for a request that never reached the source"
+  },
+  "catalogFailBusy": "{source} is busy right now.",
+  "@catalogFailBusy": {
+    "description": "Ending for a request the source refused because it is overloaded",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogFailGone": "{source} no longer has {what}.",
+  "@catalogFailGone": {
+    "description": "Ending for a request whose address the source no longer serves",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogFailRefused": "{source} would not open {what}.",
+  "@catalogFailRefused": {
+    "description": "Ending for a request the source refused outright",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogFailSignIn": "{source} asks for a sign-in this app cannot give yet.",
+  "@catalogFailSignIn": {
+    "description": "Ending for a request the source answered with an authentication demand",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogFailUnreadable": "{host} answered with something this app could not read.",
+  "@catalogFailUnreadable": {
+    "description": "Ending for a response whose body the app's own source implementation could not parse",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogFrontPage": "the front page",
+  "@catalogFrontPage": {
+    "description": "What a failure sentence calls the level that failed when the source's own front page is the one that would not open"
+  },
+  "catalogGroupEverythingElse": "Everything else",
+  "@catalogGroupEverythingElse": {
+    "description": "Heading of the group holding the rows that carry no value for the chosen axis"
+  },
+  "catalogGroupedBy": "{count, plural, =1{The item on this screen, by {axis}} other{The {count} items on this screen, by {axis}}}",
+  "@catalogGroupedBy": {
+    "description": "Line above a flat list the app grouped itself, naming how many rows and which axis",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "axis": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogLevelEmpty": "{crumb} is empty.",
+  "@catalogLevelEmpty": {
+    "description": "Shown when a level the source served holds no rows at all",
+    "placeholders": {
+      "crumb": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogMoreFromSource": "More from this catalog",
+  "@catalogMoreFromSource": {
+    "description": "Heading of the item page section holding the related links the source published"
+  },
+  "catalogMoreInformation": "More information",
+  "@catalogMoreInformation": {
+    "description": "Heading of the item page section holding what the source filed around its summary"
+  },
+  "catalogNothingToAcquire": "No download formats available",
+  "@catalogNothingToAcquire": {
+    "description": "Shown on an item page the source published no acquisition link for"
+  },
+  "catalogNothingToShow": "{source} published nothing to show.",
+  "@catalogNothingToShow": {
+    "description": "Shown when a source's front page carries neither ways in nor rows",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogOnlyUnsupportedFormat": "{source} published this only as {format}, which this app cannot open.",
+  "@catalogOnlyUnsupportedFormat": {
+    "description": "Shown on an item page when every file the source published for the item is in a format the app cannot open. {source} is the source's own name and {format} the app's word for the file; neither is translated.",
+    "placeholders": {
+      "source": {
+        "type": "String",
+        "example": "Project Gutenberg"
+      },
+      "format": {
+        "type": "String",
+        "example": "EPUB"
+      }
+    }
+  },
+  "catalogOtherFormats": "Other formats",
+  "@catalogOtherFormats": {
+    "description": "Heading of the item page section holding the acquisition links the primary button does not take"
+  },
+  "catalogPickerHeaderAppAnswers": "This app narrows the items on this screen. The rest of the catalog is unchanged.",
+  "@catalogPickerHeaderAppAnswers": {
+    "description": "First line of a filter picker whose question the source cannot answer, so the app narrows the rows on screen"
+  },
+  "catalogPickerHeaderSourceAnswers": "{source} answers this itself, so the whole catalog is narrowed.",
+  "@catalogPickerHeaderSourceAnswers": {
+    "description": "First line of a filter picker whose question the source answers through its own query token",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogPillAnyKind": "Anything",
+  "@catalogPillAnyKind": {
+    "description": "The kind pill while the question is unanswered, and the label of the tap that drops the answer"
+  },
+  "catalogPillAnyLanguage": "Any language",
+  "@catalogPillAnyLanguage": {
+    "description": "The language pill while the question is unanswered, and the label of the tap that drops the answer"
+  },
+  "catalogPillKindAnswer": "Kind · {kind}",
+  "@catalogPillKindAnswer": {
+    "description": "The kind pill carrying its answer, which is the app's own word for that kind",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogPillLanguageAnswer": "Language · {language}",
+  "@catalogPillLanguageAnswer": {
+    "description": "The language pill carrying its answer",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogRemoveSource": "Remove",
+  "@catalogRemoveSource": {
+    "description": "Label of the control that takes a saved source off the list"
+  },
+  "catalogResultsFor": "Results for “{query}”",
+  "@catalogResultsFor": {
+    "description": "Line above the answer to a search the reader typed",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogRowNotAnswering": "{host} · not answering today",
+  "@catalogRowNotAnswering": {
+    "description": "Subtitle of a saved source that did not answer when it was probed",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogSearchHint": "Search this catalog",
+  "@catalogSearchHint": {
+    "description": "Placeholder of the search field drawn where a source published a search service"
+  },
+  "catalogSearchNothingFound": "Nothing in {source} matches “{query}”.",
+  "@catalogSearchNothingFound": {
+    "description": "Shown when a search the source answered returned no rows",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogSearchTooltip": "Search",
+  "@catalogSearchTooltip": {
+    "description": "Tooltip of the header control that opens the search field"
+  },
+  "catalogSourceAlreadySaved": "{source} is already in your list",
+  "@catalogSourceAlreadySaved": {
+    "description": "Shown in the add-source dialog when the address typed in is one the list already holds",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogStatusAppNarrowed": "{n, plural, one{{n} of the {total} on this screen} other{{n} of the {total} on this screen}}",
+  "@catalogStatusAppNarrowed": {
+    "description": "Half-line appended when the app, not the source, narrowed what is on screen",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogStatusCrumb": "{crumb} · {count}",
+  "@catalogStatusCrumb": {
+    "description": "Line above a level deeper than a way in: the level's own title and the count the source itself wrote",
+    "placeholders": {
+      "crumb": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogStatusSourceNarrowed": "{listKind, select, wayIn{{source}'s {language} items in {wayIn}} crumb{{crumb} · {language} only, from the catalog} search{{source} searched its {kind} for “{query}”} other{One language, one kind: this catalog says so itself.}}",
+  "@catalogStatusSourceNarrowed": {
+    "description": "Line above a list the source itself narrowed, by the kind of list it is; the 'other' branch is the line for a source that can narrow nothing",
+    "placeholders": {
+      "listKind": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      },
+      "language": {
+        "type": "String"
+      },
+      "wayIn": {
+        "type": "String"
+      },
+      "crumb": {
+        "type": "String"
+      },
+      "kind": {
+        "type": "String"
+      },
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogStatusWayIn": "{wayIn} · the catalog's own order",
+  "@catalogStatusWayIn": {
+    "description": "Line above a way in's list, naming the way in and saying the rows are in the order the source published them",
+    "placeholders": {
+      "wayIn": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogSwitcherTitle": "Catalogs",
+  "@catalogSwitcherTitle": {
+    "description": "Title of the list of saved sources, and the action the source's name announces"
+  },
+  "catalogTrailFrontPage": "{source} front page",
+  "@catalogTrailFrontPage": {
+    "description": "Announced for the trail's first crumb, which is a glyph on screen",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogTryAgain": "Try again",
+  "@catalogTryAgain": {
+    "description": "Button on an ending that repeating the same request could clear"
+  },
+  "catalogVisitWebsite": "Visit {source}",
+  "@catalogVisitWebsite": {
+    "description": "Row at the foot of an item page opening the page the source published for that item",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "collectionActionEdit": "Edit Details",
+  "@collectionActionEdit": {
+    "description": "Label of the collection context-menu row that opens an item's details for editing"
+  },
+  "collectionFabOpenActions": "Open add options",
+  "@collectionFabOpenActions": {
+    "description": "Screen-reader label on the collection's add button, which expands into the ways an item enters the collection"
+  },
+  "collectionFilterAll": "All",
+  "@collectionFilterAll": {
+    "description": "Label of the chip that clears a collection's filter dimension, when the app declares no wording of its own"
+  },
+  "collectionOfflineMode": "Offline mode",
+  "@collectionOfflineMode": {
+    "description": "Warning row the collection's add button appends while the device has no connection"
+  },
+  "collectionSearchHint": "Search",
+  "@collectionSearchHint": {
+    "description": "Placeholder in the collection app bar's search field, when the app names no fields of its own"
+  },
+  "collectionSortTooltip": "Sort",
+  "@collectionSortTooltip": {
+    "description": "Tooltip on the collection app bar's button that opens the sort dimensions"
+  },
+  "commonCancel": "Cancel",
+  "@commonCancel": {
+    "description": "Label of a dialog action that abandons what it opened"
+  },
+  "commonDownloadFailedRetry": "Download failed. Double tap to retry.",
+  "@commonDownloadFailedRetry": {
+    "description": "Screen-reader label on a failed download's retry affordance"
+  },
+  "commonError": "Error",
+  "@commonError": {
+    "description": "Title of a generic error surface"
+  },
+  "commonGotIt": "Got it",
+  "@commonGotIt": {
+    "description": "Label of the single dismiss action on a tip or guidance note"
+  },
+  "commonLoading": "Loading...",
+  "@commonLoading": {
+    "description": "Accessibility label on a loading placeholder"
+  },
+  "commonRetry": "Retry",
+  "@commonRetry": {
+    "description": "Label of the action that retries a failed operation"
+  },
+  "commonUnknown": "Unknown",
+  "@commonUnknown": {
+    "description": "Stand-in for an item title or subtitle that is missing"
+  },
+  "guidanceNextStep": "Next",
+  "@guidanceNextStep": {
+    "description": "Screen-reader label of the spotlight's forward affordance, which moves to the next step of a sequence"
+  },
+  "guidancePreviousStep": "Back",
+  "@guidancePreviousStep": {
+    "description": "Screen-reader label of the spotlight's back affordance, which returns to the previous step of a sequence"
+  },
+  "guidanceSkip": "Skip",
+  "@guidanceSkip": {
+    "description": "Leaves a spotlight sequence without finishing it. Shown as the spotlight’s only text control"
+  },
+  "helpFaq": "FAQ",
+  "@helpFaq": {
+    "description": "Title of the FAQ view, and the default label of the hub row that opens it"
+  },
+  "helpFaqNoResults": "No matching questions found.",
+  "@helpFaqNoResults": {
+    "description": "Shown in place of the FAQ list when the search query matches no question"
+  },
+  "helpFaqSearchHint": "Search questions...",
+  "@helpFaqSearchHint": {
+    "description": "Placeholder in the FAQ view's search field"
+  },
+  "helpTitle": "Help",
+  "@helpTitle": {
+    "description": "Title of the help sheet while the hub is showing"
+  },
+  "monetizationPaywallError": "Something went wrong. Please try again.",
+  "@monetizationPaywallError": {
+    "description": "Line shown on the paywall when the last purchase or restore failed"
+  },
+  "monetizationPaywallPurchaseButton": "Unlock",
+  "@monetizationPaywallPurchaseButton": {
+    "description": "Label of the paywall's buy button; the price is appended when the store supplied one"
+  },
+  "monetizationPaywallRestoreButton": "Restore purchase",
+  "@monetizationPaywallRestoreButton": {
+    "description": "Label of the paywall's restore button, which the app stores require to be always present"
+  },
+  "monetizationPaywallRestoredOnPurchaseToast": "Welcome back. Everything is unlocked again.",
+  "@monetizationPaywallRestoredOnPurchaseToast": {
+    "description": "Toast shown when a purchase the user started resolved into a restore of one they already owned"
+  },
+  "monetizationPaywallStoreRetry": "Try again",
+  "@monetizationPaywallStoreRetry": {
+    "description": "Label of the paywall's retry button, shown when the store did not load"
+  },
+  "monetizationPaywallStoreUnavailable": "Unable to load purchase options. Please try again.",
+  "@monetizationPaywallStoreUnavailable": {
+    "description": "Notice shown on the paywall when the store is unreachable"
+  },
+  "monetizationPaywallSubscribeButton": "Subscribe",
+  "@monetizationPaywallSubscribeButton": {
+    "description": "Label of the paywall's buy button under the subscription strategy; the price is appended when the store supplied one"
+  },
+  "monetizationPaywallSubtitle": "One purchase, yours for good",
+  "@monetizationPaywallSubtitle": {
+    "description": "Caption under the paywall title"
+  },
+  "monetizationPaywallTitle": "Unlock everything",
+  "@monetizationPaywallTitle": {
+    "description": "Title of the paywall sheet"
+  },
+  "monetizationRestoreNotFoundToast": "No purchase found",
+  "@monetizationRestoreNotFoundToast": {
+    "description": "Toast shown when a restore found nothing to restore"
+  },
+  "monetizationRestorePurchasesAction": "Restore purchases",
+  "@monetizationRestorePurchasesAction": {
+    "description": "Label of the restore action in the monetization settings section"
+  },
+  "monetizationRestoreSuccessToast": "Purchase restored",
+  "@monetizationRestoreSuccessToast": {
+    "description": "Toast shown when a restore returned an owned purchase"
+  },
+  "monetizationSectionTitle": "Premium",
+  "@monetizationSectionTitle": {
+    "description": "Title of the monetization section of settings"
+  },
+  "monetizationStatusFree": "Free",
+  "@monetizationStatusFree": {
+    "description": "Status shown to a user who has not paid"
+  },
+  "monetizationStatusLabel": "Status",
+  "@monetizationStatusLabel": {
+    "description": "Label of the status row in the monetization settings section"
+  },
+  "monetizationStatusUnlocked": "Unlocked",
+  "@monetizationStatusUnlocked": {
+    "description": "Status shown to a user who has paid"
+  },
+  "monetizationUnlockNudgeBody": "Unlock everything with a one-time purchase.",
+  "@monetizationUnlockNudgeBody": {
+    "description": "Body of the dialog that offers the unlock after the user finished something"
+  },
+  "monetizationUnlockNudgeCta": "Unlock",
+  "@monetizationUnlockNudgeCta": {
+    "description": "Call to action of the unlock nudge, which opens the paywall"
+  },
+  "monetizationUnlockNudgeDismiss": "Not now",
+  "@monetizationUnlockNudgeDismiss": {
+    "description": "Dismiss action of the unlock nudge"
+  },
+  "monetizationUnlockNudgeTitle": "Enjoyed that?",
+  "@monetizationUnlockNudgeTitle": {
+    "description": "Title of the dialog that offers the unlock after the user finished something"
+  },
+  "viewerCloseTooltip": "Close",
+  "@viewerCloseTooltip": {
+    "description": "Tooltip and screen-reader label of the viewer top bar's close button"
+  },
+  "viewerContentsTooltip": "Contents",
+  "@viewerContentsTooltip": {
+    "description": "Tooltip and screen-reader label of the viewer bottom bar's contents button, which opens the app-supplied contents sheet or the page dock"
+  },
+  "viewerNextSectionTooltip": "Next section",
+  "@viewerNextSectionTooltip": {
+    "description": "Tooltip and screen-reader label of the viewer navigation button that jumps to the next section, shown only when the renderer has sections"
+  },
+  "viewerNextUnitTooltip": "Next page",
+  "@viewerNextUnitTooltip": {
+    "description": "Tooltip and screen-reader label of the viewer navigation button that steps one unit forward"
+  },
+  "viewerPreviousSectionTooltip": "Previous section",
+  "@viewerPreviousSectionTooltip": {
+    "description": "Tooltip and screen-reader label of the viewer navigation button that jumps to the previous section, shown only when the renderer has sections"
+  },
+  "viewerPreviousUnitTooltip": "Previous page",
+  "@viewerPreviousUnitTooltip": {
+    "description": "Tooltip and screen-reader label of the viewer navigation button that steps one unit back"
+  },
+  "viewerProgressPercent": "{percent}%",
+  "@viewerProgressPercent": {
+    "description": "Position readout in the viewer bottom bar, as a whole percentage of the item. The percent sign is part of the translation because its position and spacing differ by locale",
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
+  "viewerSettingsTooltip": "Settings",
+  "@viewerSettingsTooltip": {
+    "description": "Tooltip and screen-reader label of the viewer top bar's settings button, which opens the app-supplied settings sheet"
+  },
+  "viewerUnitOfUnits": "Page {current} of {total}",
+  "@viewerUnitOfUnits": {
+    "description": "Screen-reader label of the page dock's meta strip, announcing the current unit out of the total",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "example": "31"
+      },
+      "total": {
+        "type": "int",
+        "example": "200"
+      }
+    }
+  }
+}

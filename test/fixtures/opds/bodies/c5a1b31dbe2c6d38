@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:relevance="http://a9.com/-/opensearch/extensions/relevance/1.0/">
+<id>http://www.gutenberg.org/ebooks/19576.opds</id>
+<updated>2026-10-11T21:42:43Z</updated>
+<title>Anne of Green Gables by L. M. Montgomery</title>
+<subtitle>Free eBooks since 1971.</subtitle>
+<author>
+<name>Project Gutenberg</name>
+<uri>https://www.gutenberg.org</uri>
+<email>webmaster@gutenberg.org</email>
+</author>
+<icon>https://www.gutenberg.org/gutenberg/favicon.ico</icon>
+<link rel="search" type="application/opensearchdescription+xml" title="Project Gutenberg Catalog Search" href="https://www.gutenberg.org/catalog/osd-books.xml"/>
+<link rel="self" title="This Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks/19576.opds"/>
+<link rel="alternate" type="text/html" title="HTML Page" href="/ebooks/19576"/>
+<link rel="start" title="Start Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks.opds/"/>
+<opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+<opensearch:startIndex>1</opensearch:startIndex>
+<entry>
+<updated>2026-10-11T21:42:43Z</updated>
+<title>Anne of Green Gables</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>
+Title:
+Anne of Green Gables
+</p>
+<p>
+Note:
+Wikipedia page about this book: https:<a href="//en.wikipedia.org/wiki/Anne_of_Green_Gables">//en.wikipedia.org/wiki/Anne_of_Green_Gables</a>
+</p>
+<p>Author: Montgomery, L. M. (Lucy Maud), 1874-1942</p>
+<p>EBook No.: 19576</p>
+<p>Published: Oct 20, 2006</p>
+<p>Downloads: 6819</p>
+<p>Language: English</p>
+<p>Subject: Orphans -- Fiction</p><p>Subject: Islands -- Fiction</p><p>Subject: Friendship -- Fiction</p><p>Subject: Bildungsromans</p><p>Subject: Girls -- Fiction</p><p>Subject: Country life -- Prince Edward Island -- Fiction</p><p>Subject: Prince Edward Island -- History -- 20th century -- Fiction</p><p>Subject: Canada -- History -- 1867-1914 -- Fiction</p><p>Subject: Shirley, Anne (Fictitious character) -- Fiction</p>
+<p>LoCC: Language and Literatures: Juvenile belles lettres</p>
+<p>Category: Sound</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:19576:0</id>
+<published>2006-10-20T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<author>
+<name>Montgomery, L. M. (Lucy Maud)</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Orphans -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Islands -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Friendship -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Bildungsromans"/><category scheme="http://purl.org/dc/terms/LCSH" term="Girls -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Country life -- Prince Edward Island -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Prince Edward Island -- History -- 20th century -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Canada -- History -- 1867-1914 -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Shirley, Anne (Fictitious character) -- Fiction"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PZ" label="Language and Literatures: Juvenile belles lettres"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Sound"/>
+<dcterms:language>en</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/19576/pg19576.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/19576/pg19576.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/36.opds" title="By Montgomery, L. M. (Lucy Maud)…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/99.opds" title="On Orphans -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/108.opds" title="On Islands -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2525.opds" title="On Friendship -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2536.opds" title="On Bildungsromans…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2611.opds" title="On Girls -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/6805.opds" title="On Country life -- Prince Edward Island -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/6806.opds" title="On Prince Edward Island -- History -- 20th century -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/6807.opds" title="On Canada -- History -- 1867-1914 -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/17672.opds" title="On Shirley, Anne (Fictitious character) -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/20.opds" title="In Children's Literature…"/>
+</entry>
+</feed>

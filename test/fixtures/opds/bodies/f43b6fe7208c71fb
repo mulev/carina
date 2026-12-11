@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:relevance="http://a9.com/-/opensearch/extensions/relevance/1.0/">
+<id>http://www.gutenberg.org/ebooks/28068.opds</id>
+<updated>2026-10-11T21:42:49Z</updated>
+<title>Het ivoren aapje: Een roman van Brusselsch leven by Herman Teirlinck</title>
+<subtitle>Free eBooks since 1971.</subtitle>
+<author>
+<name>Project Gutenberg</name>
+<uri>https://www.gutenberg.org</uri>
+<email>webmaster@gutenberg.org</email>
+</author>
+<icon>https://www.gutenberg.org/gutenberg/favicon.ico</icon>
+<link rel="search" type="application/opensearchdescription+xml" title="Project Gutenberg Catalog Search" href="https://www.gutenberg.org/catalog/osd-books.xml"/>
+<link rel="self" title="This Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks/28068.opds"/>
+<link rel="alternate" type="text/html" title="HTML Page" href="/ebooks/28068"/>
+<link rel="start" title="Start Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks.opds/"/>
+<opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+<opensearch:startIndex>1</opensearch:startIndex>
+<entry>
+<updated>2026-10-11T21:42:49Z</updated>
+<title>Het ivoren aapje: Een roman van Brusselsch leven</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition had all images removed.</p>
+<p>
+Title:
+Het ivoren aapje: Een roman van Brusselsch leven
+</p>
+<p>
+Credits:
+Produced by The Online Distributed Proofreading Team at<br />https:<a href="//www.pgdp.net/">//www.pgdp.net/</a>
+</p>
+<p>
+Summary:
+"Het ivoren aapje: Een roman van Brusselsch leven" by Herman Teirlinck is a novel likely written in the early 20th century. The story delves into the intricacies of life in Brussels, particularly focusing on the lives of the bourgeoisie and their social dynamics. The protagonist, Ernest Verlat, navigates through themes of grief, self-reflection, and personal growth following the death of his mother, Mrs. Chanteraine.  The opening of the novel introduces a somber atmosphere as we witness the aftermath of Mrs. Chanteraine’s death. Set in a high-ceilinged room bathed in candlelight and adorned with flowers, the scene captures Ernest's struggle with overwhelming grief and guilt. As he attends to the body of his mother, he is plagued by memories and regrets about their relationship, grappling with profound feelings of loss. In a world where social appearances hold great importance, Ernest is acutely aware of how others perceive his sorrow. His internal battle with his emotions sets the tone for the unfolding narrative, hinting at a deeper exploration of human relationships against the backdrop of societal expectations. (This is an automatically generated summary.)
+</p>
+<p>
+Reading Level:
+Reading ease score: 73.8 (7th grade). Fairly easy to read.
+</p>
+<p>Author: Teirlinck, Herman, 1879-1967</p>
+<p>EBook No.: 28068</p>
+<p>Published: Feb 14, 2009</p>
+<p>Downloads: 4678</p>
+<p>Language: Dutch</p>
+<p>Subject: Brussels (Belgium) -- Fiction</p>
+<p>LoCC: Language and Literatures: Germanic, Scandinavian, and Icelandic literatures</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:28068:2</id>
+<published>2009-02-14T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<author>
+<name>Teirlinck, Herman</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Brussels (Belgium) -- Fiction"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PT" label="Language and Literatures: Germanic, Scandinavian, and Icelandic literatures"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>nl</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers, no images)" length="475707" href="https://www.gutenberg.org/ebooks/28068.epub.noimages"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindle (no images)" length="717026" href="https://www.gutenberg.org/ebooks/28068.kindle.noimages"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/28068/pg28068.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/28068/pg28068.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/6967.opds" title="By Teirlinck, Herman…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/4843.opds" title="On Brussels (Belgium) -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/645.opds" title="In Category: Novels…"/>
+</entry>
+<entry>
+<updated>2026-10-11T21:42:49Z</updated>
+<title>Het ivoren aapje: Een roman van Brusselsch leven</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition has images.</p>
+<p>
+Title:
+Het ivoren aapje: Een roman van Brusselsch leven
+</p>
+<p>
+Credits:
+Produced by The Online Distributed Proofreading Team at<br />https:<a href="//www.pgdp.net/">//www.pgdp.net/</a>
+</p>
+<p>
+Summary:
+"Het ivoren aapje: Een roman van Brusselsch leven" by Herman Teirlinck is a novel likely written in the early 20th century. The story delves into the intricacies of life in Brussels, particularly focusing on the lives of the bourgeoisie and their social dynamics. The protagonist, Ernest Verlat, navigates through themes of grief, self-reflection, and personal growth following the death of his mother, Mrs. Chanteraine.  The opening of the novel introduces a somber atmosphere as we witness the aftermath of Mrs. Chanteraine’s death. Set in a high-ceilinged room bathed in candlelight and adorned with flowers, the scene captures Ernest's struggle with overwhelming grief and guilt. As he attends to the body of his mother, he is plagued by memories and regrets about their relationship, grappling with profound feelings of loss. In a world where social appearances hold great importance, Ernest is acutely aware of how others perceive his sorrow. His internal battle with his emotions sets the tone for the unfolding narrative, hinting at a deeper exploration of human relationships against the backdrop of societal expectations. (This is an automatically generated summary.)
+</p>
+<p>
+Reading Level:
+Reading ease score: 73.8 (7th grade). Fairly easy to read.
+</p>
+<p>Author: Teirlinck, Herman, 1879-1967</p>
+<p>EBook No.: 28068</p>
+<p>Published: Feb 14, 2009</p>
+<p>Downloads: 4678</p>
+<p>Language: Dutch</p>
+<p>Subject: Brussels (Belgium) -- Fiction</p>
+<p>LoCC: Language and Literatures: Germanic, Scandinavian, and Icelandic literatures</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:28068:3</id>
+<published>2009-02-14T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<author>
+<name>Teirlinck, Herman</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Brussels (Belgium) -- Fiction"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PT" label="Language and Literatures: Germanic, Scandinavian, and Icelandic literatures"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>nl</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB3 (E-readers incl. Send-to-Kindle)" length="468072" href="https://www.gutenberg.org/ebooks/28068.epub3.images"/>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers)" length="484286" href="https://www.gutenberg.org/ebooks/28068.epub.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindles (kf8)" length="905060" href="https://www.gutenberg.org/ebooks/28068.kf8.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Older Kindles" length="798995" href="https://www.gutenberg.org/ebooks/28068.kindle.images"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/28068/pg28068.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/28068/pg28068.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/6967.opds" title="By Teirlinck, Herman…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/4843.opds" title="On Brussels (Belgium) -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/645.opds" title="In Category: Novels…"/>
+</entry>
+</feed>

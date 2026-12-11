@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:relevance="http://a9.com/-/opensearch/extensions/relevance/1.0/">
+<id>http://www.gutenberg.org/ebooks/49008.opds</id>
+<updated>2026-10-13T19:53:20Z</updated>
+<title>The Works of William Shakespeare [Cambridge Edition] [Vol. 8 of 9] by Shakespeare</title>
+<subtitle>Free eBooks since 1971.</subtitle>
+<author>
+<name>Project Gutenberg</name>
+<uri>https://www.gutenberg.org</uri>
+<email>webmaster@gutenberg.org</email>
+</author>
+<icon>https://www.gutenberg.org/gutenberg/favicon.ico</icon>
+<link rel="search" type="application/opensearchdescription+xml" title="Project Gutenberg Catalog Search" href="https://www.gutenberg.org/catalog/osd-books.xml"/>
+<link rel="self" title="This Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks/49008.opds"/>
+<link rel="alternate" type="text/html" title="HTML Page" href="/ebooks/49008"/>
+<link rel="start" title="Start Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks.opds/"/>
+<opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+<opensearch:startIndex>1</opensearch:startIndex>
+<entry>
+<updated>2026-10-13T19:53:20Z</updated>
+<title>The Works of William Shakespeare [Cambridge Edition] [Vol. 8 of 9]</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition had all images removed.</p>
+<p>
+Title:
+The Works of William Shakespeare [Cambridge Edition] [Vol. 8 of 9]
+</p>
+<p>
+Note:
+Here is the listing of titles for the entire series, which span multiple digitization efforts:<br />Volume 1:<br />-- <a href="/ebooks/23041.bibrec.mobile">#23041</a> Introduction and Publisher's Advertising<br />-- <a href="/ebooks/23042.bibrec.mobile">#23042</a> The Tempest<br />-- <a href="/ebooks/23043.bibrec.mobile">#23043</a> The Two Gentlemen of Verona<br />-- <a href="/ebooks/23044.bibrec.mobile">#23044</a> The Merry Wives of Windsor<br />-- <a href="/ebooks/23045.bibrec.mobile">#23045</a> Measure for Measure<br />-- <a href="/ebooks/23046.bibrec.mobile">#23046</a> The Comedy of Errors<br />Volume 2: <a href="/ebooks/45128.bibrec.mobile">#45128</a><br />-- Much Ado About Nothing<br />-- Love’s Labour’s Lost<br />-- A Midsummer-Night’s Dream<br />-- The Merchant of Venice<br />-- As You Like It<br />Volume 3: <a href="/ebooks/50559.bibrec.mobile">#50559</a><br />-- The Taming of The Shrew<br />-- All's Well That Ends Well<br />-- Twelfth Night; or, What You Will<br />-- The Winter's Tale<br />Volume 4: <a href="/ebooks/50095.bibrec.mobile">#50095</a><br />-- King John<br />-- King Richard II.<br />-- The First Part of King Henry IV.<br />-- The Second Part of King Henry IV.<br />-- King Henry V.<br />Volume 5: <a href="/ebooks/49297.bibrec.mobile">#49297</a><br />-- The First Part of King Henry VI<br />-- The Second Part of King Henry VI<br />-- The Third Part of King Henry VI<br />-- King Richard III<br />Volume 6: <a href="/ebooks/49007.bibrec.mobile">#49007</a><br />-- King Henry VIII<br />-- Troilus and Cressida<br />-- Coriolanus<br />-- Titus Andronicus<br />Volume 7: <a href="/ebooks/47715.bibrec.mobile">#47715</a><br />-- Romeo and Juliet<br />-- Timon of Athens<br />-- Julius Cæsar<br />-- Macbeth<br />Volume 8: <a href="/ebooks/49008.bibrec.mobile">#49008</a><br />-- Hamlet<br />-- King Lear<br />-- Othello<br />Volume 9: future<br />-- Antony and Cleopatra<br />-- Cymbeline<br />-- Pericles<br />-- Poems
+</p>
+<p>
+Contents:
+Hamlet -- King Lear -- Othello.
+</p>
+<p>
+Credits:
+Produced by Richard Tonsing, Jonathan Ingram and the Online<br />Distributed Proofreading Team at http:<a href="//www.pgdp.net">//www.pgdp.net</a>
+</p>
+<p>
+Summary:
+"The Works of William Shakespeare [Cambridge Edition] [Vol. 8 of 9]" by Shakespeare is a historical and literary collection of theatrical works written in the early 17th century. This volume specifically includes iconic plays such as "Hamlet," "King Lear," and "Othello," among others. The works explore themes of ambition, power struggles, love, and betrayal, with complex characters that resonate across time, such as the troubled Hamlet and the tragic King Lear.  At the start of the volume, the section from "Hamlet" unfolds with a dark, atmospheric setting in Elsinore, where guards, including Francisco and Bernardo, encounter a ghost resembling the deceased King Hamlet. The tension builds as they summon Horatio to witness the spectral figure. The scene sets a tone of unease and raises questions about fate and the supernatural, laying the groundwork for the epic tragedy that follows as Hamlet grapples with the implications of his father's death and the unrest within Denmark. The opening introduces a political and emotional conflict that will drive the narrative forward, immersing readers in a world steeped in mystery and existential inquiry. (This is an automatically generated summary.)
+</p>
+<p>
+Reading Level:
+Reading ease score: 96.7 (5th grade). Very easy to read.
+</p>
+<p>Author: Shakespeare, William, 1564-1616</p><p>Editor: Clark, William George, 1821-1878</p><p>Editor: Wright, William Aldis, 1831-1914</p>
+<p>EBook No.: 49008</p>
+<p>Published: May 21, 2015</p>
+<p>Downloads: 41036</p>
+<p>Language: English</p>
+<p>Subject: English drama</p>
+<p>LoCC: Language and Literatures: English literature</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:49008:2</id>
+<published>2015-05-21T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<contributor>
+<name>Wright, William Aldis</name>
+</contributor>
+<contributor>
+<name>Clark, William George</name>
+</contributor>
+<author>
+<name>Shakespeare, William</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="English drama"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PR" label="Language and Literatures: English literature"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>en</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers, no images)" length="1032867" href="https://www.gutenberg.org/ebooks/49008.epub.noimages"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindle (no images)" length="3556741" href="https://www.gutenberg.org/ebooks/49008.kindle.noimages"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/49008/pg49008.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/49008/pg49008.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/65.opds" title="By Shakespeare, William…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/25742.opds" title="By Clark, William George…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/9353.opds" title="By Wright, William Aldis…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/4822.opds" title="On English drama…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/642.opds" title="In Category: Plays/Films/Dramas…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/649.opds" title="In Category: Classics of Literature…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/653.opds" title="In Category: British Literature…"/>
+</entry>
+<entry>
+<updated>2026-10-13T19:53:20Z</updated>
+<title>The Works of William Shakespeare [Cambridge Edition] [Vol. 8 of 9]</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition has images.</p>
+<p>
+Title:
+The Works of William Shakespeare [Cambridge Edition] [Vol. 8 of 9]
+</p>
+<p>
+Note:
+Here is the listing of titles for the entire series, which span multiple digitization efforts:<br />Volume 1:<br />-- <a href="/ebooks/23041.bibrec.mobile">#23041</a> Introduction and Publisher's Advertising<br />-- <a href="/ebooks/23042.bibrec.mobile">#23042</a> The Tempest<br />-- <a href="/ebooks/23043.bibrec.mobile">#23043</a> The Two Gentlemen of Verona<br />-- <a href="/ebooks/23044.bibrec.mobile">#23044</a> The Merry Wives of Windsor<br />-- <a href="/ebooks/23045.bibrec.mobile">#23045</a> Measure for Measure<br />-- <a href="/ebooks/23046.bibrec.mobile">#23046</a> The Comedy of Errors<br />Volume 2: <a href="/ebooks/45128.bibrec.mobile">#45128</a><br />-- Much Ado About Nothing<br />-- Love’s Labour’s Lost<br />-- A Midsummer-Night’s Dream<br />-- The Merchant of Venice<br />-- As You Like It<br />Volume 3: <a href="/ebooks/50559.bibrec.mobile">#50559</a><br />-- The Taming of The Shrew<br />-- All's Well That Ends Well<br />-- Twelfth Night; or, What You Will<br />-- The Winter's Tale<br />Volume 4: <a href="/ebooks/50095.bibrec.mobile">#50095</a><br />-- King John<br />-- King Richard II.<br />-- The First Part of King Henry IV.<br />-- The Second Part of King Henry IV.<br />-- King Henry V.<br />Volume 5: <a href="/ebooks/49297.bibrec.mobile">#49297</a><br />-- The First Part of King Henry VI<br />-- The Second Part of King Henry VI<br />-- The Third Part of King Henry VI<br />-- King Richard III<br />Volume 6: <a href="/ebooks/49007.bibrec.mobile">#49007</a><br />-- King Henry VIII<br />-- Troilus and Cressida<br />-- Coriolanus<br />-- Titus Andronicus<br />Volume 7: <a href="/ebooks/47715.bibrec.mobile">#47715</a><br />-- Romeo and Juliet<br />-- Timon of Athens<br />-- Julius Cæsar<br />-- Macbeth<br />Volume 8: <a href="/ebooks/49008.bibrec.mobile">#49008</a><br />-- Hamlet<br />-- King Lear<br />-- Othello<br />Volume 9: future<br />-- Antony and Cleopatra<br />-- Cymbeline<br />-- Pericles<br />-- Poems
+</p>
+<p>
+Contents:
+Hamlet -- King Lear -- Othello.
+</p>
+<p>
+Credits:
+Produced by Richard Tonsing, Jonathan Ingram and the Online<br />Distributed Proofreading Team at http:<a href="//www.pgdp.net">//www.pgdp.net</a>
+</p>
+<p>
+Summary:
+"The Works of William Shakespeare [Cambridge Edition] [Vol. 8 of 9]" by Shakespeare is a historical and literary collection of theatrical works written in the early 17th century. This volume specifically includes iconic plays such as "Hamlet," "King Lear," and "Othello," among others. The works explore themes of ambition, power struggles, love, and betrayal, with complex characters that resonate across time, such as the troubled Hamlet and the tragic King Lear.  At the start of the volume, the section from "Hamlet" unfolds with a dark, atmospheric setting in Elsinore, where guards, including Francisco and Bernardo, encounter a ghost resembling the deceased King Hamlet. The tension builds as they summon Horatio to witness the spectral figure. The scene sets a tone of unease and raises questions about fate and the supernatural, laying the groundwork for the epic tragedy that follows as Hamlet grapples with the implications of his father's death and the unrest within Denmark. The opening introduces a political and emotional conflict that will drive the narrative forward, immersing readers in a world steeped in mystery and existential inquiry. (This is an automatically generated summary.)
+</p>
+<p>
+Reading Level:
+Reading ease score: 96.7 (5th grade). Very easy to read.
+</p>
+<p>Author: Shakespeare, William, 1564-1616</p><p>Editor: Clark, William George, 1821-1878</p><p>Editor: Wright, William Aldis, 1831-1914</p>
+<p>EBook No.: 49008</p>
+<p>Published: May 21, 2015</p>
+<p>Downloads: 41036</p>
+<p>Language: English</p>
+<p>Subject: English drama</p>
+<p>LoCC: Language and Literatures: English literature</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:49008:3</id>
+<published>2015-05-21T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<contributor>
+<name>Wright, William Aldis</name>
+</contributor>
+<contributor>
+<name>Clark, William George</name>
+</contributor>
+<author>
+<name>Shakespeare, William</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="English drama"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PR" label="Language and Literatures: English literature"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>en</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB3 (E-readers incl. Send-to-Kindle)" length="977547" href="https://www.gutenberg.org/ebooks/49008.epub3.images"/>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers)" length="1068076" href="https://www.gutenberg.org/ebooks/49008.epub.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindles (kf8)" length="3074899" href="https://www.gutenberg.org/ebooks/49008.kf8.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Older Kindles" length="3205471" href="https://www.gutenberg.org/ebooks/49008.kindle.images"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/49008/pg49008.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/49008/pg49008.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/65.opds" title="By Shakespeare, William…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/25742.opds" title="By Clark, William George…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/9353.opds" title="By Wright, William Aldis…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/4822.opds" title="On English drama…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/642.opds" title="In Category: Plays/Films/Dramas…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/649.opds" title="In Category: Classics of Literature…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/653.opds" title="In Category: British Literature…"/>
+</entry>
+</feed>

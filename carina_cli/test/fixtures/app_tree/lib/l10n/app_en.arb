@@ -1,0 +1,16 @@
+{
+  "@@locale": "en",
+  "commonRetry": "Retry",
+  "@commonRetry": {
+    "description": "Button that retries a failed load"
+  },
+  "commonDownloading": "Downloading {title}",
+  "@commonDownloading": {
+    "description": "Progress label shown while a book downloads",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  }
+}

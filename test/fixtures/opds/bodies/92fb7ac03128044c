@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:relevance="http://a9.com/-/opensearch/extensions/relevance/1.0/">
+<id>http://www.gutenberg.org/ebooks/79618.opds</id>
+<updated>2026-10-11T21:42:34Z</updated>
+<title>Histoire maccaronique de Merlin Coccaie [pseud.] :  prototype de Rabelais ou…</title>
+<subtitle>Free eBooks since 1971.</subtitle>
+<author>
+<name>Project Gutenberg</name>
+<uri>https://www.gutenberg.org</uri>
+<email>webmaster@gutenberg.org</email>
+</author>
+<icon>https://www.gutenberg.org/gutenberg/favicon.ico</icon>
+<link rel="search" type="application/opensearchdescription+xml" title="Project Gutenberg Catalog Search" href="https://www.gutenberg.org/catalog/osd-books.xml"/>
+<link rel="self" title="This Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks/79618.opds"/>
+<link rel="alternate" type="text/html" title="HTML Page" href="/ebooks/79618"/>
+<link rel="start" title="Start Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks.opds/"/>
+<opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+<opensearch:startIndex>1</opensearch:startIndex>
+<entry>
+<updated>2026-10-11T21:42:34Z</updated>
+<title>Histoire maccaronique de Merlin Coccaie [pseud.] :  prototype de Rabelais ou est traicté les ruses de Cingar, les tours de Boccal, les adventures de Leonard, les forces de Fracasse, les enchantemens de Gelfore et Pandrague et les rencontres heureuses de Balde</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition had all images removed.</p>
+<p>
+Title:
+Histoire maccaronique de Merlin Coccaie [pseud.] :  prototype de Rabelais ou est traicté les ruses de Cingar, les tours de Boccal, les adventures de Leonard, les forces de Fracasse, les enchantemens de Gelfore et Pandrague et les rencontres heureuses de Balde
+</p>
+<p>
+Original Publication:
+Paris: Garnier frères, 1876, pubdate 1911.
+</p>
+<p>
+Credits:
+Laurent Vogel and the Online Distributed Proofreading Team at https:<a href="//www.pgdp.net">//www.pgdp.net</a> (This file was produced from images generously made available by The Internet Archive/Canadian Libraries)
+</p>
+<p>Author: Folengo, Teofilo, 1496-1544</p><p>Editor: Brunet, Gustave, 1807-1896</p><p>Editor: Jacob, P. L., 1806-1884</p>
+<p>EBook No.: 79618</p>
+<p>Published: Sep 20, 2026</p>
+<p>Downloads: 792</p>
+<p>Language: French</p>
+<p>Subject: Macaronic literature</p><p>Subject: Macaronic literature -- History and criticism</p>
+<p>LoCC: Language and Literatures: Literature: General, Criticism, Collections</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:79618:2</id>
+<published>2026-09-20T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<contributor>
+<name>Jacob, P. L.</name>
+</contributor>
+<contributor>
+<name>Brunet, Gustave</name>
+</contributor>
+<author>
+<name>Folengo, Teofilo</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Macaronic literature"/><category scheme="http://purl.org/dc/terms/LCSH" term="Macaronic literature -- History and criticism"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PN" label="Language and Literatures: Literature: General, Criticism, Collections"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>fr</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers, no images)" length="582347" href="https://www.gutenberg.org/ebooks/79618.epub.noimages"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/79618/pg79618.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/79618/pg79618.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/36614.opds" title="By Folengo, Teofilo…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/59807.opds" title="By Brunet, Gustave…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/4290.opds" title="By Jacob, P. L.…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/42957.opds" title="On Macaronic literature…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/42958.opds" title="On Macaronic literature -- History and criticism…"/>
+</entry>
+<entry>
+<updated>2026-10-11T21:42:34Z</updated>
+<title>Histoire maccaronique de Merlin Coccaie [pseud.] :  prototype de Rabelais ou est traicté les ruses de Cingar, les tours de Boccal, les adventures de Leonard, les forces de Fracasse, les enchantemens de Gelfore et Pandrague et les rencontres heureuses de Balde</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition has images.</p>
+<p>
+Title:
+Histoire maccaronique de Merlin Coccaie [pseud.] :  prototype de Rabelais ou est traicté les ruses de Cingar, les tours de Boccal, les adventures de Leonard, les forces de Fracasse, les enchantemens de Gelfore et Pandrague et les rencontres heureuses de Balde
+</p>
+<p>
+Original Publication:
+Paris: Garnier frères, 1876, pubdate 1911.
+</p>
+<p>
+Credits:
+Laurent Vogel and the Online Distributed Proofreading Team at https:<a href="//www.pgdp.net">//www.pgdp.net</a> (This file was produced from images generously made available by The Internet Archive/Canadian Libraries)
+</p>
+<p>Author: Folengo, Teofilo, 1496-1544</p><p>Editor: Brunet, Gustave, 1807-1896</p><p>Editor: Jacob, P. L., 1806-1884</p>
+<p>EBook No.: 79618</p>
+<p>Published: Sep 20, 2026</p>
+<p>Downloads: 792</p>
+<p>Language: French</p>
+<p>Subject: Macaronic literature</p><p>Subject: Macaronic literature -- History and criticism</p>
+<p>LoCC: Language and Literatures: Literature: General, Criticism, Collections</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:79618:3</id>
+<published>2026-09-20T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<contributor>
+<name>Jacob, P. L.</name>
+</contributor>
+<contributor>
+<name>Brunet, Gustave</name>
+</contributor>
+<author>
+<name>Folengo, Teofilo</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Macaronic literature"/><category scheme="http://purl.org/dc/terms/LCSH" term="Macaronic literature -- History and criticism"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PN" label="Language and Literatures: Literature: General, Criticism, Collections"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>fr</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB3 (E-readers incl. Send-to-Kindle)" length="694024" href="https://www.gutenberg.org/ebooks/79618.epub3.images"/>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers)" length="694369" href="https://www.gutenberg.org/ebooks/79618.epub.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindles (kf8)" length="1165862" href="https://www.gutenberg.org/ebooks/79618.kf8.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Older Kindles" length="1125774" href="https://www.gutenberg.org/ebooks/79618.kindle.images"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/79618/pg79618.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/79618/pg79618.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/36614.opds" title="By Folengo, Teofilo…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/59807.opds" title="By Brunet, Gustave…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/4290.opds" title="By Jacob, P. L.…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/42957.opds" title="On Macaronic literature…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/42958.opds" title="On Macaronic literature -- History and criticism…"/>
+</entry>
+</feed>

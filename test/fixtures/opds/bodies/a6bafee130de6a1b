@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:relevance="http://a9.com/-/opensearch/extensions/relevance/1.0/">
+<id>http://www.gutenberg.org/ebooks/3207.opds</id>
+<updated>2026-10-13T19:53:44Z</updated>
+<title>Leviathan by Thomas Hobbes</title>
+<subtitle>Free eBooks since 1971.</subtitle>
+<author>
+<name>Project Gutenberg</name>
+<uri>https://www.gutenberg.org</uri>
+<email>webmaster@gutenberg.org</email>
+</author>
+<icon>https://www.gutenberg.org/gutenberg/favicon.ico</icon>
+<link rel="search" type="application/opensearchdescription+xml" title="Project Gutenberg Catalog Search" href="https://www.gutenberg.org/catalog/osd-books.xml"/>
+<link rel="self" title="This Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks/3207.opds"/>
+<link rel="alternate" type="text/html" title="HTML Page" href="/ebooks/3207"/>
+<link rel="start" title="Start Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks.opds/"/>
+<opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+<opensearch:startIndex>1</opensearch:startIndex>
+<entry>
+<updated>2026-10-13T19:53:44Z</updated>
+<title>Leviathan</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition had all images removed.</p>
+<p>
+Title:
+Leviathan
+</p>
+<p>
+Note:
+Wikipedia page about this book: https:<a href="//en.wikipedia.org/wiki/Leviathan_(Hobbes_book)">//en.wikipedia.org/wiki/Leviathan_(Hobbes_book)</a>
+</p>
+<p>
+Credits:
+Edward White and David Widger
+</p>
+<p>
+Summary:
+"Leviathan" by Thomas Hobbes is a philosophical treatise published in 1651. Written during the English Civil War, it explores the structure of society and legitimate government through social contract theory. Hobbes argues that humanity's natural state is a brutal "war of all against all," driven by individual appetites and the fear of violent death. Only a strong, absolute sovereign can prevent civil war and chaos by uniting both secular and spiritual power. This influential work presents a materialistic view of human nature and political order. (This is an automatically generated summary.)
+</p>
+<p>
+Reading Level:
+Reading ease score: 49.6 (College-level). Difficult to read.
+</p>
+<p>Author: Hobbes, Thomas, 1588-1679</p>
+<p>EBook No.: 3207</p>
+<p>Published: May 1, 2002</p>
+<p>Downloads: 39466</p>
+<p>Language: English</p>
+<p>Subject: Political science -- Early works to 1800</p><p>Subject: State, The -- Early works to 1800</p>
+<p>LoCC: Political science: Political theory</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:3207:2</id>
+<published>2002-05-01T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<author>
+<name>Hobbes, Thomas</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Political science -- Early works to 1800"/><category scheme="http://purl.org/dc/terms/LCSH" term="State, The -- Early works to 1800"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="JC" label="Political science: Political theory"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>en</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers, no images)" length="847487" href="https://www.gutenberg.org/ebooks/3207.epub.noimages"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindle (no images)" length="923843" href="https://www.gutenberg.org/ebooks/3207.kindle.noimages"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/3207/pg3207.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/3207/pg3207.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/1133.opds" title="By Hobbes, Thomas…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2745.opds" title="On Political science -- Early works to 1800…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/4929.opds" title="On State, The -- Early works to 1800…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/61.opds" title="In Politics…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/40.opds" title="In Harvard Classics…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/661.opds" title="In Category: History - Early Modern (c. 1450-1750)…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/691.opds" title="In Category: Philosophy &amp; Ethics…"/>
+</entry>
+<entry>
+<updated>2026-10-13T19:53:44Z</updated>
+<title>Leviathan</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition has images.</p>
+<p>
+Title:
+Leviathan
+</p>
+<p>
+Note:
+Wikipedia page about this book: https:<a href="//en.wikipedia.org/wiki/Leviathan_(Hobbes_book)">//en.wikipedia.org/wiki/Leviathan_(Hobbes_book)</a>
+</p>
+<p>
+Credits:
+Edward White and David Widger
+</p>
+<p>
+Summary:
+"Leviathan" by Thomas Hobbes is a philosophical treatise published in 1651. Written during the English Civil War, it explores the structure of society and legitimate government through social contract theory. Hobbes argues that humanity's natural state is a brutal "war of all against all," driven by individual appetites and the fear of violent death. Only a strong, absolute sovereign can prevent civil war and chaos by uniting both secular and spiritual power. This influential work presents a materialistic view of human nature and political order. (This is an automatically generated summary.)
+</p>
+<p>
+Reading Level:
+Reading ease score: 49.6 (College-level). Difficult to read.
+</p>
+<p>Author: Hobbes, Thomas, 1588-1679</p>
+<p>EBook No.: 3207</p>
+<p>Published: May 1, 2002</p>
+<p>Downloads: 39466</p>
+<p>Language: English</p>
+<p>Subject: Political science -- Early works to 1800</p><p>Subject: State, The -- Early works to 1800</p>
+<p>LoCC: Political science: Political theory</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:3207:3</id>
+<published>2002-05-01T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<author>
+<name>Hobbes, Thomas</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Political science -- Early works to 1800"/><category scheme="http://purl.org/dc/terms/LCSH" term="State, The -- Early works to 1800"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="JC" label="Political science: Political theory"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>en</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB3 (E-readers incl. Send-to-Kindle)" length="861454" href="https://www.gutenberg.org/ebooks/3207.epub3.images"/>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers)" length="847487" href="https://www.gutenberg.org/ebooks/3207.epub.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindles (kf8)" length="2022166" href="https://www.gutenberg.org/ebooks/3207.kf8.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Older Kindles" length="1910985" href="https://www.gutenberg.org/ebooks/3207.kindle.images"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/3207/pg3207.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/3207/pg3207.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/1133.opds" title="By Hobbes, Thomas…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2745.opds" title="On Political science -- Early works to 1800…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/4929.opds" title="On State, The -- Early works to 1800…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/61.opds" title="In Politics…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/40.opds" title="In Harvard Classics…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/661.opds" title="In Category: History - Early Modern (c. 1450-1750)…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/691.opds" title="In Category: Philosophy &amp; Ethics…"/>
+</entry>
+</feed>

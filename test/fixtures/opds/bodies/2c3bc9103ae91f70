@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:relevance="http://a9.com/-/opensearch/extensions/relevance/1.0/">
+<id>http://www.gutenberg.org/ebooks/79659.opds</id>
+<updated>2026-10-11T21:42:26Z</updated>
+<title>Les travailleurs de la mer - tome 2 by Victor Hugo</title>
+<subtitle>Free eBooks since 1971.</subtitle>
+<author>
+<name>Project Gutenberg</name>
+<uri>https://www.gutenberg.org</uri>
+<email>webmaster@gutenberg.org</email>
+</author>
+<icon>https://www.gutenberg.org/gutenberg/favicon.ico</icon>
+<link rel="search" type="application/opensearchdescription+xml" title="Project Gutenberg Catalog Search" href="https://www.gutenberg.org/catalog/osd-books.xml"/>
+<link rel="self" title="This Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks/79659.opds"/>
+<link rel="alternate" type="text/html" title="HTML Page" href="/ebooks/79659"/>
+<link rel="start" title="Start Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks.opds/"/>
+<opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+<opensearch:startIndex>1</opensearch:startIndex>
+<entry>
+<updated>2026-10-11T21:42:26Z</updated>
+<title>Les travailleurs de la mer - tome 2</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition had all images removed.</p>
+<p>
+Title:
+Les travailleurs de la mer - tome 2
+</p>
+<p>
+Original Publication:
+Paris: Hetzel-Quantin, 1880.
+</p>
+<p>
+Note:
+Wikipedia page about this book: https:<a href="//fr.wikipedia.org/wiki/Les_Travailleurs_de_la_mer">//fr.wikipedia.org/wiki/Les_Travailleurs_de_la_mer</a>
+</p>
+<p>
+Credits:
+Claudine Corbasson and the Online Distributed Proofreading Team at https:<a href="//www.pgdp.net">//www.pgdp.net</a> (This file was produced from images generously made available by The Internet Archive/Canadian Libraries)
+</p>
+<p>Author: Hugo, Victor, 1802-1885</p><p>Illustrator: Flameng, François, 1856-1923</p>
+<p>EBook No.: 79659</p>
+<p>Published: Sep 27, 2026</p>
+<p>Downloads: 918</p>
+<p>Language: French</p>
+<p>Subject: Fishers -- Fiction</p><p>Subject: Sailors -- Fiction</p><p>Subject: Guernsey (Channel Islands) -- Fiction</p><p>Subject: French fiction -- 19th century</p><p>Subject: Channel Islands -- Fiction</p>
+<p>LoCC: Language and Literatures: Romance literatures: French, Italian, Spanish, Portuguese</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:79659:2</id>
+<published>2026-09-27T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<contributor>
+<name>Flameng, François</name>
+</contributor>
+<author>
+<name>Hugo, Victor</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Fishers -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Sailors -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Guernsey (Channel Islands) -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="French fiction -- 19th century"/><category scheme="http://purl.org/dc/terms/LCSH" term="Channel Islands -- Fiction"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PQ" label="Language and Literatures: Romance literatures: French, Italian, Spanish, Portuguese"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>fr</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers, no images)" length="395259" href="https://www.gutenberg.org/ebooks/79659.epub.noimages"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/79659/pg79659.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/79659/pg79659.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/85.opds" title="By Hugo, Victor…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/55983.opds" title="By Flameng, François…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/3276.opds" title="On Fishers -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/4276.opds" title="On Sailors -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/7984.opds" title="On Guernsey (Channel Islands) -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/11234.opds" title="On French fiction -- 19th century…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/17470.opds" title="On Channel Islands -- Fiction…"/>
+</entry>
+<entry>
+<updated>2026-10-11T21:42:26Z</updated>
+<title>Les travailleurs de la mer - tome 2</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition has images.</p>
+<p>
+Title:
+Les travailleurs de la mer - tome 2
+</p>
+<p>
+Original Publication:
+Paris: Hetzel-Quantin, 1880.
+</p>
+<p>
+Note:
+Wikipedia page about this book: https:<a href="//fr.wikipedia.org/wiki/Les_Travailleurs_de_la_mer">//fr.wikipedia.org/wiki/Les_Travailleurs_de_la_mer</a>
+</p>
+<p>
+Credits:
+Claudine Corbasson and the Online Distributed Proofreading Team at https:<a href="//www.pgdp.net">//www.pgdp.net</a> (This file was produced from images generously made available by The Internet Archive/Canadian Libraries)
+</p>
+<p>Author: Hugo, Victor, 1802-1885</p><p>Illustrator: Flameng, François, 1856-1923</p>
+<p>EBook No.: 79659</p>
+<p>Published: Sep 27, 2026</p>
+<p>Downloads: 918</p>
+<p>Language: French</p>
+<p>Subject: Fishers -- Fiction</p><p>Subject: Sailors -- Fiction</p><p>Subject: Guernsey (Channel Islands) -- Fiction</p><p>Subject: French fiction -- 19th century</p><p>Subject: Channel Islands -- Fiction</p>
+<p>LoCC: Language and Literatures: Romance literatures: French, Italian, Spanish, Portuguese</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:79659:3</id>
+<published>2026-09-27T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<contributor>
+<name>Flameng, François</name>
+</contributor>
+<author>
+<name>Hugo, Victor</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Fishers -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Sailors -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Guernsey (Channel Islands) -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="French fiction -- 19th century"/><category scheme="http://purl.org/dc/terms/LCSH" term="Channel Islands -- Fiction"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PQ" label="Language and Literatures: Romance literatures: French, Italian, Spanish, Portuguese"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>fr</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB3 (E-readers incl. Send-to-Kindle)" length="907673" href="https://www.gutenberg.org/ebooks/79659.epub3.images"/>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers)" length="903943" href="https://www.gutenberg.org/ebooks/79659.epub.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindles (kf8)" length="1153222" href="https://www.gutenberg.org/ebooks/79659.kf8.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Older Kindles" length="1099290" href="https://www.gutenberg.org/ebooks/79659.kindle.images"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/79659/pg79659.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/79659/pg79659.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/85.opds" title="By Hugo, Victor…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/55983.opds" title="By Flameng, François…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/3276.opds" title="On Fishers -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/4276.opds" title="On Sailors -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/7984.opds" title="On Guernsey (Channel Islands) -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/11234.opds" title="On French fiction -- 19th century…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/17470.opds" title="On Channel Islands -- Fiction…"/>
+</entry>
+</feed>

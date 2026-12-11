@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:relevance="http://a9.com/-/opensearch/extensions/relevance/1.0/">
+<id>http://www.gutenberg.org/ebooks/43741.opds</id>
+<updated>2026-10-13T20:14:43Z</updated>
+<title>Old friends and new fancies :  an imaginary sequel to the novels of Jane Austen</title>
+<subtitle>Free eBooks since 1971.</subtitle>
+<author>
+<name>Project Gutenberg</name>
+<uri>https://www.gutenberg.org</uri>
+<email>webmaster@gutenberg.org</email>
+</author>
+<icon>https://www.gutenberg.org/gutenberg/favicon.ico</icon>
+<link rel="search" type="application/opensearchdescription+xml" title="Project Gutenberg Catalog Search" href="https://www.gutenberg.org/catalog/osd-books.xml"/>
+<link rel="self" title="This Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks/43741.opds"/>
+<link rel="alternate" type="text/html" title="HTML Page" href="/ebooks/43741"/>
+<link rel="start" title="Start Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks.opds/"/>
+<opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+<opensearch:startIndex>1</opensearch:startIndex>
+<entry>
+<updated>2026-10-13T20:14:43Z</updated>
+<title>Old friends and new fancies :  an imaginary sequel to the novels of Jane Austen</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition had all images removed.</p>
+<p>
+Title:
+Old friends and new fancies :  an imaginary sequel to the novels of Jane Austen
+</p>
+<p>
+Note:
+Wikipedia page about this book: https:<a href="//en.wikipedia.org/wiki/Old_Friends_and_New_Fancies">//en.wikipedia.org/wiki/Old_Friends_and_New_Fancies</a>
+</p>
+<p>
+Credits:
+Produced by Margaret Sullivan, Clare Graham at http:<a href="//www.girlebooks.com">//www.girlebooks.com</a> and Marc D'Hooghe
+</p>
+<p>
+Summary:
+"Old Friends and New Fancies: An Imaginary Sequel to the Novels of Jane Austen" by Sybil G. Brinton is a novel published in 1913. Often considered the first Austen sequel, it weaves together characters from all six of Austen's major novels into one unified story. Elizabeth Darcy, Colonel Fitzwilliam, Kitty Bennet, and Georgiana Darcy navigate romantic entanglements and social complications in early 19th century Britain. Love triangles form, engagements break, and misunderstandings threaten happiness as familiar faces from Pemberley to Bath interact in unexpected ways. (This is an automatically generated summary.)
+</p>
+<p>
+Reading Level:
+Reading ease score: 64.6 (8th &amp; 9th grade). Neither easy nor difficult to read.
+</p>
+<p>Author: Brinton, Sybil G. (Sybil Grace), 1874-1928</p><p>Other: Austen, Jane, 1775-1817</p>
+<p>EBook No.: 43741</p>
+<p>Published: Sep 16, 2013</p>
+<p>Downloads: 691</p>
+<p>Language: English</p>
+<p>Subject: Mate selection -- Fiction</p><p>Subject: Courtship -- Fiction</p><p>Subject: England -- Social life and customs -- 18th century -- Fiction</p>
+<p>LoCC: Language and Literatures: English literature</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:43741:2</id>
+<published>2013-09-16T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<contributor>
+<name>Austen, Jane</name>
+</contributor>
+<author>
+<name>Brinton, Sybil G. (Sybil Grace)</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Mate selection -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Courtship -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="England -- Social life and customs -- 18th century -- Fiction"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PR" label="Language and Literatures: English literature"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>en</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers, no images)" length="315741" href="https://www.gutenberg.org/ebooks/43741.epub.noimages"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindle (no images)" length="534250" href="https://www.gutenberg.org/ebooks/43741.kindle.noimages"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/43741/pg43741.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/43741/pg43741.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/42384.opds" title="By Brinton, Sybil G. (Sybil Grace)…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/68.opds" title="By Austen, Jane…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2545.opds" title="On Mate selection -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2578.opds" title="On Courtship -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2905.opds" title="On England -- Social life and customs -- 18th century -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/639.opds" title="In Category: Romance…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/645.opds" title="In Category: Novels…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/653.opds" title="In Category: British Literature…"/>
+</entry>
+<entry>
+<updated>2026-10-13T20:14:43Z</updated>
+<title>Old friends and new fancies :  an imaginary sequel to the novels of Jane Austen</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition has images.</p>
+<p>
+Title:
+Old friends and new fancies :  an imaginary sequel to the novels of Jane Austen
+</p>
+<p>
+Note:
+Wikipedia page about this book: https:<a href="//en.wikipedia.org/wiki/Old_Friends_and_New_Fancies">//en.wikipedia.org/wiki/Old_Friends_and_New_Fancies</a>
+</p>
+<p>
+Credits:
+Produced by Margaret Sullivan, Clare Graham at http:<a href="//www.girlebooks.com">//www.girlebooks.com</a> and Marc D'Hooghe
+</p>
+<p>
+Summary:
+"Old Friends and New Fancies: An Imaginary Sequel to the Novels of Jane Austen" by Sybil G. Brinton is a novel published in 1913. Often considered the first Austen sequel, it weaves together characters from all six of Austen's major novels into one unified story. Elizabeth Darcy, Colonel Fitzwilliam, Kitty Bennet, and Georgiana Darcy navigate romantic entanglements and social complications in early 19th century Britain. Love triangles form, engagements break, and misunderstandings threaten happiness as familiar faces from Pemberley to Bath interact in unexpected ways. (This is an automatically generated summary.)
+</p>
+<p>
+Reading Level:
+Reading ease score: 64.6 (8th &amp; 9th grade). Neither easy nor difficult to read.
+</p>
+<p>Author: Brinton, Sybil G. (Sybil Grace), 1874-1928</p><p>Other: Austen, Jane, 1775-1817</p>
+<p>EBook No.: 43741</p>
+<p>Published: Sep 16, 2013</p>
+<p>Downloads: 691</p>
+<p>Language: English</p>
+<p>Subject: Mate selection -- Fiction</p><p>Subject: Courtship -- Fiction</p><p>Subject: England -- Social life and customs -- 18th century -- Fiction</p>
+<p>LoCC: Language and Literatures: English literature</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:43741:3</id>
+<published>2013-09-16T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<contributor>
+<name>Austen, Jane</name>
+</contributor>
+<author>
+<name>Brinton, Sybil G. (Sybil Grace)</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Mate selection -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Courtship -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="England -- Social life and customs -- 18th century -- Fiction"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PR" label="Language and Literatures: English literature"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>en</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB3 (E-readers incl. Send-to-Kindle)" length="328640" href="https://www.gutenberg.org/ebooks/43741.epub3.images"/>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers)" length="338754" href="https://www.gutenberg.org/ebooks/43741.epub.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindles (kf8)" length="596778" href="https://www.gutenberg.org/ebooks/43741.kf8.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Older Kindles" length="578084" href="https://www.gutenberg.org/ebooks/43741.kindle.images"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/43741/pg43741.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/43741/pg43741.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/42384.opds" title="By Brinton, Sybil G. (Sybil Grace)…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/68.opds" title="By Austen, Jane…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2545.opds" title="On Mate selection -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2578.opds" title="On Courtship -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2905.opds" title="On England -- Social life and customs -- 18th century -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/639.opds" title="In Category: Romance…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/645.opds" title="In Category: Novels…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/653.opds" title="In Category: British Literature…"/>
+</entry>
+</feed>

@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:relevance="http://a9.com/-/opensearch/extensions/relevance/1.0/">
+<id>http://www.gutenberg.org/ebooks/77271.opds</id>
+<updated>2026-10-13T20:14:58Z</updated>
+<title>Margaret Dashwood :  or, Interference by Edith C. Hubback</title>
+<subtitle>Free eBooks since 1971.</subtitle>
+<author>
+<name>Project Gutenberg</name>
+<uri>https://www.gutenberg.org</uri>
+<email>webmaster@gutenberg.org</email>
+</author>
+<icon>https://www.gutenberg.org/gutenberg/favicon.ico</icon>
+<link rel="search" type="application/opensearchdescription+xml" title="Project Gutenberg Catalog Search" href="https://www.gutenberg.org/catalog/osd-books.xml"/>
+<link rel="self" title="This Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks/77271.opds"/>
+<link rel="alternate" type="text/html" title="HTML Page" href="/ebooks/77271"/>
+<link rel="start" title="Start Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks.opds/"/>
+<opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+<opensearch:startIndex>1</opensearch:startIndex>
+<entry>
+<updated>2026-10-13T20:14:58Z</updated>
+<title>Margaret Dashwood :  or, Interference</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition had all images removed.</p>
+<p>
+Title:
+Margaret Dashwood :  or, Interference
+</p>
+<p>
+Original Publication:
+London: John Lane The Bodley Head Limited, 1929.
+</p>
+<p>
+Note:
+Sequel to Jane Austen's Sense and sensibility (<a href="/ebooks/161.bibrec.mobile">#161</a>; <a href="/ebooks/21839.bibrec.mobile">#21839</a>), written by Austen's great-grand-niece.
+</p>
+<p>
+Credits:
+Carla Foust, Mary Glenn Krause, University of Georgia and the Online Distributed Proofreading Team at https:<a href="//www.pgdp.net">//www.pgdp.net</a>
+</p>
+<p>
+Summary:
+"Margaret Dashwood" by Edith C. Hubback is a novel written in the early 20th century. A continuation of Jane Austen’s Sense and Sensibility, it follows the youngest Dashwood sister as she comes of age amid village sociability, family pressure, and romantic possibilities. The likely focus is Margaret’s navigation of suitors—most notably a pompous new vicar and a spirited naval officer—while neighbors and relations (not least Sir John, Mrs. Jennings, and the ever-meddling Dashwoods of Norland) supply the “interference” promised by the subtitle.<br />The opening of the novel introduces Margaret as a calm, observant seventeen-year-old shaped by years at Barton Cottage after Norland’s loss, with Elinor and Marianne now married nearby. Returning home in 1813, she and her mother welcome the new vicar, Mr. Atherton, whose self-important gallantry quickly wearies them, even as Sir John and Mrs. Jennings tease about beaux. On solitary walks Margaret twice meets a courteous stranger on High-church Down—later revealed as Commander Pennington—whom she keeps secret at first; gossip at Barton Park (with Miss Nancy Steele chattering) hints at him, and a Park ball also brings the unsettling reappearance of Willoughby. Pennington dines at the Park via the Palmers, then privately calls to say he is ordered to sea; Mrs. Dashwood discovers them, mother and daughter weep, and confidence is restored. Soon after, Mr. Atherton installs himself at the parsonage and proposes; Margaret declines. John Dashwood arrives to press the match—dangling an increased fortune if she marries the vicar—just before Elinor and Edward come to Barton, and the section closes as Elinor begins a sober caution, invoking Marianne’s earlier folly. (This is an automatically generated summary.)
+</p>
+<p>Author: Hubback, Edith C. (Edith Charlotte), 1876-1945</p><p>Other: Austen, Jane, 1775-1817</p>
+<p>EBook No.: 77271</p>
+<p>Published: Nov 19, 2025</p>
+<p>Downloads: 382</p>
+<p>Language: English</p>
+<p>Subject: England -- Social life and customs -- 19th century -- Fiction</p><p>Subject: Young women -- Fiction</p><p>Subject: Love stories</p><p>Subject: Domestic fiction</p><p>Subject: Mate selection -- Fiction</p>
+<p>LoCC: Language and Literatures: English literature</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:77271:2</id>
+<published>2025-11-19T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<contributor>
+<name>Austen, Jane</name>
+</contributor>
+<author>
+<name>Hubback, Edith C. (Edith Charlotte)</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="England -- Social life and customs -- 19th century -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Young women -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Love stories"/><category scheme="http://purl.org/dc/terms/LCSH" term="Domestic fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Mate selection -- Fiction"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PR" label="Language and Literatures: English literature"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>en</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers, no images)" length="262581" href="https://www.gutenberg.org/ebooks/77271.epub.noimages"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/77271/pg77271.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/77271/pg77271.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/55439.opds" title="By Hubback, Edith C. (Edith Charlotte)…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/68.opds" title="By Austen, Jane…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/104.opds" title="On England -- Social life and customs -- 19th century -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2481.opds" title="On Young women -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2487.opds" title="On Love stories…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2514.opds" title="On Domestic fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2545.opds" title="On Mate selection -- Fiction…"/>
+</entry>
+<entry>
+<updated>2026-10-13T20:14:58Z</updated>
+<title>Margaret Dashwood :  or, Interference</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition has images.</p>
+<p>
+Title:
+Margaret Dashwood :  or, Interference
+</p>
+<p>
+Original Publication:
+London: John Lane The Bodley Head Limited, 1929.
+</p>
+<p>
+Note:
+Sequel to Jane Austen's Sense and sensibility (<a href="/ebooks/161.bibrec.mobile">#161</a>; <a href="/ebooks/21839.bibrec.mobile">#21839</a>), written by Austen's great-grand-niece.
+</p>
+<p>
+Credits:
+Carla Foust, Mary Glenn Krause, University of Georgia and the Online Distributed Proofreading Team at https:<a href="//www.pgdp.net">//www.pgdp.net</a>
+</p>
+<p>
+Summary:
+"Margaret Dashwood" by Edith C. Hubback is a novel written in the early 20th century. A continuation of Jane Austen’s Sense and Sensibility, it follows the youngest Dashwood sister as she comes of age amid village sociability, family pressure, and romantic possibilities. The likely focus is Margaret’s navigation of suitors—most notably a pompous new vicar and a spirited naval officer—while neighbors and relations (not least Sir John, Mrs. Jennings, and the ever-meddling Dashwoods of Norland) supply the “interference” promised by the subtitle.<br />The opening of the novel introduces Margaret as a calm, observant seventeen-year-old shaped by years at Barton Cottage after Norland’s loss, with Elinor and Marianne now married nearby. Returning home in 1813, she and her mother welcome the new vicar, Mr. Atherton, whose self-important gallantry quickly wearies them, even as Sir John and Mrs. Jennings tease about beaux. On solitary walks Margaret twice meets a courteous stranger on High-church Down—later revealed as Commander Pennington—whom she keeps secret at first; gossip at Barton Park (with Miss Nancy Steele chattering) hints at him, and a Park ball also brings the unsettling reappearance of Willoughby. Pennington dines at the Park via the Palmers, then privately calls to say he is ordered to sea; Mrs. Dashwood discovers them, mother and daughter weep, and confidence is restored. Soon after, Mr. Atherton installs himself at the parsonage and proposes; Margaret declines. John Dashwood arrives to press the match—dangling an increased fortune if she marries the vicar—just before Elinor and Edward come to Barton, and the section closes as Elinor begins a sober caution, invoking Marianne’s earlier folly. (This is an automatically generated summary.)
+</p>
+<p>Author: Hubback, Edith C. (Edith Charlotte), 1876-1945</p><p>Other: Austen, Jane, 1775-1817</p>
+<p>EBook No.: 77271</p>
+<p>Published: Nov 19, 2025</p>
+<p>Downloads: 382</p>
+<p>Language: English</p>
+<p>Subject: England -- Social life and customs -- 19th century -- Fiction</p><p>Subject: Young women -- Fiction</p><p>Subject: Love stories</p><p>Subject: Domestic fiction</p><p>Subject: Mate selection -- Fiction</p>
+<p>LoCC: Language and Literatures: English literature</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:77271:3</id>
+<published>2025-11-19T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<contributor>
+<name>Austen, Jane</name>
+</contributor>
+<author>
+<name>Hubback, Edith C. (Edith Charlotte)</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="England -- Social life and customs -- 19th century -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Young women -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Love stories"/><category scheme="http://purl.org/dc/terms/LCSH" term="Domestic fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Mate selection -- Fiction"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PR" label="Language and Literatures: English literature"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>en</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB3 (E-readers incl. Send-to-Kindle)" length="376872" href="https://www.gutenberg.org/ebooks/77271.epub3.images"/>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers)" length="373995" href="https://www.gutenberg.org/ebooks/77271.epub.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindles (kf8)" length="626857" href="https://www.gutenberg.org/ebooks/77271.kf8.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Older Kindles" length="591234" href="https://www.gutenberg.org/ebooks/77271.kindle.images"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/77271/pg77271.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/77271/pg77271.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/55439.opds" title="By Hubback, Edith C. (Edith Charlotte)…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/68.opds" title="By Austen, Jane…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/104.opds" title="On England -- Social life and customs -- 19th century -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2481.opds" title="On Young women -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2487.opds" title="On Love stories…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2514.opds" title="On Domestic fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2545.opds" title="On Mate selection -- Fiction…"/>
+</entry>
+</feed>

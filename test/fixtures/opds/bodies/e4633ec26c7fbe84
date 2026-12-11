@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:relevance="http://a9.com/-/opensearch/extensions/relevance/1.0/">
+<id>http://www.gutenberg.org/ebooks/78656.opds</id>
+<updated>2026-10-13T20:15:03Z</updated>
+<title>Duologues and scenes from the novels of Jane Austen :  Arranged and adapted for…</title>
+<subtitle>Free eBooks since 1971.</subtitle>
+<author>
+<name>Project Gutenberg</name>
+<uri>https://www.gutenberg.org</uri>
+<email>webmaster@gutenberg.org</email>
+</author>
+<icon>https://www.gutenberg.org/gutenberg/favicon.ico</icon>
+<link rel="search" type="application/opensearchdescription+xml" title="Project Gutenberg Catalog Search" href="https://www.gutenberg.org/catalog/osd-books.xml"/>
+<link rel="self" title="This Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks/78656.opds"/>
+<link rel="alternate" type="text/html" title="HTML Page" href="/ebooks/78656"/>
+<link rel="start" title="Start Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks.opds/"/>
+<opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+<opensearch:startIndex>1</opensearch:startIndex>
+<entry>
+<updated>2026-10-13T20:15:03Z</updated>
+<title>Duologues and scenes from the novels of Jane Austen :  Arranged and adapted for drawing-room performance</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition had all images removed.</p>
+<p>
+Title:
+Duologues and scenes from the novels of Jane Austen :  Arranged and adapted for drawing-room performance
+</p>
+<p>
+Original Publication:
+London: J. M. Dent and Company, 1895.
+</p>
+<p>
+Contents:
+Literary tastes: duologue between Catherine Morland and Isabella Thorpe (Northanger Abbey) -- The settlement question: duologue between Mr and Mrs John Dashwood (Sense and sensibility) -- The reading of Jane Fairfax's letter: duologue between Miss Bates and Emma (Emma) -- A strawberry picnic: duologue between Mrs Elton and Mr Knightley (Emma) -- Three loves: duologues between Emma and Harriet, and Emma and Mr Knightley (Emma) -- The proposal of Mr. Collins: dialogue between Mrs Bennet, Elizabeth Bennet, and Mr Collins (Pride and prejudice) -- Lady Catherine's visit: duologue between Lady Catherine and Elizabeth Bennet (Pride and prejudice).
+</p>
+<p>
+Credits:
+Mary Glenn Krause, Emory University, Eleni Christofaki and the Online Distributed Proofreading Team at https:<a href="//www.pgdp.net">//www.pgdp.net</a>
+</p>
+<p>
+Summary:
+"Duologues and scenes from the novels of Jane Austen" by Filippi and Austen is a collection of theatrical adaptations written in the late 19th century. It selects and reshapes key moments from Austen’s fiction into short duologues and brief scenes for drawing-room performance, with minimal staging but strict period costume. Aimed at cultivated amateurs, it offers practical stage directions, light narrative links, and pen-and-ink costume notes to bring beloved characters from Northanger Abbey, Sense and Sensibility, Emma, and Pride and Prejudice to life.<br />The opening of this collection presents a lively preface arguing that Austen is inherently dramatic and best played without scenery, while insisting on accurate 1790s–1800s dress and offering guidance for amateur staging. It then launches into fully scripted scenes: Catherine Morland and Isabella Thorpe in the Bath Pump Room giddily bond over “horrid” novels and flirtations; Mr and Mrs John Dashwood coolly whittle down a promised settlement for their widowed relations; Miss Bates chatters through Jane Fairfax’s letter as Emma looks for escape; Mrs Elton tries to commandeer Mr Knightley’s planned strawberry party and is politely checked; and Emma’s domestic scenes with Harriet show Harriet burning her Elton “relics,” confessing a new attachment to Knightley, and throwing Emma into turmoil. The section closes with Knightley’s unexpected return and an intense exchange with Emma about Frank Churchill and Jane Fairfax, breaking off mid-conversation. (This is an automatically generated summary.)
+</p>
+<p>Author: Filippi, Rosina, 1866-1930</p><p>Author: Austen, Jane, 1775-1817</p><p>Illustrator: Fletcher, Margaret, 1862-1943</p>
+<p>EBook No.: 78656</p>
+<p>Published: May 11, 2026</p>
+<p>Downloads: 778</p>
+<p>Language: English</p>
+<p>Subject: England -- Social life and customs -- Drama</p><p>Subject: Austen, Jane, 1775-1817 -- Adaptations</p>
+<p>LoCC: Language and Literatures: English literature</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:78656:2</id>
+<published>2026-05-11T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<contributor>
+<name>Fletcher, Margaret</name>
+</contributor>
+<author>
+<name>Austen, Jane</name>
+</author>
+<author>
+<name>Filippi, Rosina</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="England -- Social life and customs -- Drama"/><category scheme="http://purl.org/dc/terms/LCSH" term="Austen, Jane, 1775-1817 -- Adaptations"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PR" label="Language and Literatures: English literature"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>en</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers, no images)" length="149361" href="https://www.gutenberg.org/ebooks/78656.epub.noimages"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/78656/pg78656.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/78656/pg78656.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/59248.opds" title="By Filippi, Rosina…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/68.opds" title="By Austen, Jane…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/59406.opds" title="By Fletcher, Margaret…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/24987.opds" title="On England -- Social life and customs -- Drama…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/42501.opds" title="On Austen, Jane, 1775-1817 -- Adaptations…"/>
+</entry>
+<entry>
+<updated>2026-10-13T20:15:03Z</updated>
+<title>Duologues and scenes from the novels of Jane Austen :  Arranged and adapted for drawing-room performance</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition has images.</p>
+<p>
+Title:
+Duologues and scenes from the novels of Jane Austen :  Arranged and adapted for drawing-room performance
+</p>
+<p>
+Original Publication:
+London: J. M. Dent and Company, 1895.
+</p>
+<p>
+Contents:
+Literary tastes: duologue between Catherine Morland and Isabella Thorpe (Northanger Abbey) -- The settlement question: duologue between Mr and Mrs John Dashwood (Sense and sensibility) -- The reading of Jane Fairfax's letter: duologue between Miss Bates and Emma (Emma) -- A strawberry picnic: duologue between Mrs Elton and Mr Knightley (Emma) -- Three loves: duologues between Emma and Harriet, and Emma and Mr Knightley (Emma) -- The proposal of Mr. Collins: dialogue between Mrs Bennet, Elizabeth Bennet, and Mr Collins (Pride and prejudice) -- Lady Catherine's visit: duologue between Lady Catherine and Elizabeth Bennet (Pride and prejudice).
+</p>
+<p>
+Credits:
+Mary Glenn Krause, Emory University, Eleni Christofaki and the Online Distributed Proofreading Team at https:<a href="//www.pgdp.net">//www.pgdp.net</a>
+</p>
+<p>
+Summary:
+"Duologues and scenes from the novels of Jane Austen" by Filippi and Austen is a collection of theatrical adaptations written in the late 19th century. It selects and reshapes key moments from Austen’s fiction into short duologues and brief scenes for drawing-room performance, with minimal staging but strict period costume. Aimed at cultivated amateurs, it offers practical stage directions, light narrative links, and pen-and-ink costume notes to bring beloved characters from Northanger Abbey, Sense and Sensibility, Emma, and Pride and Prejudice to life.<br />The opening of this collection presents a lively preface arguing that Austen is inherently dramatic and best played without scenery, while insisting on accurate 1790s–1800s dress and offering guidance for amateur staging. It then launches into fully scripted scenes: Catherine Morland and Isabella Thorpe in the Bath Pump Room giddily bond over “horrid” novels and flirtations; Mr and Mrs John Dashwood coolly whittle down a promised settlement for their widowed relations; Miss Bates chatters through Jane Fairfax’s letter as Emma looks for escape; Mrs Elton tries to commandeer Mr Knightley’s planned strawberry party and is politely checked; and Emma’s domestic scenes with Harriet show Harriet burning her Elton “relics,” confessing a new attachment to Knightley, and throwing Emma into turmoil. The section closes with Knightley’s unexpected return and an intense exchange with Emma about Frank Churchill and Jane Fairfax, breaking off mid-conversation. (This is an automatically generated summary.)
+</p>
+<p>Author: Filippi, Rosina, 1866-1930</p><p>Author: Austen, Jane, 1775-1817</p><p>Illustrator: Fletcher, Margaret, 1862-1943</p>
+<p>EBook No.: 78656</p>
+<p>Published: May 11, 2026</p>
+<p>Downloads: 778</p>
+<p>Language: English</p>
+<p>Subject: England -- Social life and customs -- Drama</p><p>Subject: Austen, Jane, 1775-1817 -- Adaptations</p>
+<p>LoCC: Language and Literatures: English literature</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:78656:3</id>
+<published>2026-05-11T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<contributor>
+<name>Fletcher, Margaret</name>
+</contributor>
+<author>
+<name>Austen, Jane</name>
+</author>
+<author>
+<name>Filippi, Rosina</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="England -- Social life and customs -- Drama"/><category scheme="http://purl.org/dc/terms/LCSH" term="Austen, Jane, 1775-1817 -- Adaptations"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PR" label="Language and Literatures: English literature"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>en</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB3 (E-readers incl. Send-to-Kindle)" length="1585525" href="https://www.gutenberg.org/ebooks/78656.epub3.images"/>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers)" length="1581546" href="https://www.gutenberg.org/ebooks/78656.epub.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindles (kf8)" length="1613230" href="https://www.gutenberg.org/ebooks/78656.kf8.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Older Kindles" length="1581749" href="https://www.gutenberg.org/ebooks/78656.kindle.images"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/78656/pg78656.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/78656/pg78656.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/59248.opds" title="By Filippi, Rosina…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/68.opds" title="By Austen, Jane…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/59406.opds" title="By Fletcher, Margaret…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/24987.opds" title="On England -- Social life and customs -- Drama…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/42501.opds" title="On Austen, Jane, 1775-1817 -- Adaptations…"/>
+</entry>
+</feed>

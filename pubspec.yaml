@@ -1,18 +1,120 @@
 name: carina
 description: >-
-  Carina is an opinionated, domain-agnostic Flutter application framework:
-  bootstrap, design system, observability, monetization and onboarding for
-  shipping new apps fast. Early placeholder release; API not yet stable.
-version: 0.0.1
+  An opinionated, domain-agnostic Flutter application framework: bootstrap,
+  design system, adaptive layout, observability and a generic item/collection
+  layer.
+version: 0.1.0
 homepage: https://madbunnies.dev
+repository: https://github.com/mulev/carina
+issue_tracker: https://github.com/mulev/carina/issues
+topics:
+  - framework
+  - app-framework
+  - design-system
+  - bootstrap
+  - ui
 
 environment:
-  sdk: ^3.10.4
-  flutter: ">=3.0.0"
+  sdk: ^3.12.0
+  flutter: ">=3.44.7"
 
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  # Date, number and ICU message formatting behind the generated
+  # CarinaLocalizations. The floor is the version flutter_localizations pins
+  # today, so a consumer still resolves one intl rather than two; `any` read
+  # better here and pub refuses to publish a library that declares it.
+  # BSD-3-Clause, Dart project authors.
+  intl: ^0.20.2
+  # Language names in the reader's own language, behind
+  # localizedLanguageName. MIT.
+  flutter_localized_locales: ^2.0.5
+  # Console logging behind CarinaLogger. MIT — permissive, no copyleft.
+  logger: ^2.6.2
+  # JPEG re-encode and downscale in the images facet. Pure Dart, so the three
+  # `compute`-isolate callers reach it. MIT.
+  image: ^4.5.4
+  # sha1 file names in RemoteImageCache. BSD-3-Clause, Dart project authors.
+  crypto: ^3.0.3
+  # The fetch seam RemoteImageCache takes as an injected client, the transport
+  # behind HttpService, and package:http/testing.dart in the suites.
+  # BSD-3-Clause, Dart project authors.
+  http: ^1.6.0
+  # The OS cache directory RemoteImageCache defaults to.
+  # BSD-3-Clause, The Flutter Authors.
+  path_provider: ^2.1.1
+  # Path joins in the image store and the remote cache.
+  # BSD-3-Clause, Dart project authors.
+  path: ^1.8.3
+  # Which interfaces the device has, for ConnectivityService.
+  # BSD-3-Clause, The Chromium Authors.
+  #
+  # This range, and the ones on internet_connection_checker_plus,
+  # device_info_plus and xml, span every major carina compiles against: an
+  # app that pins an older one of these plugins still resolves carina, and so
+  # does one on the newest. `flutter pub downgrade` checks the floor, an
+  # ordinary resolve the ceiling. permission_handler is a range too, capped
+  # one major short; its comment says why.
+  connectivity_plus: ">=6.0.0 <8.0.0"
+  # The reachability probe ConnectivityService corroborates an interface with.
+  # BSD-3-Clause, OutdatedGuy.
+  internet_connection_checker_plus: ">=2.0.0 <4.0.0"
+  # The platform browser launchExternalWebUrl hands an http(s) URL to.
+  # BSD-3-Clause, The Flutter Authors.
+  url_launcher: ^6.3.0
+  # Where ThemePreferenceService keeps the chosen theme mode.
+  # BSD-3-Clause, The Flutter Authors.
+  shared_preferences: ^2.2.2
+  # The Database, DatabaseFactory and DatabaseExecutor types SqfliteItemStore
+  # compiles against. Pure Dart and plugin-free on purpose: the plugin
+  # `sqflite` would link SQLite's native code into every app that depends on
+  # carina, opened store or not. The app passes the factory in.
+  # BSD-2-Clause, Alexandre Roux Tekartik.
+  sqflite_common: ^2.5.6
+  # The OS permission prompt requestStoragePermission raises before an app
+  # reads a file the user picked. MIT, Baseflow.
+  #
+  # Capped below 13 on purpose, unlike the ranges around it: 13 pulls in
+  # permission_handler_android 14, whose AAR requires compileSdk 37, and every
+  # app on Flutter 3.44's default of 36 then fails `checkDebugAarMetadata`.
+  # Lift the cap once Flutter's default compileSdk reaches 37.
+  permission_handler: ">=11.3.1 <13.0.0"
+  # The Android SDK level that decides which of the two storage permissions
+  # to ask for. BSD-3-Clause, The Chromium Authors.
+  device_info_plus: ">=10.1.2 <14.0.0"
+  # The Atom documents the opds facet reads. Opt-in at the import level:
+  # nothing reachable from `carina.dart` names it. MIT, Lukas Renggli.
+  xml: ">=6.3.0 <8.0.0"
 
 dev_dependencies:
+  flutter_test:
+    sdk: flutter
   flutter_lints: ^6.0.0
+  # Test-only: the fake documents directory in test/helpers/fake_path_provider.dart.
+  # Declared directly because the fake imports it directly; path_provider itself
+  # is a runtime dependency of the images facet above.
+  path_provider_platform_interface: ^2.1.0
+  # Test-only: interaction mocks for types carina does not own. mockito is
+  # Apache-2.0, build_runner BSD-3-Clause — both permissive. Each spec lives
+  # in the test file that needs it — see docs/05-testing/test-harness.md.
+  mockito: ^5.6.1
+  # Pinned below 2.11: from 2.11 the build script is AOT-compiled, and
+  # `dart compile` refuses any package graph carrying a build hook —
+  # path_provider_foundation ships one through objective_c. 2.10's JIT path
+  # has no such restriction. Lift the ceiling once `dart compile` handles
+  # hooks, or once path_provider_foundation drops objective_c.
+  build_runner: ">=2.10.4 <2.11.0"
+  # Test-only: virtual clock for the HttpService deadline suite, which spends
+  # minutes of request timeouts in milliseconds. Apache-2.0 — permissive.
+  fake_async: ^1.3.1
+  # Test-only: the FFI database factory every items suite opens its in-memory
+  # and temp-file databases through. BSD-2-Clause.
+  sqflite_common_ffi: ^2.4.0
+
+flutter:
+  # Runs gen-l10n from l10n.yaml on every build and test. Off, and
+  # carina_localizations.dart is absent, so nothing in the l10n facet compiles.
+  generate: true

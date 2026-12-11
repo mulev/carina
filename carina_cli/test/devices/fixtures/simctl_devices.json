@@ -1,0 +1,26 @@
+{
+  "devices": {
+    "com.apple.CoreSimulator.SimRuntime.iOS-18-3": [
+      {
+        "lastBootedAt": "2026-11-06T08:14:22Z",
+        "dataPath": "/Users/dev/Library/Developer/CoreSimulator/Devices/B1C2D3E4-1111-2222-3333-444455556666/data",
+        "logPath": "/Users/dev/Library/Logs/CoreSimulator/B1C2D3E4-1111-2222-3333-444455556666",
+        "udid": "B1C2D3E4-1111-2222-3333-444455556666",
+        "isAvailable": true,
+        "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro",
+        "state": "Booted",
+        "name": "iPhone 16 Pro"
+      },
+      {
+        "dataPath": "/Users/dev/Library/Developer/CoreSimulator/Devices/A9B8C7D6-9999-8888-7777-666655554444/data",
+        "logPath": "/Users/dev/Library/Logs/CoreSimulator/A9B8C7D6-9999-8888-7777-666655554444",
+        "udid": "A9B8C7D6-9999-8888-7777-666655554444",
+        "isAvailable": true,
+        "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-16",
+        "state": "Shutdown",
+        "name": "iPhone 16"
+      }
+    ],
+    "com.apple.CoreSimulator.SimRuntime.iOS-17-5": []
+  }
+}

@@ -1,0 +1,364 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:dcterms="http://purl.org/dc/terms/">
+ <title>Colette</title>
+ <id>cops:authors:81</id>
+ <updated>2026-10-11T13:34:20+02:00</updated>
+ <icon>favicon.ico</icon>
+ <author>
+  <name>Didier Corbière</name>
+  <uri>https://atoll-digital-library.org</uri>
+  <email>contact@atoll-digital-library.org</email>
+ </author>
+ <link href="index.php" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="start" title="Home"/>
+ <link href="index.php?page=3&amp;id=81" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="self"/>
+ <link href="feed.php?page=8" type="application/opensearchdescription+xml" rel="search" title="Search here"/>
+ <entry>
+  <title>Julie de Carneilhan</title>
+  <updated>2026-10-11T13:34:20+02:00</updated>
+  <id>urn:uuid:awp2010-05-09T23:15:02Z</id>
+  <content type="text/html">La comtesse Julie de Carneilhan a connu de meilleurs jours, elle vit maintenant dans quartier populaire, dans un petit appartement. Cette amazone, que rien ne fait plier, a gardé ses meubles d’antan et sa garde robe, belle naguère, mais dont il devient difficile de dissimuler l&#039;usure. Mais il y a un défaut dans sa cuirasse, un amour dont elle ne s’est pas guérie, le comte Herbert d&#039;Espivant, son second mari. Quand une crise cardiaque le terrasse, elle accourt à son chevet. Elle a beau savoir que c&#039;est un viveur, un égoïste, un combinard - tout ce qu’elle déteste et a fui - elle ne peut pas refuser ce qu&#039;il demande même en comprenant qu&#039;il prépare une manœuvre sordide, si grand est son espoir de le voir revenir vers elle...</content>
+  <link href="fetch.php?id=1350" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=1350" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="fetch.php?data=250&amp;type=epub&amp;id=1350" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="index.php?page=3&amp;id=81" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Colette"/>
+  <author>
+   <name>Colette</name>
+   <uri>feed.php?page=3&amp;id=81</uri>
+  </author>
+  <dcterms:issued></dcterms:issued>
+  <published>T08:08:08Z</published>
+  <dcterms:language>fr</dcterms:language>
+ </entry>
+ <entry>
+  <title>Claudine à l'école</title>
+  <updated>2026-10-11T13:34:20+02:00</updated>
+  <id>urn:uuid:AWP-1D6EA8CC-BA88-4DD9-ACE0-4896D61E2297</id>
+  <content type="text/html">1900. Le premier roman de Colette, le premier de la série des Claudine. Dans le village de Montigny, les années cinquante, Claudine évoque sa vie quotidienne. Jeune écolière en dernière année de collège, elle doit passer le brevet élémentaire. Intelligente, insolente avec un sens de l’observation aiguisé, elle raconte les rites de la classe, les copines et les vacheries, ses émotions, ses jeux,  le regard des hommes et l’éveil de sa sensualité, son attrait d’une jeune institutrice alors que celle-ci entame une relation avec la directrice de l’école</content>
+  <link href="fetch.php?id=1349" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=1349" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="fetch.php?data=243&amp;type=epub&amp;id=1349" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="index.php?page=3&amp;id=81" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Colette"/>
+  <author>
+   <name>Colette</name>
+   <uri>feed.php?page=3&amp;id=81</uri>
+  </author>
+  <category term="20e" label="20e"/>
+  <category term="Femmes" label="Femmes"/>
+  <category term="Littérature française" label="Littérature française"/>
+  <category term="Roman" label="Roman"/>
+  <category term="Société" label="Société"/>
+  <category term="Éducation" label="Éducation"/>
+  <dcterms:issued></dcterms:issued>
+  <published>T08:08:08Z</published>
+  <dcterms:language>fr</dcterms:language>
+ </entry>
+ <entry>
+  <title>Claudine à Paris</title>
+  <updated>2026-10-11T13:34:20+02:00</updated>
+  <id>urn:uuid:urn:uuid:C785AEEF-6C65-1014-A1CE-A41A24359472</id>
+  <content type="text/html">Dans ce deuxième volume, Claudine nous décrit sa nouvelle vie à Paris avec son père. Tombée malade, elle se remet, regrette ses cheveux perdus mais découvre les mœurs parisiennes. La nostalgie de la nature est encore forte dans ce Paris où l’on a « l’intérieur du nez noir quand on rentre ». Elle rencontre chez sa tante, Marcel, son féminin « neveux » qui se dévoile peu à peu et s’enthousiasme des réminiscences de sa relation avec Luce. Claudine, d’ailleurs, rencontrera Luce qui, ayant fui sa vie en province, insupportable, est devenue la maîtresse et l’objet d’un oncle âgé sans scrupule. Et, bien sûr, elle découvre Renaud, le père de Marcel, son séduisant « cousin » aux tempes grisonnante ! Il l’entraine à l’opéra et, avec lui elle découvre le milieu parisien dont elle nous fait des portraits savoureux. C’est un coup de foudre pour cette passionnée de liberté.</content>
+  <link href="fetch.php?id=1357" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=1357" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="fetch.php?data=244&amp;type=epub&amp;id=1357" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="index.php?page=3&amp;id=81" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Colette"/>
+  <author>
+   <name>Colette</name>
+   <uri>feed.php?page=3&amp;id=81</uri>
+  </author>
+  <category term="20e" label="20e"/>
+  <category term="Femmes" label="Femmes"/>
+  <category term="Littérature française" label="Littérature française"/>
+  <category term="Roman" label="Roman"/>
+  <category term="Société" label="Société"/>
+  <dcterms:issued></dcterms:issued>
+  <published>T08:08:08Z</published>
+  <dcterms:language>fr</dcterms:language>
+ </entry>
+ <entry>
+  <title>Claudine en ménage</title>
+  <updated>2026-10-11T13:34:20+02:00</updated>
+  <id>urn:uuid:urn:uuid:122A9524-6C14-1014-9681-994AC49CCDFB</id>
+  <content type="text/html">Alors voilà! Claudine est mariée : «Quelle bizarre comédie que le jour de mon mariage»! écrit-elle avant de nous narrer sa journée: «Mon impression fut celle d’un de ces rêves entremêlés et confus où l’on se sent les pieds liés. […] À la nuit tombante, mon mari, – mon mari! – m’emmena. […] moi toute? non! La fêlure est là. J’ai esquivé cette certitude aussi longtemps que je l’ai pu.» Pourtant, bien que mariée à cet homme plus âgé, elle l’aime avec passion, elle s’installe «en ménage», elle est heureuse. Mais «quelque chose ne va pas.» Elle rencontre Rézi, belle et charismatique. Et Rézi s’intéresse à elle… Bien qu’à nouveau «un succès inouï», selon Sido dans une lettre à sa fille Juliette, Claudine en ménage «Ce livre que l’on a beaucoup injurié», comme Colette l’écrivit à Francis James, ne fut pas toujours bien reçu par la critique. Quelques voix pourtant saluent son œuvre.</content>
+  <link href="fetch.php?id=1359" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=1359" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="fetch.php?data=245&amp;type=epub&amp;id=1359" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="index.php?page=3&amp;id=81" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Colette"/>
+  <author>
+   <name>Colette</name>
+   <uri>feed.php?page=3&amp;id=81</uri>
+  </author>
+  <category term="20e" label="20e"/>
+  <category term="Femmes" label="Femmes"/>
+  <category term="Littérature française" label="Littérature française"/>
+  <category term="Roman" label="Roman"/>
+  <category term="Société" label="Société"/>
+  <dcterms:issued></dcterms:issued>
+  <published>T08:08:08Z</published>
+  <dcterms:language>fr</dcterms:language>
+ </entry>
+ <entry>
+  <title>La Vagabonde</title>
+  <updated>2026-10-11T13:34:20+02:00</updated>
+  <id>urn:uuid:urn:uuid:52A286DD-6C2E-1014-A4BB-F440899171F1</id>
+  <content type="text/html">La Vagabonde, publié en 1910, est un roman d’émancipation largement inspiré de la vie de l’auteure. Sa narratrice, Renée Néré, se présente comme une « femme de lettres qui a mal tourné ». Après un mariage cauchemaresque avec Adolphe Taillandy, un peintre volage en qui l’on reconnaît aisément un portrait assassin du premier mari de Colette, Renée a tout perdu : son toit, ses amis, son rang social, ainsi qu’une situation matérielle qui lui permettait de maintenir son activité littéraire. Seule désormais, elle se console auprès de ses relations féminines et subvient à ses besoins en travaillant comme mime et danseuse dans des cafés-concerts et des théâtres de Paris et de province. Colette, qui connaissait fort bien ce métier pour l’avoir pratiqué elle-même entre 1906 et 1912, se plaît ici à nous montrer l’envers du music-hall à travers le regard lucide d’un personnage qui lui ressemble comme une sœur. Avec sa franchise caractéristique et son brio inimitable, elle évoque d’une plume alerte et acérée la saleté poussiéreuse des coulisses et des loges, les odeurs douteuses des costumes usés jusqu’à la corde, le maquillage qui fond sous les feux de la rampe, la fatigue, les salaires de misère et l’inévitable défilé des « Messieurs » qui, après s’être « rincé l’œil » au premier rang d’orchestre, viennent déposer leurs « hommages » aux pieds des actrices. Mais en dépit de son côté pénible, ce monde interlope s’avère aussi une belle école de vie pour Renée. Dans l’âpre amitié qui se noue entre artistes, elle découvre des hommes et des femmes au rude parler populaire, des êtres simples mais fiers qui sont de vrais modèles de dignité et d’endurance. Aussi Renée ne vit-elle pas son nouveau métier comme une déchéance sociale, mais comme une libération qui lui permet de garder la tête haute et de préserver son autonomie de femme seule.</content>
+  <link href="fetch.php?id=1360" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=1360" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="fetch.php?data=252&amp;type=epub&amp;id=1360" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="index.php?page=3&amp;id=81" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Colette"/>
+  <author>
+   <name>Colette</name>
+   <uri>feed.php?page=3&amp;id=81</uri>
+  </author>
+  <category term="20e." label="20e."/>
+  <category term="Femmes" label="Femmes"/>
+  <category term="Littérature française" label="Littérature française"/>
+  <category term="Roman" label="Roman"/>
+  <category term="Société" label="Société"/>
+  <dcterms:issued></dcterms:issued>
+  <published>T08:08:08Z</published>
+  <dcterms:language>fr</dcterms:language>
+ </entry>
+ <entry>
+  <title>Sido</title>
+  <updated>2026-10-11T13:34:20+02:00</updated>
+  <id>urn:uuid:urn:uuid:F14AB848-6C1C-1014-B8DC-F72DAA4074CA</id>
+  <content type="text/html">«Sido [… ma mère, est] un personnage qui peu à peu s’est imposé à tout le reste de mon œuvre». C’est elle qui revit dans la première des trois nouvelles de ce roman où Colette nous présente sa famille. De cette femme de caractère, éducatrice intransigeante mais pleine d’amour pour ses enfants, Colette nous livre un portrait fait d’impressions et de courtes réminiscences. Elle décrit son amour pour la nature, appris à sa fille, ses escapades culturelles à Paris, ses retours où la maison revit de sa présence. Colette en fait une déclaration d’amour filial. Puis le Capitaine, son père, qui perdit une jambe à la guerre, écrivain raté dont les textes restèrent dans son cabinet, incompris et gauche, mais qui est à découvrir. Colette hérita-t-elle de l’amour de l’écriture de sa mère, écrivaine, et de son père ? Enfin les Sauvages, ses frères, facétieux, et sa demi-sœur, aînée, quelque peu la parente pauvre de la famille.  Une série de portraits familiaux faits d’affection et de tendresse, mais sans tomber dans la nostalgie où l’ombre maternelle reste présente en sa fille dont elle nous transmet la vie.</content>
+  <link href="fetch.php?id=1370" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=1370" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="fetch.php?data=256&amp;type=epub&amp;id=1370" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="index.php?page=3&amp;id=81" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Colette"/>
+  <author>
+   <name>Colette</name>
+   <uri>feed.php?page=3&amp;id=81</uri>
+  </author>
+  <category term="20e" label="20e"/>
+  <category term="Biographie-Autobiographie" label="Biographie-Autobiographie"/>
+  <category term="Femmes" label="Femmes"/>
+  <category term="Littérature française" label="Littérature française"/>
+  <category term="Roman" label="Roman"/>
+  <dcterms:issued></dcterms:issued>
+  <published>T08:08:08Z</published>
+  <dcterms:language>fr</dcterms:language>
+ </entry>
+ <entry>
+  <title>Claudine s'en va</title>
+  <updated>2026-10-11T13:34:20+02:00</updated>
+  <id>urn:uuid:urn:uuid:88484D74-6C3A-1014-A776-D606421F9138</id>
+  <content type="text/html">Annie est mariée à Alain, qu’elle croit aimer, mais elle est surtout sous sa domination et ne prend aucune initiative dans sa vie. Alain part en voyage en Argentine pour plusieurs semaines et Annie se retrouve seule, paniquée et perdue. Elle n’a que le droit de voir sa belle-sœur Marthe, une femme libre mais autoritaire qui le rebute et l’intimide mais qu’elle suit docilement en cure thermale puis à Bayreuth. Mais avec Marthe au moins, elle peut voir du monde et surtout rencontrer Claudine et son mari Renaud qui la fascinent tant ! Au contact de ces deux êtres amoureux et pleins de fantaisie, elle prend goût à la liberté, elle a envie de sortir du carcan conjugal et d’enfreindre tous les ordres et conseils de son mari. On retrouve dans ce roman tout l’art frivole, l’écriture poétique, nerveuse et jouissive de Colette qui, par l’entremise de son héroïne, donne une belle leçon de liberté et de détermination à la jeune et fragile Annie.</content>
+  <link href="fetch.php?id=1369" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=1369" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="fetch.php?data=246&amp;type=epub&amp;id=1369" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="index.php?page=3&amp;id=81" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Colette"/>
+  <author>
+   <name>Colette</name>
+   <uri>feed.php?page=3&amp;id=81</uri>
+  </author>
+  <category term="20e" label="20e"/>
+  <category term="Femmes" label="Femmes"/>
+  <category term="Littérature française" label="Littérature française"/>
+  <category term="Roman" label="Roman"/>
+  <category term="Société" label="Société"/>
+  <dcterms:issued></dcterms:issued>
+  <published>T08:08:08Z</published>
+  <dcterms:language>fr</dcterms:language>
+ </entry>
+ <entry>
+  <title>La Retraite sentimentale</title>
+  <updated>2026-10-11T13:34:20+02:00</updated>
+  <id>urn:uuid:urn:uuid:F267E042-6BFA-1014-B442-A5D07B4DE099</id>
+  <content type="text/html">Ce cinquième et ultime volume de la série des Claudine nous entraîne à Casamène, la propriété d’Annie où Claudine a trouvé refuge pendant que son mari Renaud soigne ses poumons dans un sanatorium en Engadine. Trois ans se sont écoulés depuis les événements de Claudine s’en va et les deux vagabondes renouent leur amitié dans une solitude où la nature et les animaux domestiques leur tiennent lieu de consolation et de compagnie, période durant laquelle Claudine se détachera peu à peu de Renaud pour renaître à elle-même sous une forme plus authentique et enivrante. Annie, pourtant si pudique, finit par lever le voile sur sa vie privée et révèle à son amie qu’après avoir quitté son autoritaire mari, elle s’est découvert un maître plus tyrannique encore : non pas l’Amour avec un grand A, mais un besoin irrépressible de jouissance qui la rend folle de son corps et esclave de ses sens. Le calme qui les entoure est bientôt troublé par l’arrivée intempestive de Marcel, le fils de Renaud. Agacée, Claudine cherche à se défaire de lui au plus vite, mais Annie, fascinée par son irrésistible beauté d’ange déchu, l’incite au contraire à rester. Face à ces deux êtres si opposés et pourtant si semblables dans leur insatiable besoin de « chair fraîche », Claudine éprouve une curiosité trouble mêlée d’une pitié ironique qui masque mal son malaise grandissant vis-à-vis de son mari que la maladie éloigne et transforme peu à peu en vieillard. Le roman s’achève brusquement avec le retour et la mort subite de Renaud. Dans un bref épilogue où Annie rend visite à son amie elle découvre non une veuve éplorée mais une Claudine plus libre et plus vivante que jamais parmi les bêtes et les plantes. « Willy se trompa si peu sur le désir inconscient que charriait la mort de Renaud, qu’après La Retraite sentimentale, paru après [leur] séparation et signé de la seule Colette Willy, il ne nomma plus son ex-épouse que “ma veuve” ».</content>
+  <link href="fetch.php?id=1377" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=1377" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="fetch.php?data=251&amp;type=epub&amp;id=1377" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="index.php?page=3&amp;id=81" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Colette"/>
+  <author>
+   <name>Colette</name>
+   <uri>feed.php?page=3&amp;id=81</uri>
+  </author>
+  <category term="20e" label="20e"/>
+  <category term="Femmes" label="Femmes"/>
+  <category term="Littérature française" label="Littérature française"/>
+  <category term="Roman" label="Roman"/>
+  <category term="Société" label="Société"/>
+  <dcterms:issued></dcterms:issued>
+  <published>T08:08:08Z</published>
+  <dcterms:language>fr</dcterms:language>
+ </entry>
+ <entry>
+  <title>Douze dialogues de bêtes</title>
+  <updated>2026-10-11T13:34:20+02:00</updated>
+  <id>urn:uuid:urn:uuid:01F713F4-6C2F-1014-A79D-8A9A21EE758E</id>
+  <content type="text/html">Voici les dialogues de Toby-Chien un pitbull bringé, fidèle et dévoué à sa maîtresse, et de Kiki-la-doucette, un angora malin, indépendant et fier. Nous découvrons leur manière de ressentir et de réagir, leur vie quotidienne d’animal domestique, les repas, siestes, promenades, avec celle des « seigneurs de moindre importance », les « Deux pattes ». Voyages en train, orages, visites, dans lesquels Colette révèle sa connaissance des animaux et l’affection qu’elle leur porte. Non dénués d’humour au second degré, comme dans les interrogations des deux animaux pour comprendre le monde des humains, ces dialogues révèlent beaucoup de Colette dans les animaux et beaucoup d’existence sensible et « humaine » de l’autre part. « Le chat et le chien servent à Colette de masque pour faire entendre sa vérité, celle de sa relation au monde, et aussi la vérité des relations entre les êtres entre chien et chat, entre Lui et Elle... »</content>
+  <link href="fetch.php?id=1385" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=1385" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="fetch.php?data=247&amp;type=epub&amp;id=1385" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="index.php?page=3&amp;id=81" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Colette"/>
+  <author>
+   <name>Colette</name>
+   <uri>feed.php?page=3&amp;id=81</uri>
+  </author>
+  <category term="20e" label="20e"/>
+  <category term="Animaux" label="Animaux"/>
+  <category term="Femmes" label="Femmes"/>
+  <category term="Littérature française" label="Littérature française"/>
+  <category term="Nouvelles" label="Nouvelles"/>
+  <dcterms:issued></dcterms:issued>
+  <published>T08:08:08Z</published>
+  <dcterms:language>fr</dcterms:language>
+ </entry>
+ <entry>
+  <title>Gigi</title>
+  <updated>2026-10-11T13:34:20+02:00</updated>
+  <id>urn:uuid:urn:uuid:EF5B3E8B-6BFC-1014-A236-D5E19E1F1538</id>
+  <content type="text/html">Cette nouvelle, parue plus de 25 ans après Claudine, fut célèbre jusqu’aux États-Unis grâce, notamment, au film de Vincente Minelli. Comme Claudine, Gigi-Gilberte est séduisante avec de magnifiques cheveux et le charme « vert » (comme on disait alors) de son âge. Mais Gigi, plus énigmatique que Colette, sort peu, vit de peu et l’école ne tient guère de place dans le récit. C’est seulement en demi-teinte que l’on discerne sa conscience et le vécu de son corps d’adolescente malgré ses jupes courtes. Elle ne se livre que par quelques remarques ou par ce que l’on peut observer lorsqu’elle est troublée car c’est seulement de l’extérieur que se raconte son histoire. Éduquée de manière stricte, elle apprend les bonnes manières mais ce n&#039;est pas en vue du mariage, car Gigi n’est pas naïve. Elle connaît tout du monde parisien, des liaisons comme de la valeur des bijoux. Sa lucidité lui montre parfaitement ce qui l’attend, ce qui attend les femmes de son milieu de demi-mondaines : le sort « heureux » – et précoce – de trouver un homme riche et sérieux qui l’entretienne, de finir dans son lit … et d’être peut-être malheureuse. Gigi renoncera-t-elle à toute passion au profit d’amours éphémères et vénaux ? Le recueil se poursuit de l’épisode de L’Enfant malade, enfant enfiévré et poète, puis d’une autre évocation de la mort, celle tentée par La Dame du photographe alors que locataires et amies se pressent auprès d’elle et enfin, celle de la vie, des jardins, des plantes, dans Flore et Pomone, et qui se termine par Noces récit inspiré de son propre mariage qui répond à Gigi car la jeune fille qu’était Colette y vit un mariage « comme l’image que l’on rapporte du fond d’un rêve désordonné dont tous les détails, sous une incohérence apparente, contiennent des symboles clairs et funestes ».</content>
+  <link href="fetch.php?id=1412" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=1412" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="fetch.php?data=249&amp;type=epub&amp;id=1412" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="index.php?page=3&amp;id=81" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Colette"/>
+  <author>
+   <name>Colette</name>
+   <uri>feed.php?page=3&amp;id=81</uri>
+  </author>
+  <category term="20e" label="20e"/>
+  <category term="Femmes" label="Femmes"/>
+  <category term="Littérature française" label="Littérature française"/>
+  <category term="Nouvelles" label="Nouvelles"/>
+  <category term="Société" label="Société"/>
+  <dcterms:issued></dcterms:issued>
+  <published>T08:08:08Z</published>
+  <dcterms:language>fr</dcterms:language>
+ </entry>
+ <entry>
+  <title>Chéri</title>
+  <updated>2026-10-11T13:34:20+02:00</updated>
+  <id>urn:uuid:urn:uuid:43F67165-6C51-1014-AECC-91778AE72062</id>
+  <content type="text/html">D’abord Clouk, « un petit type rouquin, un peu déjeté d’une épaule, les cils roses, l’œil droit faible, et qui reniflait un coryza chronique » dans de courtes nouvelles parue dans le Matin dès 1912, puis pensé comme le héros d’une pièce de théâtre, Chéri devint beau. Sous les traits de Fred Peloux, fils lui-même d’une courtisanne, il est le jeune amant de Léa de Lonval, une courtisane d’âge mûr et riche. Ils entretiennent une relation passionnelle et conflictuelle dans le milieu mondain de la Belle Époque dans laquelle Colette dépeint les tourments de l&#039;amour, de la jeunesse et du vieillissement.</content>
+  <link href="fetch.php?id=1423" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=1423" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="fetch.php?data=242&amp;type=epub&amp;id=1423" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="index.php?page=3&amp;id=81" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Colette"/>
+  <author>
+   <name>Colette</name>
+   <uri>feed.php?page=3&amp;id=81</uri>
+  </author>
+  <category term="20e" label="20e"/>
+  <category term="Littérature française" label="Littérature française"/>
+  <category term="Roman" label="Roman"/>
+  <category term="Société" label="Société"/>
+  <dcterms:issued></dcterms:issued>
+  <published>T08:08:08Z</published>
+  <dcterms:language>fr</dcterms:language>
+ </entry>
+ <entry>
+  <title>La Fin de Chéri</title>
+  <updated>2026-10-11T13:34:20+02:00</updated>
+  <id>urn:uuid:urn:uuid:905C7BE8-6C61-1014-81D2-D060F7EA4E40</id>
+  <content type="text/html">La Fin de Chéri (1926) est la suite de Chéri (1920), explorant le désenchantement de Chéri, le jeune amant de la courtisane Léa de Lonval, après la Grande Guerre, où il peine à s&#039;adapter, rejette sa jeune épouse et finit par se suicider, incapable de retrouver la félicité de sa liaison passée et face à la vieillesse de Léa et au désordre du monde nouveau. C&#039;est une étude poignante de la perte, du temps qui passe et de l&#039;inadaptation de l&#039;individu face aux bouleversements sociaux.</content>
+  <link href="fetch.php?id=1428" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=1428" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="fetch.php?data=248&amp;type=epub&amp;id=1428" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="index.php?page=3&amp;id=81" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Colette"/>
+  <author>
+   <name>Colette</name>
+   <uri>feed.php?page=3&amp;id=81</uri>
+  </author>
+  <category term="20e" label="20e"/>
+  <category term="Amour" label="Amour"/>
+  <category term="Littérature française" label="Littérature française"/>
+  <category term="Roman" label="Roman"/>
+  <category term="Société" label="Société"/>
+  <dcterms:issued></dcterms:issued>
+  <published>T08:08:08Z</published>
+  <dcterms:language>fr</dcterms:language>
+ </entry>
+ <entry>
+  <title>Le Blé en herbe</title>
+  <updated>2026-10-11T13:34:20+02:00</updated>
+  <id>urn:uuid:AWP-B8FFE2CE-EEDB-44DA-83E8-1AF634A1DF58</id>
+  <content type="text/html">Phil et Vinca se connaissent depuis des années. Chaque été, leurs familles séjournent en Bretagne sur la côte entre Saint-Malo et Cancale. Les deux amis s’y baignent, jouent sur la plage et dans leurs lieux secrets. Mais, cette année, tout change et leurs baignades mettent en évidence combien leurs regards ont changé. Phil découvre l’attirance d’une femme en Vinca alors que celle-ci s’émancipe, à la recherche de son identité, apprend séduction et attachement. Mais, sur le chemin aux Goémons, Phil rencontre une dame en blanc et talons hauts dont l’élégante dominance contraste avec le naturel de Vinca en espadrilles et blouson à l’odeur de moule crue. Trahissant leur amour naissant, Phil s’incline devant le désir de Madame Dallerey sans en comprendre l’impermanence. Après son départ, Vinca s’offrira à Phil pour sauver leur amour. Ce roman subtil, juste et tout en nuances, nous replonge dans la difficile initiation sensuelle de l’adolescence lorsque l’enfance s’efface pour faire face au monde des adultes.</content>
+  <link href="fetch.php?id=1439" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=1439" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="fetch.php?data=241&amp;type=epub&amp;id=1439" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="index.php?page=3&amp;id=81" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Colette"/>
+  <author>
+   <name>Colette</name>
+   <uri>feed.php?page=3&amp;id=81</uri>
+  </author>
+  <category term="20e" label="20e"/>
+  <category term="Amour" label="Amour"/>
+  <category term="Littérature française" label="Littérature française"/>
+  <category term="Roman" label="Roman"/>
+  <category term="Société" label="Société"/>
+  <category term="Éducation" label="Éducation"/>
+  <dcterms:issued></dcterms:issued>
+  <published>T08:08:08Z</published>
+  <dcterms:language>fr</dcterms:language>
+ </entry>
+ <entry>
+  <title>La Paix chez les bêtes</title>
+  <updated>2026-10-11T13:34:20+02:00</updated>
+  <id>urn:uuid:urn:uuid:10A931C4-6C01-1014-A9F2-95ACC3D82FED</id>
+  <content type="text/html">« J’ai rassemblé des bêtes dans ce livre comme dans un enclos où je veux qu’il n’y ait pas la guerre. » Car, en 1916, année de parution de ce recueil et des batailles de la Somme et de Verdun, l’ambiance est sombre. Collette écrit alors son premier ouvrage publié pendant la première Guerre mondiale dont les trente-trois nouvelles nous ramènent à l’essentiel, la vie, à « rouvrir un paradis terrestre que la civilisation avait fermé. » S’éloignant de l’anthropomorphisme Colette présente ses observations et ses sentiments sur les animaux, soulignant son lien profond avec le monde naturel. Un recueil qui met en lumière sa connexion et son amour des animaux et de la nature, un thème récurrent dans sa vie et ses écrits.</content>
+  <link href="fetch.php?id=1448" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=1448" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="fetch.php?data=255&amp;type=epub&amp;id=1448" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="index.php?page=3&amp;id=81" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Colette"/>
+  <author>
+   <name>Colette</name>
+   <uri>feed.php?page=3&amp;id=81</uri>
+  </author>
+  <category term="20e" label="20e"/>
+  <category term="Animaux" label="Animaux"/>
+  <category term="Littérature française" label="Littérature française"/>
+  <category term="Nouvelles" label="Nouvelles"/>
+  <category term="Société" label="Société"/>
+  <dcterms:issued></dcterms:issued>
+  <published>T08:08:08Z</published>
+  <dcterms:language>fr</dcterms:language>
+ </entry>
+ <entry>
+  <title>Nudité</title>
+  <updated>2026-10-11T13:34:20+02:00</updated>
+  <id>urn:uuid:urn:uuid:849BD4CE-6C34-1014-9218-88621E9F7324</id>
+  <content type="text/html">Alors que les rafales de neige tombent sur Paris, les spectateurs, bien au chaud dans la salle du Bataclan, rient avec une connivence un peu canaille en admirant les danseuses dénudées. Ils désignent leurs élues comme les étoiles d’un feu d’artifice ce que Colette ne partage pas, elle qui pense aux danseuses dans les courants d’airs froid de la scène et des loges, analyse les évolutions des canons de beauté qu’elle a pu observer, se remémore avec tendresse son temps sur la scène, ses amies, les femmes qu’elle connut. Elle narre l’histoire de la petite Bouboule qui se retrouva figurante au music-hall pour fuir sa mère qui la pressait de « faire la vie ». Elle pense aux jeunes danseuses qui rêvent d’une improbable carrière au cinéma ou d’un beau mariage, événement dont Colette ne connût qu’un seul de toute sa carrière. Elle détaille la beauté de l’une, la spécificité de l’autre, son humanité, oppose la beauté incontestable du corps des femmes et des humains nus qui doit être respectée à celle, inhumaine, des modèles des vitrines ou de Cynthia, la poupée de cire qu’un riche américain traitait comme son épouse, préfiguration d’un futur qui nous est aujourd’hui proche à l’ère des beautés « avatars » si parfaites, des IA conversationnelles et des robots de compagnie. Cette « imitation de la vie » qu&#039;elle rejette, l’effraie car « seul l’art assainit l’œuvre consacrée à la ressemblance. On cite peu de chefs-d’œuvre maléfiques ». Elle aborde encore la nudité dans le couple et les aléas d’une éducation pudique. Mais voici le salut des danseuses  qui, lorsqu&#039;elles seront rendues au quotidien, rentreront chez elle, l’ « Étoile » croisant peut-être son admirateur qui ne la reconnaitra pas.</content>
+  <link href="fetch.php?id=1462" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=1462" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="fetch.php?data=254&amp;type=epub&amp;id=1462" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="index.php?page=3&amp;id=81" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Colette"/>
+  <author>
+   <name>Colette</name>
+   <uri>feed.php?page=3&amp;id=81</uri>
+  </author>
+  <category term="20e" label="20e"/>
+  <category term="Art" label="Art"/>
+  <category term="Essai et Chronique" label="Essai et Chronique"/>
+  <category term="Femmes" label="Femmes"/>
+  <category term="Littérature française" label="Littérature française"/>
+  <dcterms:issued></dcterms:issued>
+  <published>T08:08:08Z</published>
+  <dcterms:language>fr</dcterms:language>
+ </entry>
+ <entry>
+  <title>Le Képi</title>
+  <updated>2026-10-11T13:34:20+02:00</updated>
+  <id>urn:uuid:cff679aa-36ce-4d8c-ad99-24609c1a8816</id>
+  <content type="text/html">1941. Ce sont des amours déçues dans lesquelles nous entraîne Colette au cours de ces quatre nouvelles !…  Une femme séparée découvre la passion et le plaisir mais gare à la gourmandise... Et aux Képis ! Dans Le Tendron, un quinquagénaire que les « jeunesses » font frémir rencontre une jeune fille… mais qui chasse qui ? Dans La Cire verte, l’évocation de son enfance conduit l’autrice à l’ histoire d’un drame où une receveuse des postes célibataire épouse sur le tard un homme divorcé qui décède et, enfin, un jeune médecin en fin d’études, amoureux d’Armande, jeune femme d’un bon milieu qui n’est toujours pas mariée, est exaspéré jusqu’à un point de rupture par son indifférence.</content>
+  <link href="data:image/jpeg;base64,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" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=1476" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="fetch.php?data=253&amp;type=epub&amp;id=1476" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="index.php?page=3&amp;id=81" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Colette"/>
+  <author>
+   <name>Colette</name>
+   <uri>feed.php?page=3&amp;id=81</uri>
+  </author>
+  <category term="20e" label="20e"/>
+  <category term="Amour" label="Amour"/>
+  <category term="Biographie-Autobiographie" label="Biographie-Autobiographie"/>
+  <category term="Femmes" label="Femmes"/>
+  <category term="Littérature française" label="Littérature française"/>
+  <category term="Nouvelles" label="Nouvelles"/>
+  <dcterms:issued></dcterms:issued>
+  <published>T08:08:08Z</published>
+  <dcterms:language>fr</dcterms:language>
+ </entry>
+</feed>

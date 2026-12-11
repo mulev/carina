@@ -1,0 +1,47 @@
+{
+  "@@locale": "en",
+  "appTitle": "Carina Garden",
+  "@appTitle": {
+    "description": "The app's own name, shown in the collection's app bar."
+  },
+  "emptyCollection": "No plants yet",
+  "@emptyCollection": {
+    "description": "Shown in place of the grid while the collection is empty."
+  },
+  "helpTooltip": "Help",
+  "@helpTooltip": {
+    "description": "Opens the help sheet from the collection's app bar."
+  },
+  "guidanceFirstOpen": "Tap a plant to open it",
+  "@guidanceFirstOpen": {
+    "description": "The one lesson this app teaches on its collection screen."
+  },
+  "browseCatalog": "Browse",
+  "@browseCatalog": {
+    "description": "Opens the remote catalog from the collection's app bar."
+  },
+  "catalogAcquire": "Get",
+  "@catalogAcquire": {
+    "description": "The catalog item page's button while the item is not held."
+  },
+  "catalogOpen": "Open",
+  "@catalogOpen": {
+    "description": "The same button once the collection holds the item."
+  },
+  "aboutSectionTitle": "About",
+  "@aboutSectionTitle": {
+    "description": "Header of the help hub section showing the app's identity."
+  },
+  "aboutVersionLabel": "Version",
+  "@aboutVersionLabel": {
+    "description": "Label beside the app version in the About section."
+  },
+  "aboutSupportLabel": "Contact support",
+  "@aboutSupportLabel": {
+    "description": "Help hub row that reveals the support address."
+  },
+  "aboutHomepageLabel": "Project homepage",
+  "@aboutHomepageLabel": {
+    "description": "Help hub row that reveals the project's web address."
+  }
+}

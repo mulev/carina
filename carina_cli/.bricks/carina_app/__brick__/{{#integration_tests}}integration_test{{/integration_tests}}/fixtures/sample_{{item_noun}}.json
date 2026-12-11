@@ -1,0 +1,6 @@
+{
+  "id": "sample",
+  "title": "Sample {{{item_label}}}",
+  "subtitle": "Fixture data, loaded only by a build that names the fixtures flavor",
+  "note": "Replace this with whatever your integration suites need."
+}

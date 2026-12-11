@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A hand-built root whose way in types itself `kind=acquisition`. No recorded
+     response does — Project Gutenberg's own root types none of its three, which
+     is why its record ships with the answer — so this is what a catalog that
+     says so in its own link looks like. The href is the recorded books feed. -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog">
+ <id>https://www.gutenberg.org/acquisition_way_in.opds</id>
+ <title>Project Gutenberg</title>
+ <updated>2026-10-11T11:31:00Z</updated>
+ <link rel="self" title="This Page" type="application/atom+xml;profile=opds-catalog" href="/acquisition_way_in.opds"/>
+ <entry>
+  <updated>2026-10-11T11:31:00Z</updated>
+  <id>https://www.gutenberg.org/ebooks/search.opds/?sort_order=downloads</id>
+  <title>Popular</title>
+  <content type="text">Our most popular books.</content>
+  <link type="application/atom+xml;profile=opds-catalog;kind=acquisition" rel="subsection" href="/ebooks/search.opds/?sort_order=downloads"/>
+ </entry>
+</feed>

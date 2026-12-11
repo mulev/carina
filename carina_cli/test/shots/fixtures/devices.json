@@ -1,0 +1,47 @@
+[
+  {
+    "name": "iPhone 16 Pro",
+    "id": "B1C2D3E4-1111-2222-3333-444455556666",
+    "isSupported": true,
+    "targetPlatform": "ios",
+    "emulator": true,
+    "sdk": "iOS 18.2",
+    "capabilities": {"hotReload": true, "screenshot": true}
+  },
+  {
+    "name": "iPad Pro 13-inch (M4)",
+    "id": "A9B8C7D6-9999-8888-7777-666655554444",
+    "isSupported": true,
+    "targetPlatform": "ios",
+    "emulator": true,
+    "sdk": "iOS 18.2",
+    "capabilities": {"hotReload": true, "screenshot": true}
+  },
+  {
+    "name": "sdk gphone64 arm64",
+    "id": "emulator-5554",
+    "isSupported": true,
+    "targetPlatform": "android-arm64",
+    "emulator": true,
+    "sdk": "Android 15 (API 35)",
+    "capabilities": {"hotReload": true, "screenshot": true}
+  },
+  {
+    "name": "macOS",
+    "id": "macos",
+    "isSupported": true,
+    "targetPlatform": "darwin-arm64",
+    "emulator": false,
+    "sdk": "macOS 15.2 24C101 darwin-arm64",
+    "capabilities": {"hotReload": true, "screenshot": false}
+  },
+  {
+    "name": "Chrome",
+    "id": "chrome",
+    "isSupported": true,
+    "targetPlatform": "web-javascript",
+    "emulator": false,
+    "sdk": "Google Chrome 131.0.6778.86",
+    "capabilities": {"hotReload": true, "screenshot": false}
+  }
+]

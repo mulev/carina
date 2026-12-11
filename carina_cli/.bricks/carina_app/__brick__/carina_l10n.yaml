@@ -1,0 +1,14 @@
+# The per-app half of the locale pipeline, read by `carina l10n review`.
+# Edit the prose; the machinery around it is carina's and is the same for
+# every app.
+review:
+  product: "{{{display_name}}}'s UI strings"
+  register: consumer app
+  keep_untranslated: ["{{{display_name}}}", URL, PIN]
+{{#platform_ios}}
+# The seed behind the UUIDs `carina l10n ios` writes into
+# ios/Runner.xcodeproj/project.pbxproj. Once this app has been provisioned,
+# changing it writes references nothing owns — treat it as permanent.
+ios:
+  lproj_seed: {{{app_name}}}-lproj-{{{copyright_year}}}
+{{/platform_ios}}

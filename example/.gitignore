@@ -1,0 +1,36 @@
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+*.iml
+
+# Editors
+.idea/
+.vscode/
+*.swp
+
+# iOS / macOS
+**/ios/Pods/
+**/macos/Pods/
+**/Flutter/Flutter.framework
+**/Flutter/Flutter.podspec
+**/Flutter/ephemeral/
+.DS_Store
+
+# Android
+**/android/.gradle/
+**/android/local.properties
+**/android/key.properties
+*.jks
+
+# Secrets and build output kept out of the repo
+dart_defines.*.json
+builds/
+
+# Test and tooling output
+test_logs/
+coverage/
+
+# `ledger` is deliberately NOT ignored: ./validate writes it, and it is
+# committed with the work it proves.

@@ -1,0 +1,11 @@
+# Inside this repo the example builds against the checkout, not pub.dev. Pub
+# reads this file on top of pubspec.yaml and its block replaces the pubspec's
+# dependency_overrides, so carina is repeated here. .pubignore keeps it out of
+# the published archive, where these paths do not exist.
+dependency_overrides:
+  carina:
+    path: ..
+  carina_iap:
+    path: ../carina_iap
+  carina_shots:
+    path: ../carina_shots

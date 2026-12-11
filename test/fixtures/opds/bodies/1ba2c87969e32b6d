@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:relevance="http://a9.com/-/opensearch/extensions/relevance/1.0/">
+<id>http://www.gutenberg.org/ebooks/53416.opds</id>
+<updated>2026-10-13T21:28:15Z</updated>
+<title>Only a girl's love by Charles Garvice</title>
+<subtitle>Free eBooks since 1971.</subtitle>
+<author>
+<name>Project Gutenberg</name>
+<uri>https://www.gutenberg.org</uri>
+<email>webmaster@gutenberg.org</email>
+</author>
+<icon>https://www.gutenberg.org/gutenberg/favicon.ico</icon>
+<link rel="search" type="application/opensearchdescription+xml" title="Project Gutenberg Catalog Search" href="https://www.gutenberg.org/catalog/osd-books.xml"/>
+<link rel="self" title="This Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks/53416.opds"/>
+<link rel="alternate" type="text/html" title="HTML Page" href="/ebooks/53416"/>
+<link rel="start" title="Start Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks.opds/"/>
+<opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+<opensearch:startIndex>1</opensearch:startIndex>
+<entry>
+<updated>2026-10-13T21:28:15Z</updated>
+<title>Only a girl's love</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition had all images removed.</p>
+<p>
+Title:
+Only a girl's love
+</p>
+<p>
+Series Title:
+Eagle series, no. 215
+</p>
+<p>
+Credits:
+E-text prepared by Chris Whitehead, Demian Katz, and the Online Distributed Proofreading Team (http:<a href="//www.pgdp.net)">//www.pgdp.net)</a> from page images generously made available by Villanova University Digital Library (http:<a href="//digital.library.villanova.edu)">//digital.library.villanova.edu)</a>
+</p>
+<p>
+Summary:
+"Only a Girl's Love" by Charles Garvice is a novel likely written in the late 19th century. The story centers around a young girl named Stella, who seeks refuge with her uncle, James Etheridge, after running away from a strict and unhappy school in Florence. As Stella integrates into her uncle's world, the novel hints at her struggles and a potentially deepening relationship with James, while introducing themes of love, family, and personal fulfillment.  The opening of the novel paints a serene picture of early summer in the English countryside, contrasting the tranquility of nature with Stella's tumultuous past. As James Etheridge, a painter, quietly works in his cottage, Stella unexpectedly arrives, filled with emotion and a longing for warmth and connection following her father's death. Their ensuing conversation reveals Stella’s personal hardships and her uncle's deep care for her well-being. The chapter ends with hints of romantic tension as Stella finds herself drawn to the nearby Wyndward Hall, home to the enigmatic Leycester Wyndward, setting the stage for deeper interactions and developments as the story progresses. (This is an automatically generated summary.)
+</p>
+<p>
+Reading Level:
+Reading ease score: 83.4 (6th grade). Easy to read.
+</p>
+<p>Author: Garvice, Charles, 1850-1920</p>
+<p>EBook No.: 53416</p>
+<p>Published: Oct 31, 2016</p>
+<p>Downloads: 8523</p>
+<p>Language: English</p>
+<p>Subject: English fiction</p><p>Subject: Love stories</p><p>Subject: Dime novels</p>
+<p>LoCC: Language and Literatures: English literature</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:53416:2</id>
+<published>2016-10-31T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<author>
+<name>Garvice, Charles</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="English fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Love stories"/><category scheme="http://purl.org/dc/terms/LCSH" term="Dime novels"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PR" label="Language and Literatures: English literature"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>en</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers, no images)" length="427992" href="https://www.gutenberg.org/ebooks/53416.epub.noimages"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindle (no images)" length="672842" href="https://www.gutenberg.org/ebooks/53416.kindle.noimages"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/53416/pg53416.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/53416/pg53416.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/3498.opds" title="By Garvice, Charles…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2379.opds" title="On English fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2487.opds" title="On Love stories…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/6414.opds" title="On Dime novels…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/412.opds" title="In Romantic Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/639.opds" title="In Category: Romance…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/645.opds" title="In Category: Novels…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/653.opds" title="In Category: British Literature…"/>
+</entry>
+<entry>
+<updated>2026-10-13T21:28:15Z</updated>
+<title>Only a girl's love</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition has images.</p>
+<p>
+Title:
+Only a girl's love
+</p>
+<p>
+Series Title:
+Eagle series, no. 215
+</p>
+<p>
+Credits:
+E-text prepared by Chris Whitehead, Demian Katz, and the Online Distributed Proofreading Team (http:<a href="//www.pgdp.net)">//www.pgdp.net)</a> from page images generously made available by Villanova University Digital Library (http:<a href="//digital.library.villanova.edu)">//digital.library.villanova.edu)</a>
+</p>
+<p>
+Summary:
+"Only a Girl's Love" by Charles Garvice is a novel likely written in the late 19th century. The story centers around a young girl named Stella, who seeks refuge with her uncle, James Etheridge, after running away from a strict and unhappy school in Florence. As Stella integrates into her uncle's world, the novel hints at her struggles and a potentially deepening relationship with James, while introducing themes of love, family, and personal fulfillment.  The opening of the novel paints a serene picture of early summer in the English countryside, contrasting the tranquility of nature with Stella's tumultuous past. As James Etheridge, a painter, quietly works in his cottage, Stella unexpectedly arrives, filled with emotion and a longing for warmth and connection following her father's death. Their ensuing conversation reveals Stella’s personal hardships and her uncle's deep care for her well-being. The chapter ends with hints of romantic tension as Stella finds herself drawn to the nearby Wyndward Hall, home to the enigmatic Leycester Wyndward, setting the stage for deeper interactions and developments as the story progresses. (This is an automatically generated summary.)
+</p>
+<p>
+Reading Level:
+Reading ease score: 83.4 (6th grade). Easy to read.
+</p>
+<p>Author: Garvice, Charles, 1850-1920</p>
+<p>EBook No.: 53416</p>
+<p>Published: Oct 31, 2016</p>
+<p>Downloads: 8523</p>
+<p>Language: English</p>
+<p>Subject: English fiction</p><p>Subject: Love stories</p><p>Subject: Dime novels</p>
+<p>LoCC: Language and Literatures: English literature</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:53416:3</id>
+<published>2016-10-31T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<author>
+<name>Garvice, Charles</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="English fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Love stories"/><category scheme="http://purl.org/dc/terms/LCSH" term="Dime novels"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PR" label="Language and Literatures: English literature"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>en</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB3 (E-readers incl. Send-to-Kindle)" length="804199" href="https://www.gutenberg.org/ebooks/53416.epub3.images"/>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers)" length="819492" href="https://www.gutenberg.org/ebooks/53416.epub.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindles (kf8)" length="1125201" href="https://www.gutenberg.org/ebooks/53416.kf8.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Older Kindles" length="1064822" href="https://www.gutenberg.org/ebooks/53416.kindle.images"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/53416/pg53416.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/53416/pg53416.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/3498.opds" title="By Garvice, Charles…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2379.opds" title="On English fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/2487.opds" title="On Love stories…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/6414.opds" title="On Dime novels…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/412.opds" title="In Romantic Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/639.opds" title="In Category: Romance…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/645.opds" title="In Category: Novels…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/bookshelf/653.opds" title="In Category: British Literature…"/>
+</entry>
+</feed>

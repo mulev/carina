@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:relevance="http://a9.com/-/opensearch/extensions/relevance/1.0/">
+<id>http://www.gutenberg.org/ebooks/22946.opds</id>
+<updated>2026-07-02T09:26:50Z</updated>
+<title>The Indiscreet Letter by Eleanor Hallowell Abbott</title>
+<subtitle>Free eBooks since 1971.</subtitle>
+<author>
+<name>Project Gutenberg</name>
+<uri>https://www.gutenberg.org</uri>
+<email>webmaster@gutenberg.org</email>
+</author>
+<icon>https://www.gutenberg.org/gutenberg/favicon.ico</icon>
+<link rel="search" type="application/opensearchdescription+xml" title="Project Gutenberg Catalog Search" href="https://www.gutenberg.org/catalog/osd-books.xml"/>
+<link rel="self" title="This Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks/22946.opds"/>
+<link rel="alternate" type="text/html" title="HTML Page" href="/ebooks/22946"/>
+<link rel="start" title="Start Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks.opds/"/>
+<opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+<opensearch:startIndex>1</opensearch:startIndex>
+<entry>
+<updated>2026-07-02T09:26:50Z</updated>
+<title>The Indiscreet Letter</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>
+Title:
+The Indiscreet Letter
+</p>
+<p>Author: Abbott, Eleanor Hallowell, 1872-1958</p>
+<p>EBook No.: 22946</p>
+<p>Published: Oct 1, 2007</p>
+<p>Downloads: 749</p>
+<p>Language: English</p>
+<p>Subject: Letter writing -- Fiction</p><p>Subject: Railroad travel -- Fiction</p>
+<p>LoCC: Language and Literatures: American and Canadian literature</p>
+<p>Category: Sound</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:22946:0</id>
+<published>2007-10-01T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<author>
+<name>Abbott, Eleanor Hallowell</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Letter writing -- Fiction"/><category scheme="http://purl.org/dc/terms/LCSH" term="Railroad travel -- Fiction"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="PS" label="Language and Literatures: American and Canadian literature"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Sound"/>
+<dcterms:language>en</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/22946/pg22946.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/22946/pg22946.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/5556.opds" title="By Abbott, Eleanor Hallowell…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/11232.opds" title="On Letter writing -- Fiction…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/11249.opds" title="On Railroad travel -- Fiction…"/>
+</entry>
+</feed>

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:relevance="http://a9.com/-/opensearch/extensions/relevance/1.0/">
+<id>http://www.gutenberg.org/ebooks/79651.opds</id>
+<updated>2026-10-11T21:42:29Z</updated>
+<title>Le voyage de Nachtigal au Ouadaï by Gustav Nachtigal</title>
+<subtitle>Free eBooks since 1971.</subtitle>
+<author>
+<name>Project Gutenberg</name>
+<uri>https://www.gutenberg.org</uri>
+<email>webmaster@gutenberg.org</email>
+</author>
+<icon>https://www.gutenberg.org/gutenberg/favicon.ico</icon>
+<link rel="search" type="application/opensearchdescription+xml" title="Project Gutenberg Catalog Search" href="https://www.gutenberg.org/catalog/osd-books.xml"/>
+<link rel="self" title="This Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks/79651.opds"/>
+<link rel="alternate" type="text/html" title="HTML Page" href="/ebooks/79651"/>
+<link rel="start" title="Start Page" type="application/atom+xml;profile=opds-catalog" href="/ebooks.opds/"/>
+<opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+<opensearch:startIndex>1</opensearch:startIndex>
+<entry>
+<updated>2026-10-11T21:42:29Z</updated>
+<title>Le voyage de Nachtigal au Ouadaï</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition had all images removed.</p>
+<p>
+Title:
+Le voyage de Nachtigal au Ouadaï
+</p>
+<p>
+Original Publication:
+Paris: Comité de l'Afrique française, 1903.
+</p>
+<p>
+Credits:
+Galo Flordelis (This file was produced from images generously made available by the Bibliothèque nationale de Tunisie/Khaldounia numérique)
+</p>
+<p>Author: Nachtigal, Gustav, 1834-1885</p><p>Editor: Groddeck, E.</p><p>Translator: Vollenhoven, Joost van, 1877-1918</p>
+<p>EBook No.: 79651</p>
+<p>Published: Sep 25, 2026</p>
+<p>Downloads: 799</p>
+<p>Language: French</p>
+<p>Subject: Sudan (Region) -- Description and travel</p><p>Subject: Sahara -- Description and travel</p><p>Subject: Nachtigal, Gustav, 1834-1885 -- Travel -- Sahara</p><p>Subject: Nachtigal, Gustav, 1834-1885 -- Travel -- Sudan (Region)</p>
+<p>LoCC: History: General and Eastern Hemisphere: Africa</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:79651:2</id>
+<published>2026-09-25T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<contributor>
+<name>Vollenhoven, Joost van</name>
+</contributor>
+<contributor>
+<name>Groddeck, E.</name>
+</contributor>
+<author>
+<name>Nachtigal, Gustav</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Sudan (Region) -- Description and travel"/><category scheme="http://purl.org/dc/terms/LCSH" term="Sahara -- Description and travel"/><category scheme="http://purl.org/dc/terms/LCSH" term="Nachtigal, Gustav, 1834-1885 -- Travel -- Sahara"/><category scheme="http://purl.org/dc/terms/LCSH" term="Nachtigal, Gustav, 1834-1885 -- Travel -- Sudan (Region)"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="DT" label="History: General and Eastern Hemisphere: Africa"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>fr</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers, no images)" length="370379" href="https://www.gutenberg.org/ebooks/79651.epub.noimages"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/79651/pg79651.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/79651/pg79651.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/59797.opds" title="By Nachtigal, Gustav…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/59815.opds" title="By Groddeck, E.…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/59816.opds" title="By Vollenhoven, Joost van…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/11360.opds" title="On Sudan (Region) -- Description and travel…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/11559.opds" title="On Sahara -- Description and travel…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/42946.opds" title="On Nachtigal, Gustav, 1834-1885 -- Travel -- Sahara…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/42947.opds" title="On Nachtigal, Gustav, 1834-1885 -- Travel -- Sudan (Region)…"/>
+</entry>
+<entry>
+<updated>2026-10-11T21:42:29Z</updated>
+<title>Le voyage de Nachtigal au Ouadaï</title>
+<content type="xhtml">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<p>This edition has images.</p>
+<p>
+Title:
+Le voyage de Nachtigal au Ouadaï
+</p>
+<p>
+Original Publication:
+Paris: Comité de l'Afrique française, 1903.
+</p>
+<p>
+Credits:
+Galo Flordelis (This file was produced from images generously made available by the Bibliothèque nationale de Tunisie/Khaldounia numérique)
+</p>
+<p>Author: Nachtigal, Gustav, 1834-1885</p><p>Editor: Groddeck, E.</p><p>Translator: Vollenhoven, Joost van, 1877-1918</p>
+<p>EBook No.: 79651</p>
+<p>Published: Sep 25, 2026</p>
+<p>Downloads: 799</p>
+<p>Language: French</p>
+<p>Subject: Sudan (Region) -- Description and travel</p><p>Subject: Sahara -- Description and travel</p><p>Subject: Nachtigal, Gustav, 1834-1885 -- Travel -- Sahara</p><p>Subject: Nachtigal, Gustav, 1834-1885 -- Travel -- Sudan (Region)</p>
+<p>LoCC: History: General and Eastern Hemisphere: Africa</p>
+<p>Category: Text</p>
+<p>Rights: Public domain in the USA.</p>
+</div>
+</content>
+<id>urn:gutenberg:79651:3</id>
+<published>2026-09-25T00:00:00+00:00</published>
+<rights>Public domain in the USA.</rights>
+<contributor>
+<name>Vollenhoven, Joost van</name>
+</contributor>
+<contributor>
+<name>Groddeck, E.</name>
+</contributor>
+<author>
+<name>Nachtigal, Gustav</name>
+</author>
+<category scheme="http://purl.org/dc/terms/LCSH" term="Sudan (Region) -- Description and travel"/><category scheme="http://purl.org/dc/terms/LCSH" term="Sahara -- Description and travel"/><category scheme="http://purl.org/dc/terms/LCSH" term="Nachtigal, Gustav, 1834-1885 -- Travel -- Sahara"/><category scheme="http://purl.org/dc/terms/LCSH" term="Nachtigal, Gustav, 1834-1885 -- Travel -- Sudan (Region)"/>
+<category scheme="http://purl.org/dc/terms/LCC" term="DT" label="History: General and Eastern Hemisphere: Africa"/>
+<category scheme="http://purl.org/dc/terms/DCMIType" term="Text"/>
+<dcterms:language>fr</dcterms:language>
+<relevance:score>1</relevance:score>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB3 (E-readers incl. Send-to-Kindle)" length="1505413" href="https://www.gutenberg.org/ebooks/79651.epub3.images"/>
+<link type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB (older e-readers)" length="1515295" href="https://www.gutenberg.org/ebooks/79651.epub.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Kindles (kf8)" length="1264923" href="https://www.gutenberg.org/ebooks/79651.kf8.images"/>
+<link type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="Older Kindles" length="1228034" href="https://www.gutenberg.org/ebooks/79651.kindle.images"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image" href="https://www.gutenberg.org/cache/epub/79651/pg79651.cover.medium.jpg"/>
+<link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://www.gutenberg.org/cache/epub/79651/pg79651.cover.small.jpg"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/59797.opds" title="By Nachtigal, Gustav…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/59815.opds" title="By Groddeck, E.…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/author/59816.opds" title="By Vollenhoven, Joost van…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/11360.opds" title="On Sudan (Region) -- Description and travel…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/11559.opds" title="On Sahara -- Description and travel…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/42946.opds" title="On Nachtigal, Gustav, 1834-1885 -- Travel -- Sahara…"/>
+<link type="application/atom+xml;profile=opds-catalog" rel="related" href="/ebooks/subject/42947.opds" title="On Nachtigal, Gustav, 1834-1885 -- Travel -- Sudan (Region)…"/>
+</entry>
+</feed>

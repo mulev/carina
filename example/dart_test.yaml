@@ -1,0 +1,12 @@
+# Tags for suites that are real tests but need more than a Dart VM.
+#
+# `skip` here is what keeps the generated validators.conf honest: the default
+# `flutter test` row stays fast and reports these as skipped, and nobody has to
+# edit a human-owned validators file to get there. Run them explicitly:
+#   flutter test --run-skipped --tags build
+#   flutter test --run-skipped --tags cli
+tags:
+  build:
+    skip: "needs an Android release toolchain; run with --run-skipped --tags build"
+  cli:
+    skip: "needs carina_cli on the path; run with --run-skipped --tags cli"
