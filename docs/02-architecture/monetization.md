@@ -115,7 +115,7 @@ plugin, and neither does any signature `package:carina/monetization.dart`
 publishes.
 
 `InAppPurchaseStore` is the adapter over `in_app_purchase`, and it lives in
-`carina_iap/`, a package of its own. Carina names the plugin nowhere, so a
+`packages/carina_iap/`, a package of its own. Carina names the plugin nowhere, so a
 strategy that sells arrives with its store: `Monetization.fromConfig` throws
 an `ArgumentError` naming `carina_iap` rather than falling back to an adapter
 carina no longer has. Two store calls need the store's own objects —
@@ -293,7 +293,7 @@ beyond the store.
 
 ## Dependency
 
-None. The billing SDK lives in `carina_iap/`, a sibling package an app adds by
+None. The billing SDK lives in `packages/carina_iap/`, a sibling package an app adds by
 name, and `in_app_purchase: ^3.3.0` (resolved 3.3.1), BSD-3-Clause, The Flutter
 Authors, is recorded with its licence there and in
 [dependencies.md](../04-development/dependencies.md).

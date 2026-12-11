@@ -17,7 +17,7 @@ carina shots --locales en,de
 `new` already ran `generate` and `sync` on the tree it wrote, so the doctor
 finds nothing there. You run them again when you edit `carina.yaml`.
 
-It is a **separate package**, at `carina_cli/` in this repo. Carina itself
+It is a **separate package**, at `packages/carina_cli/` in this repo. Carina itself
 declares `flutter: sdk: flutter`, so a `bin/` inside it would make
 `dart pub global activate carina` resolve the whole Flutter SDK to install a
 command-line tool that never renders a widget. `carina_cli` depends on neither
@@ -321,7 +321,7 @@ parameter. A fixture does instead:
   compile it against the live API.
 - `test/cli/generated_config_compiles_test.dart` — builds a `CarinaConfig` and
   an `HttpService` from those constants. A rename breaks the carina suite.
-- `carina_cli/test/generate/config_emitter_test.dart` — asserts the emitter
+- `packages/carina_cli/test/generate/config_emitter_test.dart` — asserts the emitter
   still produces that file byte for byte. An emitter change that does not
   compile fails on the carina side; one that compiles but drifts fails here.
 
@@ -968,7 +968,7 @@ $ carina check static
 → .: 1018 Dart files
 
 ▶  format .
-$ dart format --output=none --set-exit-if-changed carina_cli/bin/carina.dart …
+$ dart format --output=none --set-exit-if-changed packages/carina_cli/bin/carina.dart …
 Formatted 1018 files (0 changed) in 6.8 seconds.
 ✔ format . passed in 7s
 
@@ -991,7 +991,7 @@ into `build/ios/SourcePackages` and reformatted 570 of them. What keeps those
 out is `git ls-files --exclude-standard`: `build/` is gitignored, so a new
 source file that is merely uncommitted is still checked while vendored Dart
 stays out. Paths with a dotted segment are dropped on top of git's answer, so
-the mustache templates under `carina_cli/.bricks/` never reach a formatter
+the mustache templates under `packages/carina_cli/.bricks/` never reach a formatter
 that exits 65 on them, and so is a tracked path with no file on disk, which
 is a deleted file rather than a formatting defect.
 
@@ -1000,7 +1000,8 @@ The analyzer is chosen per package: `flutter analyze` when any entry in
 `dart analyze` otherwise. That is one rule rather than a list of package
 names — `flutter`, `flutter_test`, `flutter_localizations` and
 `integration_test` all resolve the same way. This repo is the mixed case:
-the root package needs `flutter analyze`, `carina_cli` needs `dart analyze`.
+`packages/carina` needs `flutter analyze`, `packages/carina_cli` needs
+`dart analyze`.
 Formatting never branches; `dart format` is an SDK-level operation and is used
 for both.
 
@@ -1012,7 +1013,7 @@ local rows do not, which is drift a phase can pass and a merge check cannot.
 | Flag | What it does |
 |---|---|
 | `--package <dir>` | Check this package directory, relative to `--root`. Repeatable, visited in the order given. Default: the root itself. |
-| `--root <dir>` | The app directory to operate on, as for every carina command. A sibling checkout runs `dart run ../carina/carina_cli/bin/carina.dart --root . check static`. |
+| `--root <dir>` | The app directory to operate on, as for every carina command. A sibling checkout runs `dart run ../carina/packages/carina_cli/bin/carina.dart --root . check static`. |
 
 Exit 0 when every package is clean, 1 when a tool reported a difference or an
 issue, and 2 when the invocation itself is wrong — a `--package` that is not
@@ -1192,26 +1193,28 @@ failures are a payload that is missing, is not JSON, or is not shaped
 ## Working on carina_cli
 
 ```sh
-cd carina_cli
+cd packages/carina_cli
 dart pub get
 dart test
 dart run bin/carina.dart --help
 ```
 
-`carina_cli/analysis_options.yaml` is the root package's profile with its base
+`packages/carina_cli/analysis_options.yaml` is carina's profile with its base
 swapped: `package:lints/recommended.yaml` instead of
 `package:flutter_lints/flutter.yaml`, because every Flutter-only rule in the
 latter — `use_key_in_widget_constructors`, `avoid_print` and the rest — has no
 subject in a package with no widgets and a console for a user interface. Every
-other rule the root enables is enabled here, strict casts, inference and
+other rule carina enables is enabled here, strict casts, inference and
 raw-types included.
 
 The repo's `validators.conf` runs `carina check static` from the repo root —
 its own CLI, gating itself. That formats the `.dart` files git tracks or does
-not ignore, and then runs `flutter analyze --fatal-infos --fatal-warnings`,
-which covers `carina_cli/` once it has been through `dart pub get`; the
-repo's test row runs `flutter test`, which does not. Run `dart test` here
-when you change this package.
+not ignore, and then runs `dart analyze --fatal-infos --fatal-warnings` over
+the whole checkout: the workspace root pubspec declares no Flutter
+dependency, so the analyzer is `dart`, and it covers every package —
+`packages/carina_cli/` once it has been through `dart pub get`. The repo's
+test row runs `cd packages/carina && flutter test`, which does not reach this
+package. Run `dart test` here when you change it.
 
 ### Starting child processes
 

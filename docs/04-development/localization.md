@@ -138,18 +138,18 @@ would be noise for a case most apps never hit.
 ## The pipeline
 
 ```sh
-cd /path/to/carina
+cd /path/to/carina/packages/carina
 
 # 1. edit lib/l10n/carina_en.arb by hand — English is the baseline
 # 2. upsert the other 50 from a {locale: {key: value}} payload
-dart run carina_cli/bin/carina.dart --root . l10n update --dry-run translations.json
-dart run carina_cli/bin/carina.dart --root . l10n update translations.json
+dart run ../carina_cli/bin/carina.dart --root . l10n update --dry-run translations.json
+dart run ../carina_cli/bin/carina.dart --root . l10n update translations.json
 
 # 3. review each locale, one at a time, and apply what you accept
-dart run carina_cli/bin/carina.dart --root . l10n review --list
-dart run carina_cli/bin/carina.dart --root . l10n review --prompt de
-dart run carina_cli/bin/carina.dart --root . l10n review --apply
-dart run carina_cli/bin/carina.dart --root . l10n review --summary
+dart run ../carina_cli/bin/carina.dart --root . l10n review --list
+dart run ../carina_cli/bin/carina.dart --root . l10n review --prompt de
+dart run ../carina_cli/bin/carina.dart --root . l10n review --apply
+dart run ../carina_cli/bin/carina.dart --root . l10n review --summary
 
 # 4. regenerate and test
 flutter gen-l10n
@@ -157,7 +157,7 @@ flutter test test/l10n
 ```
 
 `--prompt` prints a review brief for one language; the reviewer writes its
-verdict to `l10n_reviews/{locale}.json` at the repo root, a directory `--prompt`
+verdict to `l10n_reviews/{locale}.json` at the package root, a directory `--prompt`
 creates, and `--apply` merges the accepted rewrites back. A rewrite
 that drops an ICU placeholder is skipped with `placeholder_mismatch` rather than
 applied, because that one is the mistake that silently breaks a string at
@@ -169,11 +169,12 @@ For every non-English locale, write as a native speaker of that language.
 Never translate word for word from English.
 
 Consumer apps that ship iOS need per-locale `.lproj` resources. That is an
-app-side concern, and the third subcommand is what wires them:
+app-side concern, and the third subcommand is what wires them. From the carina
+repo root:
 
 ```sh
-dart run carina_cli/bin/carina.dart --root /path/to/app l10n ios --dry-run
-dart run carina_cli/bin/carina.dart --root /path/to/app l10n ios
+dart run packages/carina_cli/bin/carina.dart --root /path/to/app l10n ios --dry-run
+dart run packages/carina_cli/bin/carina.dart --root /path/to/app l10n ios
 ```
 
 The seed lives in the app's own `carina_l10n.yaml` under `ios.lproj_seed`

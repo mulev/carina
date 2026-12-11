@@ -10,12 +10,12 @@ once. The file is `.fvmrc` at the repository root:
 ```
 
 That SDK ships Dart 3.12.2. Outside this page the version is only ever
-written in code: `SupportedToolchain` in `carina_cli`, the `environment:`
-block of five pubspecs, `example/.fvmrc`, and the two fixture trees under
-`carina_cli/test/fixtures/`. Every one of them is locked to this file by a
-test — `test/package/supported_toolchain_lock_test.dart` for the constant,
-the pubspecs and `example/`, `carina_cli`'s own doctor suite for the
-fixtures — and the bump procedure below walks the list.
+written in code: `SupportedToolchain` in `packages/carina_cli`, the
+`environment:` block of five pubspecs, `example/.fvmrc`, and the two fixture
+trees under `packages/carina_cli/test/fixtures/`. Every one of them is locked
+to this file by a test — `test/package/supported_toolchain_lock_test.dart` for
+the constant, the pubspecs and `example/`, `carina_cli`'s own doctor suite
+for the fixtures — and the bump procedure below walks the list.
 
 ## Getting the pinned SDK
 
@@ -85,13 +85,15 @@ environment:
   flutter: ">=3.44.7"
 ```
 
-Five pubspecs carry both lines as literals: the root package, `carina_shots`,
-`carina_firebase`, `carina_iap` and `example/`. `carina_cli` is pure Dart with
-no Flutter dependency, so it declares `sdk` only. The two fixture apps under
-`carina_cli/test/fixtures/` carry both as well, because they stand in for a
-synced consumer and the doctor suite runs against them. The app template
-under `carina_cli/.bricks/` carries neither as a literal: it renders both
-from `SupportedToolchain`, so a generated app is born on the supported pair.
+Five pubspecs carry both lines as literals: `packages/carina`,
+`packages/carina_shots`, `packages/carina_firebase`, `packages/carina_iap` and
+`example/`. `carina_cli` is pure Dart with no Flutter dependency, and the
+workspace root `pubspec.yaml` is no package, so both declare `sdk` only. The
+two fixture apps under `packages/carina_cli/test/fixtures/` carry both as well,
+because they stand in for a synced consumer and the doctor suite runs against
+them. The app template under `packages/carina_cli/.bricks/` carries neither as
+a literal: it renders both from `SupportedToolchain`, so a generated app is
+born on the supported pair.
 
 The two claims move together. Raising the pin without raising the floors ships
 a package that compiles here and fails for whoever takes it.
@@ -100,17 +102,21 @@ a package that compiles here and fails for whoever takes it.
 
 1. `fvm use <version>` — rewrites `.fvmrc` and relinks `.fvm/flutter_sdk`.
 2. Raise `environment.sdk` and `environment.flutter` in the five pubspecs
-   above, plus both fixture trees under `carina_cli/test/fixtures/` —
+   above, `environment.sdk` in the workspace root and `packages/carina_cli`,
+   plus both fixture trees under `packages/carina_cli/test/fixtures/` —
    `sample_app` and `app_tree`, each of which carries a `pubspec.yaml` and an
-   `.fvmrc` — and move `SupportedToolchain` in `carina_cli/lib/src/toolchain/`
-   to match. The app template and every app that runs `carina sync` follow
-   that constant; `carina/test/package/supported_toolchain_lock_test.dart`
-   fails if it and `.fvmrc` disagree, and `carina_cli`'s doctor suite fails
-   if a fixture does.
-3. `cd example && carina sync` — `example/` consumes carina like any other
-   app, so its `.fvmrc` is written from the constant rather than by hand.
-4. Re-resolve each of the six packages that pub can resolve: the root,
-   `carina_cli`, `carina_shots`, `carina_firebase`, `carina_iap` and `example`.
+   `.fvmrc` — and move `SupportedToolchain` in
+   `packages/carina_cli/lib/src/toolchain/` to match. The app template and
+   every app that runs `carina sync` follow that constant;
+   `packages/carina/test/package/supported_toolchain_lock_test.dart` fails if
+   it and `.fvmrc` disagree, and `carina_cli`'s doctor suite fails if a
+   fixture does.
+3. `cd packages/carina/example && carina sync` — `example/` consumes carina
+   like any other app, so its `.fvmrc` is written from the constant rather
+   than by hand.
+4. Re-resolve: `flutter pub get` at the repo root resolves the workspace
+   (`carina`, `carina_shots`, `carina_firebase`, `carina_iap`) and carina's
+   example, and `cd packages/carina_cli && dart pub get` resolves the CLI.
    Relinking the SDK leaves every one of them pointing at the old one.
 5. `fvm flutter gen-l10n`, then check that no translated string moved. The
    generator owns `lib/l10n/carina_localizations*.dart`; it never writes `.arb`.
@@ -156,7 +162,7 @@ JVM target to 17), an Android SDK, and — for the integration suite — a
 connected phone or a booted emulator. The build is:
 
 ```sh
-cd example && fvm flutter build apk --debug --flavor fixtures
+cd packages/carina/example && fvm flutter build apk --debug --flavor fixtures
 ```
 
 The flavor is not optional. `example/pubspec.yaml` ships
@@ -227,14 +233,14 @@ are unaffected because the keystore is already there.
 ### Running the suite
 
 `example/` has its own `./validate` and its own `validators.conf`, and every
-row runs carina's CLI from the sibling package by path. The `phase-exit`
+row runs carina's CLI from `packages/carina_cli` by path. The `phase-exit`
 stage runs `carina check static` and the unit and native suites with
 `--skip-integration`; `finalize` runs everything, device suites included.
 
 ```sh
-cd example
-dart run ../carina_cli/bin/carina.dart --root . test all
-dart run ../carina_cli/bin/carina.dart --root . test integration --device <id>
+cd packages/carina/example
+dart run ../../carina_cli/bin/carina.dart --root . test all
+dart run ../../carina_cli/bin/carina.dart --root . test integration --device <id>
 ```
 
 The integration suite needs a device per declared platform. Carina resolves

@@ -45,20 +45,26 @@ package it was pointed at is either tracked or untracked-and-unignored.
 ## Carina's own rows
 
 ```
-phase-exit | static | dart format --output=none --set-exit-if-changed . && flutter analyze --fatal-infos --fatal-warnings
-phase-exit | tests  | flutter test
-phase-exit | cli    | cd carina_cli && dart test
-phase-exit | shots  | cd carina_shots && flutter test
-phase-exit | firebase | cd carina_firebase && flutter test
-phase-exit | iap    | cd carina_iap && flutter test
+phase-exit | static | dart run packages/carina_cli/bin/carina.dart check static
+phase-exit | tests  | cd packages/carina && flutter test
+phase-exit | cli    | cd packages/carina_cli && dart test
+phase-exit | shots  | cd packages/carina_shots && flutter test
+phase-exit | firebase | cd packages/carina_firebase && flutter test
+phase-exit | iap    | cd packages/carina_iap && flutter test
 ```
 
 Six ids, each paired with a `finalize` row running the same command. The four
 sibling packages have their own rows because `dart test` cannot resolve
-`package:flutter` and the root `flutter test` does not reach a sibling package —
-a test-runner problem, not a static-analysis one. The `static` row is a single
-invocation over the whole tree: analysis from the root covers `carina_cli/`
-once it has been through `dart pub get`, so naming the packages separately
+`package:flutter` and `cd packages/carina && flutter test` does not reach a
+sibling package — a test-runner problem, not a static-analysis one. The
+`static` row is a single invocation over the whole checkout from the repo
+root. The workspace root pubspec declares no Flutter dependency, so the
+analyzer is `dart analyze`, and an experiment settled that it is enough: the
+clean tree passes, and an unused import planted in
+`packages/carina_iap/lib/carina_iap.dart` and in
+`packages/carina/example/lib/main.dart` fails the row naming both files. The
+root run covers every package, the example, `packages/carina_cli/` once it has
+been through `dart pub get`, and `tool/`, so naming the packages separately
 would analyze the same files six times for the same verdict.
 
 ## `carina check static`
@@ -77,7 +83,7 @@ and `--exclude-standard` is the part that does the excluding: `build/` is
 gitignored in every tree this runs on, so a source file that is merely
 uncommitted is still checked while vendored Dart stays out. Carina has the
 same latent bug — `example/build/` is not hidden — plus one
-fablum does not: `carina_cli/.bricks/` holds tracked mustache templates, and a
+fablum does not: `packages/carina_cli/.bricks/` holds tracked mustache templates, and a
 `.dart` file with mustache in a class name makes `dart format` exit 65. So the
 set is filtered twice more: a path with a dotted segment is dropped
 (`dart format` skips dotted directories by itself; `git ls-files` does not),
