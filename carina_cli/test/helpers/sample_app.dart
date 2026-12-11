@@ -35,9 +35,27 @@ Future<({int code, String out})> runCarina(List<String> args) async {
 /// the cases stay independent of each other's order.
 TargetApp copySampleApp() {
   final target = Directory.systemTemp.createTempSync('carina_cli_app_');
-  addTearDown(() => target.deleteSync(recursive: true));
+  addTearDown(() => _deleteSettled(target));
   _copyDirectory(Directory('test/fixtures/sample_app'), target.path);
   return TargetApp.at(target.path);
+}
+
+/// Deletes [directory], retrying while files are still landing in it.
+///
+/// An interrupted `carina test` returns 130 while its suite is still
+/// suspended on the child it killed, and that suite's run log can be opened
+/// in this tree a moment after the command returned. A delete that races the
+/// open fails with "Directory not empty"; one that waits for it does not.
+Future<void> _deleteSettled(Directory directory) async {
+  for (var attempt = 1; ; attempt++) {
+    try {
+      directory.deleteSync(recursive: true);
+      return;
+    } on FileSystemException {
+      if (attempt == 5) rethrow;
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    }
+  }
 }
 
 /// Copies the identity fixture tree into a fresh temp directory.
