@@ -30,9 +30,11 @@ jobs:
     name: carina_cli
     # macOS, because its integration suite scaffolds two apps with `carina new`
     # and runs each generated app's own gate, and that gate runs the app's
-    # XCTest target, which needs Xcode. The suite budgets 20 minutes for it.
+    # XCTest target, which needs Xcode. On a macos-latest runner `dart test`
+    # takes about 55 minutes, most of it those two gates, so 90 leaves room for
+    # setup and the cache save after it.
     runs-on: macos-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
