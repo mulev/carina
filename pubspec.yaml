@@ -81,7 +81,7 @@ dependencies:
   # permission_handler_android 14, whose AAR requires compileSdk 37, and every
   # app on Flutter 3.44's default of 36 then fails `checkDebugAarMetadata`.
   # Lift the cap once Flutter's default compileSdk reaches 37.
-  permission_handler: ">=11.3.1 <13.0.0"
+  permission_handler: ">=11.3.1 <14.0.0"
   # The Android SDK level that decides which of the two storage permissions
   # to ask for. BSD-3-Clause, The Chromium Authors.
   device_info_plus: ">=10.1.2 <14.0.0"
