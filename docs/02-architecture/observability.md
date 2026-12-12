@@ -28,7 +28,7 @@ lib/
 The adapters are a package of their own, next to this one in the repo:
 
 ```
-carina_firebase/
+packages/carina_firebase/
 └── lib/
     ├── carina_firebase.dart           # the package barrel
     └── src/
@@ -122,19 +122,20 @@ reverse.
 
 ## The Firebase adapters
 
-They are not in this package. They live in `carina_firebase`, a sibling
-package an app adds by name. Neither it nor `carina 0.1.0` is on pub.dev yet,
-so today that means a path entry plus an override — the adapter asks for
-`carina: ^0.1.0`, and a package resolves from one source only:
+They are not in this package. They live in `packages/carina_firebase`, a
+sibling package an app adds by name. `carina 0.1.0` is on pub.dev;
+`carina_firebase` is not yet, so today an app takes it by path. An app that
+also takes carina from the checkout overrides it there too — the adapter asks
+for `carina: ^0.1.0`, and a package resolves from one source only:
 
 ```yaml
 dependencies:
   carina_firebase:
-    path: ../carina/carina_firebase
+    path: ../carina/packages/carina_firebase
 
 dependency_overrides:
   carina:
-    path: ../carina
+    path: ../carina/packages/carina
 ```
 
 [../04-development/dependencies.md § Releasing the sibling packages](../04-development/dependencies.md#releasing-the-sibling-packages)
@@ -176,7 +177,7 @@ Register fakes through the registry and reset it afterwards:
 tearDown(Observability.reset);
 ```
 
-Tests for the Firebase adapters live in `carina_firebase/test/` and use
+Tests for the Firebase adapters live in `packages/carina_firebase/test/` and use
 mockito, one spec per test file — the Firebase SDK types are exactly the
 "interaction on a type carina does not own" case described in
 [the test harness page](../05-testing/test-harness.md).

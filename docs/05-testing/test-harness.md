@@ -1,6 +1,6 @@
 # Test harness
 
-Nine files under [`test/helpers/`](../../test/helpers), the rule carina follows
+Nine files under [`test/helpers/`](../../packages/carina/test/helpers), the rule carina follows
 instead of a shared mocks file, and the list of helpers a later phase still
 owes. Read this before you write a test here.
 
@@ -14,17 +14,17 @@ path.
 
 | File | Public API | What it gives you |
 |---|---|---|
-| [`pump_until.dart`](../../test/helpers/pump_until.dart) | `pumpUntil`, `pumpUntilFound`, `pumpUntilGone` | A bounded wait for screens `pumpAndSettle` would hang on. |
-| [`semantics_traversal.dart`](../../test/helpers/semantics_traversal.dart) | `semanticsLabelsInTraversalOrder` | The labels a screen reader reads, in the order it reads them. |
-| [`pinned_window.dart`](../../test/helpers/pinned_window.dart) | `pinWindow` | A stated window size for the rest of the test, restored afterwards. |
-| [`fake_path_provider.dart`](../../test/helpers/fake_path_provider.dart) | `installFakePathProvider` | A documents directory that answers instead of hanging. |
-| [`mock_convention.dart`](../../test/helpers/mock_convention.dart) | `TestTreeFile`, `readTestTree`, `mockConventionViolations` | The structural check behind the rule below. |
-| [`carina_test_app.dart`](../../test/helpers/carina_test_app.dart) | `pumpCarinaApp` | A carina-themed `MaterialApp` around your widget, and a key to a context below the theme. |
-| [`harness_isolation_test.dart`](../../test/helpers/harness_isolation_test.dart) | — | Proves the helpers compose and that none of them leaks into the next test. |
-| [`test_item.dart`](../../test/helpers/test_item.dart) | `TestItem`, `testItem`, `testItemKind` | A `CarinaItem` with no domain of its own, every field defaulted. |
-| [`donor_item_kinds.dart`](../../test/helpers/donor_item_kinds.dart) | `fablumKinds`, `komiroKinds`, `gardenKinds` and the kinds behind them | The two donor apps' real kind lists, and a non-file app's, in one place. |
-| [`stored_item.dart`](../../test/helpers/stored_item.dart) | `StoredItem`, `storedItem`, `StoredItemCodec`, `storedItemSchema`, `encodeCover`, `decodeCover` | A `TestItem` with two app columns, the codec that persists it, and the schema that declares them — what every store suite stores. |
-| [`filter_flavours.dart`](../../test/helpers/filter_flavours.dart) | `Flavour`, `flavourLabel` | An app-declared filter dimension's 22 values and a locale-aware label for them, standing in for fablum's `BookGenre`. |
+| [`pump_until.dart`](../../packages/carina/test/helpers/pump_until.dart) | `pumpUntil`, `pumpUntilFound`, `pumpUntilGone` | A bounded wait for screens `pumpAndSettle` would hang on. |
+| [`semantics_traversal.dart`](../../packages/carina/test/helpers/semantics_traversal.dart) | `semanticsLabelsInTraversalOrder` | The labels a screen reader reads, in the order it reads them. |
+| [`pinned_window.dart`](../../packages/carina/test/helpers/pinned_window.dart) | `pinWindow` | A stated window size for the rest of the test, restored afterwards. |
+| [`fake_path_provider.dart`](../../packages/carina/test/helpers/fake_path_provider.dart) | `installFakePathProvider` | A documents directory that answers instead of hanging. |
+| [`mock_convention.dart`](../../packages/carina/test/helpers/mock_convention.dart) | `TestTreeFile`, `readTestTree`, `mockConventionViolations` | The structural check behind the rule below. |
+| [`carina_test_app.dart`](../../packages/carina/test/helpers/carina_test_app.dart) | `pumpCarinaApp` | A carina-themed `MaterialApp` around your widget, and a key to a context below the theme. |
+| [`harness_isolation_test.dart`](../../packages/carina/test/helpers/harness_isolation_test.dart) | — | Proves the helpers compose and that none of them leaks into the next test. |
+| [`test_item.dart`](../../packages/carina/test/helpers/test_item.dart) | `TestItem`, `testItem`, `testItemKind` | A `CarinaItem` with no domain of its own, every field defaulted. |
+| [`donor_item_kinds.dart`](../../packages/carina/test/helpers/donor_item_kinds.dart) | `fablumKinds`, `komiroKinds`, `gardenKinds` and the kinds behind them | The two donor apps' real kind lists, and a non-file app's, in one place. |
+| [`stored_item.dart`](../../packages/carina/test/helpers/stored_item.dart) | `StoredItem`, `storedItem`, `StoredItemCodec`, `storedItemSchema`, `encodeCover`, `decodeCover` | A `TestItem` with two app columns, the codec that persists it, and the schema that declares them — what every store suite stores. |
+| [`filter_flavours.dart`](../../packages/carina/test/helpers/filter_flavours.dart) | `Flavour`, `flavourLabel` | An app-declared filter dimension's 22 values and a locale-aware label for them, standing in for fablum's `BookGenre`. |
 
 Three things worth knowing before you reach for one:
 
@@ -117,9 +117,9 @@ restriction. The pubspec carries the same note and the condition for lifting it.
 
 ### Enforcement
 
-[`mock_convention.dart`](../../test/helpers/mock_convention.dart) checks the
+[`mock_convention.dart`](../../packages/carina/test/helpers/mock_convention.dart) checks the
 tree on every `flutter test`, through
-[`mock_convention_test.dart`](../../test/helpers/mock_convention_test.dart).
+[`mock_convention_test.dart`](../../packages/carina/test/helpers/mock_convention_test.dart).
 Four rules, in the order it reports them:
 
 1. no directory segment named `mocks`;
@@ -134,7 +134,7 @@ that keeps compiling against types nothing asserts any more.
 ## Mounting a widget test
 
 A **new** widget test mounts through `pumpCarinaApp`
-([`carina_test_app.dart`](../../test/helpers/carina_test_app.dart), landed in
+([`carina_test_app.dart`](../../packages/carina/test/helpers/carina_test_app.dart), landed in
 Phase 3; Phase 11 adds `CarinaLocalizations.delegate` to it). A **ported**
 donor suite keeps the donor's own inline mount, unchanged.
 
@@ -146,7 +146,7 @@ passes after you change its mount, the port is wrong — fix the code under test
 
 ## The recorded OPDS archive
 
-[`test/opds/opds_fixture_catalog.dart`](../../test/opds/opds_fixture_catalog.dart)
+[`test/opds/opds_fixture_catalog.dart`](../../packages/carina/test/opds/opds_fixture_catalog.dart)
 serves `test/fixtures/opds/` — real responses, recorded from live catalogs —
 either straight off disk (`readFixtureString`, `recordedText`) or through a
 `MockClient` wired into an `OpdsCatalogSource` (`OpdsFixtureCatalog.install`),
@@ -163,7 +163,7 @@ over its own copy of this archive, in
 `test/features/opds/services/parsers/`.
 
 A case that needs two readings to prove a dialect was *selected* uses
-[`second_entry_dialect.dart`](../../test/opds/second_entry_dialect.dart), a
+[`second_entry_dialect.dart`](../../packages/carina/test/opds/second_entry_dialect.dart), a
 test-only reading that names no catalog, or `UnreadableDialect` beside it when
 the case needs one reading to fail.
 

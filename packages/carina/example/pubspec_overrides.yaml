@@ -1,0 +1,15 @@
+# Inside this repo the example builds against the checkout, not pub.dev. It is
+# not a member of the root workspace: it ships in carina's archive, and a
+# pubspec with `resolution: workspace` cannot resolve from a pub cache, so it
+# resolves on its own and this file points carina and its siblings at
+# packages/. carina_iap depends on carina from pub.dev, so carina has to be
+# overridden here too: a package resolves from one source only. .pubignore
+# keeps this file out of the published archive, where these paths do not
+# exist.
+dependency_overrides:
+  carina:
+    path: ..
+  carina_iap:
+    path: ../../carina_iap
+  carina_shots:
+    path: ../../carina_shots

@@ -55,7 +55,7 @@ checks. Nothing is left as an exercise.
 | `--item` | `item` | The app's item noun — carina ships none |
 | `--item-plural` | noun + `s` | The plural, for empty states and copy |
 | `--licence` | `BSD-3-Clause` | `BSD-3-Clause` or `MIT`; writes the body into `LICENSE` |
-| `--carina-path` | none | Depend on a carina checkout instead of pub.dev |
+| `--carina-path` | none | Depend on a carina repo checkout instead of pub.dev; the app depends on `<checkout>/packages/<pkg>` |
 | `--monetization` | off | Purchase plumbing and the paywall |
 | `--guidance` | off | The teaching engine and a one-lesson catalog |
 | `--guidance-renderer` | `inline-note` | `inline-note` or `spotlight` |
@@ -151,11 +151,11 @@ app declares `ios` or `android`.
 | Platforms | `platform_ios`, `platform_android`, `platform_macos`, `platform_windows`, `platform_linux`, `platform_web`, `native_tests` |
 | Subsystems | `monetization`, `guidance`, `guidance_spotlight`, `catalog`, `viewer`, `store`, `debug_overlay`, `has_services`, `integration_tests` |
 
-The brick lives at `carina_cli/.bricks/carina_app/` and is carried in the
+The brick lives at `packages/carina_cli/.bricks/carina_app/` and is carried in the
 binary as `lib/src/new/carina_app_bundle.dart`. Edit a template, then:
 
 ```sh
-cd carina_cli
+cd packages/carina_cli
 dart run tool/bundle_brick.dart
 ```
 
@@ -254,7 +254,7 @@ See [sync.md](sync.md).
 ## Working on the brick
 
 ```sh
-cd carina_cli
+cd packages/carina_cli
 dart test test/new          # the brick's contract, in milliseconds
 dart test test/integration  # two real apps, generated and validated
 ```

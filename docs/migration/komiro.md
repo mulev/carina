@@ -239,10 +239,10 @@ activating it globally, so the tool and the framework are never different
 versions:
 
 ```bash
-cd ../carina/carina_cli
-dart run bin/carina.dart --root ../../komiro generate   # lib/carina.g.dart
-dart run bin/carina.dart --root ../../komiro sync       # native trees + pubspec
-dart run bin/carina.dart --root ../../komiro doctor     # exits 0 when they agree
+cd ../carina/packages/carina_cli
+dart run bin/carina.dart --root ../../../komiro generate   # lib/carina.g.dart
+dart run bin/carina.dart --root ../../../komiro sync       # native trees + pubspec
+dart run bin/carina.dart --root ../../../komiro doctor     # exits 0 when they agree
 ```
 
 What the first sync actually changed in komiro:

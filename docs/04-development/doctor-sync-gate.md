@@ -18,7 +18,7 @@ required gate artifact lives here.
 ## Implementation Progress
 
 - [x] Test first, case 1: `accepts a tree carina sync just wrote` in
-      `carina_cli/test/carina_cli_integration_test.dart` runs `generate`,
+      `packages/carina_cli/test/carina_cli_integration_test.dart` runs `generate`,
       `sync` and `doctor` over the sample app, asserts `sync` projected both
       blocks, and requires `doctor` to exit 0 printing `no problems found` with
       no rendered finding at all (every finding, warnings included, renders a
@@ -33,7 +33,7 @@ required gate artifact lives here.
 - [x] Test first, case 2, both directions:
       `leaves a scheme named for a flavor the project declares` and
       `reports a scheme named for an app the project is not` in
-      `carina_cli/test/sync/stale_identity_scan_test.dart`. The second copies
+      `packages/carina_cli/test/sync/stale_identity_scan_test.dart`. The second copies
       the donor's own scheme bytes under the name `fablum.xcscheme`, so the
       case proves the decision is made on the name against the declared flavor
       set, not on the file's contents. Confirmed failing before the fix.
@@ -59,28 +59,28 @@ required gate artifact lives here.
 
 ## Files Modified
 
-- `carina_cli/lib/src/doctor/wiring_checks.dart` (150 lines) — the icon and
+- `packages/carina_cli/lib/src/doctor/wiring_checks.dart` (150 lines) — the icon and
   splash check compares the projected block instead of its presence;
   `_sameValue` walks a `package:yaml` node against the plain value
   `carina.yaml` parsed.
-- `carina_cli/lib/src/sync/stale_identity_scan.dart` (169 lines) —
+- `packages/carina_cli/lib/src/sync/stale_identity_scan.dart` (169 lines) —
   `_declaredFlavors` reads the flavor build configurations out of the Xcode
   projects; a generated name matching one is not a leftover.
-- `carina_cli/test/carina_cli_integration_test.dart` (86 lines) — the
+- `packages/carina_cli/test/carina_cli_integration_test.dart` (86 lines) — the
   `generate` + `sync` + `doctor` case.
-- `carina_cli/test/doctor/wiring_checks_test.dart` (126 lines) — drift case,
+- `packages/carina_cli/test/doctor/wiring_checks_test.dart` (126 lines) — drift case,
   synced-tree case, undeclared-block case.
-- `carina_cli/test/doctor/doctor_finding_test.dart` (52 lines) — the render
+- `packages/carina_cli/test/doctor/doctor_finding_test.dart` (52 lines) — the render
   sample now carries the warning the tool emits.
-- `carina_cli/test/sync/stale_identity_scan_test.dart` (124 lines) — both
+- `packages/carina_cli/test/sync/stale_identity_scan_test.dart` (124 lines) — both
   flavor directions.
 - `docs/04-development/cli.md`, `docs/04-development/sync.md`, `CHANGELOG.md`.
 
 ## Files Created
 
-- `carina_cli/test/fixtures/app_tree/ios/Runner.xcodeproj/xcshareddata/xcschemes/prod.xcscheme`
+- `packages/carina_cli/test/fixtures/app_tree/ios/Runner.xcodeproj/xcshareddata/xcschemes/prod.xcscheme`
   (38 lines) — the app's own `prod` flavor scheme.
-- `carina_cli/test/fixtures/app_tree/ios/Runner.xcodeproj/xcshareddata/xcschemes/fixtures.xcscheme`
+- `packages/carina_cli/test/fixtures/app_tree/ios/Runner.xcodeproj/xcshareddata/xcschemes/fixtures.xcscheme`
   (38 lines) — the app's own `fixtures` flavor scheme.
 
 ## Architecture Gate Results — carina-t31 — 2026-10-27
@@ -101,12 +101,12 @@ documents, not code. `docs/04-development/cli.md`, `docs/04-development/sync.md`
 
 | File | LOC | SHIM | SRP | DRY | DEPS (foreign modules touched) | TEST | Overall |
 |---|---|---|---|---|---|---|---|
-| `carina_cli/lib/src/doctor/wiring_checks.dart` | PASS(150) | PASS | PASS — reports the subsystems, delegates, generated files and pubspec blocks an app has not wired to its `carina.yaml` | PASS — checked: `_matches`, `DeepCollectionEquality`, `MapEquality`, `_plain`; the only near-neighbour is `shot_device_scan.dart`'s unrelated device `_matches`, so the new helper is named `_sameValue`, and no package dependency was added for an equality one branch needs | PASS — 3: `schema/carina_yaml`, `doctor/doctor_finding`, `doctor/target_app` | PASS — `wiring_checks_test.dart` drives it over per-case temp copies of the sample app; no globals, no static patching | PASS |
-| `carina_cli/lib/src/sync/stale_identity_scan.dart` | PASS(169) | PASS | PASS — reports artifacts that still carry an identity the app has left behind | PASS — checked: `flavor`, `productFlavors`, `xcscheme`, `Debug-`; nothing in the CLI read flavors before, and the scan already owned the orphan-name rule this extends | PASS — 3: `doctor/target_app`, `schema/carina_yaml`, `sync/sync_report` | PASS — `stale_identity_scan_test.dart` runs it over a temp copy of the fixture tree with its own tear-down | PASS |
-| `carina_cli/test/carina_cli_integration_test.dart` | PASS(86) | PASS | PASS — drives `generate`, `sync` and `doctor` through the real command runner | PASS — checked: `runCarina`, `copySampleApp`; both come from `test/helpers/sample_app.dart` | PASS — 2: `doctor/target_app`, `test/helpers/sample_app` | PASS — each case copies the fixture into a temp dir, captures printed output through a zone | PASS |
-| `carina_cli/test/doctor/wiring_checks_test.dart` | PASS(126) | PASS | PASS — exercises `checkWiring` against a generated sample app | PASS — checked: `_generatedSampleApp`, `editFile`, `runCarina`; the new cases reuse all three | PASS — 4: `doctor/wiring_checks`, `doctor/target_app`, `schema/carina_yaml`, `test/helpers/sample_app` | PASS — per-case temp copies, no shared state | PASS |
-| `carina_cli/test/doctor/doctor_finding_test.dart` | PASS(52) | PASS | PASS — asserts how a finding renders | PASS — checked: `render`, `DoctorFinding.warning`; the sample now quotes the warning the tool emits rather than one it no longer does | PASS — 1: `doctor/doctor_finding` | PASS — pure, no filesystem | PASS |
-| `carina_cli/test/sync/stale_identity_scan_test.dart` | PASS(124) | PASS | PASS — exercises the stale scan over a renamed fixture tree | PASS — checked: `scanAfterRename`, `copyAppTree`, `renameToKomiro`; the two new cases reuse the group's own helpers | PASS — 4: `sync/stale_identity_scan`, `sync/identity_sync`, `sync/sync_report`, `test/helpers/sample_app` | PASS — temp copy per case with tear-down | PASS |
+| `packages/carina_cli/lib/src/doctor/wiring_checks.dart` | PASS(150) | PASS | PASS — reports the subsystems, delegates, generated files and pubspec blocks an app has not wired to its `carina.yaml` | PASS — checked: `_matches`, `DeepCollectionEquality`, `MapEquality`, `_plain`; the only near-neighbour is `shot_device_scan.dart`'s unrelated device `_matches`, so the new helper is named `_sameValue`, and no package dependency was added for an equality one branch needs | PASS — 3: `schema/carina_yaml`, `doctor/doctor_finding`, `doctor/target_app` | PASS — `wiring_checks_test.dart` drives it over per-case temp copies of the sample app; no globals, no static patching | PASS |
+| `packages/carina_cli/lib/src/sync/stale_identity_scan.dart` | PASS(169) | PASS | PASS — reports artifacts that still carry an identity the app has left behind | PASS — checked: `flavor`, `productFlavors`, `xcscheme`, `Debug-`; nothing in the CLI read flavors before, and the scan already owned the orphan-name rule this extends | PASS — 3: `doctor/target_app`, `schema/carina_yaml`, `sync/sync_report` | PASS — `stale_identity_scan_test.dart` runs it over a temp copy of the fixture tree with its own tear-down | PASS |
+| `packages/carina_cli/test/carina_cli_integration_test.dart` | PASS(86) | PASS | PASS — drives `generate`, `sync` and `doctor` through the real command runner | PASS — checked: `runCarina`, `copySampleApp`; both come from `test/helpers/sample_app.dart` | PASS — 2: `doctor/target_app`, `test/helpers/sample_app` | PASS — each case copies the fixture into a temp dir, captures printed output through a zone | PASS |
+| `packages/carina_cli/test/doctor/wiring_checks_test.dart` | PASS(126) | PASS | PASS — exercises `checkWiring` against a generated sample app | PASS — checked: `_generatedSampleApp`, `editFile`, `runCarina`; the new cases reuse all three | PASS — 4: `doctor/wiring_checks`, `doctor/target_app`, `schema/carina_yaml`, `test/helpers/sample_app` | PASS — per-case temp copies, no shared state | PASS |
+| `packages/carina_cli/test/doctor/doctor_finding_test.dart` | PASS(52) | PASS | PASS — asserts how a finding renders | PASS — checked: `render`, `DoctorFinding.warning`; the sample now quotes the warning the tool emits rather than one it no longer does | PASS — 1: `doctor/doctor_finding` | PASS — pure, no filesystem | PASS |
+| `packages/carina_cli/test/sync/stale_identity_scan_test.dart` | PASS(124) | PASS | PASS — exercises the stale scan over a renamed fixture tree | PASS — checked: `scanAfterRename`, `copyAppTree`, `renameToKomiro`; the two new cases reuse the group's own helpers | PASS — 4: `sync/stale_identity_scan`, `sync/identity_sync`, `sync/sync_report`, `test/helpers/sample_app` | PASS — temp copy per case with tear-down | PASS |
 | `…/xcschemes/prod.xcscheme`, `…/xcschemes/fixtures.xcscheme` | N/A (38 lines of XML each) | MANUAL — read: Xcode scheme documents, no exports | PASS — each is one flavor's scheme, as Xcode writes it | PASS — the fixture tree had no schemes; these are the two the real app ships | N/A | PASS — read only by the scan under test | PASS |
 | `docs/04-development/cli.md`, `docs/04-development/sync.md`, `CHANGELOG.md` | N/A (prose) | N/A | PASS — `cli.md` documents the doctor, `sync.md` the writers and the stale scan | PASS — each statement lives in exactly one of them | N/A | N/A | PASS |
 

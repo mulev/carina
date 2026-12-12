@@ -6,23 +6,38 @@ deciding where a new file goes.
 ## Source layout
 
 ```
-carina/
-├── lib/
-│   ├── carina.dart          # root library: bootstrap and the override surface
-│   ├── <facet>.dart         # one public import path per facet — the barrel
-│   └── src/<facet>/         # implementation, one concern per file
-├── test/
-│   ├── package/             # package-level invariants
-│   ├── helpers/             # shared test harness, one helper per file
-│   └── <facet>/             # mirrors lib/src/<facet>/
-└── docs/                    # numbered sections, one page per subsystem
+carina/                      # the repo: a pub workspace, not a package
+├── pubspec.yaml             # workspace root: lists the Flutter packages
+├── packages/
+│   ├── carina/
+│   │   ├── lib/
+│   │   │   ├── carina.dart  # root library: bootstrap and the override surface
+│   │   │   ├── <facet>.dart # one public import path per facet — the barrel
+│   │   │   └── src/<facet>/ # implementation, one concern per file
+│   │   ├── test/
+│   │   │   ├── package/     # package-level invariants
+│   │   │   ├── helpers/     # shared test harness, one helper per file
+│   │   │   └── <facet>/     # mirrors lib/src/<facet>/
+│   │   └── example/         # the reference app
+│   ├── carina_cli           # the `carina` command
+│   ├── carina_shots         # store-asset capture
+│   ├── carina_firebase      # the Firebase observability adapters
+│   └── carina_iap           # the `in_app_purchase` store adapter
+├── docs/                    # numbered sections, one page per subsystem
+└── tool/                    # doc tooling
 ```
 
-The repo root is the package root, and four sibling packages live beside it,
-each published on its own: `carina_cli/` (the `carina` command),
-`carina_shots/` (store-asset capture), `carina_firebase/` (the Firebase
-observability adapters) and `carina_iap/` (the `in_app_purchase` store
-adapter). Nothing under `lib/` imports any of them.
+The repo root is a pub workspace, not a package. Every package lives under
+`packages/` and is published on its own, from its own directory. The Flutter
+packages (`carina`, `carina_shots`, `carina_firebase` and `carina_iap`)
+resolve together from the root `pubspec.yaml`, so a sibling's
+`carina: ^0.1.0` means this checkout's `packages/carina`. Two packages
+resolve on their own. `carina_cli` needs a newer `test_api` than Flutter's
+`flutter_test` pins, and one workspace lockfile cannot hold both.
+`packages/carina/example` ships inside carina's archive, and a pubspec with
+`resolution: workspace` cannot resolve from a pub cache; its
+`pubspec_overrides.yaml` points it at the checkout instead. Nothing under
+`lib/` imports any of the siblings.
 
 Three rules follow from that shape:
 
@@ -74,10 +89,10 @@ Three notes a later phase needs:
 - `lib/services.dart` is a facet, not a horizontal layer. `lib/src/services/`
   holds named cross-cutting contracts, each in its own file under its own
   domain name. It must never become a catch-all.
-- `carina_firebase/` and `carina_iap/` are sibling packages rather than two
-  more barrels here. A barrel is an import boundary, and the six plugins
-  these two carry register natively in every app that depends on the package
-  declaring them — see
+- `packages/carina_firebase/` and `packages/carina_iap/` are sibling packages
+  rather than two more barrels here. A barrel is an import boundary, and the
+  six plugins these two carry register natively in every app that depends on
+  the package declaring them — see
   [overview.md § The plugin problem](overview.md#the-plugin-problem).
 
 ## Test layout
@@ -88,9 +103,10 @@ Three notes a later phase needs:
 `test/package/` is the first exception, and deliberately so. It holds rules
 about the package as a whole rather than about one facet —
 `no_flureadium_import_test.dart` scans every file under `lib/` and the pubspec,
-and `published_records_test.dart` scans `lib/`, `carina_firebase/lib` and
-`carina_iap/lib` for a record on a seam an app implements or constructs, so
-neither belongs to a facet and both would be arbitrary beside any of them.
+and `published_records_test.dart` scans `lib/`, `packages/carina_firebase/lib`
+and `packages/carina_iap/lib` for a record on a seam an app implements or
+constructs, so neither belongs to a facet and both would be arbitrary beside
+any of them.
 
 `test/helpers/` is the second. It holds the shared test harness — one helper
 per file, each proved either by its own test beside it or by the suites that

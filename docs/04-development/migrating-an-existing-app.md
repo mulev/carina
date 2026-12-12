@@ -206,10 +206,10 @@ leverage in the migration: one manifest replaces identity scattered across
 eleven native files.
 
 ```bash
-cd ../carina/carina_cli
-dart run bin/carina.dart --root ../../yourapp generate   # lib/carina.g.dart
-dart run bin/carina.dart --root ../../yourapp sync       # native trees + pubspec
-dart run bin/carina.dart --root ../../yourapp doctor     # exits 0 when they agree
+cd ../carina/packages/carina_cli
+dart run bin/carina.dart --root ../../../yourapp generate   # lib/carina.g.dart
+dart run bin/carina.dart --root ../../../yourapp sync       # native trees + pubspec
+dart run bin/carina.dart --root ../../../yourapp doctor     # exits 0 when they agree
 ```
 
 Both migrations found the same thing on the first sync: values nobody had

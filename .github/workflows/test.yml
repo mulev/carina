@@ -20,10 +20,11 @@ jobs:
       - run: flutter --version
       - run: flutter pub get
       - run: flutter test --coverage
+        working-directory: packages/carina
       - uses: actions/upload-artifact@v4
         with:
           name: coverage-lcov
-          path: coverage/lcov.info
+          path: packages/carina/coverage/lcov.info
           if-no-files-found: error
 
   cli:
@@ -55,9 +56,9 @@ jobs:
           xcrun simctl boot "$udid"
           xcrun simctl bootstatus "$udid" -b
       - run: dart pub get
-        working-directory: carina_cli
+        working-directory: packages/carina_cli
       - run: dart test
-        working-directory: carina_cli
+        working-directory: packages/carina_cli
 
   shots:
     name: carina_shots
@@ -70,10 +71,12 @@ jobs:
           flutter-version-file: .fvmrc
           cache: true
       - run: flutter --version
+      # A `flutter pub get` inside a workspace member resolves the whole
+      # workspace.
       - run: flutter pub get
-        working-directory: carina_shots
+        working-directory: packages/carina_shots
       - run: flutter test
-        working-directory: carina_shots
+        working-directory: packages/carina_shots
 
   firebase:
     name: carina_firebase
@@ -87,9 +90,9 @@ jobs:
           cache: true
       - run: flutter --version
       - run: flutter pub get
-        working-directory: carina_firebase
+        working-directory: packages/carina_firebase
       - run: flutter test
-        working-directory: carina_firebase
+        working-directory: packages/carina_firebase
 
   iap:
     name: carina_iap
@@ -103,6 +106,6 @@ jobs:
           cache: true
       - run: flutter --version
       - run: flutter pub get
-        working-directory: carina_iap
+        working-directory: packages/carina_iap
       - run: flutter test
-        working-directory: carina_iap
+        working-directory: packages/carina_iap

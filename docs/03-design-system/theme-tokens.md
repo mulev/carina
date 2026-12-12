@@ -191,7 +191,7 @@ navigation bar opaque black.
 ## Testing against the theme
 
 Widget tests mount through `pumpCarinaApp` in
-[`test/helpers/carina_test_app.dart`](../../test/helpers/carina_test_app.dart),
+[`test/helpers/carina_test_app.dart`](../../packages/carina/test/helpers/carina_test_app.dart),
 which wraps the subject in a carina-themed `MaterialApp` and hands back a key
 to a context below the theme:
 

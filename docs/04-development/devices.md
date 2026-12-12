@@ -2,7 +2,7 @@
 
 Every carina command that drives a device — `carina test`, `carina run`,
 `carina shots` — answers the same question first: which device does this run
-use? One module answers it, `carina_cli/lib/src/devices/`, so the answer does
+use? One module answers it, `packages/carina_cli/lib/src/devices/`, so the answer does
 not drift between commands. `carina devices` prints that answer without
 running anything.
 
