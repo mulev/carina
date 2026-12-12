@@ -118,8 +118,9 @@ a package that compiles here and fails for whoever takes it.
    (`carina`, `carina_shots`, `carina_firebase`, `carina_iap`) and carina's
    example, and `cd packages/carina_cli && dart pub get` resolves the CLI.
    Relinking the SDK leaves every one of them pointing at the old one.
-5. `fvm flutter gen-l10n`, then check that no translated string moved. The
-   generator owns `lib/l10n/carina_localizations*.dart`; it never writes `.arb`.
+5. `(cd packages/carina && fvm flutter gen-l10n)`, then check that no
+   translated string moved. The generator owns
+   `lib/l10n/carina_localizations*.dart`; it never writes `.arb`.
 6. `fvm dart format .` from the root. The formatter changes between SDKs more
    often than you would expect, and the `static` validator row fails on a diff.
 7. Read https://docs.flutter.dev/release/breaking-changes for every stable

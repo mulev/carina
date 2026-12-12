@@ -251,9 +251,9 @@ ios:
 
 `carina new` writes one into every app it generates: the display name filled
 in, and the `ios:` block only when the app has an iOS project to provision.
-Carina keeps its own copy at the root of this repo, which is what
+Carina keeps its own copy in `packages/carina/`, which is what
 `carina l10n review --prompt` renders when the commands are pointed at carina
-itself.
+itself (`--root .` from `packages/carina`).
 
 ## The generated config
 
