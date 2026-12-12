@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:path/path.dart' as p;
@@ -42,7 +43,14 @@ class RunLog {
   ///
   /// Verdict lines and failure tails go here; a child's own output does not —
   /// that is what [fileFor] is for.
-  late final IOSink summary = _summaryFile.openWrite(mode: FileMode.append);
+  ///
+  /// Opened synchronously on first access. A `File.openWrite` sink opens on
+  /// the I/O thread, and a flush with nothing written returns before that
+  /// open has run, so a run directory deleted right after — a torn-down
+  /// test, an interrupted run — failed the open later, uncaught.
+  late final IOSink summary = IOSink(
+    _AppendConsumer(_summaryFile.openSync(mode: FileMode.append)),
+  );
 
   /// `<directory>/<name>.log` — one child process's full, unfiltered output.
   File fileFor(String name) => File(p.join(directory.path, '$name.log'));
@@ -60,6 +68,20 @@ class RunLog {
 
   static File _emptyFile(Directory directory, String name) =>
       File(p.join(directory.path, '$name.log'))..createSync();
+}
+
+/// Appends every chunk to a file that is already open.
+class _AppendConsumer implements StreamConsumer<List<int>> {
+  _AppendConsumer(this._file);
+
+  final RandomAccessFile _file;
+
+  @override
+  Future<void> addStream(Stream<List<int>> stream) =>
+      stream.forEach(_file.writeFromSync);
+
+  @override
+  Future<void> close() async => _file.closeSync();
 }
 
 /// [at] as `date +%Y%m%d_%H%M%S` spells it.

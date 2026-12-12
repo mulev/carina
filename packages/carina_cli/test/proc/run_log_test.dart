@@ -46,6 +46,21 @@ void main() {
     );
   });
 
+  // The summary file must be open by the time a caller holds the sink. An
+  // `openWrite` sink opens on the I/O thread, and a flush with nothing
+  // written returns before that open has run. A run directory deleted in
+  // that gap (a test's teardown, an interrupted run) then failed the open
+  // later, uncaught, as "failed after test completion" on carina_cli CI
+  // (PR #6, suite_runner_test). Opening on access moves any failure to
+  // where it can be seen.
+  test('a summary whose directory is gone fails when it is opened', () {
+    final workspace = Directory.systemTemp.createTempSync('carina_run_log_');
+    final log = _log(workspace.path);
+    workspace.deleteSync(recursive: true);
+
+    expect(() => log.summary, throwsA(isA<FileSystemException>()));
+  });
+
   test('the summary sink writes to summary.log', () async {
     final log = _log(_appRoot());
 
