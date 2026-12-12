@@ -30,9 +30,9 @@ artifact lives here.
 
 ## Files Modified
 
-- `carina_cli/lib/src/sync/windows_target.dart` (78 lines) — `FileDescription`
+- `packages/carina_cli/lib/src/sync/windows_target.dart` (78 lines) — `FileDescription`
   now reads `app.display_name`.
-- `carina_cli/test/sync/windows_target_test.dart` (77 lines) — regression case
+- `packages/carina_cli/test/sync/windows_target_test.dart` (77 lines) — regression case
   distinguishing display name from description; six-value case updated.
 - `docs/04-development/sync.md` — Windows key map row for `FileDescription`.
 
@@ -44,7 +44,7 @@ The new case's `test(...)` header ran past the formatter's line width, so
 `Formatted 801 files (1 changed)` and FAILed.
 
 ### Fix
-- [x] `dart format carina_cli/test/sync/windows_target_test.dart` — the test
+- [x] `dart format packages/carina_cli/test/sync/windows_target_test.dart` — the test
       name moved onto its own argument line.
 
 ### Verification
@@ -65,8 +65,8 @@ are prose, which is outside the LOC signal entirely.
 
 | File | LOC | SHIM | SRP | DRY | DEPS (foreign modules touched) | TEST | Overall |
 |---|---|---|---|---|---|---|---|
-| `carina_cli/lib/src/sync/windows_target.dart` | PASS(78) | PASS | PASS — writes the declared app identity into the Windows runner's CMake, resource and main files | PASS — checked: `FileDescription`, `displayName`, `rewriteAssignment`; the existing `rewriteAssignment` and `FileEdit` do the writing, no helper added | PASS — 5: `doctor/target_app`, `schema/carina_yaml`, `sync/assignment_rewrite`, `sync/copyright_line`, `sync/file_edit` (plus the `sync/sync_target` interface it implements and `sync/sync_report` for the return type) | PASS — `windows_target_test.dart` drives it over a per-case temp copy of the fixture tree; no globals, no static patching | PASS |
-| `carina_cli/test/sync/windows_target_test.dart` | PASS(72) | PASS | PASS — exercises `WindowsTarget` over the fixture app tree | PASS — checked: `FileDescription`, `Epub, PDF`; the new case is the only one asserting display name against description | PASS — 2: `sync/windows_target`, `test/helpers/sample_app` | PASS — each case copies the fixture into a temp dir with its own tear-down | PASS |
+| `packages/carina_cli/lib/src/sync/windows_target.dart` | PASS(78) | PASS | PASS — writes the declared app identity into the Windows runner's CMake, resource and main files | PASS — checked: `FileDescription`, `displayName`, `rewriteAssignment`; the existing `rewriteAssignment` and `FileEdit` do the writing, no helper added | PASS — 5: `doctor/target_app`, `schema/carina_yaml`, `sync/assignment_rewrite`, `sync/copyright_line`, `sync/file_edit` (plus the `sync/sync_target` interface it implements and `sync/sync_report` for the return type) | PASS — `windows_target_test.dart` drives it over a per-case temp copy of the fixture tree; no globals, no static patching | PASS |
+| `packages/carina_cli/test/sync/windows_target_test.dart` | PASS(72) | PASS | PASS — exercises `WindowsTarget` over the fixture app tree | PASS — checked: `FileDescription`, `Epub, PDF`; the new case is the only one asserting display name against description | PASS — 2: `sync/windows_target`, `test/helpers/sample_app` | PASS — each case copies the fixture into a temp dir with its own tear-down | PASS |
 | `docs/04-development/sync.md` | N/A (prose) | N/A | PASS — documents what `carina sync` writes, per platform | PASS — the Windows key map is the single place this mapping is stated | N/A | N/A | PASS |
 
 **Companion-skill status:**

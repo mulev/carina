@@ -30,11 +30,16 @@ Facet pages sit at the docs root until a numbered section claims them:
 [`overview.html`](02-architecture/overview.html): the same markdown, embedded
 in a self-contained page that renders its diagrams and builds a table of
 contents. Open it in a browser. It is written by
-`dart run tool/build_architecture_html.dart`, and
-`test/docs/architecture_html_test.dart` fails when the two drift.
+`dart run tool/build_architecture_html.dart`, run from the repo root, and
+`packages/carina/test/docs/architecture_html_test.dart` fails when the two
+drift.
 
 ## Conventions
 
+- Bare `lib/`, `test/` and `example/` paths in these pages are in
+  `packages/carina/`. Every other package is named by its directory:
+  `packages/carina_cli/`, `packages/carina_shots/`, `packages/carina_iap/`,
+  `packages/carina_firebase/`.
 - One page per subsystem, named for the subsystem: `observability.md`, not
   `overview-of-logging-and-crash-reporting.md`.
 - The page that defines a rule is the only place that rule is written. Other

@@ -58,8 +58,8 @@ and an app on Flutter 3.44's default of 36 fails `checkDebugAarMetadata` —
 every app `carina new` generates did. pana deducts 10 points for the cap
 until Flutter's default moves.
 
-The Firebase adapters that use those packages live in `carina_firebase/`, and
-the store adapter in `carina_iap/`, each its own published package, listed
+The Firebase adapters that use those packages live in `packages/carina_firebase/`, and
+the store adapter in `packages/carina_iap/`, each its own published package, listed
 under [Firebase adapters](#firebase-adapters) and
 [Store adapter](#store-adapter) below. Nothing in `carina` names a Firebase
 package or `in_app_purchase` any more.
@@ -161,7 +161,7 @@ both packages here are test-only anyway.
 
 ## Command line
 
-`carina_cli/` is a separate published package with its own pubspec, so these
+`packages/carina_cli/` is a separate published package with its own pubspec, so these
 never reach an app that depends on `carina`. They are listed here because the
 licence rule is the repo's, not the package's.
 
@@ -174,7 +174,7 @@ licence rule is the repo's, not the package's.
 | `yaml_edit` | `^2.2.2` | 2.2.4 | BSD-3-Clause | the surgical `pubspec.yaml` edits `carina sync` makes — CLI-only |
 | `mason` | `^0.1.3` | 0.1.3 | MIT | the `carina_app` brick `carina new` renders — CLI-only |
 | `test` | `^1.31.1` | 1.31.1 | BSD-3-Clause | the CLI suites — CLI-only, dev |
-| `lints` | `^6.1.0` | 6.1.0 | BSD-3-Clause | the base of `carina_cli/analysis_options.yaml` — CLI-only, dev |
+| `lints` | `^6.1.0` | 6.1.0 | BSD-3-Clause | the base of `packages/carina_cli/analysis_options.yaml` — CLI-only, dev |
 
 `carina_cli` depends on neither Flutter nor `carina`: an edge to a package
 whose pubspec says `flutter: sdk: flutter` would make `dart pub get` inside it
@@ -190,7 +190,7 @@ with the framework.
 
 ## Store-asset capture
 
-`carina_shots/` is the third published package in this repo. An app takes it
+`packages/carina_shots/` is the third published package in this repo. An app takes it
 as a `dev_dependency`, so none of this reaches a release build — which is the
 whole reason the harness is not inside `carina`.
 
@@ -199,7 +199,7 @@ whole reason the harness is not inside `carina`.
 | `flutter` | SDK | — | BSD-3-Clause | the widgets the capture loop drives |
 | `flutter_test` | SDK | — | BSD-3-Clause | `WidgetTester` is in this package's public API — shots-only |
 | `path_provider` | `^2.1.0` | 2.1.6 | BSD-3-Clause | the documents directory the fixtures are staged into |
-| `flutter_lints` | `^6.0.0` | 6.0.0 | BSD-3-Clause | the base of `carina_shots/analysis_options.yaml` — shots-only, dev |
+| `flutter_lints` | `^6.0.0` | 6.0.0 | BSD-3-Clause | the base of `packages/carina_shots/analysis_options.yaml` — shots-only, dev |
 | `path_provider_platform_interface` | `^2.1.0` | 2.1.3 | BSD-3-Clause | the fake documents directory in `test/helpers/` — shots-only, dev |
 
 `carina_shots` depends on neither `carina` nor `carina_cli`. It knows nothing
@@ -211,7 +211,7 @@ talks to — `flutter_driver` and `integration_test` — is the app's
 
 ## Firebase adapters
 
-`carina_firebase/` is the fourth publishable package in this repo, and is not
+`packages/carina_firebase/` is the fourth publishable package in this repo, and is not
 on pub.dev yet — see [Releasing the sibling packages](#releasing-the-sibling-packages)
 for how to depend on it today. An app that reports to Firebase adds it by
 name; an app that does not links none of these.
@@ -219,13 +219,13 @@ name; an app that does not links none of these.
 | Package | Constraint | Resolved | Licence | Used by |
 |---|---|---|---|---|
 | `flutter` | SDK | — | BSD-3-Clause | the `FlutterErrorDetails` the crash reporter forwards |
-| `carina` | path | — | BSD-3-Clause | the four interfaces and the guarded bootstrap |
+| `carina` | `^0.1.0` | workspace | BSD-3-Clause | the four interfaces and the guarded bootstrap — resolved in this repo from the workspace member `packages/carina` |
 | `firebase_core` | `^3.12.1` | 3.15.2 | BSD-3-Clause | `Firebase.initializeApp` in `registerFirebaseObservability` |
 | `firebase_crashlytics` | `^4.3.2` | 4.3.10 | BSD-3-Clause | `FirebaseCrashReporter` |
 | `firebase_performance` | `^0.10.0+12` | 0.10.1+10 | BSD-3-Clause | `FirebasePerformanceMonitor` |
 | `firebase_analytics` | `^11.4.2` | 11.6.0 | BSD-3-Clause | `FirebaseAnalyticsService` |
 | `firebase_remote_config` | `^5.3.2` | 5.5.0 | BSD-3-Clause | `FirebaseRemoteConfigService` |
-| `flutter_lints` | `^6.0.0` | 6.0.0 | BSD-3-Clause | the base of `carina_firebase/analysis_options.yaml` — firebase-only, dev |
+| `flutter_lints` | `^6.0.0` | 6.0.0 | BSD-3-Clause | the base of `packages/carina_firebase/analysis_options.yaml` — firebase-only, dev |
 | `mockito` | `^5.6.1` | 5.6.4 | Apache-2.0 | the generated mocks for the four SDK types — firebase-only, dev |
 | `build_runner` | `>=2.10.4 <2.11.0` | 2.10.5 | BSD-3-Clause | generating those mocks — firebase-only, dev |
 | `firebase_analytics_platform_interface` | `^4.4.3` | 4.4.3 | BSD-3-Clause | imported directly by the generated analytics mocks — firebase-only, dev |
@@ -243,16 +243,16 @@ and [observability.md](../02-architecture/observability.md).
 
 ## Store adapter
 
-`carina_iap/` is the fifth publishable package in this repo, and is not on
+`packages/carina_iap/` is the fifth publishable package in this repo, and is not on
 pub.dev yet either. An app that sells something adds it by name; an app that
 does not links neither Play Billing nor StoreKit.
 
 | Package | Constraint | Resolved | Licence | Used by |
 |---|---|---|---|---|
 | `flutter` | SDK | — | BSD-3-Clause | the SDK edge `in_app_purchase` is a plugin on |
-| `carina` | path | — | BSD-3-Clause | the `PurchaseStore` seam and the carina types the adapter maps onto |
+| `carina` | `^0.1.0` | workspace | BSD-3-Clause | the `PurchaseStore` seam and the carina types the adapter maps onto — resolved in this repo from the workspace member `packages/carina` |
 | `in_app_purchase` | `^3.3.0` | 3.3.1 | BSD-3-Clause | the store calls behind `PurchaseStore` — the whole of this package |
-| `flutter_lints` | `^6.0.0` | 6.0.0 | BSD-3-Clause | the base of `carina_iap/analysis_options.yaml` — iap-only, dev |
+| `flutter_lints` | `^6.0.0` | 6.0.0 | BSD-3-Clause | the base of `packages/carina_iap/analysis_options.yaml` — iap-only, dev |
 | `in_app_purchase_platform_interface` | `^1.4.0` | 1.4.1 | BSD-3-Clause | the fake store platform the adapter suite drives — iap-only, dev |
 
 `in_app_purchase` is a federated plugin: `in_app_purchase_android` (0.5.0)
@@ -263,60 +263,54 @@ is the reason this package exists — see
 
 ## Releasing the sibling packages
 
-Neither adapter is on pub.dev. Both resolve `carina: ^0.1.0`, and the `carina`
-on pub.dev today is `0.0.1`, the placeholder that reserved the name, so
-**`carina 0.1.0` has to be published first**. Until it is, nothing that
-depends on either adapter resolves for anyone outside this repo. Each
-adapter's own `dependency_overrides: carina: path: ..` is what makes it build
-here, and an override in a dependency is ignored by the app that depends on
-it.
+`carina` 0.1.0 is on pub.dev; the four siblings are not yet. Each publishes
+from its own directory, in a clean, committed checkout:
 
-Until carina publishes, an app takes both by path and overrides `carina` to
-the same checkout, because a package resolves from one source only:
+```sh
+cd packages/<pkg> && dart pub publish
+```
+
+Release order: `carina` first, then `carina_shots`, `carina_iap` and
+`carina_firebase` in any order, then `carina_cli`.
+
+Inside this repo, the root `pubspec.yaml` is a pub workspace over `carina`,
+`carina_shots`, `carina_iap` and `carina_firebase`, so each sibling's
+`carina: ^0.1.0` resolves to `packages/carina`. Outside the repo, pub.dev
+resolves it. No package carries `dependency_overrides`. Two packages sit
+outside the workspace. `carina_cli` needs a newer `test_api` than Flutter's
+`flutter_test` pins, and one workspace lockfile cannot hold both.
+`packages/carina/example` ships in carina's archive, where a pubspec with
+`resolution: workspace` cannot resolve, so it depends on the hosted versions
+and its `pubspec_overrides.yaml` points carina, carina_iap and carina_shots at
+the checkout. `.pubignore` keeps that file out of the archive.
+
+Until the siblings publish, an app outside the repo takes them by path and
+overrides `carina` to the same checkout, because `carina_iap` asks for carina
+from pub.dev and a package resolves from one source only:
 
 ```yaml
 dependencies:
   carina:
-    path: ../carina
+    path: ../carina/packages/carina
   carina_iap:
-    path: ../carina/carina_iap
+    path: ../carina/packages/carina_iap
 
 dependency_overrides:
   carina:
-    path: ../carina
+    path: ../carina/packages/carina
 ```
 
-komiro and fablum do exactly this, and `carina new --monetization
---carina-path <checkout>` generates it. `example/` depends on the hosted
-versions and puts the same paths in a `pubspec_overrides.yaml`, which
-`.pubignore` keeps out of carina's archive, so the example in a pub cache
-resolves from pub.dev.
+komiro and fablum do this, and `carina new --monetization
+--carina-path <checkout>` generates it.
 
-The release itself runs from a whole-repo export, never from the checkout and
-never from a per-package export:
+`packages/carina/test/package/publishable_test.dart` dry-runs all five from a
+clean checkout of HEAD, and plants an ignore file above a package as its
+control, so a change that breaks publishing fails a suite rather than a
+release:
 
 ```sh
-git archive HEAD | tar -x -C "$(mktemp -d)"   # the export
-cd <export>/carina_firebase && dart pub publish
+cd packages/carina && flutter test --run-skipped --tags publish test/package/publishable_test.dart
 ```
-
-Both shorter routes fail, and the error does not say why:
-
-- `dart pub publish` inside this checkout reports *"The pubspec is hidden,
-  probably by .gitignore or pubignore"* and a missing LICENSE. The root
-  `.pubignore` excludes `carina_firebase/` to keep it out of carina's own
-  archive, and pub applies that file to a subdirectory package root too.
-- `git archive HEAD:carina_firebase` fails version solving: the package's
-  `dependency_overrides` points at `..`, which an export of the package
-  directory alone does not contain.
-
-`test/package/publishable_test.dart` runs the working route as a dry run for
-all five publishable packages, so a change that breaks it fails a suite rather
-than a release.
-
-Release order: `carina`, then `carina_cli` and `carina_shots` and the two
-adapters in any order, each with its `dependency_overrides` block deleted once
-the constraint it works around resolves from pub.dev.
 
 ## Constraints worth knowing
 

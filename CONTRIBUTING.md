@@ -15,31 +15,43 @@ cd carina
 dart pub global activate fvm   # once per machine
 fvm install                    # installs the SDK .fvmrc pins
 direnv allow                   # optional: drops the `fvm` prefix
-fvm flutter pub get
-fvm flutter test
+fvm flutter pub get                       # resolves the workspace
+(cd packages/carina_cli && dart pub get)  # resolves the CLI
+cd packages/carina && fvm flutter test
 ```
 
 Carina pins its Flutter version in `.fvmrc`, and every command has to go
 through that pin. [`docs/04-development/toolchain.md`](docs/04-development/toolchain.md)
 explains how the pin, the `environment:` floors and `./validate` fit together.
 
-The repo holds six pubspecs pub can resolve: the root package, `carina_cli`,
-`carina_shots`, `carina_firebase`, `carina_iap` and `example/`. The last
-command above resolves the root and the example; the four siblings each need
-their own `pub get` when their dependencies move.
+Every package lives under `packages/`. The root `pubspec.yaml` is a pub
+workspace with four members: `carina`, `carina_shots`, `carina_firebase` and
+`carina_iap`, so one `flutter pub get` at the root resolves them together, and
+carina's example with them. `carina_cli` and `packages/carina/example` sit
+outside the workspace and resolve on their own: the CLI needs a newer
+`test_api` than Flutter's `flutter_test` pins, and the example ships in
+carina's archive, where `resolution: workspace` cannot resolve.
 
 ## Project Structure
 
 ```
 carina/
-├── lib/
-│   ├── carina.dart          # root library: bootstrap and the override surface
-│   ├── <facet>.dart         # one public import path per facet
-│   └── src/<facet>/         # implementation, never imported directly
-├── test/
-│   ├── package/             # package-level invariants
-│   └── <facet>/             # mirrors lib/src/<facet>/
-└── docs/                    # numbered documentation sections
+├── pubspec.yaml                 # the pub workspace
+├── packages/
+│   ├── carina/
+│   │   ├── lib/
+│   │   │   ├── carina.dart      # root library: bootstrap and the override surface
+│   │   │   ├── <facet>.dart     # one public import path per facet
+│   │   │   └── src/<facet>/     # implementation, never imported directly
+│   │   ├── test/
+│   │   │   ├── package/         # package-level invariants
+│   │   │   └── <facet>/         # mirrors lib/src/<facet>/
+│   │   └── example/             # the reference app
+│   ├── carina_cli               # the `carina` command
+│   ├── carina_shots             # store-asset capture
+│   ├── carina_firebase          # the Firebase adapters
+│   └── carina_iap               # the store adapter
+└── docs/                        # numbered documentation sections
 ```
 
 [`docs/02-architecture/package-layout.md`](docs/02-architecture/package-layout.md)
@@ -47,6 +59,8 @@ is the full reference: which facet is which, and which one owns the code you
 are about to write.
 
 ## Where code goes
+
+Paths in this section and the next are in `packages/carina/`.
 
 - Implementation lives under `lib/src/<facet>/`, one concern per file.
 - A symbol is public only when its facet barrel, `lib/<facet>.dart`, exports
@@ -88,7 +102,8 @@ dependency is recorded with its licence in the pull request.
 
 1. Create a branch from `main`.
 2. Write the test first, watch it fail, then make it pass.
-3. Run `flutter analyze --fatal-infos --fatal-warnings` and `flutter test`.
+3. Run `flutter analyze --fatal-infos --fatal-warnings` from the repo root,
+   and `flutter test` from `packages/carina`.
 4. Run `dart format .`.
 5. Update the docs page for the subsystem you changed, under `docs/`.
 
@@ -118,16 +133,16 @@ Vulnerabilities do not go in the issue tracker — see
 ## Testing
 
 The repo holds five packages, and each runs its own suite. CI runs all five;
-so should you before opening a PR.
+so should you before opening a PR. From the repo root:
 
 ```bash
-flutter test                                              # the package
-flutter test test/package/no_flureadium_import_test.dart  # one file
-flutter test --coverage                                   # with lcov output
-(cd carina_cli && dart test)                              # the command line
-(cd carina_shots && flutter test)                         # the screenshot tool
-(cd carina_firebase && flutter test)                      # the Firebase adapters
-(cd carina_iap && flutter test)                           # the store adapter
+(cd packages/carina && flutter test)                      # the package
+(cd packages/carina && flutter test test/package/no_flureadium_import_test.dart)  # one file
+(cd packages/carina && flutter test --coverage)           # with lcov output
+(cd packages/carina_cli && dart test)                     # the command line
+(cd packages/carina_shots && flutter test)                # the screenshot tool
+(cd packages/carina_firebase && flutter test)             # the Firebase adapters
+(cd packages/carina_iap && flutter test)                  # the store adapter
 ```
 
 Every change to behaviour comes with a test that fails without it.
@@ -141,11 +156,11 @@ bare name there is the machine's global SDK, which cannot read this repo's
 `sdk: ^3.12.0` — the suite then fails on a language-version error that has
 nothing to do with the change.
 
-In `carina_cli`, resolve it with `toolPath('dart', carinaRoot)`
-(`lib/src/proc/tool_paths.dart`, `test/helpers/sample_app.dart`). In the root
-package, use the file's own `_dart` final — the root package is published, so
-it does not take a dev-dependency on the CLI to share a constant.
-`test/package/pinned_sdk_spawn_test.dart` rejects a regression before a human
+In `packages/carina_cli`, resolve it with `toolPath('dart', carinaRoot)`
+(`lib/src/proc/tool_paths.dart`, `test/helpers/sample_app.dart`). In carina,
+use the file's own `_dart` final — carina is published, so it does not take a
+dev-dependency on the CLI to share a constant.
+`packages/carina/test/package/pinned_sdk_spawn_test.dart` rejects a regression before a human
 reads the diff, the way the flureadium guard above does.
 
 ### A test that triggers an Xcode build reclaims its derived data
@@ -156,7 +171,7 @@ a suite that generates an app per run leaks one tree per run. That reached
 94 GB during the universal-runner epic, filled the volume and failed the
 `cli` validator row inside a generated app's own build.
 
-`carina_cli/test/integration/carina_new_validates_test.dart` sweeps the
+`packages/carina_cli/test/integration/carina_new_validates_test.dart` sweeps the
 entries whose recorded workspace path lies inside its own workspace
 (`test/helpers/derived_data.dart`), then asserts nothing of its own is left.
 One app leaves two containers: `flutter build ios` opens
