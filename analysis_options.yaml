@@ -1,0 +1,9 @@
+# The only Dart outside packages/ is tool/, and it follows carina's profile.
+# Every package carries its own analysis_options.yaml, which wins for its files.
+include: packages/carina/analysis_options.yaml
+
+# `name: _` in the workspace pubspec is the convention dart.dev documents for a
+# root that is not a package; the lint would read it as a package name.
+linter:
+  rules:
+    package_names: false
