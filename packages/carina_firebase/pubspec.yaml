@@ -46,7 +46,7 @@ dev_dependencies:
   # Pinned below 2.11 for the reason recorded in carina's own pubspec: from
   # 2.11 the build script is AOT-compiled, and `dart compile` refuses any
   # package graph carrying a build hook.
-  build_runner: ">=2.10.4 <2.11.0"
+  build_runner: ^2.17.1
   # Test-only: the three platform interfaces mockito's generated `.mocks.dart`
   # files import directly. They arrive transitively with the Firebase packages
   # above, but a package that imports one has to declare it — `dart pub
