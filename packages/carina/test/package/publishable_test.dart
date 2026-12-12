@@ -170,6 +170,9 @@ void main() {
         'example/.dart_tool',
         'example/scripts',
         'example/pubspec_overrides.yaml',
+        'example/validate',
+        'example/validators.conf',
+        'test/docs',
       ]) {
         expect(
           paths.where(

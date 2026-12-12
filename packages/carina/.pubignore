@@ -28,6 +28,14 @@ example/test_logs/
 example/ledger
 example/scripts/
 example/pubspec_overrides.yaml
+# The example's validator harness: its rows run ../../carina_cli, which a pub
+# cache does not have. The old root file hid these by unanchored name.
+example/validate
+example/validators.conf
+
+# Checks the repo's generated architecture page under ../../docs with the tool
+# in ../../tool, neither of which is in the archive.
+test/docs/
 
 # Recorded third-party HTTP bodies, read only by the suites in this repo:
 # 306 files and 15 MB on disk, 6 MB of the published archive, and no consumer
