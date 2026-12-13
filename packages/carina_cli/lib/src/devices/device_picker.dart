@@ -48,12 +48,12 @@ String deviceTier(Device device) => switch (device) {
 /// terminal, the full ordered list is offered and the answer is read from
 /// `/dev/tty`; without one, the first is taken and the choice is logged.
 ///
-/// [ask] replaces the terminal read in tests and defaults to the real one.
+/// [ask] replaces the terminal read in tests; null is the real one.
 Device? pickDevice(
   List<Device> candidates, {
   required bool interactive,
   String? explicitId,
-  String? Function(String question) ask = _readTtyLine,
+  String? Function(String question)? ask,
 }) {
   if (explicitId != null) {
     for (final device in candidates) {
@@ -66,24 +66,32 @@ Device? pickDevice(
   final ordered = orderCandidates(candidates);
   if (ordered.length == 1) return ordered.single;
 
-  print('  Multiple devices found:');
-  for (var i = 0; i < ordered.length; i++) {
-    print('    ${i + 1}) ${describeDevice(ordered[i])}');
-  }
+  final listing = [
+    '  Multiple devices found:',
+    for (var i = 0; i < ordered.length; i++)
+      '    ${i + 1}) ${describeDevice(ordered[i])}',
+  ].join('\n');
   if (!interactive) {
+    print(listing);
     print('  No terminal to ask on — taking the first device.');
     return ordered.first;
   }
+  // The list goes out with the question, on the terminal, because stdout
+  // and stderr may be a log file: `./validate` redirects both, and a list
+  // printed there left a human answering a question they could not see.
+  final select = '  Select device [1-${ordered.length}]: ';
+  var question = '$listing\n\n$select';
   while (true) {
-    final answer = ask('\n  Select device [1-${ordered.length}]: ');
+    final answer = (ask ?? _readTtyLine)(question);
     // EOF leaves the pick at the first rather than re-prompting forever —
     // run_integration_tests.sh:284-285.
-    if (answer == null) return ordered.first;
-    final choice = int.tryParse(answer.trim());
+    final choice = answer == null ? 1 : int.tryParse(answer.trim());
     if (choice != null && choice >= 1 && choice <= ordered.length) {
-      return ordered[choice - 1];
+      final picked = ordered[choice - 1];
+      print('  Using ${describeDevice(picked)}');
+      return picked;
     }
-    stderr.writeln('  Enter a number between 1 and ${ordered.length}.');
+    question = '  Enter a number between 1 and ${ordered.length}.\n$select';
   }
 }
 
@@ -98,14 +106,16 @@ String describeDevice(Device device) {
   return '${device.name} • ${device.id} • $kind';
 }
 
-/// Writes [question] to stderr and reads one line back from `/dev/tty`.
+/// Writes [question] to `/dev/tty` and reads one line back from it.
 ///
-/// Not `stdin`: a runner invoked from a validator has its stdin piped, which
-/// is the case the terminal read exists for.
+/// Not stdin and stderr: a runner invoked from a validator has its stdin
+/// piped and its output in a log, which is the case the terminal exists for.
 String? _readTtyLine(String question) {
-  stderr.write(question);
-  final tty = File('/dev/tty').openSync();
+  // `write` is read-write, and its truncate is a no-op on a terminal;
+  // `append` seeks to the end first, which a terminal refuses.
+  final tty = File('/dev/tty').openSync(mode: FileMode.write);
   try {
+    tty.writeStringSync(question);
     final bytes = <int>[];
     while (true) {
       final byte = tty.readByteSync();

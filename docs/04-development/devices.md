@@ -112,7 +112,11 @@ its way out is re-booted.
 
 ## The prompt
 
-With several candidates and a human present, carina lists them all and asks:
+With several candidates and a human present, carina lists them all and asks.
+Each suite asks once, before it builds anything: `carina test native` for the
+booted simulator XCTest runs on, before the Android branch starts, and
+`carina test integration` for its targets. `carina test all` therefore asks at
+the start of each of those two suites.
 
 ```
   Multiple devices found:
@@ -122,9 +126,11 @@ With several candidates and a human present, carina lists them all and asks:
   Select device [1-2]:
 ```
 
-The question and the answer both go through `/dev/tty`, not stdin. A runner
-invoked from `./validate` or from CI has its stdin piped, and that is exactly
-the case the terminal read exists for.
+The list, the question and the answer all go through `/dev/tty`, not stdin,
+stdout or stderr. A runner invoked from `./validate` has its stdin piped and
+its output in the row's log, so a prompt written there would wait on a
+question nobody can see. Only the pick itself (`Using …`) goes to stdout, for
+the log.
 
 Carina asks only when a human could answer. `/dev/tty` exists and is
 world-readable even with no controlling terminal, so testing for readability

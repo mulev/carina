@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import '../devices/device_picker.dart';
 import '../doctor/target_app.dart';
 import '../proc/process_host.dart';
 import '../proc/run_log.dart';
@@ -77,6 +78,7 @@ class NativeSuiteOptions {
     this.iosDevice,
     this.iosClass,
     this.timeout = nativeSuiteTimeout,
+    this.interactive,
     bool? hostIsMacOS,
     IOSink? terminal,
     DependencyResolution? dependencies,
@@ -123,6 +125,10 @@ class NativeSuiteOptions {
   /// The one XCTest class to run, instead of the whole target.
   final String? iosClass;
 
+  /// Whether a human can pick among several booted simulators; null asks
+  /// [hasTty]. A parameter so a suite never reaches the terminal prompt.
+  final bool? interactive;
+
   /// How long either branch's child may run before its tree is killed.
   final Duration timeout;
 
@@ -154,6 +160,20 @@ Future<SuiteVerdict> runNativeSuite(NativeSuiteOptions options) async {
   if (blocked != null) return _report([blocked], options, started);
 
   final parallel = options.parallel && !options.skipAndroid && !options.skipIos;
+
+  // The simulator is chosen before anything is dispatched, as the integration
+  // suite chooses its targets: asked inside the iOS branch, the prompt came
+  // after the Android tests in serial mode and inside Gradle's output under
+  // --parallel.
+  final iosDevice =
+      options.iosDevice ??
+      (options.skipIos || !options.hostIsMacOS
+          ? null
+          : await pickBootedSimulator(
+              app: options.app,
+              starter: options.starter,
+              interactive: options.interactive ?? hasTty(),
+            ));
 
   // The `--rerun` clean, before anything is dispatched. It deletes
   // `<app>/build`, which the iOS branch also writes into, so it cannot run
@@ -207,7 +227,7 @@ Future<SuiteVerdict> runNativeSuite(NativeSuiteOptions options) async {
             runner: runner,
             starter: options.starter,
             hostIsMacOS: options.hostIsMacOS,
-            requestedDevice: options.iosDevice,
+            requestedDevice: iosDevice,
             iosClass: options.iosClass,
             tag: parallel ? '[ios] ' : null,
           ),

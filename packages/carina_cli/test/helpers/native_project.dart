@@ -54,6 +54,7 @@ Future<SuiteRun> runSuite(
       iosClass: iosClass,
       timeout: timeout,
       hostIsMacOS: true,
+      interactive: false,
       terminal: terminal,
     ),
   );

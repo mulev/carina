@@ -1,9 +1,11 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:carina_cli/src/check/static_check.dart';
 import 'package:carina_cli/src/proc/run_log.dart';
 import 'package:carina_cli/src/proc/suite_runner.dart';
+import 'package:crypto/crypto.dart';
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
@@ -192,6 +194,47 @@ void main() {
 
     expect(run.code, 2);
     expect(run.out, contains('not a git repository'));
+  });
+
+  group('a package with a carina.yaml', () {
+    const manifest = 'app:\n  homepage: https://fablum.app/\n';
+
+    /// Writes [manifest] and a `lib/carina.g.dart` carrying the digest of
+    /// [generatedFrom], which is what `carina generate` stamps into it.
+    String appWithConfig({required String generatedFrom}) {
+      final root = checkRoot();
+      checkPackage(root, 'app', pubspec: flutterPubspec);
+      File(p.join(root, 'app', 'carina.yaml')).writeAsStringSync(manifest);
+      final digest = sha256.convert(utf8.encode(generatedFrom));
+      File(
+        p.join(root, 'app', 'lib', 'carina.g.dart'),
+      ).writeAsStringSync('// Digest: sha256:$digest\n');
+      return root;
+    }
+
+    test('a config generated from another manifest exits 1 unrun', () async {
+      final root = appWithConfig(
+        generatedFrom: 'app:\n  homepage: https://madbunnies.dev/\n',
+      );
+      final host = checkHost();
+
+      final run = await _check(root, ['app'], host);
+
+      expect(run.code, 1);
+      expect(run.out, contains('The generated config is stale'));
+      expect(run.out, contains('fix: carina generate'));
+      expect(host.argv, isEmpty);
+    });
+
+    test('a current config goes on to format and analyze', () async {
+      final root = appWithConfig(generatedFrom: manifest);
+      final host = checkHost();
+
+      final run = await _check(root, ['app'], host);
+
+      expect(run.code, 0, reason: run.out);
+      expect(host.argv.last, startsWith('flutter analyze'));
+    });
   });
 
   group('analyzerTool', () {

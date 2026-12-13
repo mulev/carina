@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.1.1
+
+- `carina check static` fails when an app's `lib/carina.g.dart` was not
+  regenerated after `carina.yaml` changed, or is missing. The app would
+  otherwise compile the old values. Until now only `carina doctor` reported
+  it, and no gate runs doctor.
+- `carina test native` now asks which simulator to use when several are
+  booted and a terminal is attached, the same as `carina test integration`.
+  It used to take the first one without asking. It asks before the Android
+  tests start rather than once they finish.
+- The device prompt (`carina test`, `carina run`) shows its list and question
+  on the terminal even when output is redirected. Under `./validate`, which
+  sends output to a log, it used to wait for an answer to a question nobody
+  could see.
+
 ## 0.1.0
 
 First release. Installs the `carina` executable for apps built on carina:

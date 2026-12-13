@@ -300,6 +300,23 @@ void main() {
     );
   });
 
+  test('the simulator is chosen before the Android branch starts', () async {
+    // Picked inside the iOS branch, a prompt for it came after the Android
+    // tests in serial mode, minutes into the run.
+    final jdk = jdkHome();
+    final host = nativeHost(jdk: jdk);
+
+    final run = await runSuite(nativeApp(), host, javaHome: jdk);
+
+    expect(run.code, 0, reason: run.terminal.text);
+    final scan = host.argv.indexWhere((call) => call.contains('devices'));
+    final gradle = host.argv.indexWhere((call) => call.contains('gradlew'));
+    expect(scan, isNonNegative);
+    expect(scan, lessThan(gradle));
+    final xcode = host.calls.firstWhere((c) => c.executable == 'xcodebuild');
+    expect(xcode.arguments, contains('id=$nativeSimulator'));
+  });
+
   test('--skip-android means no clean either', () async {
     final host = nativeHost();
 
