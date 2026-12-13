@@ -1,6 +1,3 @@
-import 'dart:convert';
-import 'dart:io';
-
 import 'package:carina_cli/src/doctor/target_app.dart';
 import 'package:carina_cli/src/proc/run_log.dart';
 import 'package:carina_cli/src/proc/suite_runner.dart';
@@ -8,77 +5,11 @@ import 'package:carina_cli/src/proc/suite_verdict.dart';
 import 'package:carina_cli/src/testing/xctest_suite.dart';
 import 'package:test/test.dart';
 
+import '../helpers/ios_project.dart';
 import '../helpers/recording_process_starter.dart';
 import '../helpers/testing_project.dart';
 
-const _simulator = 'B1C2D3E4-0000-0000-0000-000000000001';
 const _phone = '00008030-001A2B3C4D5E6F70';
-
-/// One `flutter devices --machine` row.
-Map<String, Object?> deviceRow({
-  required String id,
-  required bool emulator,
-  String platform = 'ios',
-}) => {
-  'id': id,
-  'name': emulator ? 'iPhone 16 Pro' : 'Mike iPhone',
-  'targetPlatform': platform,
-  'emulator': emulator,
-};
-
-/// A host answering every tool the iOS branch runs.
-///
-/// [states] is read live, so a case can have `xcodebuild` tear its simulator
-/// down through [spy] the way the real one does.
-RecordingProcessStarter iosHost({
-  List<Map<String, Object?>> devices = const [],
-  Map<String, String> states = const {},
-  bool xcrun = true,
-  int bootstatus = 0,
-  int shutdown = 0,
-  int scan = 0,
-  int build = 0,
-  int xcodebuild = 0,
-  void Function(RecordedStart call)? spy,
-}) => RecordingProcessStarter((call) {
-  spy?.call(call);
-  if (call.executable == 'xcrun') {
-    if (call.arguments.first == '--find') {
-      return scriptedProcess(exitCode: xcrun ? 0 : 1);
-    }
-    return switch (call.arguments[1]) {
-      'list' => scriptedProcess(
-        stdout: [
-          jsonEncode({
-            'devices': {
-              'com.apple.CoreSimulator.SimRuntime.iOS-18-0': [
-                for (final entry in states.entries)
-                  {'udid': entry.key, 'state': entry.value},
-              ],
-            },
-          }),
-        ],
-      ),
-      'bootstatus' => scriptedProcess(exitCode: bootstatus),
-      _ => scriptedProcess(exitCode: shutdown),
-    };
-  }
-  if (call.arguments.first == 'devices') {
-    return scriptedProcess(
-      stderr: const ['Unable to list devices'],
-      stdout: [jsonEncode(devices)],
-      exitCode: scan,
-    );
-  }
-  if (call.arguments.first == 'build') return scriptedProcess(exitCode: build);
-  return scriptedProcess(exitCode: xcodebuild);
-});
-
-TargetApp iosApp() {
-  final root = Directory.systemTemp.createTempSync('carina_xctest_');
-  addTearDown(() => root.deleteSync(recursive: true));
-  return TargetApp.at(root.path);
-}
 
 Future<SuiteVerdict> runBranch(
   TargetApp app,
@@ -104,8 +35,8 @@ RecordingProcessStarter happyHost({
   void Function(RecordedStart call)? spy,
   Map<String, String>? states,
 }) => iosHost(
-  devices: [deviceRow(id: _simulator, emulator: true)],
-  states: states ?? {_simulator: 'Booted'},
+  devices: [deviceRow(id: iosSimulator, emulator: true)],
+  states: states ?? {iosSimulator: 'Booted'},
   spy: spy,
 );
 
@@ -145,15 +76,15 @@ void main() {
     // shut-down simulator, so without this fallback the epic's
     // stopped-virtual tier is unreachable on iOS and every phase-exit run
     // depends on a human having left one booted.
-    final host = iosHost(states: const {_simulator: 'Shutdown'});
+    final host = iosHost(states: const {iosSimulator: 'Shutdown'});
 
     final verdict = await runBranch(iosApp(), host);
 
     expect(verdict.isFailure, isFalse);
-    expect(host.argv, contains('xcrun simctl bootstatus $_simulator -b'));
+    expect(host.argv, contains('xcrun simctl bootstatus $iosSimulator -b'));
     expect(host.argv, contains(contains('build ios')));
     // Booted by this run, so the restore shuts it down again.
-    expect(host.argv, contains('xcrun simctl shutdown $_simulator'));
+    expect(host.argv, contains('xcrun simctl shutdown $iosSimulator'));
   });
 
   test('a host with no simulator at all is still a failure', () async {
@@ -179,8 +110,8 @@ void main() {
     'a simulator that will not boot is a failure before the build',
     () async {
       final host = iosHost(
-        devices: [deviceRow(id: _simulator, emulator: true)],
-        states: {_simulator: 'Shutdown'},
+        devices: [deviceRow(id: iosSimulator, emulator: true)],
+        states: {iosSimulator: 'Shutdown'},
         bootstatus: 1,
       );
 
@@ -207,8 +138,8 @@ void main() {
 
   test('a failed build means xcodebuild never runs', () async {
     final host = iosHost(
-      devices: [deviceRow(id: _simulator, emulator: true)],
-      states: {_simulator: 'Booted'},
+      devices: [deviceRow(id: iosSimulator, emulator: true)],
+      states: {iosSimulator: 'Booted'},
       build: 1,
     );
 
@@ -234,7 +165,7 @@ void main() {
       '-configuration',
       'Debug',
       '-destination',
-      'id=$_simulator',
+      'id=$iosSimulator',
       '-only-testing:RunnerTests',
     ]);
     expect(xcode.workingDirectory, endsWith('ios'));
@@ -255,8 +186,8 @@ void main() {
 
   test('an xcodebuild exit of 1 is a failure', () async {
     final host = iosHost(
-      devices: [deviceRow(id: _simulator, emulator: true)],
-      states: {_simulator: 'Booted'},
+      devices: [deviceRow(id: iosSimulator, emulator: true)],
+      states: {iosSimulator: 'Booted'},
       xcodebuild: 1,
     );
 
@@ -267,31 +198,31 @@ void main() {
 
   test('a simulator this run booted is shut down and not re-booted', () async {
     final host = iosHost(
-      devices: [deviceRow(id: _simulator, emulator: true)],
-      states: {_simulator: 'Shutdown'},
+      devices: [deviceRow(id: iosSimulator, emulator: true)],
+      states: {iosSimulator: 'Shutdown'},
     );
 
     await runBranch(iosApp(), host);
 
-    final shutdown = host.argv.indexOf('xcrun simctl shutdown $_simulator');
+    final shutdown = host.argv.indexOf('xcrun simctl shutdown $iosSimulator');
     expect(shutdown, isNot(-1));
     expect(host.argv.skip(shutdown).where((c) => c.contains('boot')), isEmpty);
   });
 
   test('a pre-booted simulator xcodebuild tore down comes back', () async {
-    final states = {_simulator: 'Booted'};
+    final states = {iosSimulator: 'Booted'};
     final host = happyHost(
       states: states,
       // xcodebuild tears down its test destination on the way out, taking a
       // simulator it did not boot with it.
       spy: (call) {
-        if (call.executable == 'xcodebuild') states[_simulator] = 'Shutdown';
+        if (call.executable == 'xcodebuild') states[iosSimulator] = 'Shutdown';
       },
     );
 
     await runBranch(iosApp(), host);
 
-    expect(host.argv, contains('xcrun simctl bootstatus $_simulator -b'));
+    expect(host.argv, contains('xcrun simctl bootstatus $iosSimulator -b'));
     expect(
       host.argv.where((call) => call.contains('simctl shutdown')),
       isEmpty,
@@ -312,8 +243,8 @@ void main() {
 
   test('a restore that fails leaves a passing verdict passing', () async {
     final host = iosHost(
-      devices: [deviceRow(id: _simulator, emulator: true)],
-      states: {_simulator: 'Shutdown'},
+      devices: [deviceRow(id: iosSimulator, emulator: true)],
+      states: {iosSimulator: 'Shutdown'},
       shutdown: 1,
     );
 
@@ -337,65 +268,13 @@ void main() {
   test('--ios-device is taken unchecked', () async {
     const named = 'FFFFFFFF-0000-0000-0000-00000000FFFF';
     final host = iosHost(
-      devices: [deviceRow(id: _simulator, emulator: true)],
-      states: {_simulator: 'Booted'},
+      devices: [deviceRow(id: iosSimulator, emulator: true)],
+      states: {iosSimulator: 'Booted'},
     );
 
     await runBranch(iosApp(), host, requestedDevice: named);
 
     final xcode = host.calls.firstWhere((c) => c.executable == 'xcodebuild');
     expect(xcode.arguments, contains('id=$named'));
-  });
-
-  group('pickBootedSimulator', () {
-    const second = 'B1C2D3E4-0000-0000-0000-000000000002';
-    RecordingProcessStarter twoBooted() => iosHost(
-      devices: [
-        deviceRow(id: _simulator, emulator: true),
-        deviceRow(id: second, emulator: true),
-      ],
-      states: {_simulator: 'Booted', second: 'Booted'},
-    );
-
-    test(
-      'with a terminal, several booted simulators are asked about',
-      () async {
-        final questions = <String>[];
-
-        final picked = await pickBootedSimulator(
-          app: iosApp(),
-          starter: twoBooted().call,
-          interactive: true,
-          ask: (question) {
-            questions.add(question);
-            return '2';
-          },
-        );
-
-        expect(questions, hasLength(1));
-        expect(picked, second);
-      },
-    );
-
-    test('without a terminal, the first is taken unasked', () async {
-      final picked = await pickBootedSimulator(
-        app: iosApp(),
-        starter: twoBooted().call,
-        interactive: false,
-        ask: (_) => fail('asked with no terminal'),
-      );
-
-      expect(picked, _simulator);
-    });
-
-    test('an unreadable device list leaves the choice to the branch', () async {
-      final picked = await pickBootedSimulator(
-        app: iosApp(),
-        starter: iosHost(scan: 1).call,
-        interactive: true,
-      );
-
-      expect(picked, isNull);
-    });
   });
 }
