@@ -1,7 +1,7 @@
-# stage=finalize conf=155713441-2511 commit=26a88a1 dirty=no started=2026-12-13T16:48:54Z finished=2026-12-13T17:11:03Z finished_epoch=1797181864 rows=static,tests,cli,shots,firebase,iap
-static	PASS	2026-12-13T16:49:24Z	✔ dart analyze . passed in 14s
-tests	PASS	2026-12-13T16:53:39Z	04:03 +5029 ~1: All tests passed!
-cli	PASS	2026-12-13T17:10:15Z	16:30 +1139: All tests passed!
-shots	PASS	2026-12-13T17:10:34Z	00:05 +90: All tests passed!
-firebase	PASS	2026-12-13T17:10:50Z	00:01 +29: All tests passed!
-iap	PASS	2026-12-13T17:11:03Z	00:00 +17: All tests passed!
+# stage=phase-exit conf=155713441-2511 commit=0d63f01 dirty=yes started=2026-12-13T17:19:00Z finished=2026-12-13T17:41:38Z finished_epoch=1797183698 rows=static,tests,cli,shots,firebase,iap
+static	PASS	2026-12-13T17:19:36Z	✔ dart analyze . passed in 18s
+tests	PASS	2026-12-13T17:24:12Z	04:23 +5031 ~1: All tests passed!
+cli	PASS	2026-12-13T17:40:58Z	16:40 +1141: All tests passed!
+shots	PASS	2026-12-13T17:41:15Z	00:05 +90: All tests passed!
+firebase	PASS	2026-12-13T17:41:28Z	00:01 +29: All tests passed!
+iap	PASS	2026-12-13T17:41:38Z	00:00 +17: All tests passed!
