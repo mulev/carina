@@ -763,9 +763,11 @@ The JDK is resolved in five stages, first hit wins: `--java-home`, then
 `$JAVA_HOME`, then `/usr/libexec/java_home -v 17+`, then the JetBrains Runtime
 Android Studio bundles, then the `java` on `PATH` resolved through its
 symlink. `--java-home` is **authoritative** — a path that is not a JDK 17+
-fails the run rather than falling through to a JDK nobody named. There is no
-interactive prompt: this command runs from `validators.conf` and from CI,
-where there is no terminal to ask on.
+fails the run rather than falling through to a JDK nobody named. The JDK is
+never asked for. The simulator is: with several booted and a terminal
+attached, the command asks which one before either branch starts — see
+[the prompt](devices.md#the-prompt). Without a terminal, as in CI or an
+agent's `./validate`, it takes the first.
 
 One [`tests:`](#tests) key reaches this command: `gradle_unit_task`, the task
 the Android branch runs. Every byte both branches print lands in
@@ -781,7 +783,7 @@ under UP-TO-DATE tasks and code signing, plus one summary line per branch.
 | `--skip-ios` | Leave the iOS branch out. A skip you asked for: exit 0. |
 | `--rerun` | Force a clean Android rebuild: `clean` plus `--rerun-tasks`, so nothing is reported UP-TO-DATE and the tests run against a fresh build. `--no-rerun` is the default, and it is what a per-phase validator row wants — Gradle answers UP-TO-DATE on an unchanged tree, which is what makes the row affordable every phase. A finalize row wants the clean rebuild: it is the only mode that guarantees the tests actually executed. |
 | `--java-home <path>` | Use this JDK instead of detecting one. A path that is not a JDK 17+ fails the run. |
-| `--ios-device <udid>` | The simulator to test on, instead of picking one. Taken unchecked — you named it. |
+| `--ios-device <udid>` | The simulator to test on, instead of picking or asking. Taken unchecked — you named it. |
 | `--ios-class <Class>` | Run one XCTest class, e.g. `CarPlayMediaIntentHandlerTests`, instead of the whole `RunnerTests` target. |
 | `--parallel` | Run the Android and iOS branches concurrently. Only when both are actually running; with one skipped there is nothing to overlap, so the run stays serial and the live view stays untagged. |
 | `--verbose`, `-v` | Stream every line both tools print instead of the signal lines. |

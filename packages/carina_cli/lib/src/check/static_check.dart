@@ -15,10 +15,10 @@ import 'gate_dart_files.dart';
 ///
 /// Each package is formatted over the Dart files under it that git either
 /// tracks or does not ignore, then analyzed with the tool its pubspec calls
-/// for. Returns `0` when every package is clean, `1` when a tool reported a
-/// difference or an issue, and `2` when the invocation itself is wrong — a
-/// package that is not there, is not a package, or has nothing for the gate
-/// to read.
+/// for. Returns `0` when every package is clean, `1` when the generated config
+/// is stale or a tool reported a difference or an issue, and `2` when the
+/// invocation itself is wrong — a package that is not there, is not a
+/// package, or has nothing for the gate to read.
 ///
 /// A package with a `carina.yaml` is an app, and its `lib/carina.g.dart` must
 /// be generated from the manifest on disk, or the app compiles the old one.
