@@ -10,6 +10,10 @@
   booted and a terminal is attached, the same as `carina test integration`.
   It used to take the first one without asking. It asks before the Android
   tests start rather than once they finish.
+- The device prompt (`carina test`, `carina run`) shows its list and question
+  on the terminal even when output is redirected. Under `./validate`, which
+  sends output to a log, it used to wait for an answer to a question nobody
+  could see.
 
 ## 0.1.0
 

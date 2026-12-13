@@ -126,9 +126,11 @@ the start of each of those two suites.
   Select device [1-2]:
 ```
 
-The question and the answer both go through `/dev/tty`, not stdin. A runner
-invoked from `./validate` or from CI has its stdin piped, and that is exactly
-the case the terminal read exists for.
+The list, the question and the answer all go through `/dev/tty`, not stdin,
+stdout or stderr. A runner invoked from `./validate` has its stdin piped and
+its output in the row's log, so a prompt written there would wait on a
+question nobody can see. Only the pick itself (`Using …`) goes to stdout, for
+the log.
 
 Carina asks only when a human could answer. `/dev/tty` exists and is
 world-readable even with no controlling terminal, so testing for readability

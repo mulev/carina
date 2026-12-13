@@ -143,6 +143,28 @@ void main() {
     expect(run.value!.id, 'phone-2');
   });
 
+  test('the list travels with the question, not on stdout', () {
+    // Under ./validate stdout and stderr go to the row's log, so a list
+    // printed there left the human answering a question they could not see.
+    final asked = <String>[];
+
+    final run = _captured(
+      () => pickDevice(
+        [_device('phone-1'), _device('phone-2')],
+        interactive: true,
+        ask: (question) {
+          asked.add(question);
+          return '2';
+        },
+      ),
+    );
+
+    expect(asked.single, contains('Multiple devices found'));
+    expect(asked.single, contains('2) device phone-2'));
+    expect(run.out, isNot(contains('Multiple devices found')));
+    expect(run.out, contains('phone-2'), reason: 'the log records the pick');
+  });
+
   test('an EOF at the prompt takes the first rather than looping', () {
     final run = _captured(
       () => pickDevice(
