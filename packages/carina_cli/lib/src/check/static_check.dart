@@ -4,6 +4,7 @@ import 'package:path/path.dart' as p;
 import 'package:yaml/yaml.dart';
 
 import '../doctor/target_app.dart';
+import '../doctor/wiring_checks.dart';
 import '../new/flutter_toolchain.dart';
 import '../proc/process_host.dart';
 import '../proc/suite_runner.dart';
@@ -18,6 +19,10 @@ import 'gate_dart_files.dart';
 /// difference or an issue, and `2` when the invocation itself is wrong — a
 /// package that is not there, is not a package, or has nothing for the gate
 /// to read.
+///
+/// A package with a `carina.yaml` is an app, and its `lib/carina.g.dart` must
+/// be generated from the manifest on disk, or the app compiles the old one.
+/// That is checked first, because it is cheap and its fix is one command.
 ///
 /// `format && analyze` and the short-circuit are what the shell rows this
 /// replaces already do, so nothing changes on migration day. Strictness is not
@@ -35,10 +40,21 @@ Future<int> runStaticCheck({
       print('  ✗ --package $package: no directory at $dir.');
       return 2;
     }
-    final pubspec = TargetApp.at(dir).pubspec;
+    final app = TargetApp.at(dir);
+    final pubspec = app.pubspec;
     if (!File(pubspec).existsSync()) {
       print('  ✗ --package $package: no pubspec.yaml at $pubspec.');
       return 2;
+    }
+
+    if (File(app.carinaYaml).existsSync()) {
+      final stale = generatedConfigFindings(app);
+      if (stale.isNotEmpty) {
+        for (final finding in stale) {
+          print(finding.render());
+        }
+        return 1;
+      }
     }
 
     final List<String> files;

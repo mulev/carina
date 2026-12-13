@@ -1010,13 +1010,21 @@ Strictness has no toggle. The analyzer always runs
 nothing — and fablum and komiro already enforce exactly that in CI while their
 local rows do not, which is drift a phase can pass and a merge check cannot.
 
+A package with a `carina.yaml` is an app, and before anything is formatted its
+`lib/carina.g.dart` must exist and carry the digest of the manifest on disk —
+the same check `carina doctor` makes. An app that edits `carina.yaml` without
+running `carina generate` still compiles the old values, so the gate fails
+with exit 1 and `fix: carina generate`. Packages without a `carina.yaml`,
+carina's own among them, skip it.
+
 | Flag | What it does |
 |---|---|
 | `--package <dir>` | Check this package directory, relative to `--root`. Repeatable, visited in the order given. Default: the root itself. |
-| `--root <dir>` | The app directory to operate on, as for every carina command. A sibling checkout runs `dart run ../carina/packages/carina_cli/bin/carina.dart --root . check static`. |
+| `--root <dir>` | The app directory to operate on, as for every carina command. An app with `carina_cli` as a dev dependency runs `dart run carina_cli:carina --root . check static`. |
 
-Exit 0 when every package is clean, 1 when a tool reported a difference or an
-issue, and 2 when the invocation itself is wrong — a `--package` that is not
+Exit 0 when every package is clean, 1 when the generated config is stale or a
+tool reported a difference or an issue, and 2 when the invocation itself is
+wrong — a `--package` that is not
 there, a directory with no `pubspec.yaml`, a package with no `.dart` file the
 gate can read, or a `git ls-files` that failed. The third of those is a
 positive control: a gate that checks nothing must not report success. Every

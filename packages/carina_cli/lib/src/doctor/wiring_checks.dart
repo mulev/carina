@@ -13,7 +13,7 @@ import 'target_app.dart';
 List<DoctorFinding> checkWiring(CarinaYaml yaml, TargetApp app) {
   final pubspec = pubspecOf(app);
   return [
-    ..._generatedConfigFindings(app),
+    ...generatedConfigFindings(app),
     if (pubspec != null && yaml.subsystems.contains('l10n'))
       ..._localizationFindings(app, pubspec),
     if (pubspec != null) ..._projectedBlockFindings(yaml, pubspec),
@@ -35,8 +35,8 @@ final _digestLine = RegExp(r'^// Digest: sha256:([0-9a-f]+)$', multiLine: true);
 
 /// The generated config must exist and must carry the digest of the
 /// `carina.yaml` that is on disk now — which is what makes the file
-/// authoritative rather than aspirational.
-List<DoctorFinding> _generatedConfigFindings(TargetApp app) {
+/// authoritative rather than aspirational. Also gates `carina check static`.
+List<DoctorFinding> generatedConfigFindings(TargetApp app) {
   final generated = File(app.generatedConfig);
   if (!generated.existsSync()) {
     return [
