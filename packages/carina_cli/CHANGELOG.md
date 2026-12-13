@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- `carina test native` now asks which simulator to use when several are
+  booted and a terminal is attached, the same as `carina test integration`.
+  It used to take the first one without asking. It asks before the Android
+  tests start rather than once they finish.
+
 ## 0.1.0
 
 First release. Installs the `carina` executable for apps built on carina:

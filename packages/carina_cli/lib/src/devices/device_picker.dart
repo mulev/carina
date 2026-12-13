@@ -48,12 +48,12 @@ String deviceTier(Device device) => switch (device) {
 /// terminal, the full ordered list is offered and the answer is read from
 /// `/dev/tty`; without one, the first is taken and the choice is logged.
 ///
-/// [ask] replaces the terminal read in tests and defaults to the real one.
+/// [ask] replaces the terminal read in tests; null is the real one.
 Device? pickDevice(
   List<Device> candidates, {
   required bool interactive,
   String? explicitId,
-  String? Function(String question) ask = _readTtyLine,
+  String? Function(String question)? ask,
 }) {
   if (explicitId != null) {
     for (final device in candidates) {
@@ -75,7 +75,9 @@ Device? pickDevice(
     return ordered.first;
   }
   while (true) {
-    final answer = ask('\n  Select device [1-${ordered.length}]: ');
+    final answer = (ask ?? _readTtyLine)(
+      '\n  Select device [1-${ordered.length}]: ',
+    );
     // EOF leaves the pick at the first rather than re-prompting forever —
     // run_integration_tests.sh:284-285.
     if (answer == null) return ordered.first;

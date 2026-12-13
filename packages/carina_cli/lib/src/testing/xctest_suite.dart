@@ -14,6 +14,45 @@ import '../proc/tool_paths.dart';
 /// One simulator, with how this run found it.
 typedef _ResolvedSimulator = ({String udid, bool wasPreBooted});
 
+/// The booted iOS simulators in [devices]. Virtual only: `-destination id=`
+/// addresses a simulator udid, so a connected iPhone is never a candidate.
+List<Device> _bootedSimulators(List<Device> devices) => [
+  for (final device in devices)
+    if (device.isVirtual && deviceFamily(device.targetPlatform) == 'ios')
+      device,
+];
+
+/// The booted simulator XCTest should run on, asked for when several are up
+/// and a human is at the terminal — the same rule the integration suite
+/// follows.
+///
+/// The native suite calls this before either branch starts, so a prompt
+/// never lands minutes into the run or in the middle of Gradle's output.
+/// Null hands the decision back to [runXcTestSuite]: no simulator is booted
+/// (it boots one itself) or the device list could not be read (it reports
+/// that as a failure with the remedy).
+///
+/// [ask] replaces the terminal read in tests.
+Future<String?> pickBootedSimulator({
+  required TargetApp app,
+  required ProcessStarter starter,
+  required bool interactive,
+  String? Function(String question)? ask,
+}) async {
+  try {
+    final devices = await DeviceScan(
+      starter: starter,
+    ).attached(appRoot: app.root);
+    return pickDevice(
+      _bootedSimulators(devices),
+      interactive: interactive,
+      ask: ask,
+    )?.id;
+  } on ToolchainFailure {
+    return null;
+  }
+}
+
 /// Runs the app's XCTest target on a simulator.
 ///
 /// [hostIsMacOS] is a parameter rather than a read of `Platform.isMacOS`
@@ -170,14 +209,9 @@ Future<_ResolvedSimulator?> _resolveSimulator({
   required ProcessStarter starter,
   String? requested,
 }) async {
-  final devices = await DeviceScan(
-    starter: starter,
-  ).attached(appRoot: app.root);
-  final simulators = [
-    for (final device in devices)
-      if (device.isVirtual && deviceFamily(device.targetPlatform) == 'ios')
-        device,
-  ];
+  final simulators = _bootedSimulators(
+    await DeviceScan(starter: starter).attached(appRoot: app.root),
+  );
 
   final String udid;
   final bool wasPreBooted;
@@ -187,17 +221,16 @@ Future<_ResolvedSimulator?> _resolveSimulator({
       (device) => device.id == requested && device.isRunning,
     );
   } else {
-    // Unattended on purpose: phase 3's picker takes the single candidate
-    // without asking and the first one when there are several, which is what
-    // a validator row and a CI job both get.
+    // Never asks: a human's choice among several booted simulators is made
+    // up front by [pickBootedSimulator], which the native suite runs before
+    // either branch and passes in as [requested]. Reaching here without one
+    // means none was booted, or the caller drives this branch alone, and
+    // either way the first candidate is taken.
     final chosen = pickDevice(simulators, interactive: false);
     if (chosen == null) {
       // The scan only ever lists *booted* simulators, so an empty list here
       // means "none running", not "none exists". Ask simctl directly for the
-      // stopped-virtual tier the epic promises, and boot the first one — the
-      // shell this replaced listed the same set and asked a human which to
-      // take (`fablum/scripts/run_native_unit_tests.sh:287-295`), and there is
-      // no terminal to ask on here.
+      // stopped-virtual tier the epic promises, and boot the first one.
       final offered = await SimulatorControl(starter: starter).available();
       if (offered.isEmpty) return null;
       udid = offered.first.udid;

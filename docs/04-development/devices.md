@@ -112,7 +112,11 @@ its way out is re-booted.
 
 ## The prompt
 
-With several candidates and a human present, carina lists them all and asks:
+With several candidates and a human present, carina lists them all and asks.
+Each suite asks once, before it builds anything: `carina test native` for the
+booted simulator XCTest runs on, before the Android branch starts, and
+`carina test integration` for its targets. `carina test all` therefore asks at
+the start of each of those two suites.
 
 ```
   Multiple devices found:
